@@ -1,0 +1,1 @@
+"""Sequence alignment and scoring."""

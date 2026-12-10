@@ -1,0 +1,7 @@
+species,category,taxonomy_source_url,category_source_url
+Agaricus bisporus,edible,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?command=show&id=5341&mode=node,https://doi.org/10.3390/molecules26092463
+Pleurotus ostreatus,edible,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?command=show&id=5322&mode=node,https://doi.org/10.3390/molecules26092463
+Amanita caesarea,edible,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?command=show&id=67695&mode=node,https://doi.org/10.3109/13880209.2013.768272
+Amanita phalloides,poisonous,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?command=show&id=67723&mode=node,https://doi.org/10.1002/fsn3.3793
+Agaricus xanthodermus,poisonous,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?command=show&id=83518&mode=node,https://doi.org/10.1002/fsn3.3793
+Omphalotus olearius,poisonous,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?command=show&id=72120&mode=node,https://doi.org/10.1002/fsn3.3793

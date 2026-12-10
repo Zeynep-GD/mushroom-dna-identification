@@ -1,0 +1,9 @@
+# Pin versions after both team members verify them on Python 3.12.
+biopython
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+streamlit
+pytest
