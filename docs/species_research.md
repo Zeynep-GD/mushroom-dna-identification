@@ -125,3 +125,99 @@ For P03, use GenBank as the primary source and use UNITE for taxonomic cross-che
 - Abarenkov, Zirk, Piirmann, Pöhönen, Ivanov, Nilsson and Kõljalg (2026), *UNITE general FASTA release for Fungi*, version 20.11.2026. UNITE Community. [Dataset DOI](https://doi.org/10.15156/BIO/3671841) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 The species and alternatives tables link the additional phylogeny and clinical references used for those assessments.
+
+## P02-R · Species selection refinement, 11 December 2026
+
+### Decision for team review
+
+**Recommend Option B, replacing *Amanita caesarea* with *Lentinula edodes* and targeting 15 records per species (90 total) for collection planning.** This keeps six species, three with each academic category, and the original *Agaricus* comparison. The evidence is stronger for sourcing traceable shiitake than for obtaining even ten comparable *A. caesarea* groups. The loss of the same-genus *Amanita* comparison reduces the project's ability to study that contrast. The 90-record target is conditional. *O. olearius* and *A. phalloides* remain the main constraints on independent split groups. Both team members must approve the species and target before P03. The catalog still contains the original provisional candidates. The heading and conclusions above this section record the 10 December P02 snapshot.
+
+### P02 verification and new search
+
+The three P02 CSVs are tracked on `zeynep` and passed an explicit Git ignore check. Their original schemas, six candidates, and counts agree with the 10 December findings. The original 42 accession rows comprise 23 preliminary passes, 10 explicit partials, eight holds and one exact duplicate exclusion. Their values and ordering were retained. The local `main` and `zeynep` refs both contained P01/P02 at `aff623e` when inspected. That proves the local Git baseline and leaves Duhan's setup confirmation open.
+
+On 11 December I used NCBI Taxonomy EFetch to verify the scientific labels and taxon IDs, then used Nucleotide ESearch, ESummary and bounded GenBank XML EFetch batches. The [feasibility CSV](../results/tables/species_feasibility.csv) contains the exact expanded query strings, dates and separate counts. The stable taxon IDs use the `[Organism:noexp]` qualifier. The primary and both-spacer title filters use the same title terms as P02. The expanded filter combines the taxon and verified older names with the terms below. The RefSeq query adds `AND srcdb_refseq[PROP]` to this expanded filter. The expanded and primary counts overlap.
+
+```text
+AND ("internal transcribed spacer"[Title] OR ITS[Title] OR ITS1[Title] OR ITS2[Title]
+     OR "ribosomal RNA"[Title] OR "ribosomal DNA"[Title] OR rDNA[Title])
+```
+
+The small *A. caesarea* review covered the union of the plausible Nucleotide results and all 27 accession leads from the prior exact-name UNITE INSD listing, including out-of-locus leads. For the other four species, I ranked record summaries by title support for the full interval and specimen metadata, diversified the initial 15 by accession prefix, and inspected eight targeted leads beyond those samples. The eight include the single shiitake RefSeq hit and seven *O. olearius* records from UNITE's INSD list. Prefix variety is a sampling heuristic. Voucher, culture and source evidence determine whether specimens could be independent. Historical records were reread for duplicate comparisons as needed and were excluded from the new inspection counts. A transient NCBI connection reset for a combined lookup was resolved using separate batches.
+
+A preliminary pass requires a traceable sample and credible support for ITS1, 5.8S and ITS2 in the same record. Separate contiguous annotations carry more weight than an aggregate feature. Explicit partials and other loci were excluded. Raw non-ACGT symbols, conflicting labels, questionable provenance and uncertain internal boundaries were recorded as holds where applicable. Submitted raw strings were compared in both orientations, and explicitly bounded ITS intervals were checked for exact matches within other records. This catches some identical ITS hidden by differing flanks. It does not establish the normalized boundaries or orientation of all records. No numerical QC thresholds or final sequence counts are set here. Use the accession rows to reproduce individual judgments. [NCBI E-utilities guide](https://www.nlm.nih.gov/dataguide/eutilities/utilities.html) · [Accession evidence](../results/tables/inspected_accessions.csv)
+
+| Species | Primary ITS title hits | Both-spacer title hits | Expanded hits | New inspected | New preliminary passes | Assessment for a balanced target |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| *A. bisporus* | 342¹ | 311¹ | — | 0 | 0 | P02 feasible assessment carried forward |
+| *P. ostreatus* | 845¹ | 778¹ | — | 0 | 0 | P02 feasible assessment carried forward |
+| *A. caesarea* | 17 | 16 | 27 | 22 | 2 | Insufficient evidence for even 10 independent full-ITS groups |
+| *L. edodes* | 1,037 | 1,003 | 1,264 | 16 | 7 | Conditionally feasible replacement with specimen and culture evidence |
+| *A. xanthodermus* | 126 | 119 | 167 | 15 | 9 | Stronger complete-region evidence, with exact duplicates and taxonomy to resolve |
+| *O. olearius* | 34 | 34 | 50 | 22 | 2 | Conditional with substantial attrition and limited evidence for a balanced target |
+| *A. phalloides* | 122 | 112 | 165 | 15 | 4 | Conditional because distinct specimens can share the same ITS interval |
+| **P02-R GenBank total** | — | — | — | **90** | **24** | Final QC and independent counts remain unknown |
+
+¹ Historical 10 December values. The other counts reflect 11 December. The combined table has 132 accession rows. Historical and new passes are screening decisions and cannot be summed to estimate normalized unique sequences. For example, *A. phalloides* has ten marked passes across the dates, but those collapse to **at most six candidate sequence groups in this sample** after applying the confirmed interval match. Similar sequences, unrecognized duplicate vouchers and previous labels may reduce the count further.
+
+### *Amanita caesarea*
+
+NCBI Taxonomy lists *Amanita caesarea* (Scop.) Pers. in Amanitaceae, taxon 67695, with the basionym *Agaricus caesareus*. That basionym was tested in the expanded query. The combined search and UNITE leads yielded 22 additional records, including eight partial ITS records and 11 other-locus records. One LSU-annotated record, AF024443.1, was held because an ITS comparison in the literature references that accession. Its GenBank annotation does not substantiate using it as complete ITS. Older Asian usage of *A. caesarea* can refer to related species such as *A. caesareoides*. The prior Viet Nam record remains a taxonomic hold. [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy/67695) · [Caesareae revision](https://doi.org/10.47371/mycosci.2023.12.001) · [Literature comparison](https://pmc.ncbi.nlm.nih.gov/articles/PMC4731645/) · [AF024443.1](https://www.ncbi.nlm.nih.gov/nuccore/AF024443.1)
+
+The two new passes, LC056763.1 (strain BL-1, Bulgaria) and LC056762.1 (strain SP-1, Spain), contain separate features for all three components with 18S and LSU flanks. Their corresponding beta-tubulin records are evidence about the same strains. This raises the sample to four marked passes across both dates. These could support a qualitative within-genus demonstration after QC, but the search cannot support a balanced 10-per-species experiment. There were zero RefSeq hits under the expanded query and zero entries in UNITE's native sequence listing under the exact name. Its two named SHs and 27 INSD entries supplied accession leads, including records already represented in GenBank. [LC056763.1](https://www.ncbi.nlm.nih.gov/nuccore/LC056763.1) · [LC056762.1](https://www.ncbi.nlm.nih.gov/nuccore/LC056762.1) · [SH1287233.10FU](https://unite.ut.ee/bl_forw_sh.php?sh_name=SH1287233.10FU)
+
+### *Lentinula edodes* as a provisional replacement
+
+NCBI Taxonomy lists *Lentinula edodes* (Berk.) Pegler, genus *Lentinula*, family Omphalotaceae, taxon 5353, and synonyms *Agaricus edodes* and *Lentinus edodes*. The two synonyms were included in the expanded query. Published literature supports the edible academic label. Among 16 records, seven passed preliminarily, including two distinct published CBS cultures from Japan, vouchers HMAS280242 and YU0294 from China, and traceable isolates from India and Thailand. Separate source identifiers provide leads for independent specimens. Several sequences were held for clone or culture provenance, ambiguous bases, or uncertain introduced or cultivated origin. The one RefSeq hit is a ribosomal RNA assembly protein mRNA and was excluded. UNITE showed 59 named SHs and 618 INSD rows, with an expert-reference SH of 167 members. There were zero rows in the exact-name UNITE-origin search. Review voucher-backed lineages when selecting references, since phylogenomic work and population sampling show shiitake ITS polymorphism and diversity in the species complex. [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy/5353) · [Edible mushrooms review](https://www.mdpi.com/1420-3049/26/9/2463) · [Phylogenomics](https://pubmed.ncbi.nlm.nih.gov/36848567/) · [ITS polymorphism study](https://pubmed.ncbi.nlm.nih.gov/42930700/) · [SH1178572.10FU](https://unite.ut.ee/bl_forw_sh.php?sh_name=SH1178572.10FU)
+
+The *Amanita rubescens* complex was considered for preserving the genus comparison. A multilocus revision found cryptic lineages and geographic naming problems. This review found no vetted same-genus replacement with evidence strong enough to propose as a third option. If *O. olearius* later falls short, the prior *Chlorophyllum molybdites* lead remains a title-count-only fallback and would require its own specimen and coverage review before any change. [Rubescens complex revision](https://pubmed.ncbi.nlm.nih.gov/38913569/)
+
+### Three other conditional species
+
+- **Agaricus xanthodermus.** All 15 prioritized submissions claimed complete ITS, so the low P02 yield reflected explicit partials in the earlier sample and the limits of title hit counts. Nine distinct candidates advanced. OM859367.1 has three separately bounded components. PP998784.1, PP594841.1, PX334243.1 and PV816038.1 have identical raw bases and were represented by one accession. Scope includes the verified spelling variant *A. xanthoderma*. Confirm vouchers in the yellow-stainer complex. [OM859367.1](https://www.ncbi.nlm.nih.gov/nuccore/OM859367.1) · [Section phylogeny](https://doi.org/10.1080/15572536.2006.11832737)
+- **Omphalotus olearius.** Two of 22 additional records passed, namely the fully annotated, differently numbered cultures AY313277.1 and AY313278.1. AY313276.1 shares its exact bounded ITS interval with historical candidate MH856796.1. CBS16355 and CBS:163.55 identify the same culture in two submissions, and the Sample37 voucher links an LSU record with a separate partial ITS record. The breadth of results cannot be read as sample diversity. [AY313277.1](https://www.ncbi.nlm.nih.gov/nuccore/AY313277.1) · [AY313278.1](https://www.ncbi.nlm.nih.gov/nuccore/AY313278.1) · [Omphalotus phylogeny](https://pubmed.ncbi.nlm.nih.gov/21148949/)
+- **Amanita phalloides.** Four of 15 new records passed, including the ITS-bounded Italy accession KT003193.1. Its 594-bp bounded ITS is present exactly in 14 other inspected amplicons across both dates, including records from different countries and vouchers. This supports a shared sequence group even when physical specimens are different. Nine new records were assigned to that group and two were held for raw ambiguity or taxonomic review. Wider geography alone is insufficient evidence of barcode diversity. [KT003193.1](https://www.ncbi.nlm.nih.gov/nuccore/KT003193.1) · [Population and ITS study](https://doi.org/10.1111/j.1469-8137.2009.03097.x)
+
+### UNITE and cross-source checks
+
+The 11 December searches used v10.2, 1.0% gap and exact taxon names. Counts can change with release and curation. The SH and individual sequence searches index different objects. Species names on member records and the label of a clustered SH may disagree. A cluster or reservoir of INSD hits cannot be used as a count of extra biological specimens. [UNITE search](https://unite.ut.ee/search.php) · [UNITE database paper](https://doi.org/10.1093/nar/gkad1039)
+
+| Exact species | Named SH rows | UNITE-origin rows | INSD rows |
+| --- | ---: | ---: | ---: |
+| *A. caesarea* | 2 | 0 | 27 |
+| *L. edodes* | 59 | 0 | 618 |
+| *A. xanthodermus* | 3 | 6 | 137 |
+| *O. olearius* | 4 | 4 | 48 |
+| *A. phalloides* | 8 | 14 | 170 |
+
+Four *O. olearius* UNITE fruitbody records were inspected separately from the GenBank accession table. Each displayed ITS1, 5.8S and ITS2 as sequenced regions and had a distinct voucher. None displayed an INSD cross-reference, and the raw strings showed no whole-record exact or containment match against the 29 examined GenBank records, including reverse-complement orientation. These are potentially additional specimens, with independence from the full GenBank pool unproven. Exact quoted voucher searches in Nucleotide returned no indexed results and raised unrecognized-phrase warnings. The voucher search cannot rule out a GenBank alias. All four vouchers also fell into an SH labeled *O. subilludens* at 1.0% and into an *O. olearius* SH at 0.5%. That difference calls for taxonomic review. The 560-bp record is contained exactly in two of the longer UNITE sequences and may share their ITS group. Keep the four as leads pending coverage, taxonomy and specimen reconciliation.
+
+| UNITE record | Voucher | Submitted bp | Preliminary finding |
+| --- | --- | ---: | --- |
+| [UDB07675404](https://unite.ut.ee/bl_forw.php?id=17017868) | TUF137792 | 942 | Italy. Hold for group and SH review. |
+| [UDB07676555](https://unite.ut.ee/bl_forw.php?id=17754191) | TUF141121 | 1,057 | Slovakia. Hold for boundary and SH review. |
+| [UDB07676792](https://unite.ut.ee/bl_forw.php?id=17958186) | TUF143047 | 560 | Italy. Sequence contained in UDB07675404 and UDB07676793. Verify full coverage. |
+| [UDB07676793](https://unite.ut.ee/bl_forw.php?id=17958187) | TUF143048 | 972 | Italy. Same collection date and area as TUF143047. Verify biological and ITS independence. |
+
+### Balanced dataset sizes and evaluation
+
+All rows assume six balanced species and three species in each academic category. They assume the nominal 60/20/20 split and one independent record per group. Connected specimen and identical-ITS groups must stay in a single split. Actual class counts and group counts should be reported alongside all metrics.
+
+| Per species | Total | Ref / validation / test per species | Test total | One missed specimen changes per-class recall by | Test-to-reference alignments per algorithm² | Feasibility and interpretation |
+| ---: | ---: | --- | ---: | ---: | ---: | --- |
+| 10 | 60 | 6 / 2 / 2 | 12 | 50 points | 432 | Small reference library. Very sparse threshold tuning and test. Exploratory only and still unsupported for original *A. caesarea*. |
+| 15 | 90 | 9 / 3 / 3 | 18 | 33.3 points | 972 | Conditional target with shiitake. Audit the two limiting poisonous species first. Suitable for a pilot if grouped counts hold. |
+| 20 | 120 | 12 / 4 / 4 | 24 | 25 points | 1,728 | Higher reference coverage and fewer brittle validation decisions. Requires more distinct groups than the present audit supports. |
+| 25 | 150 | 15 / 5 / 5 | 30 | 20 points | 2,700 | Better class coverage, but still sensitive to one error. Consider only after the lower targets are supported. |
+| 30 | 180 | 18 / 6 / 6 | 36 | 16.7 points | 3,888 | Stretch target with improved coverage and modest test precision. Current evidence cannot justify planning around it. |
+
+² Counts assume that each test sequence is aligned to every reference sequence once. Dynamic-programming work also depends on the two sequence lengths, and repeats for validation, algorithms and experimental conditions increase workload. Runtime has not been measured. With two or three independent test observations per species, a single classification can move macro metrics considerably and give an unstable confusion matrix. Report integer counts, group sizes and uncertainty where feasible. Tune thresholds only on validation data and keep the test groups sealed. If a class cannot support evaluation in all three splits, return the design to the team for a smaller exploratory experiment or a separately validated substitution. Adding duplicates to fill a split would inflate scores.
+
+### Options and P03 prerequisites
+
+| Strategy | Six-species change | Nominal target | Scientific and technical trade-off |
+| --- | --- | --- | --- |
+| **A · Keep original six** | Keep *A. bisporus*, *P. ostreatus*, *A. caesarea*, *A. phalloides*, *A. xanthodermus* and *O. olearius*. | 10 each / 60 exploratory | Keeps the *Agaricus* and *Amanita* comparisons. Four preliminary *A. caesarea* passes do not substantiate the target, and the 6/2/2 split gives weak validation and testing. |
+| **B · Recommend for approval** | Keep the other five, and replace *A. caesarea* with *L. edodes*. | 15 each / 90 conditional | Preserves 3/3 balance and the *Agaricus* comparison. Shiitake is supported by traceable sample evidence, with cultivar and ITS risks. The *Amanita* comparison is lost. The 9/3/3 split remains a pilot, and *O. olearius* and *A. phalloides* could reduce the achievable total. |
+
+The [strategy CSV](../results/tables/species_selection_options.csv) records both proposals. After Zeynep and Duhan approve the scope, update the catalog within its existing schema and then start P03. First reconcile INSD and UNITE accession aliases, specimen vouchers and culture identifiers. Prioritize the *O. olearius* coverage/SH conflicts and search for *A. phalloides* groups with distinct full intervals. Collect provenance across submissions, especially wild and cultivated *L. edodes* groups, and retain explicit uncertainty tags. Revisit the target with the team if the limiting classes cannot support three independent splits. P04 will establish final boundaries, quality rules and normalized grouping. [NCBI API usage guidance](https://eutilities.github.io/site/API_Key/usageandkey/)

@@ -2,17 +2,17 @@
 
 **Ders:** CENG461 Bioinformatics | **Grup:** 23 | **Ekip:** Zeynep Gerçekdoğan, Duhan Demir  
 **Teslim hedefi:** 25 Aralık 2026 (ekip tarafından belirtilen tarih) | **İç bitirme hedefi:** 23 Aralık 2026  
-**Durum:** v1.1 — 10 Aralık 2026 gün sonu. P01 geliştirildi ve Zeynep tarafından test edildi; ekip entegrasyonu bekliyor. P02 araştırması yapıldı; tür seçimi açık. **Sıradaki Zeynep görevi: P02-R — Species Selection Refinement.**
+**Durum:** v1.2 — 11 Aralık 2026. P02-R araştırması ve önerisi ekip incelemesine hazır. **Sıradaki adım: Zeynep ve Duhan'ın tür listesi ile veri hedefini onaylaması.** P01 için Duhan'ın yerel testi ve ortak sürüm sabitleme teyidi bekliyor.
 **Repository:** `mushroom-dna-identification` | **Git aracı:** GitHub Desktop. “Mushroom DNA Identification” açıklayıcı kısa başlıktır; yeni bir ürün adı kullanılmaz.
 
 > Bu dosya projenin tek ortak teknik referansıdır. Her ajan, herhangi bir görevde kod yazmadan önce bu dosyayı ve ilgili mevcut kodu okumalıdır. Ortak sözleşmeler ancak iki ekip üyesinin onayıyla değiştirilir.
 
-## 0. Güncel durum ve hızlı başlangıç (10 Aralık 2026)
+## 0. Güncel durum ve hızlı başlangıç (11 Aralık 2026)
 
-- **Zeynep:** P02-R ile devam et. P03 veri indirmeyi henüz başlatma.
+- **Zeynep:** P02-R kanıtlarını Duhan ile incele. Öneri, *Amanita caesarea* yerine *Lentinula edodes* ile altı türü korumak ve tür başına 15 kayıt hedeflemek. Ekip kararı P03'ün önkoşuludur.
 - **Duhan:** Önce Bölüm 13'teki kurulum ve P01 ortak temel doğrulamasını tamamla. Ardından P05 FASTA Reader ile başla; gerçek veri setini bekleme.
-- **İki ekip üyesi:** P01 değişikliklerinin `main` dalına alındığını, güncel planın erişilebilir olduğunu ve çalışma dallarının aynı ortak sözleşmelerden başladığını GitHub Desktop üzerinden doğrula. Commit, push, merge ve Duhan'ın yerel testi henüz teyit edilmiş değildir.
-- Henüz gerçek toplu veri indirme, temiz veri seti, alignment algoritmaları veya deney sonucu yok. P02'deki 42 kayıt araştırma örneğidir, 23 ön eleme geçişi nihai veri seti değildir.
+- **İki ekip üyesi:** 11 Aralık incelemesinde yerel `main` ve `zeynep` ile yerel `origin/main` ve `origin/zeynep` referansları, P01/P02'yi içeren `aff623e` commit'indeydi. Duhan kendi çalışma dalını ve yerel kurulumunu doğrular.
+- P02'de 42 GenBank kaydının 23'ü, P02-R'de 90 yeni kaydın 24'ü ön elemeden geçti. Bu araştırma örneklerinin sayıları nihai QC veya bağımsız örnek sayısı olarak kullanılmaz.
 - Gün sonu kanıt ve kararları Bölüm 12'de; Duhan için başlangıç ve ajan yönlendirmesi Bölüm 13'te; P02-R kapsamı Bölüm 14'te bulunur.
 
 ## 1. Amaç ve kapsam
@@ -47,8 +47,8 @@ Mantarların ITS DNA dizilerini toplamak, Needleman–Wunsch (NW) ve Smith–Wat
 ## 3. Veri planı
 
 - Ana kaynak: NCBI GenBank ([Nucleotide](https://www.ncbi.nlm.nih.gov/nuccore/)); öncelik güvenilir/voucher bilgili tam ITS kayıtları. Destekleyici kaynak: [UNITE](https://unite.ut.ee/). İki kaynak, tek bir ortak veri koleksiyonuna birleştirilir. UNITE'dan alınan kayıtlar ve/veya doğrulamalar ayrı izlenir; aynı kayıt iki kere sayılmaz.
-- Önerilen 6 tür: *Agaricus bisporus*, *Pleurotus ostreatus*, *Amanita caesarea*, *Amanita phalloides*, *Agaricus xanthodermus*, *Omphalotus olearius*. İlk üçü ve son üçü araştırma kapsamında literatür etiketi adaylarıdır. P02 ajan raporuna göre isim ve kategori kaynakları doğrulandı; veri uygunluğu ve nihai tür listesi P02-R tamamlanana kadar açık kalır (Bölüm 14).
-- Hedef: tür başına 30 uygun kayıt, toplam 180. Kalite sayının önündedir; 180 hocanın şartı değildir. P02-R’de daha küçük dengeli veri seti ile doğrulanmış tür değişikliği seçenekleri karşılaştırılacaktır. Dengeli ve yeterli bağımsız örnek bulunmazsa ortak onayla tür/sayı değiştirilir. Veri bulunmuş gibi davranılmaz.
+- Geçici katalogdaki 6 tür: *Agaricus bisporus*, *Pleurotus ostreatus*, *Amanita caesarea*, *Amanita phalloides*, *Agaricus xanthodermus*, *Omphalotus olearius*. İlk üçü ve son üçü araştırma kapsamında literatür etiketi adaylarıdır. P02-R, *A. caesarea* yerine *Lentinula edodes* önerisini iki ekip üyesinin incelemesine sunar (Bölüm 14).
+- Başlangıç hedefi tür başına 30 uygun kayıt, toplam 180 idi. P02-R koşullu toplama hedefi olarak tür başına 15, toplam 90 önerir. 180 yalnızca bağımsız ve uygun kayıtlar bulunduğunda değerlendirilecek üst hedeftir. Nihai kapsam ve hedef ortak onayla belirlenir.
 - Aynı bölge: mümkün olduğunca tam ITS1–5.8S–ITS2; flanking bölgeleri, yönü (reverse complement gerekirse), uzunluk ve belirsiz baz oranı kontrol edilir. Kesin kalite eşikleri P04'te gerekçelendirilip `config.py` ve veri hazırlama kaydında tutulur. Başlangıç hedefi A/C/G/T karakterlerinden oluşan temiz diziler; belirsiz karakterli kayıtlar raporlanarak elenir. Yapay diziler gerçek veri olarak kullanılmaz.
 - Ham dosyalar değişmez. Kaynak, erişim tarihi, accession sürümü, voucher/örnek bilgisi, eleme gerekçesi saklanır. NCBI/UNITE verisinin kullanım ve atıf koşulları kontrol edilir. API e-posta/anahtarları ortam değişkeni ile alınır, repoya yazılmaz.
 - Tekrarlanan kayıtlar, aynı biyolojik örnek ve birebir aynı diziler split'ler arasında paylaşılmaz. Aynı dizinin farklı tür etiketiyle kaydedilmesi durumunda otomatik etiket seçilmez; kayıtlar ayrı incelemeye alınır. Veri sızıntısı kontrolü yapılır.
@@ -138,7 +138,8 @@ mushroom-dna-identification/
 ├── results/
 │   ├── tables/                   # CSV metrikler, tahminler, matrisler
 │   │   ├── species_feasibility.csv # P02 araştırma sayımları
-│   │   └── inspected_accessions.csv # P02 incelenen kayıt kanıtları
+│   │   ├── inspected_accessions.csv # P02/P02-R incelenen kayıt kanıtları
+│   │   └── species_selection_options.csv # P02-R tür ve hedef seçenekleri
 │   ├── figures/                  # PNG/SVG grafikler
 │   └── trees/                    # Newick ağaçları
 └── docs/
@@ -233,7 +234,7 @@ Durumlar: `[ ]` başlamadı, `[~]` uygulama/araştırma yapıldı; inceleme veya
 |---|---|---|---|---|---|
 | [~] | P01 | Ortak | İskelet ve modeller hazır; Zeynep 3/3 test; Duhan kurulumu, sürüm sabitleme ve main entegrasyonu bekliyor | — | 2–3 s/kişi |
 | [~] | P02 | Zeynep | Araştırma hazır: 42 kayıt incelendi, 23 ön eleme; CSV takibi ve nihai karar P02-R’de | P01 | 2–3 s |
-| [ ] **SIRADAKİ** | P02-R | Zeynep (karar ortak) | Tür/sayı seçeneklerini karşılaştır, alternatif kayıtları doğrula, nihai tür listesini onaya sun ve araştırma kanıtlarını güncelle | P02 | 1–2 s (ek araştırma) |
+| [~] | P02-R | Zeynep (karar ortak) | 90 yeni GenBank kaydı incelendi, 24 ön eleme geçişi; *L. edodes* ve koşullu 15/tür (90) önerisi ekip onayında | P02 | 1–2 s (ek araştırma) |
 | [ ] | P03 | Zeynep | NCBI indirme, UNITE araştırma/veri veya doğrulama, ham manifest | P02-R (nihai kapsam onayı) | 4–6 s |
 | [ ] | P04 | Zeynep | QC, orientation/duplicate kontrolü, split, metadata; veri testleri ve sayım tablosu | P03,P05 | 4–6 s |
 | [ ] | P05 | Duhan | FASTA okuma, geçersiz giriş kontrolü; pytest fixture/test | P01 | 2–3 s |
@@ -404,15 +405,15 @@ UNITE araştırması: altı aday için adlandırılmış Species Hypotheses bulu
 
 Ajanın raporuna göre `README.md`, `PROJECT_PLAN.md`, `app.py`, `config.py`, `src/__init__.py`, `src/models.py` ve `tests/test_initialization.py` içindeki onaysız proje adı, açıklayıcı “Mushroom DNA Identification” başlığıyla değiştirildi. P02 sonrası 3 passed in 0.04s ve Streamlit başlık/uyarı testi başarılı bildirildi. Ortak şema/model mantığı değiştirilmediği bildirildi.
 
-**Kontrol edilmesi gereken:** Ajanın değişiklik özetinde üç CSV görünmüyordu. GitHub Desktop Changes sekmesinde üç CSV'nin gerçekten bulunduğunu ve ignore edilmediğini doğrula. Dosyaları incelemeden araştırma kanıtlarının tamamı teslim edilmiş sayılmaz. P02 için nihai Git durumu bilinmiyor. Henüz P03, P04 veya gerçek analiz çalıştırılmadı.
+**11 Aralık doğrulaması:** Üç P02 CSV'si çalışma dalında Git tarafından izleniyor ve ignore edilmiyor. Şemalar, 42 accession, 23 ön eleme ve tür bazında sayımlar yeniden doğrulandı. 10 Aralık kayıtları korunarak 11 Aralık bulguları eklendi (Bölüm 14).
 
 ### 12.3 Açık işler ve gün sonu devri
 
 | İş | Sorumlu | Durum |
 |---|---|---|
 | P01 ortak temel doğrulama, sürümler ve main entegrasyonu | İkisi | Bekliyor / teyit gerekli |
-| P02 araştırma dosyaları ve Git takibi | Zeynep | Teyit gerekli |
-| P02-R tür seçimi | Zeynep; karar ortak | **Sıradaki görev** |
+| P02 araştırma dosyaları ve Git takibi | Zeynep | 11 Aralık'ta yerel repoda doğrulandı |
+| P02-R tür seçimi | Zeynep; karar ortak | Araştırma ve öneri hazır, ekip kararı bekliyor |
 | P05 FASTA Reader | Duhan | P01 ortak temel onayı sonrası başlayabilir |
 | P03 Data Collection | Zeynep | P02-R kapsam onayı bekliyor |
 | P04 QC ve split | Zeynep | P03 ve P05 bekliyor |
@@ -479,9 +480,13 @@ Use readable, moderately engineered undergraduate-level Python. Both students mu
 to explain every major implementation decision and algorithm at the presentation.
 ```
 
-## 14. Sıradaki görev — P02-R: Species Selection Refinement
+## 14. P02-R — Species Selection Refinement
 
-**Başlanmadı. Zeynep'in bir sonraki oturumda ilk görevi budur.** P02-R için ayrıntılı İngilizce ajan promptu henüz hazırlanmadı; ayrı görev olarak hazırlanacak. Bu bölüm görev kapsamını ve kabul kriterlerini korur, yapılmış araştırma iddiası değildir.
+**11 Aralık 2026:** Araştırma ekip incelemesine hazır. Kapsam kararı açık ve P03 bu karara bağlıdır. 90 yeni GenBank kaydının 24'ü ön elemeyi geçti. *A. caesarea* için 22 yeni kayıtta iki geçiş bulundu, iki tarih toplamında dört ön eleme geçişi var. *L. edodes* için 16 kayıtta yedi geçiş bulundu. *A. xanthodermus*, *O. olearius* ve *A. phalloides* için yeni geçiş sayıları sırasıyla 9/15, 2/22 ve 4/15. Dört ayrı *O. olearius* UNITE voucher kaydı da kaynak ve takson denetimi için aday olarak kaydedildi. *A. phalloides* incelemesinde 15 farklı accession aynı sınırlandırılmış ITS aralığını taşıyordu. [Araştırma ve kayıt kanıtları](docs/species_research.md)
+
+**Öneri:** B seçeneği ile *A. caesarea* yerine *L. edodes* düşünülmeli. Altı tür, 3/3 kategori dengesi ve *Agaricus* cins içi karşılaştırması korunur. 15/tür ve toplam 90 koşullu toplama hedefidir. *Omphalotus* kayıtlarının takson ve kapsam uyumu ile *A. phalloides* bağımsız ITS grup sayısı henüz yeterli düzeyde doğrulanmadı. [Seçenek tablosu](results/tables/species_selection_options.csv)
+
+**P03 önkoşulu:** İki ekip üyesi tür listesini ve hedefi onaylar, ardından `data/species.csv` ortak şemaya uyarak güncellenir. P03, mevcut accession'ları ve voucher/kültür bağlantılarını eşleştirerek başlar. Sınırlayıcı türler üç split için yeterli bağımsız grup sağlayamazsa hedef ekipçe yeniden değerlendirilir. Temiz dizi ve split sayıları P04'te belirlenir.
 
 **Amaç:** P02 kanıtlarını kullanarak 6 tür ve yaklaşık 180 dizi hedefinin bilimsel/teknik olarak uygulanabilir olup olmadığına karar vermek. 30/tür zorunlu değildir; güvenilir ve bağımsız örnekler önceliklidir.
 

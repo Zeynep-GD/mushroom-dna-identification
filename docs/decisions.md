@@ -23,3 +23,8 @@ On 10 December 2026, all eight direct dependencies installed and imported on Win
 | pytest | 9.2.0 |
 
 `python -m pip check` reported no broken requirements. `python -m pytest -q` passed all three tests. `python -m streamlit run app.py` served the app and its health endpoint on the loopback interface. Streamlit's app test verified the rendered title, description, development notice, and consumption warning.
+
+## P02-R evidence and scope proposal
+
+- **Evidence convention.** The two research CSVs retain their original rows and schemas. New records and query snapshots are dated 11 December 2026. Preliminary passes reflect a representative accession screen. Repeated specimens and exact matches of a bounded ITS interval remain linked even when raw sequence lengths, flanks, submission identifiers or repositories differ. Final region normalization and grouping belong to P04.
+- **Proposal pending Zeynep and Duhan's approval.** Screen the collection using *Lentinula edodes* in place of *Amanita caesarea*, aiming for 15 independent usable records per species and 90 in total if the evidence supports it. This retains six species and 3/3 academic category balance. The shiitake records have stronger specimen evidence than the limited *A. caesarea* pool. The substitution sacrifices the same-genus *Amanita* comparison. *O. olearius* coverage and SH conflicts and the small number of observed *A. phalloides* ITS groups could constrain the target. The existing catalog remains provisional until the two students decide. [P02-R report](species_research.md#p02-r--species-selection-refinement-11-december-2026)
