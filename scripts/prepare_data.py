@@ -95,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
         from src.data.dataset_split import split_dataset
         from src.data.itsx import export_fasta
         from src.data.preprocessing import APPROVED_CATEGORIES, audit_archive, read_archive, read_supplement
-        from src.data.preprocessing_report import write_recovery_reports, write_reports
+        from src.data.preprocessing_report import write_p04r3_reports, write_recovery_reports, write_reports
 
         try:
             plans = load_plans(NCBI_RAW_DIR / "collection_plan.json")
@@ -119,7 +119,14 @@ def main(argv: list[str] | None = None) -> int:
                                         marker=selected_marker, supplementary=args.include_supplement)
                 for row in summary:
                     print(f"{selected_marker} | {row['species']}: {row['accepted']} accepted, "
-                          f"{row['independent_analysis_units']} independent groups.")
+                          f"{row['independent_analysis_units']} legacy groups.")
+                if selected_marker == "full" and not args.include_supplement:
+                    p04r3 = write_p04r3_reports(candidates, TABLES_DIR)
+                    for row in p04r3:
+                        print(f"p04r3 | {row['species']}: {row['p04r3_verified_specimens']} verified specimens, "
+                              f"{row['p04r3_unique_accepted_haplotypes']} haplotypes, "
+                              f"LOSO={row['loso_eligible_specimens']} ({row['loso_feasible']}), "
+                              f"LOHO={row['loho_eligible_specimens']} ({row['loho_feasible']}).")
             if args.compare_markers:
                 write_recovery_reports(audits, TABLES_DIR)
             if args.split:

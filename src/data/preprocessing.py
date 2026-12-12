@@ -31,8 +31,12 @@ QC_REFERENCE_FIELDS = (
     "accession", "organism", "voucher", "original_accession", "role", "source_url", "profile_status",
     "extraction_method", "its_coordinates", "raw_sequence_sha256", "normalized_its_sha256", "note",
 )
+QC_REFERENCE_ROLES = frozenset({
+    "qc_only", "archive_provenance", "parameter_tuning", "identification_library", "evaluation_query",
+})
 SPECIMEN_EVIDENCE_FIELDS = ("accession", "specimen_group", "evidence_url", "reason")
 MUSCARIA_STUDY = "https://pubmed.ncbi.nlm.nih.gov/18547823/"
+MAX_FLANK_JUNCTION_SHIFT_BP = 10
 
 
 @dataclass(frozen=True)
@@ -42,6 +46,8 @@ class Interval:
     strand: int
     method: str
     evidence: str
+    flank_start: int | None = None
+    flank_end: int | None = None
 
     def extract(self, sequence: str) -> str:
         fragment = sequence[self.start:self.end]
@@ -57,6 +63,8 @@ class Candidate:
     its_hash: str = ""
     specimen_keys: set[str] = field(default_factory=set)
     specimen_group: str = ""
+    specimen_independence: str = "uncertain"
+    haplotype_group: str = ""
     leakage_group: str = ""
     status: str = "accepted"
     reasons: list[str] = field(default_factory=list)
@@ -67,8 +75,11 @@ class Candidate:
     itsx_status: str = "not_run"
     itsx_components: tuple[str, ...] = ()
     method_comparison: str = ""
+    boundary_decision: str = ""
     alternative_its_hashes: set[str] = field(default_factory=set)
     qc_reference_accessions: tuple[str, ...] = ()
+    qc_reference_roles: tuple[str, ...] = ()
+    qc_reference_match_type: str = ""
     specimen_evidence_url: str = ""
     specimen_evidence_reason: str = ""
     marker: str = "full"
@@ -404,6 +415,17 @@ def shared_groups(candidates: list[Candidate], keys) -> dict[str, list[Candidate
 
 
 def group_candidates(candidates: list[Candidate]) -> None:
+    """Assign separate specimen groups, haplotype groups, and legacy leakage groups."""
+    def specimen_link_keys(item: Candidate) -> set[str]:
+        if not item.specimen_keys:
+            return set()
+        return item.specimen_keys | {f"accession:{item.accession.split('.')[0]}"}
+
+    def haplotype_link_keys(item: Candidate) -> set[str]:
+        if not item.its_hash:
+            return set()
+        return {digest for digest in ({item.its_hash} | item.alternative_its_hashes) if digest}
+
     def leakage_keys(item: Candidate) -> set[str]:
         keys = item.specimen_keys | {f"accession:{item.accession.split('.')[0]}"}
         if item.its_hash:
@@ -411,16 +433,39 @@ def group_candidates(candidates: list[Candidate]) -> None:
         keys.update(f"its:{digest}" for digest in item.alternative_its_hashes)
         return keys
 
-    for group, members in shared_groups(candidates, lambda item: item.specimen_keys).items():
+    for item in candidates:
+        item.specimen_independence = "verified" if item.specimen_keys else "uncertain"
+        item.specimen_group = ""
+        item.haplotype_group = ""
+
+    # 1. Biological specimen groups (verified specimens only; uncertain records stay unassigned).
+    verified = [item for item in candidates if item.specimen_keys]
+    for group, members in shared_groups(verified, specimen_link_keys).items():
+        conflicting = len({item.species for item in members}) > 1
         for item in members:
-            if item.specimen_keys:
-                item.specimen_group = group
+            item.specimen_group = group
+            if conflicting:
+                item.flag("review", "conflicting_labels_in_specimen_group")
+
+    # 2. Haplotype groups (identical normalized ITS sequences, plus boundary-standardized equivalents).
+    with_its = [item for item in candidates if item.its_hash]
+    for _, members in shared_groups(with_its, haplotype_link_keys).items():
+        canonical_hash = min(item.its_hash for item in members)
+        haplotype_id = f"hap_{canonical_hash[:12]}"
+        conflicting = len({item.species for item in members}) > 1
+        for item in members:
+            item.haplotype_group = haplotype_id
+            if conflicting:
+                item.flag("review", "conflicting_labels_in_haplotype_group")
+
+    # 3. Legacy P04-R2 transitive leakage groups preserved for historical comparison and split checks.
     for group, members in shared_groups(candidates, leakage_keys).items():
         conflicting = len({item.species for item in members}) > 1
         for item in members:
             item.leakage_group = group
             if conflicting:
                 item.flag("review", "conflicting_labels_in_leakage_group")
+
     # A documented discordant SH is also relevant to any exact copies of that ITS or raw record.
     contested = [item for item in candidates if item.taxonomy.get("unite_label") not in
                  ("", None, "Agaricomycetes", item.species)]
@@ -439,53 +484,169 @@ def group_candidates(candidates: list[Candidate]) -> None:
             item.flag("review", "exact_match_to_taxonomy_hold")
 
 
+def is_supported_flank_variation(annotation: Interval, profile: Interval) -> tuple[bool, str]:
+    """Check whether an annotation/ITSx boundary difference is strictly a validated rRNA flank shift."""
+    if annotation.strand != profile.strand:
+        return False, "Strand disagreement between GenBank annotation and ITSx profile."
+    if profile.flank_start is None or profile.flank_end is None:
+        return False, "ITSx profile lacks validated flanking rRNA coordinates for standardization."
+    if annotation.start > profile.start or annotation.end < profile.end:
+        return False, "GenBank annotation does not cover the full ITSx-validated marker interval."
+    if annotation.start < profile.flank_start or annotation.end > profile.flank_end:
+        return False, "GenBank annotation extends beyond ITSx-validated flanking rRNA boundaries."
+
+    left_shift = profile.start - annotation.start
+    right_shift = annotation.end - profile.end
+    left_flank = profile.start - profile.flank_start
+    right_flank = profile.flank_end - profile.end
+
+    # Map genomic left/right shifts to biological 5' (SSU) and 3' (LSU) flanks.
+    if profile.strand == 1:
+        five_shift, three_shift = left_shift, right_shift
+        five_flank, three_flank = left_flank, right_flank
+    else:
+        five_shift, three_shift = right_shift, left_shift
+        five_flank, three_flank = right_flank, left_flank
+
+    for shift, flank, end_name in ((five_shift, five_flank, "5' SSU"), (three_shift, three_flank, "3' LSU")):
+        if shift == 0:
+            continue
+        if flank <= shift or shift > MAX_FLANK_JUNCTION_SHIFT_BP or shift * 2 >= flank:
+            return (
+                False,
+                f"Annotation {end_name} overhang ({shift} bp of {flank} bp flank) exceeds a local junction convention shift.",
+            )
+
+    parts = []
+    if five_shift:
+        parts.append(f"{five_shift} bp into ITSx-validated 5' SSU flank ({five_flank} bp)")
+    if three_shift:
+        parts.append(f"{three_shift} bp into ITSx-validated 3' LSU flank ({three_flank} bp)")
+    detail = (
+        "Standardized to validated ITSx coordinates: same strand, complete marker covered, "
+        "and GenBank annotation extends " + " and ".join(parts) + "."
+    )
+    return True, detail
+
+
+def reconcile_boundary_decision(annotation: Interval | None, profile: Interval | None,
+                                reason: str, itsx_status: str) -> tuple[Interval | None, str, str, str]:
+    """Reconcile GenBank annotation and validated ITSx coordinates with explicit justification."""
+    if reason in {"partial_its", "partial_its2"}:
+        cmp_label = "profile_conflicts_with_partial_annotation" if profile else "partial_annotation"
+        return None, reason, cmp_label, "Explicit partial annotation excludes the record."
+    if itsx_status in {"possible_chimera", "inconsistent_profile_outputs"}:
+        return None, f"itsx_{itsx_status}", "profile_requires_review", f"ITSx reported {itsx_status}."
+    if profile and reason == "inconsistent_features":
+        return None, reason, "profile_conflicts_with_features", "GenBank component features are internally inconsistent."
+    if annotation and profile:
+        if (annotation.start, annotation.end, annotation.strand) == (profile.start, profile.end, profile.strand):
+            return annotation, "", "agreement", "GenBank annotation and ITSx coordinates agree exactly."
+        supported, detail = is_supported_flank_variation(annotation, profile)
+        if supported:
+            return profile, "", "standardized_to_itsx_flank", detail
+        return None, "extraction_methods_disagree", "boundary_or_strand_disagreement", detail
+    if profile:
+        return profile, "", "itsx_only", "Validated ITSx profile coordinates selected (no standalone GenBank boundaries)."
+    if annotation:
+        return annotation, "", "annotation_only", "GenBank annotation selected (no complete ITSx profile call)."
+    return None, reason, "no_valid_interval", "Neither GenBank annotation nor ITSx supplied a complete interval."
+
+
 def reconcile_methods(annotation: Interval | None, profile: Interval | None,
                       reason: str, itsx_status: str) -> tuple[Interval | None, str, str]:
-    """Keep coordinates comparable and err on review when independent calls disagree."""
-    if reason in {"partial_its", "partial_its2"}:
-        return None, reason, "profile_conflicts_with_partial_annotation" if profile else "partial_annotation"
-    if itsx_status in {"possible_chimera", "inconsistent_profile_outputs"}:
-        return None, f"itsx_{itsx_status}", "profile_requires_review"
-    if profile and reason == "inconsistent_features":
-        return None, reason, "profile_conflicts_with_features"
-    if annotation and profile:
-        if (annotation.start, annotation.end, annotation.strand) != (profile.start, profile.end, profile.strand):
-            return None, "extraction_methods_disagree", "boundary_or_strand_disagreement"
-        return annotation, "", "agreement"
-    if profile:
-        return profile, "", "itsx_only"
-    if annotation:
-        return annotation, "", "annotation_only"
-    return None, reason, "no_valid_interval"
+    """Keep the 3-tuple reconciliation interface used by callers and unit tests."""
+    interval, final_reason, comparison, _ = reconcile_boundary_decision(annotation, profile, reason, itsx_status)
+    return interval, final_reason, comparison
+
+
+def reference_specimen_keys(row: dict[str, str]) -> set[str]:
+    """Extract normalized institutional specimen keys from an external QC reference row."""
+    voucher = row.get("voucher", "").strip()
+    if not voucher:
+        return set()
+    keys = set()
+    for part in re.split(r"\s*/\s*|\s*\|\s*", voucher):
+        token = part.strip()
+        if not token:
+            continue
+        keys.update(specimen_keys({"voucher_id": token}))
+        compact = re.fullmatch(r"([a-z]{2,10})([0-9][a-z0-9.-]*)", token.casefold())
+        if compact and compact[1] not in {"isolate", "strain", "sample", "voucher"}:
+            keys.add(f"{compact[1]}:{re.sub(r'[^a-z0-9]', '', compact[2])}")
+    return keys
 
 
 def hold_qc_reference_overlaps(candidates: list[Candidate], path: Path) -> None:
-    """Keep records connected to external QC controls out of candidate partitions."""
+    """Apply role-aware overlap checks for external QC, tuning, and provenance references."""
     if not path.exists():
         return
-    by_key = defaultdict(set)
+    accession_refs: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    specimen_refs: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    barcode_refs: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
     for row in read_table(path, QC_REFERENCE_FIELDS):
-        if row["role"] == "archive_provenance":
-            continue
-        if row["role"] != "qc_only":
+        role = row["role"]
+        if role not in QC_REFERENCE_ROLES:
             raise CollectionError(f'{row["accession"]}: unknown role in QC reference table.')
+        if role == "archive_provenance":
+            continue
+        entry = (row["accession"], role)
         for accession in (row["accession"], row["original_accession"]):
             if accession:
-                by_key[("accession", accession.split(".")[0])].add(row["accession"])
+                accession_refs[accession.split(".")[0]].append(entry)
+        for key in reference_specimen_keys(row):
+            specimen_refs[key].append(entry)
         for kind in ("raw_sequence_sha256", "normalized_its_sha256"):
             if row[kind]:
-                by_key[(kind, row[kind])].add(row["accession"])
-    groups = defaultdict(set)
+                barcode_refs[(kind, row[kind])].append(entry)
+
+    # Propagate same-specimen aliases across a verified specimen group, and tuning overlaps across leakage groups.
+    specimen_alias_by_group: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    tuning_by_leakage: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    direct_alias: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    direct_barcode: dict[str, set[tuple[str, str]]] = defaultdict(set)
+
     for item in candidates:
-        group = groups[item.leakage_group]
-        group.update(by_key.get(("accession", item.accession.split(".")[0]), ()))
-        group.update(by_key.get(("raw_sequence_sha256", item.row["raw_sequence_sha256"]), ()))
+        stem = item.accession.split(".")[0]
+        aliases = set(accession_refs.get(stem, ()))
+        for key in item.specimen_keys:
+            aliases.update(specimen_refs.get(key, ()))
+        if aliases:
+            direct_alias[item.accession].update(aliases)
+            if item.specimen_group:
+                specimen_alias_by_group[item.specimen_group].update(aliases)
+
+        barcodes = set(barcode_refs.get(("raw_sequence_sha256", item.row["raw_sequence_sha256"]), ()))
         for digest in {item.its_hash} | item.alternative_its_hashes:
-            group.update(by_key.get(("normalized_its_sha256", digest), ()))
+            if digest:
+                barcodes.update(barcode_refs.get(("normalized_its_sha256", digest), ()))
+        if barcodes:
+            direct_barcode[item.accession].update(barcodes)
+            tuning_hits = {hit for hit in barcodes if hit[1] == "parameter_tuning"}
+            if tuning_hits and item.leakage_group:
+                tuning_by_leakage[item.leakage_group].update(tuning_hits)
+
     for item in candidates:
-        if references := groups[item.leakage_group]:
-            item.qc_reference_accessions = tuple(sorted(references))
-            item.flag("review", "external_qc_reference_overlap")
+        alias_hits = set(direct_alias.get(item.accession, ()))
+        if item.specimen_group:
+            alias_hits.update(specimen_alias_by_group.get(item.specimen_group, ()))
+        tuning_hits = set(tuning_by_leakage.get(item.leakage_group, ())) if item.leakage_group else set()
+        barcode_hits = set(direct_barcode.get(item.accession, ()))
+        all_hits = alias_hits | tuning_hits | barcode_hits
+        if not all_hits:
+            continue
+        item.qc_reference_accessions = tuple(sorted({acc for acc, _ in all_hits}))
+        item.qc_reference_roles = tuple(sorted({role for _, role in all_hits}))
+        if alias_hits:
+            item.qc_reference_match_type = "same_specimen_alias"
+            item.flag("review", "external_qc_same_specimen_overlap")
+        elif tuning_hits:
+            item.qc_reference_match_type = "parameter_tuning_overlap"
+            item.flag("review", "parameter_tuning_reference_overlap")
+        else:
+            item.qc_reference_match_type = "qc_only_barcode_match"
+            if "qc_only_barcode_match" not in item.warnings:
+                item.warnings.append("qc_only_barcode_match")
 
 
 def audit_archive(data: Path, plans: dict, itsx_prefix: Path | None = None, marker: str = "full",
@@ -540,24 +701,37 @@ def audit_archive(data: Path, plans: dict, itsx_prefix: Path | None = None, mark
             interval, reason = annotated_its2(record)
         item.annotation_interval = interval
         item.itsx_interval, item.itsx_status, item.itsx_components = profiles.get(record.id, (None, "not_run", ()))
-        interval, reason, item.method_comparison = reconcile_methods(
+        interval, reason, item.method_comparison, item.boundary_decision = reconcile_boundary_decision(
             item.annotation_interval, item.itsx_interval, reason, item.itsx_status)
         if (marker == "its2" and interval and full_annotation
                 and full_annotation.strand == interval.strand
                 and (full_annotation.end if interval.strand == 1 else full_annotation.start)
                 != (interval.end if interval.strand == 1 else interval.start)):
-            reason = "its2_lsu_boundary_disagreement"
-            item.method_comparison = "boundary_or_strand_disagreement"
             other_start, other_end = ((interval.start, full_annotation.end) if interval.strand == 1
                                       else (full_annotation.start, interval.end))
-            if other_start < other_end:
-                alternative = Interval(other_start, other_end, interval.strand, "annotated_lsu_edge", "")
-                for candidate_interval in (interval, alternative):
-                    sequence = candidate_interval.extract(raw)
-                    if sequence and set(sequence) <= DNA:
-                        item.alternative_its_hashes.add(sequence_hash(sequence))
-            interval = None
-        if not interval and item.annotation_interval and item.itsx_interval:
+            alternative = (Interval(other_start, other_end, interval.strand, "annotated_lsu_edge", "")
+                           if other_start < other_end else None)
+            supported, detail = (is_supported_flank_variation(alternative, interval)
+                                 if alternative and interval.method == "itsx_profile"
+                                 else (False, "Competing LSU boundary could not be standardized to validated ITSx flanks."))
+            if supported and alternative:
+                item.method_comparison = "standardized_to_itsx_flank"
+                item.boundary_decision = detail
+                alt_seq = alternative.extract(raw)
+                if alt_seq and set(alt_seq) <= DNA:
+                    item.alternative_its_hashes.add(sequence_hash(alt_seq))
+            else:
+                reason = "its2_lsu_boundary_disagreement"
+                item.method_comparison = "boundary_or_strand_disagreement"
+                item.boundary_decision = detail
+                if alternative:
+                    for candidate_interval in (interval, alternative):
+                        sequence = candidate_interval.extract(raw)
+                        if sequence and set(sequence) <= DNA:
+                            item.alternative_its_hashes.add(sequence_hash(sequence))
+                interval = None
+        if item.annotation_interval and item.itsx_interval and (
+                not interval or item.method_comparison == "standardized_to_itsx_flank"):
             for alternative in (item.annotation_interval, item.itsx_interval):
                 sequence = alternative.extract(raw)
                 if sequence and set(sequence) <= DNA:
@@ -579,6 +753,7 @@ def audit_archive(data: Path, plans: dict, itsx_prefix: Path | None = None, mark
             item.specimen_keys.add(specimen["specimen_group"])
             item.specimen_evidence_url = specimen["evidence_url"]
             item.specimen_evidence_reason = specimen["reason"]
+        item.specimen_independence = "verified" if item.specimen_keys else "uncertain"
         if not item.specimen_keys:
             item.flag("review", "specimen_provenance_unresolved")
         item.taxonomy = taxonomy_decision(row, evidence.get(record.id, {}),

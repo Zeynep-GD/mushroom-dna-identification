@@ -1,0 +1,48 @@
+group_type,group_id,size,species,accessions,accepted_members,evidence
+leakage,KT003193.1,20,Amanita phalloides,KT003193.1 | OQ200155.1 | OQ200156.1 | OQ200157.1 | OQ200158.1 | OQ200159.1 | PP156287.1 | PV529713.1 | PV544749.1 | PV544750.1 | PV544753.1 | PV544755.1 | PV544756.1 | PV544757.1 | PV659656.1 | PV804301.1 | PX306931.1 | PZ271462.1 | PZ382592.1 | PZ466496.1,1,"Connected via normalized ITS, accession versions or specimen evidence."
+leakage,MF908458.1,2,Amanita muscaria,MF908458.1 | MW589123.1,0,"Connected via normalized ITS, accession versions or specimen evidence."
+leakage,MH395968.1,4,Pleurotus ostreatus,MH395968.1 | MH395969.1 | PX064108.1 | QB382405.1,4,"Connected via normalized ITS, accession versions or specimen evidence."
+leakage,MH395978.1,2,Pleurotus ostreatus,MH395978.1 | QB181443.1,2,"Connected via normalized ITS, accession versions or specimen evidence."
+leakage,MH856148.1,3,Agaricus bisporus,MH856148.1 | MH863182.1 | PP850282.1,3,"Connected via normalized ITS, accession versions or specimen evidence."
+leakage,MH856832.1,8,Lentinula edodes,MH856832.1 | PP156787.1 | PP923909.1 | PV962405.1 | PX626617.1 | PX626618.1 | PX626619.1 | PX626620.1,5,"Connected via normalized ITS, accession versions or specimen evidence. Shared identifiers: study:assessment of vitamins (c and e) and minerals (fe and ca) for commercially cultivated edible mushrooms in china with multivariate data analysis:mp15"
+leakage,MH856840.1,2,Agaricus bisporus,MH856840.1 | MH860762.1,2,"Connected via normalized ITS, accession versions or specimen evidence."
+leakage,OR676996.1,9,Agaricus xanthodermus,OR676996.1 | PP998784.1 | PZ179932.1 | PZ179936.1 | PZ239150.1 | PZ239151.1 | PZ239152.1 | PZ239153.1 | PZ454499.1,0,"Connected via normalized ITS, accession versions or specimen evidence."
+leakage,PP156802.1,5,Lentinula edodes,PP156802.1 | PP156809.1 | PP156831.1 | PV501006.1 | QB242282.1,1,"Connected via normalized ITS, accession versions or specimen evidence."
+leakage,PP850738.1,3,Amanita phalloides,PP850738.1 | PV544758.1 | PX663121.1,3,"Connected via normalized ITS, accession versions or specimen evidence."
+leakage,PV109338.1,4,Agaricus bisporus,PV109338.1 | PV501041.1 | PX626627.1 | PZ233994.1,4,"Connected via normalized ITS, accession versions or specimen evidence."
+leakage,PV501061.1,2,Lentinula edodes,PV501061.1 | PV962353.1,1,"Connected via normalized ITS, accession versions or specimen evidence."
+normalized_its,005bc90c83a25c5b5f6cb698aa5df7ac125d8abc0dec01075e4de25d950e12ee,3,Amanita phalloides,PP850738.1 | PV544758.1 | PX663121.1,3,Identical complete ITS intervals in either orientation.
+normalized_its,099a4519431591c68a40a4855854d5c01a8b4bd55977e1b67c7cb601ebc6968d,2,Pleurotus ostreatus,MH395978.1 | QB181443.1,2,Identical complete ITS intervals in either orientation.
+normalized_its,3a666bc1f5c696e417aa8412e6aeb737a2fd219ec0c558de7abc5c8f611fa3c0,3,Agaricus bisporus,MH856148.1 | MH863182.1 | PP850282.1,3,Identical complete ITS intervals in either orientation.
+normalized_its,52ec2cf204fd5c43f3e543f4595f7252487aa1fc4825e5c98f609637b26e2f14,5,Lentinula edodes,PP156802.1 | PP156809.1 | PP156831.1 | PV501006.1 | QB242282.1,1,Identical complete ITS intervals in either orientation.
+normalized_its,89b487eecf637b5b35544757043d7c89374957deeb127b57bad1fb840633c3c2,4,Pleurotus ostreatus,MH395968.1 | MH395969.1 | PX064108.1 | QB382405.1,4,Identical complete ITS intervals in either orientation.
+normalized_its,8f1caac7258e7975f9429639d078a4b16a2ea9b7861b077c048a8c9ea7d6ed42,6,Lentinula edodes,MH856832.1 | PP156787.1 | PP923909.1 | PV962405.1 | PX626617.1 | PX626620.1,3,Identical complete ITS intervals in either orientation.
+normalized_its,b86f773e46659b59ee90feaf6ad78cb17a6ca0368287b1b1008004c4a94329d0,9,Agaricus xanthodermus,OR676996.1 | PP998784.1 | PZ179932.1 | PZ179936.1 | PZ239150.1 | PZ239151.1 | PZ239152.1 | PZ239153.1 | PZ454499.1,0,Identical complete ITS intervals in either orientation.
+normalized_its,c073ef2c4743688719f48a590598345fa350eb157a3b6f45015d40fea2beeada,2,Lentinula edodes,PV501061.1 | PV962353.1,1,Identical complete ITS intervals in either orientation.
+normalized_its,d39c188c903b13b1fee74658980a1befdf8421b4f292ad8186f7da08e5d01b60,2,Agaricus bisporus,MH856840.1 | MH860762.1,2,Identical complete ITS intervals in either orientation.
+normalized_its,d85fcd5c170aebae8ee658eec46b15b795e975d9522c652996a69f0eb05f1b36,4,Agaricus bisporus,PV109338.1 | PV501041.1 | PX626627.1 | PZ233994.1,4,Identical complete ITS intervals in either orientation.
+normalized_its,dca4b6e8d95341a3f48ebae1c5c494a0e99bd96f9de41fe85153ec08cd040233,2,Lentinula edodes,PX626618.1 | PX626619.1,2,Identical complete ITS intervals in either orientation.
+normalized_its,f77ebfe58ae4368d815cbf62cc6723ee9df95b44113a2f49ed09f1e1f3fef430,2,Amanita muscaria,MF908458.1 | MW589123.1,0,Identical complete ITS intervals in either orientation.
+raw_sequence,1b3871835d411829f145d177009cb32aa6cf12b741c23e238c02734f313b2b4f,4,Agaricus xanthodermus,PZ239150.1 | PZ239151.1 | PZ239152.1 | PZ239153.1,0,Identical full raw sequences in either orientation.
+raw_sequence,2d82ed1afe554eb8931bffb73059c6e8231e19ca795564d4bdba86afd8ffb870,3,Amanita phalloides,PX657713.1 | PX657718.1 | PX657721.1,0,Identical full raw sequences in either orientation.
+raw_sequence,3dc6d36ea7979153dfaeaf48bac67c0b0d83e4499e65b8f7efe494a9718434c3,20,Agaricus xanthodermus,PZ101603.1 | PZ101604.1 | PZ101605.1 | PZ101606.1 | PZ101607.1 | PZ101608.1 | PZ101609.1 | PZ101610.1 | PZ101611.1 | PZ101612.1 | PZ101613.1 | PZ101614.1 | PZ101615.1 | PZ101616.1 | PZ101617.1 | PZ101618.1 | PZ101619.1 | PZ101620.1 | PZ101621.1 | PZ101622.1,0,Identical full raw sequences in either orientation.
+raw_sequence,4c49016699f34f28bc82b63764bb53dd3cceaec849aa894f8ae3db8c52b599e2,2,Pleurotus ostreatus,QB382339.1 | QB382436.1,0,Identical full raw sequences in either orientation.
+raw_sequence,55183ca3b14390fbe17b65253526dfe860514611ad5b103976c44da97a552ac7,2,Amanita phalloides,PZ382592.1 | PZ466496.1,0,Identical full raw sequences in either orientation.
+raw_sequence,55cf2f50e4d771500d3f6f209387757be89313a6b04c160d6ee1b5e91e23e643,2,Lentinula edodes,PX626618.1 | PX626619.1,2,Identical full raw sequences in either orientation.
+raw_sequence,6212f2a42bf227cede6aec989627a4b3b7b9042375e3b8e1b22eccc007c1ad59,2,Pleurotus ostreatus,QB247109.1 | QB247113.1,0,Identical full raw sequences in either orientation.
+raw_sequence,65423ec8158c0ee8b6043edc2b99b671e7dbebd9e03e59298374f27a202cc031,2,Agaricus xanthodermus,PZ455711.1 | PZ455918.1,0,Identical full raw sequences in either orientation.
+raw_sequence,6bb449bd9b2319c4267c62eede2c21c69389b1787c13f330d5404df959e77c92,2,Amanita phalloides,PP156287.1 | PV659656.1,0,Identical full raw sequences in either orientation.
+raw_sequence,700c46d3bc8d0bc6a76f7495b8cf65db7fb90edfbe5d67e324858d67f1d3c57b,3,Agaricus bisporus,PZ101514.1 | PZ101515.1 | PZ101516.1,0,Identical full raw sequences in either orientation.
+raw_sequence,76ca518f8bcd9588ca6356004e1a089089fe38c6faecb8ed50c6bf1dc08f7f0a,2,Pleurotus ostreatus,PX857500.1 | PX857501.1,0,Identical full raw sequences in either orientation.
+raw_sequence,7e948004232dff0a6997462a4939c464ee955413a5c4d33b2b95665775d7813c,2,Agaricus xanthodermus,PV107986.1 | PV107988.1,0,Identical full raw sequences in either orientation.
+raw_sequence,9030b06aaac9e75bcdf5fbe3d65e6270880eaa2d2eab1bee51a364c63ded7eff,2,Agaricus xanthodermus,PZ179932.1 | PZ179936.1,0,Identical full raw sequences in either orientation.
+raw_sequence,9aa03c7dbc770b6046f9be3920f6dc80ece28939bbdd21e5dd59d2c6e8c53a2e,8,Pleurotus ostreatus,QB247105.1 | QB247106.1 | QB247107.1 | QB247110.1 | QB247112.1 | QB247114.1 | QB247115.1 | QB247116.1,0,Identical full raw sequences in either orientation.
+raw_sequence,b0b17928dd4b2e58637db92798f8b802cfbdf84ad7494b8a0c663abb6d24d47e,2,Lentinula edodes,PV938736.1 | PV938752.1,0,Identical full raw sequences in either orientation.
+raw_sequence,b193cd2e6b0fb5152ed7b3b0a6bee95c4a74b4df594d230979418e4de6a003e6,2,Agaricus bisporus,MH856148.1 | MH863182.1,2,Identical full raw sequences in either orientation.
+raw_sequence,b1a6488e666d933f2eb9af7409facf8e0d0f0ca6bbac50ad9d02433dae968e64,5,Agaricus bisporus,PZ101507.1 | PZ101508.1 | PZ101510.1 | PZ101511.1 | PZ101513.1,0,Identical full raw sequences in either orientation.
+raw_sequence,b68b82bebe51e0b6c9ee41f7771283e2785be07a2b263de30fb669ec9feca41e,5,Amanita phalloides,OQ200155.1 | OQ200156.1 | OQ200157.1 | OQ200158.1 | OQ200159.1,0,Identical full raw sequences in either orientation.
+raw_sequence,f1d35ce9f625c29ffc12c81a430bb537551eca1b31c836296dd69e714b5ae20f,4,Amanita phalloides,KX231816.1 | KX231817.1 | KX231818.1 | KX231819.1,0,Identical full raw sequences in either orientation.
+raw_sequence,f6c7b88fe43f2bd78fa515616856d3bd8e5a2556f9e0faa11402e482738b2097,2,Lentinula edodes,PX626617.1 | PX626620.1,2,Identical full raw sequences in either orientation.
+raw_sequence,f8cc02d86c499558b8fd417012f673fba5676e780c6a149241857fb512648dc4,2,Amanita phalloides,PZ271463.1 | PZ271465.1,0,Identical full raw sequences in either orientation.
+raw_sequence,f9c4a66a191dc5ccd180b93c37f026bbe1cfd114e9ce9fc0bfb8f23d573c6502,2,Pleurotus ostreatus,QB247111.1 | QB247117.1,0,Identical full raw sequences in either orientation.
+specimen,PX626617.1,4,Lentinula edodes,PX626617.1 | PX626618.1 | PX626619.1 | PX626620.1,4,"Connected via institutional, observation or study-scoped identifiers. Shared identifiers: study:assessment of vitamins (c and e) and minerals (fe and ca) for commercially cultivated edible mushrooms in china with multivariate data analysis:mp15"

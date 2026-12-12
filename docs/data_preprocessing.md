@@ -1,4 +1,60 @@
-# P04 through P04-R2 · ITS preprocessing and dataset feasibility
+# P04 through P04-R3 · ITS preprocessing and dataset feasibility
+
+## P04-R3 · Specimen and haplotype recovery and LOSO/LOHO feasibility
+
+P04-R3 re-audited the **frozen 300-record GenBank archive** offline using the saved **ITSx 1.1.3 / HMMER 3.3.2** outputs (`results/itsx/p04r.*`), with zero new downloads and all 300 SHA-256 checksums unchanged. Historical baselines remain preserved under [P04](../results/tables/p04_baseline/), [P04-R](../results/tables/p04r_baseline/), and [P04-R2](../results/tables/p04r2_baseline/).
+
+For the primary **full ITS1–5.8S–ITS2** marker, complete extracted intervals increased from **92 → 112**, accepted records from **47 → 65**, and verified independent biological specimens reached **62** across **31** unique accepted haplotypes (while the legacy P04-R2 haplotype-merged count remains **31** for direct comparison).
+
+| Species | Full ITS intervals (R2 → R3) | Accepted records (R2 → R3) | Legacy R2 groups | Verified specimens (R3) | Unique accepted haplotypes | Uncertain specimens (clean ITS) | Boundary recovered (ext / acc) | QC-overlap reclassified / acc | Taxonomy holds (total / full ITS) | LOSO eligible (known / unseen) | LOHO eligible | Shortfall to 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| *Agaricus bisporus* | 16 → 16 | 12 → 12 | 6 | **12** | 6 | 1 | 0 / 0 | 0 / 0 | 0 / 0 | 12 (9 / 3) | 12 | 0 |
+| *Pleurotus ostreatus* | 19 → 19 | 14 → 14 | 10 | **14** | 10 | 0 | 0 / 0 | 0 / 0 | 0 / 0 | 14 (6 / 8) | 14 | 0 |
+| *Amanita phalloides* | 7 → 26 | 6 → 24 | 4 | **24** | 4 | 1 | 19 / 18 | 0 / 0 | 0 / 0 | 24 (22 / 2) | 24 | 0 |
+| *Lentinula edodes* | 25 → 25 | 10 → 10 | 6 | **7** | 6 | 9 | 0 / 0 | 0 / 0 | 2 / 2 | 7 (2 / 5) | 7 | 1 |
+| *Agaricus xanthodermus* | 13 → 14 | 4 → 4 | 4 | **4** | 4 | 1 | 1 / 0 | 9 / 0 | 10 / 10 | 4 (0 / 4) | 4 | 4 |
+| *Amanita muscaria* | 12 → 12 | 1 → 1 | 1 | **1** | 1 | 2 | 0 / 0 | 0 / 0 | 49 / 11 | 0 (infeasible) | 0 (infeasible) | 7 |
+| **Total** | **92 → 112** | **47 → 65** | **31** | **62** | **31** | **14** | **20 / 18** | **9 / 0** | **61 / 23** | **61 / 62 (5/6)** | **61 / 62 (5/6)** | **12** |
+
+### Implemented P04-R3 methodology changes
+
+1. **Separate specimen and haplotype grouping.** `src/data/preprocessing.py` now assigns biological specimen groups (`specimen_group`), haplotype identifiers (`haplotype_group`, prefixed `hap_`), and legacy transitive leakage groups (`leakage_group`) separately.
+   - Repeated accessions from the same biological specimen collapse to one specimen unit (e.g., *L. edodes* isolate `MP15`, `PX626617.1`–`PX626620.1`, counts as **1** verified specimen, reducing 65 accepted records to 62 verified specimens).
+   - Independently collected, verified specimens sharing an identical ITS barcode remain separate biological specimens while receiving the same `haplotype_group` (e.g., 19 globally distributed *A. phalloides* vouchers/observations sharing the dominant barcode, consistent with documented low ITS diversity in *A. phalloides*).
+   - Records lacking corroborated specimen provenance remain flagged `specimen_independence = "uncertain"` (14 clean full-ITS records across the archive) and are never treated as verified independent specimens.
+   - Identical sequences or shared specimen keys with conflicting species labels trigger `conflicting_labels_in_haplotype_group` / `conflicting_labels_in_specimen_group` review holds (0 observed in the current archive).
+   - Full mappings are stored in the supporting table [p04r3_specimen_haplotype_map.csv](../results/tables/p04r3_specimen_haplotype_map.csv) so the shared `metadata.csv` contract remains untouched pending team approval.
+
+2. **Scientifically supported ITS boundary standardization.** Rather than applying a numerical tolerance, `is_supported_flank_variation()` standardizes a GenBank–ITSx endpoint difference to validated ITSx component coordinates (Bengtsson-Palme et al., 2013) **only** when: (a) both calls are on the same strand, (b) ITSx validated adjacent SSU, ITS1, 5.8S, ITS2, and LSU calls matching raw bases, (c) the GenBank span covers the full ITSx ITS1–5.8S–ITS2 interval without missing marker bases, and (d) any GenBank overhang lies strictly within the validated flanking rRNA region with conserved flank sequence still remaining beyond the GenBank endpoint (local junction convention shift ≤10 bp and <50% of the validated flank).
+   - All **20** P04-R2 boundary disagreements satisfied these criteria ([p04r3_boundary_decisions.csv](../results/tables/p04r3_boundary_decisions.csv)): **19** *A. phalloides* records whose inherited `KT003193.1` anchor extended 2 bp (`AC`) into the 36–60 bp ITSx-validated 3' LSU flank (`ACTTGACCTCAA`), and **1** *A. xanthodermus* record (`OM859367.1`) whose annotation extended 4 bp (`GCTT`) into the 44 bp ITSx-validated 3' LSU flank (`GCTTGACCTCAA`).
+   - **18** *A. phalloides* records moved to `accepted`. `PX306931.1` remained `review` (`specimen_provenance_unresolved`) and `OM859367.1` remained `review` (`taxonomy_hold`).
+   - Original GenBank annotations and alternative hashes are preserved so annotation-only `KT003193.1` (594 bp, where ITSx lacked SSU flank) stays linked to the 19 standardized 592 bp records in one biological haplotype (`hap_80baf9c48aae`), preventing artificial haplotype inflation and LOHO leakage.
+
+3. **Role-aware external QC-reference policy.** `hold_qc_reference_overlaps()` distinguishes `qc_only`, `archive_provenance`, `parameter_tuning`, `identification_library`, and `evaluation_query` roles.
+   - Same-specimen aliases (matching accession stem, `original_accession` stem, or normalized institutional voucher across a verified specimen group) trigger `external_qc_same_specimen_overlap` (`review`).
+   - `parameter_tuning` overlaps trigger `parameter_tuning_reference_overlap` (`review`) across the linked leakage group so tuning references cannot contaminate evaluation.
+   - Barcode-only matches to a `qc_only` verification reference from a different specimen record `qc_only_barcode_match` as provenance/warning metadata rather than auto-excluding the specimen.
+   - In full ITS, all 9 *A. xanthodermus* records matching Spanish voucher `KM657923.1` (`LAPAG387`, `qc_only`) had their QC-overlap hold reclassified to `qc_only_barcode_match`, **but 0 were immediately accepted** because the *A. xanthodermus* / *A. karstomyces* UNITE SH hold (`PP998784.1` and 8 exact-sequence matches) is strictly preserved. In ITS2, removing the `qc_only` barcode auto-hold recovered `OR058506.1` (*A. muscaria*, 0 → 1 accepted).
+
+4. **Taxonomy preservation and bottlenecks.** All six approved species and narrow *A. muscaria* taxonomy (Geml et al., 2006) are preserved unchanged:
+   - *A. muscaria* has **1** accepted specimen (`OR058506.1`) and **49** taxonomy holds (11 with extracted full ITS), leaving a shortfall of **7** specimens to reach 8. Targeted voucher-backed supplementary collection is required unless the team revises scope.
+   - *A. xanthodermus* has **4** accepted specimens (shortfall **4** to reach 8), with **8** additional verified specimens (`PP998784.1`, `PZ179932.1`, `PZ179936.1`, `PZ239150.1`–`PZ239153.1`, `PZ454499.1`) blocked solely by the preserved *A. karstomyces* UNITE SH hold on haplotype `b86f773e` (which matches Spanish *A. xanthodermus* voucher `LAPAG387` at 0 mismatches vs. 8 mismatches to *A. karstomyces* type `ZRL2011048`).
+   - *L. edodes* has **7** accepted verified specimens (shortfall **1** to reach 8), with **2** published Westerdijk CBS cultures (`MH856832.1`, `MH859349.1`) held solely for a coarse class-level UNITE SH (`Agaricomycetes`) and **9** clean full-ITS records held for unresolved specimen provenance.
+
+### Proposed LOSO/LOHO evaluation design and FASTA compatibility (pending joint approval)
+
+`src/data/dataset_split.py` generates deterministic candidate evaluation assignments in [p04r3_evaluation_folds.csv](../results/tables/p04r3_evaluation_folds.csv) (124 rows: 62 LOSO + 62 LOHO) without modifying the shared FASTA/metadata schemas or lifting the `--split` publication gate:
+
+- **Primary scenario — Leave-One-Specimen-Out (LOSO):** For each verified specimen, removes all records belonging to that specimen from the reference library, requires at least one remaining same-species reference, and tags each query as `known_barcode` or `unseen_barcode`. Evaluates independent specimen identification (39 known-barcode, 22 unseen-barcode across the 5 feasible species).
+- **Secondary scenario — Leave-One-Haplotype-Out (LOHO):** Removes all references sharing the query's haplotype (including boundary-standardized equivalents and multi-haplotype specimen copies) plus the query specimen, requiring at least one remaining same-species reference. Evaluates unseen-variant generalization separately from LOSO and marks unsupported species (`A. muscaria`) `eligible = false` rather than fabricating folds.
+- **Compatibility with existing FASTA/metadata contracts:** Once the team approves the final specimen pool, the application and P09/P10 phylogenetic analyses can use a fixed full-pool `reference.fasta` + `metadata.csv` (matching Section 3.1), while P13 benchmarks (NW, SW, and local BLAST+ on identical full and partial queries with preserved `+2/-1/-2` NW/SW defaults and query-independent thresholds) filter that same `metadata.csv` / FASTA dynamically using the approved fold manifest (`p04r3_evaluation_folds.csv`). A static 60/20/20 split is not equivalent to LOSO or LOHO and remains separate.
+
+### Scientific references verified in P04-R3
+
+- Schoch et al. (2012), *Nuclear ribosomal internal transcribed spacer (ITS) region as a universal DNA barcode marker for Fungi*. PNAS 109(16), 6241–6246. https://doi.org/10.1073/pnas.1117018109
+- Bengtsson-Palme et al. (2013), *Improved software detection and extraction of ITS1 and ITS2 from ribosomal ITS sequences of fungi and other eukaryotes for analysis of environmental sequencing data*. Methods in Ecology and Evolution 4(10), 914–919. https://doi.org/10.1111/2041-210X.12073
+- Geml et al. (2006), *Beringian origins and cryptic speciation events in the fly agaric (Amanita muscaria)*. Molecular Ecology 15(1), 225–239. https://doi.org/10.1111/j.1365-294X.2005.02799.x
+- Badotti et al. (2017), *Effectiveness of ITS and sub-regions as DNA barcode markers for the identification of Basidiomycota (Fungi)*. BMC Microbiology 17, 42. https://doi.org/10.1186/s12866-017-0958-x
 
 ## P04-R2 · Review recovery and marker comparison
 

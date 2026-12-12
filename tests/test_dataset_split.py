@@ -105,3 +105,95 @@ def test_leakage_validation(duplicate, reason):
         b.specimen_keys = a.specimen_keys
     with pytest.raises(CollectionError, match=reason):
         split.validate_partitions(dict(reference=[a], validation=[b], test=[c]), {species})
+
+
+def test_specimen_units_collapses_same_specimen_and_keeps_shared_haplotypes():
+    species = "Amanita phalloides"
+    a = synthetic_candidate(1, species, method="itsx_profile", specimen="voucher:1")
+    b = synthetic_candidate(2, species, method="itsx_profile", specimen="voucher:2")
+    b.sequence = a.sequence
+    b.its_hash = a.its_hash
+    a_repeat = synthetic_candidate(3, species, method="itsx_profile", specimen="voucher:1")
+    a_repeat.sequence = a.sequence
+    a_repeat.its_hash = a.its_hash
+    uncertain = synthetic_candidate(4, species, method="itsx_profile")
+    uncertain.specimen_keys = set()
+    uncertain.flag("review", "specimen_provenance_unresolved")
+
+    qc.group_candidates([a, b, a_repeat, uncertain])
+    units = split.specimen_units([a, b, a_repeat, uncertain])[species]
+    assert [item.accession for item in units] == [a.accession, b.accession]
+
+
+def test_loso_and_loho_exclusions_species_representation_and_determinism():
+    # Species 1: 3 verified specimens; s1 and s2 share a haplotype (s1 also has a repeat record with a 2nd copy),
+    # s3 has a distinct haplotype.
+    s1 = synthetic_candidate(1, "Agaricus bisporus", method="itsx_profile", specimen="cbs:1")
+    s1_dup = synthetic_candidate(2, "Agaricus bisporus", method="itsx_profile", specimen="cbs:1")
+    s2 = synthetic_candidate(3, "Agaricus bisporus", method="itsx_profile", specimen="cbs:2")
+    s2.sequence = s1.sequence
+    s2.its_hash = s1.its_hash
+    s3 = synthetic_candidate(4, "Agaricus bisporus", method="itsx_profile", specimen="cbs:3")
+
+    # Species 2: 2 verified specimens sharing ONE haplotype (eligible for LOSO, ineligible for LOHO).
+    p1 = synthetic_candidate(5, "Amanita phalloides", method="annotated_components", specimen="gdgm:1")
+    p2 = synthetic_candidate(6, "Amanita phalloides", method="itsx_profile", specimen="inat:2")
+    # Simulate boundary-standardized equivalence via alternative_its_hashes.
+    p2.alternative_its_hashes.add(p1.its_hash)
+
+    # Species 3: 1 verified specimen only (ineligible for BOTH LOSO and LOHO).
+    m1 = synthetic_candidate(7, "Amanita muscaria", method="itsx_profile", specimen="bjtc:1")
+
+    candidates = [s1, s1_dup, s2, s3, p1, p2, m1]
+    qc.group_candidates(candidates)
+
+    loso = split.build_loso_folds(candidates)
+    loho = split.build_loho_folds(candidates)
+
+    # Deterministic regardless of candidate ordering.
+    reversed_candidates = list(reversed(candidates))
+    qc.group_candidates(reversed_candidates)
+    assert loso == split.build_loso_folds(reversed_candidates)
+    assert loho == split.build_loho_folds(reversed_candidates)
+
+    loso_by_acc = {row["query_accession"]: row for row in loso}
+    loho_by_acc = {row["query_accession"]: row for row in loho}
+
+    # LOSO: s1 excludes BOTH s1 and s1_dup, retains s2 (same barcode -> known_barcode) and s3.
+    assert loso_by_acc[s1.accession]["eligible"] == "true"
+    assert loso_by_acc[s1.accession]["barcode_status"] == "known_barcode"
+    assert loso_by_acc[s1.accession]["excluded_accessions"] == f"{s1.accession}|{s1_dup.accession}"
+    assert s1.row["sequence_id"] not in loso_by_acc[s1.accession]["reference_sequence_ids"].split("|")
+    assert s2.row["sequence_id"] in loso_by_acc[s1.accession]["reference_sequence_ids"].split("|")
+    assert loso_by_acc[s3.accession]["barcode_status"] == "unseen_barcode"
+
+    # LOSO: p1 and p2 are different specimens so both are LOSO-eligible (known_barcode).
+    assert loso_by_acc[p1.accession]["eligible"] == loso_by_acc[p2.accession]["eligible"] == "true"
+    assert loso_by_acc[p1.accession]["barcode_status"] == "known_barcode"
+
+    # LOSO: single-specimen species m1 has zero remaining same-species references -> ineligible.
+    assert loso_by_acc[m1.accession]["eligible"] == "false"
+    assert loso_by_acc[m1.accession]["ineligible_reason"] == "no_same_species_reference_after_specimen_exclusion"
+    assert loso_by_acc[m1.accession]["reference_sequence_ids"] == ""
+
+    # LOHO: s1 excludes s1, s1_dup AND s2 (same haplotype), leaving only s3 for Agaricus bisporus.
+    assert loho_by_acc[s1.accession]["eligible"] == "true"
+    assert loho_by_acc[s1.accession]["same_species_reference_count"] == "1"
+    s1_loho_refs = loho_by_acc[s1.accession]["reference_sequence_ids"].split("|")
+    assert s2.row["sequence_id"] not in s1_loho_refs and s3.row["sequence_id"] in s1_loho_refs
+
+    # LOHO: p1 and p2 share one biological haplotype via boundary-standardized equivalence -> ineligible for LOHO.
+    assert loho_by_acc[p1.accession]["eligible"] == loho_by_acc[p2.accession]["eligible"] == "false"
+    assert loho_by_acc[p1.accession]["ineligible_reason"] == "insufficient_haplotype_diversity"
+
+    # LOHO: single-specimen m1 is also ineligible.
+    assert loho_by_acc[m1.accession]["eligible"] == "false"
+
+    # Summary table reflects exact feasibility without fabricating unsupported scenarios.
+    summary = {row["species"]: row for row in split.summarize_evaluation_feasibility(candidates)}
+    assert summary["Agaricus bisporus"]["loso_feasible"] == "yes"
+    assert summary["Agaricus bisporus"]["loho_feasible"] == "yes"
+    assert summary["Amanita phalloides"]["loso_feasible"] == "yes"
+    assert summary["Amanita phalloides"]["loho_feasible"] == "no"
+    assert summary["Amanita muscaria"]["loso_feasible"] == "no"
+    assert summary["Amanita muscaria"]["loho_feasible"] == "no"

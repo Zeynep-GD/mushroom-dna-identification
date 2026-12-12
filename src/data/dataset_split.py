@@ -15,6 +15,14 @@ PARTITIONS = ("reference", "validation", "test")
 METADATA_FIELDS = ("sequence_id", "accession", "source", "species", "category", "length_bp",
                    "voucher_id", "region", "source_url", "retrieved_at", "split")
 SPLIT_SUMMARY_FIELDS = ("species", "split", "records", "groups", "fraction")
+PROVISIONAL_SPECIMEN_TARGET_MIN = 8
+PROVISIONAL_SPECIMEN_TARGET_MAX = 12
+EVALUATION_FOLD_FIELDS = (
+    "fold_id", "scenario", "species", "query_sequence_id", "query_accession",
+    "query_specimen_group", "query_haplotype_group", "eligible", "ineligible_reason",
+    "barcode_status", "same_species_reference_count", "total_reference_count",
+    "excluded_accessions", "reference_sequence_ids",
+)
 
 
 def analysis_units(candidates: list[Candidate]) -> dict[str, list[Candidate]]:
@@ -130,3 +138,187 @@ def write_dataset(partitions: dict[str, list[Candidate]], expected_species: set[
     write_table(processed / "metadata.csv", METADATA_FIELDS, metadata)
     write_table(tables / "dataset_split_summary.csv", SPLIT_SUMMARY_FIELDS, summary)
     return summary
+
+
+def specimen_units(candidates: list[Candidate]) -> dict[str, list[Candidate]]:
+    """Select one canonical accepted record per verified biological specimen."""
+    if len({item.marker for item in candidates}) > 1:
+        raise CollectionError("Evaluation pools cannot mix full ITS and ITS2 intervals.")
+    result: dict[str, list[Candidate]] = {species: [] for species in sorted({item.species for item in candidates})}
+    members: dict[str, list[Candidate]] = defaultdict(list)
+    for item in candidates:
+        if item.status != "accepted":
+            continue
+        if item.specimen_independence != "verified" or not item.specimen_group:
+            continue
+        if not item.interval or not item.sequence or not item.haplotype_group:
+            raise CollectionError(f"{item.accession}: accepted specimen record lacks a valid interval or haplotype.")
+        members[item.specimen_group].append(item)
+    method_rank = {
+        "itsx_profile": 0,
+        "annotated_components": 1,
+        "explicit_its_cassette": 1,
+        "annotated_flank_edges": 1,
+        "annotated_its2": 1,
+        "exact_annotated_anchor": 2,
+    }
+    for group in sorted(members):
+        options = members[group]
+        if len({item.species for item in options}) != 1:
+            raise CollectionError(f"{group}: accepted specimen group contains conflicting species labels.")
+        chosen = min(options, key=lambda item: (
+            method_rank.get(item.interval.method, 3),
+            not bool(item.row.get("voucher_id")),
+            item.accession,
+        ))
+        result[chosen.species].append(chosen)
+    for species in result:
+        result[species].sort(key=lambda item: item.accession)
+    return result
+
+
+def _accepted_specimen_metadata(candidates: list[Candidate]):
+    """Collect all accepted accessions, haplotype groups, and hashes linked to each verified specimen."""
+    accessions_by_specimen: dict[str, set[str]] = defaultdict(set)
+    haplotypes_by_specimen: dict[str, set[str]] = defaultdict(set)
+    hashes_by_specimen: dict[str, set[str]] = defaultdict(set)
+    for item in candidates:
+        if item.status == "accepted" and item.specimen_independence == "verified" and item.specimen_group:
+            accessions_by_specimen[item.specimen_group].add(item.accession)
+            if item.haplotype_group:
+                haplotypes_by_specimen[item.specimen_group].add(item.haplotype_group)
+            for digest in ({item.its_hash} | item.alternative_its_hashes):
+                if digest:
+                    hashes_by_specimen[item.specimen_group].add(digest)
+    return accessions_by_specimen, haplotypes_by_specimen, hashes_by_specimen
+
+
+def _same_specimen(left: Candidate, right: Candidate) -> bool:
+    return (
+        left.specimen_group == right.specimen_group
+        or left.accession == right.accession
+        or left.accession.split(".")[0] == right.accession.split(".")[0]
+        or not left.specimen_keys.isdisjoint(right.specimen_keys)
+    )
+
+
+def build_loso_folds(candidates: list[Candidate]) -> list[dict[str, str]]:
+    """Generate deterministic Leave-One-Specimen-Out (LOSO) candidate evaluation folds."""
+    units = specimen_units(candidates)
+    pool = [item for species in sorted(units) for item in units[species]]
+    accessions_by_specimen, haplotypes_by_specimen, hashes_by_specimen = _accepted_specimen_metadata(candidates)
+    folds: list[dict[str, str]] = []
+    for index, query in enumerate(pool, start=1):
+        references = [ref for ref in pool if not _same_specimen(query, ref)]
+        if any(_same_specimen(query, ref) for ref in references):
+            raise CollectionError(f"{query.accession}: specimen leaked into LOSO reference library.")
+        same_species_refs = [ref for ref in references if ref.species == query.species]
+        eligible = len(same_species_refs) >= 1
+        query_haplotypes = haplotypes_by_specimen[query.specimen_group] | {query.haplotype_group}
+        query_hashes = hashes_by_specimen[query.specimen_group]
+        known_barcode = any(
+            bool(haplotypes_by_specimen[ref.specimen_group] & query_haplotypes)
+            or bool(hashes_by_specimen[ref.specimen_group] & query_hashes)
+            for ref in references
+        )
+        excluded = sorted(accessions_by_specimen[query.specimen_group])
+        folds.append(dict(
+            fold_id=f"loso_{index:03d}",
+            scenario="loso",
+            species=query.species,
+            query_sequence_id=query.row["sequence_id"],
+            query_accession=query.accession,
+            query_specimen_group=query.specimen_group,
+            query_haplotype_group=query.haplotype_group,
+            eligible="true" if eligible else "false",
+            ineligible_reason="" if eligible else "no_same_species_reference_after_specimen_exclusion",
+            barcode_status="known_barcode" if known_barcode else "unseen_barcode",
+            same_species_reference_count=str(len(same_species_refs)),
+            total_reference_count=str(len(references)),
+            excluded_accessions="|".join(excluded),
+            reference_sequence_ids="|".join(ref.row["sequence_id"] for ref in references) if eligible else "",
+        ))
+    return folds
+
+
+def build_loho_folds(candidates: list[Candidate]) -> list[dict[str, str]]:
+    """Generate deterministic Leave-One-Haplotype-Out (LOHO) candidate evaluation folds."""
+    units = specimen_units(candidates)
+    pool = [item for species in sorted(units) for item in units[species]]
+    accessions_by_specimen, haplotypes_by_specimen, hashes_by_specimen = _accepted_specimen_metadata(candidates)
+    folds: list[dict[str, str]] = []
+    for index, query in enumerate(pool, start=1):
+        query_haplotypes = haplotypes_by_specimen[query.specimen_group] | {query.haplotype_group}
+        query_hashes = hashes_by_specimen[query.specimen_group]
+        references = []
+        excluded = set(accessions_by_specimen[query.specimen_group])
+        for ref in pool:
+            shares_haplotype = (
+                bool(haplotypes_by_specimen[ref.specimen_group] & query_haplotypes)
+                or bool(hashes_by_specimen[ref.specimen_group] & query_hashes)
+            )
+            if _same_specimen(query, ref) or shares_haplotype:
+                excluded.update(accessions_by_specimen[ref.specimen_group])
+            else:
+                references.append(ref)
+        if any(
+            _same_specimen(query, ref)
+            or bool(haplotypes_by_specimen[ref.specimen_group] & query_haplotypes)
+            or bool(hashes_by_specimen[ref.specimen_group] & query_hashes)
+            for ref in references
+        ):
+            raise CollectionError(f"{query.accession}: specimen or haplotype leaked into LOHO reference library.")
+        same_species_refs = [ref for ref in references if ref.species == query.species]
+        eligible = len(same_species_refs) >= 1
+        folds.append(dict(
+            fold_id=f"loho_{index:03d}",
+            scenario="loho",
+            species=query.species,
+            query_sequence_id=query.row["sequence_id"],
+            query_accession=query.accession,
+            query_specimen_group=query.specimen_group,
+            query_haplotype_group=query.haplotype_group,
+            eligible="true" if eligible else "false",
+            ineligible_reason="" if eligible else "insufficient_haplotype_diversity",
+            barcode_status="unseen_barcode",
+            same_species_reference_count=str(len(same_species_refs)),
+            total_reference_count=str(len(references)),
+            excluded_accessions="|".join(sorted(excluded)),
+            reference_sequence_ids="|".join(ref.row["sequence_id"] for ref in references) if eligible else "",
+        ))
+    return folds
+
+
+def summarize_evaluation_feasibility(candidates: list[Candidate]) -> list[dict]:
+    """Summarize verified specimen, haplotype, LOSO, and LOHO feasibility per species."""
+    units = specimen_units(candidates)
+    loso = build_loso_folds(candidates)
+    loho = build_loho_folds(candidates)
+    rows = []
+    for species in sorted(units):
+        specimens = units[species]
+        sp_loso = [row for row in loso if row["species"] == species]
+        sp_loho = [row for row in loho if row["species"] == species]
+        loso_ok = [row for row in sp_loso if row["eligible"] == "true"]
+        loho_ok = [row for row in sp_loho if row["eligible"] == "true"]
+        haplotypes = {item.haplotype_group for item in specimens if item.haplotype_group}
+        uncertain_with_its = sum(
+            1 for item in candidates
+            if item.species == species and item.interval and item.status != "rejected"
+            and item.specimen_independence == "uncertain"
+        )
+        rows.append(dict(
+            species=species,
+            verified_specimens=len(specimens),
+            unique_specimen_haplotypes=len(haplotypes),
+            uncertain_specimen_with_its=uncertain_with_its,
+            loso_eligible_specimens=len(loso_ok),
+            loso_known_barcode=sum(row["barcode_status"] == "known_barcode" for row in loso_ok),
+            loso_unseen_barcode=sum(row["barcode_status"] == "unseen_barcode" for row in loso_ok),
+            loso_feasible="yes" if len(loso_ok) >= 2 else "no",
+            loho_eligible_specimens=len(loho_ok),
+            loho_feasible="yes" if len(loho_ok) >= 2 and len(haplotypes) >= 2 else "no",
+            shortfall_to_8_specimens=max(0, PROVISIONAL_SPECIMEN_TARGET_MIN - len(specimens)),
+            shortfall_to_12_specimens=max(0, PROVISIONAL_SPECIMEN_TARGET_MAX - len(specimens)),
+        ))
+    return rows

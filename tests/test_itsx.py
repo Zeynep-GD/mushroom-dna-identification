@@ -7,7 +7,7 @@ from Bio.Seq import reverse_complement
 
 from src.data.download_sequences import CollectionError
 from src.data.itsx import REGION_FILES, read_itsx
-from src.data.preprocessing import Interval, reconcile_methods
+from src.data.preprocessing import Interval, reconcile_boundary_decision, reconcile_methods
 
 
 def write_fixture(prefix: Path, results: dict[str, tuple[str, str, str]], position_rows: str, count: int) -> None:
@@ -99,3 +99,40 @@ def test_complete_its2_with_partial_full_marker_and_reverse_orientation(tmp_path
     prefix.with_suffix(".positions.txt").write_text(position.replace("LSU: 7-9", "LSU: Not found"),
                                                    encoding="utf-8")
     assert read_itsx(prefix, {accession: raw}, "its2")[accession][1] == "inconsistent_profile_outputs"
+
+
+def test_supported_flank_standardization_and_unresolved_disagreements():
+    # Validated ITSx interval with 40 bp SSU flank [0:40) and 40 bp LSU flank [640:680).
+    profile = Interval(40, 640, 1, "itsx_profile", "validated", flank_start=0, flank_end=680)
+    # 2 bp LSU overhang on the same strand is standardized to validated ITSx coordinates.
+    lsu_shift = Interval(40, 642, 1, "exact_annotated_anchor", "anchor")
+    selected, reason, cmp_label, detail = reconcile_boundary_decision(lsu_shift, profile, "", "complete")
+    assert selected == profile and reason == "" and cmp_label == "standardized_to_itsx_flank"
+    assert "3' LSU flank" in detail
+
+    # Reverse-strand 3 bp 5' SSU overhang is also resolved with correct biological flank naming.
+    rev_profile = Interval(40, 640, -1, "itsx_profile", "validated", flank_start=0, flank_end=680)
+    rev_ssu_shift = Interval(40, 643, -1, "annotated_components", "ann")
+    selected, reason, cmp_label, detail = reconcile_boundary_decision(rev_ssu_shift, rev_profile, "", "complete")
+    assert selected == rev_profile and reason == "" and cmp_label == "standardized_to_itsx_flank"
+    assert "5' SSU flank" in detail
+
+    # Opposite strand stays held for review.
+    opposite = Interval(40, 642, -1, "annotated_components", "ann")
+    assert reconcile_boundary_decision(opposite, profile, "", "complete")[:3] == (
+        None, "extraction_methods_disagree", "boundary_or_strand_disagreement")
+
+    # Annotation shorter than ITSx (potential missing ITS bases) stays held for review.
+    shorter = Interval(42, 640, 1, "annotated_components", "ann")
+    assert reconcile_boundary_decision(shorter, profile, "", "complete")[:3] == (
+        None, "extraction_methods_disagree", "boundary_or_strand_disagreement")
+
+    # Large overhang into LSU (e.g., 25 bp) exceeds a local junction shift and stays held.
+    huge_overhang = Interval(40, 665, 1, "annotated_components", "ann")
+    assert reconcile_boundary_decision(huge_overhang, profile, "", "complete")[:3] == (
+        None, "extraction_methods_disagree", "boundary_or_strand_disagreement")
+
+    # Missing validated flank bounds on profile prevents standardization.
+    no_flanks = Interval(40, 640, 1, "itsx_profile", "no flanks")
+    assert reconcile_boundary_decision(lsu_shift, no_flanks, "", "complete")[:3] == (
+        None, "extraction_methods_disagree", "boundary_or_strand_disagreement")

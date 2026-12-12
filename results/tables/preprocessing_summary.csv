@@ -1,7 +1,7 @@
 species,raw_records,p03_likely_complete,p03_partial,p03_uncertain,p03_manual_review,extracted_complete_its,accepted,rejected,manual_review,extracted_its_min_bp,extracted_its_max_bp,unique_normalized_its,unique_accepted_its,potential_specimen_groups,accepted_specimen_groups,leakage_groups_with_extracts,independent_analysis_units
 Agaricus bisporus,50,17,31,2,4,16,12,34,4,648,672,7,6,46,12,10,6
-Agaricus xanthodermus,50,15,33,2,2,13,4,33,13,651,651,5,4,43,4,5,4
+Agaricus xanthodermus,50,15,33,2,2,14,4,33,13,651,651,6,4,43,4,6,4
 Amanita muscaria,50,11,36,3,50,12,1,38,11,581,589,9,1,42,1,11,1
-Amanita phalloides,50,27,20,3,7,7,6,21,23,592,604,4,4,46,6,5,4
+Amanita phalloides,50,27,20,3,7,26,24,21,5,592,604,5,5,46,24,5,4
 Lentinula edodes,50,27,22,1,7,25,10,26,14,666,668,10,7,23,7,13,6
 Pleurotus ostreatus,50,19,29,2,6,19,14,34,2,587,634,10,10,37,14,15,10

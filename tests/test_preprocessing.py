@@ -126,22 +126,95 @@ def test_transitive_groups_and_cross_species_taxonomy_conflict():
     assert all(item.status == "review" for item in [a, b, c, d])
 
 
-def test_qc_only_reference_holds_the_entire_linked_group(tmp_path):
+def test_specimen_and_haplotype_separation_and_conflicts():
+    def candidate(acc, species, seq, keys):
+        return qc.Candidate({"accession": acc, "requested_species": species, "raw_sequence_sha256": acc},
+                            sequence=seq, its_hash=p03.sequence_hash(seq), specimen_keys=keys)
+
+    # Two independent verified specimens sharing an identical ITS sequence keep separate specimen groups
+    # while receiving the same haplotype identifier.
+    sp1 = candidate("SP01.1", "Amanita phalloides", "AACCTGG", {"voucher:1"})
+    sp2 = candidate("SP02.1", "Amanita phalloides", str(reverse_complement("AACCTGG")), {"voucher:2"})
+    # Repeated record from specimen 1 shares specimen_group with sp1.
+    sp1_dup = candidate("SP03.1", "Amanita phalloides", "AACCTGG", {"voucher:1"})
+    # Record with no specimen identifier stays uncertain with empty specimen_group.
+    uncertain = candidate("UN01.1", "Amanita phalloides", "TTCCGGA", set())
+
+    qc.group_candidates([sp1, sp2, sp1_dup, uncertain])
+    assert sp1.specimen_independence == sp2.specimen_independence == sp1_dup.specimen_independence == "verified"
+    assert uncertain.specimen_independence == "uncertain" and uncertain.specimen_group == ""
+    assert sp1.specimen_group == sp1_dup.specimen_group != sp2.specimen_group
+    assert sp1.haplotype_group == sp2.haplotype_group == sp1_dup.haplotype_group != uncertain.haplotype_group
+    assert sp1.haplotype_group.startswith("hap_")
+    assert all(item.status == "accepted" for item in [sp1, sp2, sp1_dup, uncertain])
+
+    # Conflicting species sharing an identical ITS sequence are held for review.
+    conflict_hap = candidate("CF01.1", "Agaricus xanthodermus", "AACCTGG", {"voucher:9"})
+    qc.group_candidates([sp1, sp2, conflict_hap])
+    assert all(item.status == "review" and "conflicting_labels_in_haplotype_group" in item.reasons
+               for item in [sp1, sp2, conflict_hap])
+
+    # Conflicting species sharing a verified specimen identifier are held for review.
+    s_a = candidate("SA01.1", "Agaricus bisporus", "GGGAAAC", {"cbs:999"})
+    s_b = candidate("SB01.1", "Agaricus xanthodermus", "CCCTTTG", {"cbs:999"})
+    qc.group_candidates([s_a, s_b])
+    assert s_a.status == s_b.status == "review"
+    assert "conflicting_labels_in_specimen_group" in s_a.reasons
+
+
+def test_qc_reference_overlap_distinguishes_roles_and_same_specimen(tmp_path):
     source = tmp_path / "panel.csv"
     fields = qc.QC_REFERENCE_FIELDS
-    row = dict.fromkeys(fields, "")
-    common = "fixture-hash"
-    row.update(accession="REF.1", original_accession="EQUIV.1", role="qc_only", normalized_its_sha256=common)
-    p03.write_table(source, fields, [row])
+    common = "fixture-hash-qc"
+    tuning_hash = "fixture-hash-tune"
+    qc_row = dict.fromkeys(fields, "")
+    qc_row.update(accession="REF.1", original_accession="EQUIV.1", voucher="LAPAG387",
+                  role="qc_only", normalized_its_sha256=common)
+    tune_row = dict.fromkeys(fields, "")
+    tune_row.update(accession="TUNE.1", role="parameter_tuning", normalized_its_sha256=tuning_hash)
+    p03.write_table(source, fields, [qc_row, tune_row])
+
     candidates = [
-        qc.Candidate({"accession": "LOCAL.1", "raw_sequence_sha256": "raw1"}, its_hash=common, leakage_group="linked"),
-        qc.Candidate({"accession": "LOCAL.2", "raw_sequence_sha256": "raw2"}, leakage_group="linked"),
-        qc.Candidate({"accession": "EQUIV.2", "raw_sequence_sha256": "raw3"}, leakage_group="other-link"),
-        qc.Candidate({"accession": "UNLINKED.1", "raw_sequence_sha256": "raw4"}, leakage_group="unlinked"),
+        # Independent specimen matching a qc_only barcode -> recorded as warning, NOT excluded.
+        qc.Candidate({"accession": "LOCAL.1", "requested_species": "Agaricus xanthodermus",
+                      "raw_sequence_sha256": "raw1"}, its_hash=common, specimen_keys={"nsk:1"},
+                     specimen_group="LOCAL.1", specimen_independence="verified", leakage_group="linked"),
+        # Same-specimen alias via original_accession -> held.
+        qc.Candidate({"accession": "EQUIV.2", "requested_species": "Agaricus xanthodermus",
+                      "raw_sequence_sha256": "raw2"}, specimen_keys={"other:2"},
+                     specimen_group="EQUIV.2", specimen_independence="verified", leakage_group="eq"),
+        # Same-specimen alias via voucher match -> held (and propagates to specimen peer).
+        qc.Candidate({"accession": "VOUCH.1", "requested_species": "Agaricus xanthodermus",
+                      "raw_sequence_sha256": "raw3"}, specimen_keys={"lapag:387"},
+                     specimen_group="VOUCH.1", specimen_independence="verified", leakage_group="v1"),
+        qc.Candidate({"accession": "VOUCH.2", "requested_species": "Agaricus xanthodermus",
+                      "raw_sequence_sha256": "raw4"}, specimen_keys={"lapag:387"},
+                     specimen_group="VOUCH.1", specimen_independence="verified", leakage_group="v1"),
+        # Parameter-tuning reference overlap -> held across its linked leakage group.
+        qc.Candidate({"accession": "TUNED.1", "requested_species": "Agaricus bisporus",
+                      "raw_sequence_sha256": "raw5"}, its_hash=tuning_hash, specimen_keys={"cbs:1"},
+                     specimen_group="TUNED.1", specimen_independence="verified", leakage_group="tune-grp"),
+        qc.Candidate({"accession": "TUNED.2", "requested_species": "Agaricus bisporus",
+                      "raw_sequence_sha256": "raw6"}, specimen_keys={"cbs:2"},
+                     specimen_group="TUNED.2", specimen_independence="verified", leakage_group="tune-grp"),
+        # Unrelated specimen -> accepted with no reference tags.
+        qc.Candidate({"accession": "CLEAN.1", "requested_species": "Agaricus bisporus",
+                      "raw_sequence_sha256": "raw7"}, specimen_keys={"cbs:3"},
+                     specimen_group="CLEAN.1", specimen_independence="verified", leakage_group="clean"),
     ]
     qc.hold_qc_reference_overlaps(candidates, source)
-    assert [item.status for item in candidates] == ["review", "review", "review", "accepted"]
-    assert [item.qc_reference_accessions for item in candidates] == [("REF.1",)] * 3 + [()]
+    assert [item.status for item in candidates] == [
+        "accepted", "review", "review", "review", "review", "review", "accepted"
+    ]
+    assert candidates[0].qc_reference_match_type == "qc_only_barcode_match"
+    assert "qc_only_barcode_match" in candidates[0].warnings
+    assert candidates[0].qc_reference_accessions == ("REF.1",)
+    assert candidates[1].qc_reference_match_type == "same_specimen_alias"
+    assert "external_qc_same_specimen_overlap" in candidates[1].reasons
+    assert candidates[2].qc_reference_match_type == candidates[3].qc_reference_match_type == "same_specimen_alias"
+    assert candidates[4].qc_reference_match_type == candidates[5].qc_reference_match_type == "parameter_tuning_overlap"
+    assert "parameter_tuning_reference_overlap" in candidates[5].reasons
+    assert candidates[6].qc_reference_accessions == ()
 
 
 def test_archive_integrity_and_read_only_behavior(tmp_path: Path, monkeypatch):

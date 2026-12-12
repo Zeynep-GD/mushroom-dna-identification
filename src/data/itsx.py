@@ -98,13 +98,14 @@ def read_itsx(prefix: Path, sequences: dict[str, str], marker: str = "full"
                     and all(oriented[a:b] == fasta[name][accession]
                             for (a, b), name in zip(middle, component_files))):
                 lo, hi = (start, end) if strand == 1 else (len(raw) - end, len(raw) - start)
+                flank_lo, flank_hi = ((spans[0][0], spans[-1][1]) if strand == 1
+                                      else (len(raw) - spans[-1][1], len(raw) - spans[0][0]))
                 evidence = (f"ITSx positions {start + 1}–{end} and all three component FASTAs match the raw bases."
                             if marker == "full" else
                             f"ITSx ITS2 {start + 1}–{end} matches raw bases between adjacent 5.8S and LSU calls.")
                 if lsu_overhang:
                     evidence += " Full FASTA has one extra, verified LSU base outside the interval."
-                possible.append(Interval(lo, hi, strand, "itsx_profile",
-                                         evidence))
+                possible.append(Interval(lo, hi, strand, "itsx_profile", evidence, flank_lo, flank_hi))
         result[accession] = ((possible[0], "complete", parts) if len(possible) == 1
                              else (None, "inconsistent_profile_outputs", parts))
     return result

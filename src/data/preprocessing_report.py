@@ -3,7 +3,10 @@
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from src.data.dataset_split import PARTITIONS, analysis_units
+from src.data.dataset_split import (
+    EVALUATION_FOLD_FIELDS, PARTITIONS, PROVISIONAL_SPECIMEN_TARGET_MAX, PROVISIONAL_SPECIMEN_TARGET_MIN,
+    analysis_units, build_loho_folds, build_loso_folds, specimen_units, summarize_evaluation_feasibility,
+)
 from src.data.download_sequences import CollectionError, read_table, write_table
 from src.data.preprocessing import IUPAC_DNA, Candidate, Interval
 
@@ -15,6 +18,8 @@ QC_FIELDS = (
     "annotation_method", "annotation_coordinates", "itsx_coordinates", "itsx_status", "itsx_components",
     "method_comparison", "external_qc_reference_accessions",
     "specimen_evidence_url", "specimen_evidence_reason",
+    "specimen_independence", "haplotype_group", "boundary_decision",
+    "external_qc_reference_roles", "external_qc_reference_match_type",
 )
 SUMMARY_FIELDS = (
     "species", "raw_records", "p03_likely_complete", "p03_partial", "p03_uncertain", "p03_manual_review",
@@ -27,6 +32,38 @@ DUPLICATE_FIELDS = ("group_type", "group_id", "size", "species", "accessions", "
 COMPARED_FIELDS = ("extracted_complete_its", "accepted", "rejected", "manual_review",
                    "unique_normalized_its", "potential_specimen_groups", "accepted_specimen_groups",
                    "independent_analysis_units")
+SPECIMEN_HAPLOTYPE_MAP_FIELDS = (
+    "sequence_id", "accession", "species", "status", "reason",
+    "specimen_independence", "specimen_group", "specimen_keys",
+    "haplotype_group", "normalized_its_sha256", "legacy_leakage_group",
+    "extraction_method", "method_comparison", "boundary_decision",
+    "external_qc_reference_accessions", "external_qc_reference_roles", "external_qc_reference_match_type",
+    "is_specimen_representative",
+)
+BOUNDARY_DECISION_FIELDS = (
+    "accession", "species", "previous_p04r2_status", "previous_p04r2_reason",
+    "annotation_method", "annotation_coordinates", "itsx_coordinates",
+    "selected_method", "selected_coordinates", "method_comparison",
+    "boundary_decision", "revised_status", "revised_reason",
+)
+P04R3_COMPARISON_FIELDS = (
+    "species",
+    "p04r2_extracted_complete_its", "p04r3_extracted_complete_its",
+    "p04r2_accepted", "p04r3_accepted",
+    "p04r2_independent_groups",
+    "p04r3_verified_specimens",
+    "p04r3_unique_accepted_haplotypes",
+    "p04r3_uncertain_specimen_with_its",
+    "recovered_boundary_disagreements_extracted",
+    "recovered_boundary_disagreements_accepted",
+    "qc_overlap_reclassified_records",
+    "recovered_qc_overlap_accepted",
+    "remaining_taxonomy_holds_total",
+    "remaining_taxonomy_holds_with_full_its",
+    "loso_eligible_specimens", "loso_known_barcode", "loso_unseen_barcode", "loso_feasible",
+    "loho_eligible_specimens", "loho_feasible",
+    "shortfall_to_8_specimens", "shortfall_to_12_specimens",
+)
 
 
 def coordinates(interval: Interval | None) -> str:
@@ -72,6 +109,7 @@ def write_comparison(candidates: list[Candidate], summary: list[dict], tables: P
             itsx_its2_reported=sum("ITS2" in item.itsx_components for item in items) if ran else "",
             itsx_only_selected=agreements["itsx_only"] if ran else "",
             both_methods_agree=agreements["agreement"] if ran else "",
+            standardized_to_itsx_flank=agreements["standardized_to_itsx_flank"] if ran else "",
             boundary_or_strand_disagreements=agreements["boundary_or_strand_disagreement"] if ran else "",
             profile_conflicts_with_partial_or_features=(agreements["profile_conflicts_with_partial_annotation"]
                 + agreements["profile_conflicts_with_features"]) if ran else "",
@@ -128,6 +166,10 @@ def qc_rows(candidates: list[Candidate]) -> list[dict]:
             itsx_components="; ".join(item.itsx_components), method_comparison=item.method_comparison,
             external_qc_reference_accessions="; ".join(item.qc_reference_accessions),
             specimen_evidence_url=item.specimen_evidence_url, specimen_evidence_reason=item.specimen_evidence_reason,
+            specimen_independence=item.specimen_independence, haplotype_group=item.haplotype_group,
+            boundary_decision=item.boundary_decision,
+            external_qc_reference_roles="; ".join(item.qc_reference_roles),
+            external_qc_reference_match_type=item.qc_reference_match_type,
         ))
     return rows
 
@@ -137,7 +179,8 @@ def duplicate_rows(candidates: list[Candidate]) -> list[dict]:
     for item in candidates:
         for kind, key in (
             ("accession_stem", item.accession.split(".")[0]), ("raw_sequence", item.row["raw_sequence_sha256"]),
-            ("normalized_its", item.its_hash), ("specimen", item.specimen_group), ("leakage", item.leakage_group),
+            ("normalized_its", item.its_hash), ("haplotype", item.haplotype_group),
+            ("specimen", item.specimen_group), ("leakage", item.leakage_group),
         ):
             if key:
                 groups[(kind, key)].append(item)
@@ -149,6 +192,7 @@ def duplicate_rows(candidates: list[Candidate]) -> list[dict]:
             "accession_stem": "Multiple versions of the same accession stem.",
             "raw_sequence": "Identical full raw sequences in either orientation.",
             "normalized_its": "Identical complete ITS intervals in either orientation.",
+            "haplotype": "Identical normalized ITS sequences or boundary-standardized equivalents.",
             "specimen": "Connected via institutional, observation or study-scoped identifiers.",
             "leakage": "Connected via normalized ITS, accession versions or specimen evidence.",
         }[kind]
@@ -239,14 +283,140 @@ def write_recovery_reports(audits: dict[str, list[Candidate]], tables: Path) -> 
                 previous_reason=prior["reason"], previous_annotation=prior["annotation_coordinates"],
                 previous_profile=prior["itsx_coordinates"], current_status=item.status,
                 current_reason="; ".join(item.reasons) or "passed",
-                endpoint_decision=("Independent evidence did not resolve the competing LSU boundary conventions."
-                                   if "boundary_or_strand_disagreement" == item.method_comparison else ""),
+                endpoint_decision=(item.boundary_decision
+                                   if item.method_comparison in {"standardized_to_itsx_flank", "boundary_or_strand_disagreement"}
+                                   else ""),
                 specimen_evidence=item.specimen_evidence_reason, evidence_url=item.specimen_evidence_url,
             ))
     for filename, rows in (("marker_feasibility_comparison.csv", comparison),
                            ("dataset_recovery_summary.csv", recovery),
                            ("p04r2_review_decisions.csv", decisions)):
         write_table(tables / filename, tuple(rows[0]), rows)
+
+
+def write_p04r3_reports(candidates: list[Candidate], tables: Path) -> list[dict]:
+    """Write P04-R3 specimen/haplotype mappings, boundary ledger, baseline comparison, and candidate folds."""
+    p04r2_dir = tables / "p04r2_baseline"
+    p04r2_qc_fields = QC_FIELDS[:QC_FIELDS.index("specimen_independence")]
+    p04r2_qc = ({row["accession"]: row for row in read_table(p04r2_dir / "qc_log.csv", p04r2_qc_fields)}
+                if (p04r2_dir / "qc_log.csv").exists() else {})
+    p04r2_summary = ({row["species"]: row for row in read_table(p04r2_dir / "preprocessing_summary.csv", SUMMARY_FIELDS)}
+                     if (p04r2_dir / "preprocessing_summary.csv").exists() else {})
+
+    units = specimen_units(candidates)
+    rep_accessions = {item.accession for items in units.values() for item in items}
+
+    mapping_rows = []
+    boundary_rows = []
+    for item in sorted(candidates, key=lambda entry: (entry.species, entry.accession)):
+        mapping_rows.append(dict(
+            sequence_id=item.row["sequence_id"],
+            accession=item.accession,
+            species=item.species,
+            status=item.status,
+            reason="; ".join(item.reasons) or "passed",
+            specimen_independence=item.specimen_independence,
+            specimen_group=item.specimen_group,
+            specimen_keys=" | ".join(sorted(item.specimen_keys)),
+            haplotype_group=item.haplotype_group,
+            normalized_its_sha256=item.its_hash,
+            legacy_leakage_group=item.leakage_group,
+            extraction_method=item.interval.method if item.interval else "",
+            method_comparison=item.method_comparison,
+            boundary_decision=item.boundary_decision,
+            external_qc_reference_accessions="; ".join(item.qc_reference_accessions),
+            external_qc_reference_roles="; ".join(item.qc_reference_roles),
+            external_qc_reference_match_type=item.qc_reference_match_type,
+            is_specimen_representative="yes" if item.accession in rep_accessions else "no",
+        ))
+        prior = p04r2_qc.get(item.accession, {})
+        if (prior.get("method_comparison") == "boundary_or_strand_disagreement"
+                or item.method_comparison in {"standardized_to_itsx_flank", "boundary_or_strand_disagreement"}):
+            boundary_rows.append(dict(
+                accession=item.accession,
+                species=item.species,
+                previous_p04r2_status=prior.get("status", ""),
+                previous_p04r2_reason=prior.get("reason", ""),
+                annotation_method=item.annotation_interval.method if item.annotation_interval else "",
+                annotation_coordinates=coordinates(item.annotation_interval),
+                itsx_coordinates=coordinates(item.itsx_interval),
+                selected_method=item.interval.method if item.interval else "",
+                selected_coordinates=coordinates(item.interval),
+                method_comparison=item.method_comparison,
+                boundary_decision=item.boundary_decision,
+                revised_status=item.status,
+                revised_reason="; ".join(item.reasons) or "passed",
+            ))
+
+    feasibility = {row["species"]: row for row in summarize_evaluation_feasibility(candidates)}
+    comparison_rows = []
+    for species in sorted(feasibility):
+        items = [item for item in candidates if item.species == species]
+        prior_row = p04r2_summary.get(species, {})
+        eval_row = feasibility[species]
+        accepted = [item for item in items if item.status == "accepted"]
+        extracted = [item for item in items if item.interval]
+        recovered_boundary_extracted = sum(
+            1 for item in items
+            if p04r2_qc.get(item.accession, {}).get("method_comparison") == "boundary_or_strand_disagreement"
+            and item.interval is not None
+        )
+        recovered_boundary_accepted = sum(
+            1 for item in items
+            if p04r2_qc.get(item.accession, {}).get("method_comparison") == "boundary_or_strand_disagreement"
+            and item.status == "accepted"
+        )
+        qc_reclassified = sum(
+            1 for item in items
+            if "external_qc_reference_overlap" in p04r2_qc.get(item.accession, {}).get("reason", "")
+            and item.qc_reference_match_type == "qc_only_barcode_match"
+        )
+        recovered_qc_accepted = sum(
+            1 for item in items
+            if "external_qc_reference_overlap" in p04r2_qc.get(item.accession, {}).get("reason", "")
+            and item.status == "accepted"
+        )
+        taxonomy_holds_total = sum(
+            1 for item in items
+            if item.taxonomy.get("decision") == "hold" or "exact_match_to_taxonomy_hold" in item.reasons
+        )
+        taxonomy_holds_full = sum(
+            1 for item in items
+            if item.interval is not None
+            and (item.taxonomy.get("decision") == "hold" or "exact_match_to_taxonomy_hold" in item.reasons)
+        )
+        comparison_rows.append(dict(
+            species=species,
+            p04r2_extracted_complete_its=prior_row.get("extracted_complete_its", ""),
+            p04r3_extracted_complete_its=len(extracted),
+            p04r2_accepted=prior_row.get("accepted", ""),
+            p04r3_accepted=len(accepted),
+            p04r2_independent_groups=prior_row.get("independent_analysis_units", ""),
+            p04r3_verified_specimens=eval_row["verified_specimens"],
+            p04r3_unique_accepted_haplotypes=eval_row["unique_specimen_haplotypes"],
+            p04r3_uncertain_specimen_with_its=eval_row["uncertain_specimen_with_its"],
+            recovered_boundary_disagreements_extracted=recovered_boundary_extracted,
+            recovered_boundary_disagreements_accepted=recovered_boundary_accepted,
+            qc_overlap_reclassified_records=qc_reclassified,
+            recovered_qc_overlap_accepted=recovered_qc_accepted,
+            remaining_taxonomy_holds_total=taxonomy_holds_total,
+            remaining_taxonomy_holds_with_full_its=taxonomy_holds_full,
+            loso_eligible_specimens=eval_row["loso_eligible_specimens"],
+            loso_known_barcode=eval_row["loso_known_barcode"],
+            loso_unseen_barcode=eval_row["loso_unseen_barcode"],
+            loso_feasible=eval_row["loso_feasible"],
+            loho_eligible_specimens=eval_row["loho_eligible_specimens"],
+            loho_feasible=eval_row["loho_feasible"],
+            shortfall_to_8_specimens=eval_row["shortfall_to_8_specimens"],
+            shortfall_to_12_specimens=eval_row["shortfall_to_12_specimens"],
+        ))
+
+    fold_rows = build_loso_folds(candidates) + build_loho_folds(candidates)
+    write_table(tables / "p04r3_specimen_haplotype_map.csv", SPECIMEN_HAPLOTYPE_MAP_FIELDS, mapping_rows)
+    write_table(tables / "p04r3_boundary_decisions.csv", BOUNDARY_DECISION_FIELDS, boundary_rows)
+    write_table(tables / "p04r3_comparison.csv", P04R3_COMPARISON_FIELDS, comparison_rows)
+    write_table(tables / "p04r3_evaluation_folds.csv", EVALUATION_FOLD_FIELDS, fold_rows)
+    return comparison_rows
 
 
 def plot_qc(candidates: list[Candidate], summary: list[dict], figures: Path) -> None:

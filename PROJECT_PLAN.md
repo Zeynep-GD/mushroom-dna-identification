@@ -2,18 +2,18 @@
 
 **Ders:** CENG461 Bioinformatics | **Grup:** 23 | **Ekip:** Zeynep Gerçekdoğan, Duhan Demir  
 **Teslim hedefi:** 25 Aralık 2026 (ekip tarafından belirtilen tarih) | **İç bitirme hedefi:** 23 Aralık 2026  
-**Durum:** v1.10 — 12 Aralık 2026. P03 tamamlandı ve 300 GenBank dosyası doğrulandı. P04-R2'de tam ITS 31, ITS2 27 bağımsız grup verdi. Tür başına 15 grup koşulu karşılanmadığı için nihai split bekliyor. P01 için Duhan'ın yerel testi ve ortak sürüm sabitleme teyidi bekliyor.
+**Durum:** v1.12 — 12 Aralık 2026. P03 tamamlandı ve 300 GenBank dosyası doğrulandı. P04, P04-R, P04-R2 ve P04-R3 çevrimdışı ön işleme incelemeleri tamamlandı. P04-R3 tam ITS incelemesinde 112 aralık, 65 kabul, 62 doğrulanmış bağımsız biyolojik örnek, 31 benzersiz kabul edilmiş haplotip ve 31 eski P04-R2 analiz grubu kaydedildi. Beş türde LOSO (61/62 örnek) ve LOHO (61/62 örnek) uygulanabilir; *Amanita muscaria* (1 örnek) her iki senaryoda yetersizdir. Son doğrulamada 50 pytest testi geçti. Ek kayıt indirilmedi ve nihai veri seti ortak onay bekliyor. P01 için Duhan'ın yerel testi ve ortak sürüm sabitleme teyidi bekliyor.
 **Repository:** `mushroom-dna-identification` | **Git aracı:** GitHub Desktop. “Mushroom DNA Identification” açıklayıcı kısa başlıktır; yeni bir ürün adı kullanılmaz.
 
 > Bu dosya projenin tek ortak teknik referansıdır. Her ajan, herhangi bir görevde kod yazmadan önce bu dosyayı ve ilgili mevcut kodu okumalıdır. Ortak sözleşmeler ancak iki ekip üyesinin onayıyla değiştirilir.
 
 ## 0. Güncel durum ve hızlı başlangıç (12 Aralık 2026)
 
-- **Zeynep:** P04-R2 karşılaştırmasını ekipçe incele. Bölüm 17'deki tam ITS açıkları için ilk hedefli toplama grubunu değerlendir. 15/tür asgari planlama hedefi, 20 ve 30/tür ek hedeflerdir.
+- **Zeynep:** P04-R3 çevrimdışı incelemesi tamamlandı (62 doğrulanmış örnek, 31 haplotip; 50/50 pytest geçti). Açık kapsam, taksonomi, ek veri toplama ve LOSO/LOHO değerlendirme kararlarını Duhan ile gözden geçir (Bölüm 18). Nihai veri seti ortak onay olmadan yayımlanmaz.
 - **Duhan:** Önce Bölüm 13'teki kurulum ve P01 ortak temel doğrulamasını tamamla. Ardından P05 FASTA Reader ile başla; gerçek veri setini bekleme.
 - **İki ekip üyesi:** 11 Aralık incelemesinde yerel `main` ve `zeynep` ile yerel `origin/main` ve `origin/zeynep` referansları, P01/P02'yi içeren `aff623e` commit'indeydi. Duhan kendi çalışma dalını ve yerel kurulumunu doğrular.
 - P02'de 42 kayıtta 23, P02-R'de 90 kayıtta 24, P02-R2'de 78 yeni kayıtta 21 ön eleme geçişi kaydedildi. Nihai QC ve bağımsız örnek sayıları P04'te belirlenecek.
-- Önceki kanıtlar Bölüm 12 ve 14'te, Duhan'ın başlangıç rehberi Bölüm 13'te, güncel P02-R2 önerisi Bölüm 15'te bulunur.
+- Önceki kanıtlar Bölüm 12, 14 ve 15'te, Duhan'ın başlangıç rehberi Bölüm 13'te, doğrulanmış P03 ve P04 sonuçları Bölüm 16 ve 17'de bulunur.
 
 ## 1. Amaç ve kapsam
 
@@ -51,11 +51,12 @@ Mantarların ITS DNA dizilerini toplamak, Needleman–Wunsch (NW) ve Smith–Wat
 
 - Ana kaynak: NCBI GenBank ([Nucleotide](https://www.ncbi.nlm.nih.gov/nuccore/)); öncelik güvenilir/voucher bilgili tam ITS kayıtları. Destekleyici kaynak: [UNITE](https://unite.ut.ee/). İki kaynak, tek bir ortak veri koleksiyonuna birleştirilir. UNITE'dan alınan kayıtlar ve/veya doğrulamalar ayrı izlenir; aynı kayıt iki kere sayılmaz.
 - Onaylı katalogdaki altı tür *Agaricus bisporus*, *Pleurotus ostreatus*, *Lentinula edodes*, *Agaricus xanthodermus*, *Amanita phalloides* ve *Amanita muscaria*. İlk üçü edible, son üçü poisonous literatür etiketini taşır. Tür listesi ve kaynakları `data/species.csv` dosyasındadır.
-- Koşullu planlama hedefleri 15, 20 ve 30 bağımsız ve kullanılabilir kayıt/tür (90, 120 ve 180 toplam). Örnek sayısı yetersiz kalırsa tasarım ekipçe tekrar değerlendirilir.
+- **P04–P04-R2 temeli ve mevcut yazılım koşulu.** Eski planlama hedefleri tür başına 15, 20 ve 30 bağımsız analiz grubuydu (90, 120 ve 180 toplam). Mevcut split denetimi tür başına 15 grup gerektirir.
+- **P04-R3 önerisi, ortak onay bekliyor.** Aynı altı tür ve tam ITS ile tür başına geçici 8–12 doğrulanmış bağımsız biyolojik örneğin fizibilitesini incele. Örnek ve özdeş ITS haplotipi gruplarını ayrı kaydet. Ek veri toplama kararı, mevcut 300 kaydın yeniden değerlendirilmesinden sonra verilir. Ayrıntılar Bölüm 18'de.
 - Aynı bölge: mümkün olduğunca tam ITS1–5.8S–ITS2; flanking bölgeleri, yönü (reverse complement gerekirse), uzunluk ve belirsiz baz oranı kontrol edilir. Kesin kalite eşikleri P04'te gerekçelendirilip `config.py` ve veri hazırlama kaydında tutulur. Başlangıç hedefi A/C/G/T karakterlerinden oluşan temiz diziler; belirsiz karakterli kayıtlar raporlanarak elenir. Yapay diziler gerçek veri olarak kullanılmaz.
 - Ham dosyalar değişmez. Kaynak, erişim tarihi, accession sürümü, voucher/örnek bilgisi, eleme gerekçesi saklanır. NCBI/UNITE verisinin kullanım ve atıf koşulları kontrol edilir. API e-posta/anahtarları ortam değişkeni ile alınır, repoya yazılmaz.
-- Tekrarlanan kayıtlar, aynı biyolojik örnek ve birebir aynı diziler split'ler arasında paylaşılmaz. Aynı dizinin farklı tür etiketiyle kaydedilmesi durumunda otomatik etiket seçilmez; kayıtlar ayrı incelemeye alınır. Veri sızıntısı kontrolü yapılır.
-- Tür bazında mümkün olduğunca dengeli, gruplu ve seed=42 ile tekrar üretilebilir %60 reference / %20 validation / %20 test ayrımı. Bölme aynı biyolojik örneği/özdeş diziyi ayırmaz; gerçekleşen oran ve sınıf dağılımı kaydedilir. Test seti eşik seçmek için kullanılmaz.
+- **Mevcut split tasarımı.** Aynı biyolojik örneği ve özdeş dizileri bir arada tutan, seed=42 ile tekrar üretilebilir %60 reference / %20 validation / %20 test ayrımı. Test seti eşik seçmek için kullanılmaz. P04-R3'ün önerdiği LOSO ve LOHO henüz bu tasarımın yerini almadı.
+- **Her değerlendirmede geçerli.** Aynı örneğin tekrar kayıtlarını ve çözülemeyen türler arası etiket çatışmalarını dışarıda tut. Özdeş bir dizi farklı tür etiketleriyle kaydedilmişse kaynak etiketlerini ve inceleme kanıtını sakla.
 - Çevrimdışı tekrar üretim için 300 özgün GenBank dosyası (881.623 bayt), manifest, kayıtlı accession seçimleri ve toplama kanıtları aynı Git veri sürümünde tutulur. Git, manifest SHA-256 kontrolleri için GenBank dosyalarının baytlarını korur. P04'te onaylanan işlenmiş veri ve split dosyaları `data/processed/` altında izlenir. NCBI GenBank dağıtımına kendi kısıtlamasını koymaz. Kaynak ve accession atıfları ile varsa gönderici hakları korunur. [GenBank veri kullanımı](https://www.ncbi.nlm.nih.gov/genbank/about/)
 
 ### 3.1 Ortak veri sözleşmesi
@@ -242,16 +243,17 @@ Durumlar: `[ ]` başlamadı, `[~]` uygulama/araştırma yapıldı; inceleme veya
 | [~] | P02-R | Zeynep (karar ortak) | 90 yeni GenBank kaydı incelendi, 24 ön eleme geçişi; *L. edodes* ve koşullu 15/tür (90) önerisi ekip onayında | P02 | 1–2 s (ek araştırma) |
 | [~] | P02-R2 | Zeynep (karar ortak) | Beş alternatif, 78 yeni kayıt, 21 ön eleme; önerilen 6 tür, hedef ve yöntem planı ekip incelemesinde | P02-R | Ek araştırma |
 | [x] | P03 | Zeynep | Altı onaylı türün her birinde 50 GenBank kaydı, tutarlı manifest ve 15 UNITE bağlantısı doğrulandı | Karşılandı | 4–6 s |
-| [~] | P04 | Zeynep | P04-R2 tam ITS için 47 kabul ve 31 bağımsız grup, ITS2 için 86 kabul ve 27 grup verdi. Nihai veri seti bekliyor. | P03, P05, tür başına yeterli bağımsız grup ve ekip onayı | 4–6 s |
+| [~] | P04 | Zeynep | P04, P04-R ve P04-R2 ön işleme tamamlandı. Nihai veri seti bekliyor. | P03, P04-R3 incelemesi, ortak veri ve değerlendirme onayı, P05 entegrasyonu | 4–6 s |
+| [~] | P04-R3 | Zeynep (sözleşme ve yöntem kararı ortak) | Çevrimdışı 300 kayıt denetimi tamamlandı (62 örnek, 31 haplotip; 50/50 test). Ortak hedef, taksonomi, ek toplama ve LOSO/LOHO sözleşme onayı bekleniyor | P04-R2 kanıtları, ortak sözleşme veya yöntem değişikliği için Duhan onayı | — |
 | [ ] | P05 | Duhan | FASTA okuma, geçersiz giriş kontrolü; pytest fixture/test | P01 | 2–3 s |
 | [ ] | P06 | Duhan | NW skor matrisi + traceback; elle hesaplanmış örneklerle test | P01 | 4–5 s |
 | [ ] | P07 | Duhan | SW skor matrisi + traceback; sıfır/kısmi eşleşme testleri | P01 | 4–5 s |
 | [ ] | P08 | Duhan | scoring.py, Biopython adapter, NW/SW score doğrulama ve süre ölçümü | P06,P07 | 3–4 s |
 | [ ] | P09 | Zeynep | Global similarity, within/between tür analizi ve distance CSV/heatmap | P04,P08 | 3–4 s |
 | [ ] | P10 | Zeynep | Öneri: MAFFT adaptörü, korunmuş/değişken sütunlar, MSA uzaklık matrisi, Biopython NJ, Newick ve görsel | P09, MAFFT ortam doğrulaması | 4–6 s |
-| [ ] | P11 | Duhan | Reference ranking, top türler, unknown/ambiguous, tanımlama testleri | P05,P08; gerçek veri P04 | 4–5 s |
-| [ ] | P12 | Zeynep | Accuracy/macro precision/recall/F1 ve confusion matrix; benchmark sonuçlarını doğrula | P04,P11 | 3–4 s |
-| [ ] | P13 | Duhan; Zeynep metrik denetimi | Öneri: NW/SW/yerel BLAST+ için ortak benchmark, validation ayarı, tam/kısmi test tahminleri ve süre CSV | P04,P11,P12 (metrik arayüzü), P14 yerel adaptör | 4–6 s |
+| [ ] | P11 | Duhan | Reference ranking, top türler, unknown/ambiguous, tanımlama testleri | P05, P08; gerçek veri entegrasyonu P04 onaylı veri seti | 4–5 s |
+| [ ] | P12 | Zeynep | Accuracy/macro precision/recall/F1 ve confusion matrix; benchmark sonuçlarını doğrula | P04 onaylı veri seti ve değerlendirme tasarımı, P11 | 3–4 s |
+| [ ] | P13 | Duhan; Zeynep metrik denetimi | Öneri: NW/SW/yerel BLAST+ için ortak benchmark, bağımsız parametre seçimi, tam/kısmi test tahminleri ve süre CSV | P04 onaylı veri seti ve değerlendirme tasarımı, P11, P12 (metrik arayüzü), P14 yerel adaptör | 4–6 s |
 | [ ] | P14 | Ortak | Öneri: Duhan `blastn`/`makeblastdb` adaptörü ve testleri; Zeynep referans kimliği/manifest denetimi ve ayrı uzak BLAST değerlendirmesi | Yerel teslim P04,P05,P11; uzak karşılaştırma P13 test sonuçları sonrası | 2–3 s/kişi |
 | [ ] | P15 | Ortak | Streamlit: Zeynep analysis_views; Duhan identification_views; app.py tek giriş | P09–P13 | 3–4 s/kişi |
 | [ ] | P16 | Ortak | Entegrasyon, temiz kurulum, gerçek örnek + hatalı input + belirsiz tür testleri | P14,P15 | 2–3 s/kişi |
@@ -261,6 +263,8 @@ Durumlar: `[ ]` başlamadı, `[~]` uygulama/araştırma yapıldı; inceleme veya
 Bireysel efor tahmini: Zeynep 19–27 saat; Duhan 21–27 saat. Başlangıçta ikisi de 6 bireysel + 6 ortak görev alır. P02-R, Zeynep için ek bir araştırma alt görevidir; nihai kapsam kararı ortaktır. Ek efor yukarıdaki başlangıç tahminine dahil değildir. Veri toplama beklenenden zorlaşırsa Duhan P03/P04'e destek olur; algoritma veya deney gecikirse Zeynep test/benchmark'a destek olur. İki öğrenci de tüm algoritma ve sonuçların temel mantığını öğrenir.
 
 ## 7. Deney ve teslim kabul kriterleri
+
+Bu bölüm mevcut sabit bölme tasarımını kayda geçirir. P04-R3 için Bölüm 18'deki LOSO ve LOHO ancak ekip onayından sonra benchmark planına girer. Parametre, eşik ve yöntem ayarları değerlendirme sorgularından bağımsız seçilir.
 
 1. NW/SW: küçük elle hesaplanan örnekler, özdeş dizi, mismatch, gap, farklı uzunluk, SW sıfır, geçersiz girdi ve Biopython optimum skor karşılaştırması. Skorlar aynı scoring parametreleriyle kontrol edilir. Birden fazla optimal hizalama olabileceği açıklanır.
 2. **Önerilen sınıflandırma deneyi.** Ekibin Python/NumPy ile yazdığı NW (global) ve SW (local) ile NCBI'nin heuristik `blastn` araması aynı gruplu reference, validation ve test bölümlerini kullanır. `makeblastdb` yerel nükleotit veritabanını yalnız `reference.fasta` üzerinden oluşturur. BLAST adaptörü resmî yürütülebilirleri çağırır; referans kimliği metadata ile eşleşir. NW/SW mevcut rank_score kuralını kullanır. Önerilen BLAST başlangıcı, kimlik ve sorgu kapsama eşiğini geçen tek en iyi HSP'yi referans başına seçmek, tür başına en iyi bit skorunu tutmak ve eşitlikte E-değeri, kapsama ve sequence_id ile kararlı sıralamaktır. HSP kimliği ve sorgu/referans kapsaması ayrı kaydedilir. Eşikler, yakın skor farkı ve arama ayarları validation'da seçilir ve test öncesi dondurulur. Hit bulunmadığında veya eşik altında unknown, yakın tür adaylarında ambiguous raporlanır. Farklı puanlama sistemlerinin ham skorları doğrudan karşılaştırılmaz.
@@ -309,6 +313,8 @@ P02-R2 önerisi onaylanırsa P14 yerel adaptörü P13 benchmark'tan önce teslim
 - Belirli bir görevin kapsamı bu plandaki durum tablosu ve gün sonu notlarıyla birlikte okunur. Plan güncellenirken doğrulanmamış iş bitmiş gösterilmez.
 
 ### Ajan için başlangıç promptu
+
+Google Antigravity, Zeynep'in sıradaki P04-R3 görevi için Bölüm 18 ve 19'u kullanır. Duhan'ın Bölüm 13'teki devri geçerlidir.
 
 > Önce kökteki PROJECT_PLAN.md dosyasını, docs/decisions.md ve ilgili mevcut kodu oku. Ben [Zeynep/Duhan], görevim [PXX]. Sadece bu görevin kapsamındaki dosyalarda çalış. Ortak veri şemasına, fonksiyon imzalarına, paket yapısına, config'e ve Git kurallarına uy. Başka görevleri kendiliğinden başlatma veya alternatif mimari kurma. Testleri çalıştır; değişiklikleri, gerçek çıktıları ve eksikleri bildir. Ortak sözleşmeyi değiştirmek gerekirse gerekçeli öneri sun; onay olmadan değiştirme.
 
@@ -534,6 +540,8 @@ Genişletilmiş çalışmada 253 yeni indirme ve 36 pilot dosyası olmak üzere 
 
 ## 17. P04 — ITS ön işleme ve veri uygunluğu
 
+Bu bölüm P04, P04-R ve P04-R2'nin tarihsel sonuçlarını ve o tarihteki önerileri saklar. Sıradaki çalışma Bölüm 18'deki çevrimdışı P04-R3 incelemesidir.
+
 300 ham kayıt yerelde doğrulandı. 24 kayıtta ITS1–5.8S–ITS2 sınırları desteklendi. 19 kayıt kabul edildi, 171 kısmi kayıt reddedildi ve 110 kayıt incelemeye alındı. Kabul edilen *A. phalloides* kayıtları bir 594 bp ITS dizisini paylaşıyor ve tek bağımsız analiz grubu oluşturuyor. Diğer beş türde kabul edilmiş bağımsız grup bulunmuyor. Üç türün arşivinde tam bölgeyi tek bir özellik olarak bildiren kayıtlar için ayrı sınır kanıtı gerekli. *A. muscaria* OR058506.1 etiketi voucher ve çok lokuslu çalışmayla destekleniyor, ITS sınır incelemesi sürüyor. İki *A. xanthodermus* SH uyuşmazlığı korunuyor. [P04 raporu](docs/data_preprocessing.md) · [Tür sayımları](results/tables/preprocessing_summary.csv)
 
 `python -m scripts.prepare_data --preprocess` QC tablolarını çevrimdışı üretir. `--split` seçeneği seed=42 ve %60/%20/%20 kuralını uygular ve her türde 15 bağımsız grup olmadan FASTA veya metadata yazmaz. Şimdiki arşivde *A. phalloides* için en az 14, öteki türlerin her biri için 15 ek doğrulanmış grup gerekli. 90/120/180 hedefleri değişmedi. P05 ve sentetik fixture'larla algoritma çalışmaları devam edebilir. Gerçek referans tabanlı P09–P14 deneyleri onaylı veri setini bekler. [QC günlüğü](data/processed/qc_log.csv)
@@ -549,3 +557,42 @@ Bağımsız gruplar *A. bisporus* 6, *P. ostreatus* 10, *L. edodes* 6, *A. xanth
 P04-R'deki 68 inceleme kaydı yeniden değerlendirildi. WDG4 örnek kimliği yayınla doğrulandı ve *A. phalloides* tam ITS grubuna bir bağımsız birim eklendi. GenBank ve ITSx arasındaki 20 sınır uyuşmazlığı incelemede kaldı. Tam ITS'te 92 aralık, 47 kabul ve 31 bağımsız grup var. ITS2'de 173 aralık, 86 kabul ve 27 grup var. *A. muscaria* ITS2 grubunun QC referansıyla örtüşmesi nedeniyle ITS2 bu tür için uygun grup sağlamadı. [Marker karşılaştırması](results/tables/marker_feasibility_comparison.csv)
 
 Tam ITS ve onaylı altı tür korunarak ilk tamamlayıcı taramada tür başına en fazla 20 aday önerilir. Öncelik *A. muscaria*, *A. phalloides* ve *A. xanthodermus*. Canlı komut `NCBI_EMAIL` eksikliği nedeniyle başlamadı ve ek kayıt indirilmedi. Tam ITS için 90 hedefinde 59 bağımsız grup eksik. 10 grup/tür seçeneği de mevcut altı türle uygulanamıyor. Marker, tür kapsamı, veri boyutu ve değerlendirme tasarımı ekipçe onaylanana kadar nihai FASTA ve metadata üretilmez. [Tür bazında eksikler](results/tables/dataset_recovery_summary.csv) · [Yerel komutlar](docs/data_preprocessing.md#bounded-supplementary-run)
+
+## 18. P04-R3 — Biyolojik örnek ve haplotip temelli fizibilite incelemesi ve sonuçları
+
+**Onay durumu.** Zeynep P04-R3 çevrimdışı incelemesini onayladı ve 300 kaydın tamamı yeniden değerlendirildi. Ortak veri sözleşmesi (`metadata.csv`, `reference.fasta`, `validation.fasta`, `test.fasta`), geçici 8–12 örnek hedefi, hedefli ek veri toplama ve LOSO/LOHO değerlendirme protokolü için **Duhan'ın ortak onayı** beklenmektedir. Onaylı altı tür, tam ITS1–5.8S–ITS2, dar *Amanita muscaria* tür kapsamı, mevcut 15 grup yayın engeli ve 300 özgün GenBank dosyasının SHA-256 bütünlüğü korunmuştur. P04-R2 temeli `results/tables/p04r2_baseline/` altında saklandı.
+
+**Uygulanan yöntem değişiklikleri (çevrimdışı ön işleme).**
+- **Örnek ve haplotip ayrımı:** `src/data/preprocessing.py` içinde doğrulanmış biyolojik örnek grupları (`specimen_group`), haplotip grupları (`haplotype_group`) ve geçmiş P04-R2 karşılaştırması için eski sızıntı grupları (`leakage_group`) ayrı hesaplanır. Aynı örneğe ait tekrarlar tek örnek sayılır (*L. edodes* `MP15`'in 4 kaydı → 1 örnek); özdeş ITS paylaşan farklı doğrulanmış örnekler ayrı örnek olarak korunur; örnek bağımsızlığı belirsiz kayıtlar `uncertain` olarak ayrı raporlanır; türler arası etiket çatışmaları incelemede tutulur. Ek eşlemeler ortak `metadata.csv` şemasını değiştirmeden `results/tables/p04r3_specimen_haplotype_map.csv` dosyasında saklanır.
+- **ITS sınır standardizasyonu:** `src/data/itsx.py` ve `src/data/preprocessing.py` içinde tüm bileşenleri (SSU–ITS1–5.8S–ITS2–LSU) ham dizi üzerinde doğrulanan ITSx koordinatları, GenBank anotasyonu ile farkın yalnızca aynı zincirde ve doğrulanmış flanking rRNA bölgesi içinde kalan yerel bir birleşim kayması (≤10 bp ve flank uzunluğunun yarısından küçük) olduğu durumlarda standart seçilir. 20 P04-R2 uyuşmazlığının tamamı (19 *A. phalloides* 2 bp 3' LSU kayması + 1 *A. xanthodermus* `OM859367.1` 4 bp 3' LSU kayması) ITSx koordinatlarına standardize edildi (`results/tables/p04r3_boundary_decisions.csv`). Orijinal GenBank koordinatları ve alternatif hash'ler korunur; böylece `KT003193.1` (594 bp) ile 19 standardize *A. phalloides* kaydı (592 bp) aynı haplotip grubunda kalır. 19 *A. phalloides* kaydının 18'i kabul edildi; `PX306931.1` (belirsiz örnek kanıtı) ve `OM859367.1` (*A. karstomyces* taksonomi bekletmesi) incelemede kaldı.
+- **Dış QC referansı politikası:** `hold_qc_reference_overlaps()` artık referans rollerini (`qc_only`, `archive_provenance`, `parameter_tuning`, `identification_library`, `evaluation_query`) ayırır. Aynı accession/örnek takma adları (`external_qc_same_specimen_overlap`) ve parametre ayarlama örtüşmeleri (`parameter_tuning_reference_overlap`) incelemede tutulur. Yalnızca `qc_only` referansıyla barkod eşleşmesi (`qc_only_barcode_match`) bağımsız örneği otomatik elemez, uyarı olarak kaydedilir. Tam ITS'te 9 *A. xanthodermus* kaydının QC örtüşme engeli kaldırıldı; ancak korunan *A. xanthodermus* / *A. karstomyces* UNITE SH taksonomi çatışması nedeniyle 0 yeni tam ITS kabulü oluştu (ITS2'de `OR058506.1` *A. muscaria* kurtarıldı: 0 → 1).
+
+**Ölçülen P04-R2 → P04-R3 karşılaştırması (tam ITS, 300 ham kayıt; [ayrıntılı tablo](results/tables/p04r3_comparison.csv)).**
+
+| Tür | Tam ITS aralık (R2 → R3) | Kabul (R2 → R3) | Eski R2 grup | Doğrulanmış örnek (R3) | Benzersiz kabul haplotipi | Belirsiz örnek (temiz ITS) | Kalan taksonomi bekletmesi (toplam / tam ITS) | LOSO uygun (bilinen / görülmemiş) | LOHO uygun | 8 örnek hedef açığı |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| *Agaricus bisporus* | 16 → 16 | 12 → 12 | 6 | **12** | 6 | 1 | 0 / 0 | 12 (9 / 3) | 12 | 0 |
+| *Pleurotus ostreatus* | 19 → 19 | 14 → 14 | 10 | **14** | 10 | 0 | 0 / 0 | 14 (6 / 8) | 14 | 0 |
+| *Amanita phalloides* | 7 → 26 | 6 → 24 | 4 | **24** | 4 | 1 | 0 / 0 | 24 (22 / 2) | 24 | 0 |
+| *Lentinula edodes* | 25 → 25 | 10 → 10 | 6 | **7** | 6 | 9 | 2 / 2 | 7 (2 / 5) | 7 | 1 |
+| *Agaricus xanthodermus* | 13 → 14 | 4 → 4 | 4 | **4** | 4 | 1 | 10 / 10 | 4 (0 / 4) | 4 | 4 |
+| *Amanita muscaria* | 12 → 12 | 1 → 1 | 1 | **1** | 1 | 2 | 49 / 11 | 0 (uygun değil) | 0 (uygun değil) | 7 |
+| **Toplam** | **92 → 112** | **47 → 65** | **31** | **62** | **31** | **14** | **61 / 23** | **61 / 62 (5/6 tür)** | **61 / 62 (5/6 tür)** | **12** |
+
+**Değerlendirme tasarımı (ekip onayı bekleniyor).** `src/data/dataset_split.py` içine deterministik aday fold üreticileri (`build_loso_folds`, `build_loho_folds`) eklendi ve `results/tables/p04r3_evaluation_folds.csv` aday manifesti üretildi (124 satır: 62 LOSO + 62 LOHO).
+- **Birincil senaryo (LOSO):** Sorgu örneğinin tüm kayıtları referanstan çıkarılır; farklı doğrulanmış örnekler aynı barkodu paylaşsa bile korunur ve `known_barcode` / `unseen_barcode` ayrı raporlanır. Beş türde 61/62 örnek uygundur; *A. muscaria* tek örnek nedeniyle 0/1 (uygun değil).
+- **İkincil senaryo (LOHO):** Sorgunun tüm haplotip kopyaları (sınır standardize eşdeğerleri dahil) ve aynı örneğe bağlı tüm kayıtlar referanstan çıkarılır. Beş türde 61/62 örnek uygundur; *A. muscaria* uygun değildir.
+- **FASTA/metadata uyumluluğu:** Uygulama ve filogenetik analiz (P09/P10) onaylı sabit bir `reference.fasta` + `metadata.csv` kullanırken, P13 değerlendirmesi aynı `metadata.csv` üzerinde `p04r3_evaluation_folds.csv` fold manifesti ile dinamik LOSO/LOHO referans listeleri oluşturabilir; sabit 60/20/20 ayrımı LOSO/LOHO ile eşdeğer sunulmaz. Başlangıç NW/SW skorları (`+2/-1/-2`) korunur; eşikler değerlendirme sorgularından bağımsız seçilir.
+
+**Ortak onay gerektiren açık kararlar.**
+1. Geçici **8–12 doğrulanmış örnek/tür** hedefinin (fazla geçerli örnekleri atmadan, sınıf boyutlarını ve macro metrikleri raporlayarak) 15 grup koşulunun yerine kabul edilmesi.
+2. **LOSO (birincil) + LOHO (ikincil)** değerlendirme protokolünün ve destekleyici fold manifesti sözleşmesinin Duhan ile onaylanması (P11–P13).
+3. **Sınırlı ek veri toplama:** *A. muscaria* (7 örnek eksik — en kritik darboğaz), *A. xanthodermus* (4 eksik) ve *L. edodes* (1 eksik) için hedefli ek toplama ya da taksonomi incelemesi:
+   - *A. xanthodermus* için 8 doğrulanmış örnek (`PP998784.1`, `PZ179932.1`, `PZ179936.1`, `PZ239150.1`–`PZ239153.1`, `PZ454499.1`) yalnızca UNITE `SH1082540.10FU` (*A. karstomyces*) bekletmesine takılmaktadır; aynı 651 bp dizi İspanyol *A. xanthodermus* voucher'ı `LAPAG387` (`KM657923.1`) ile 0 fark, *A. karstomyces* tip `ZRL2011048` (`KM657899.1`) ile 8 baz fark gösterir. Ortak taksonomi onayı verilirse *A. xanthodermus* ek indirme olmadan 4 → 12 örneğe ulaşır.
+   - *L. edodes* için 2 yayınlı CBS kültürü (`MH856832.1`, `MH859349.1`; Vu et al. 2019) yalnızca kaba UNITE sınıf etiketi (`Agaricomycetes`) nedeniyle bekletilmektedir; onaylanırsa *L. edodes* ek indirme olmadan 7 → 9 örneğe ulaşır.
+   - *A. muscaria* dar kapsam korunduğu sürece mevcut arşivde yalnızca 1 doğrulanmış örneğe sahiptir; hedefli, yayınlı/voucher destekli ek veri toplama (veya ortak onaylı kapsam değerlendirmesi) zorunludur.
+
+## 19. Google Antigravity handover
+
+- **P04-R3 completed (12 December 2026, awaiting team review).** Branch `zeynep` now includes the offline P04-R3 methodology revision, preserved P04-R2 baseline (`results/tables/p04r2_baseline/`), specimen/haplotype separation, validated ITSx flank standardization, role-aware external QC-reference handling, candidate LOSO/LOHO fold manifest (`results/tables/p04r3_evaluation_folds.csv`), and **50 passing offline pytest tests** (`0` raw GenBank SHA-256 checksum mismatches across all 300 files).
+- **Next gate.** Stop before supplementary collection, final dataset publication, or P09+ downstream work until Zeynep and Duhan jointly approve the provisional target, taxonomy review decisions (*A. xanthodermus* / *L. edodes*), targeted *A. muscaria* recovery plan, and LOSO/LOHO evaluation contract. The existing 15-group publication gate in `--split` remains active.
