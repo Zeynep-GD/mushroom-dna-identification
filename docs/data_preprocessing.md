@@ -1,28 +1,74 @@
-# P04 through P04-R4 · ITS preprocessing and dataset feasibility
+# P04 through P04-FINAL · ITS preprocessing and final dataset publication
 
-## P04-R4 · *Chlorophyllum molybdites* replacement workflow and historical archive preservation
+## P04-FINAL · Five-species dataset finalization and evaluation contract
 
-Following joint team approval (Zeynep and Duhan) of the P04-R3 methodology (full ITS, provisional 8–12 verified specimens/species, separate specimen and haplotype tracking, LOSO primary + LOHO secondary) and conditional replacement of *Amanita muscaria* with *Chlorophyllum molybdites*:
+**Status (12 December 2026): P04 COMPLETE.** All **330** archived GenBank files (300 frozen P03 records + 30 supplementary *Chlorophyllum molybdites* records; 0 SHA-256 mismatches) were audited offline using the archived 330-record ITSx 1.1.3 evidence (`results/itsx/p04r4.*`, 327 fungal ITS detections, 0 chimeras).
 
-- **Historical archive preservation:** `read_archive()` in [preprocessing.py](../src/data/preprocessing.py) continues verifying all **300** original P03 GenBank files (including all 50 *A. muscaria* records) and their SHA-256 checksums even after `data/species.csv` updates the active six-species catalog. Retired historical records are never deleted or relabeled; they remain in `qc_log*.csv` tagged `benchmark_scope = historical_inactive` and are excluded from active `specimen_units()`, `analysis_units()`, and LOSO/LOHO folds.
-- **Guarded catalog finalization:** `data/species.csv` has **not** yet been modified because `NCBI_EMAIL` was unavailable during this run (`0` *C. molybdites* records downloaded). Once Zeynep runs the local commands below, `--finalize-replacement` verifies that *C. molybdites* passes **≥8 verified independent full-ITS specimens** before updating `data/species.csv` (and refuses to update it if feasibility is unmet).
+### 1. Five-species active scope and inactive archive preservation
+
+- **Why both *Amanita muscaria* and *Chlorophyllum molybdites* are excluded from active benchmark scope:**
+  - *Amanita muscaria* (50 historical P03 files) yielded only **1** verified narrow-lineage specimen (`OR058506.1`, voucher `BJTC L491`) and 49 taxonomy holds, making both LOSO and LOHO infeasible (`0/1`).
+  - *Chlorophyllum molybdites* (30 supplementary P04-R4 files, 0 download failures) yielded only **1** verified complete full-ITS specimen (`PZ466444.1`, 667 bp, 1 haplotype; 20 partial ITS rejections, 9 unresolved boundaries), also infeasible for LOSO and LOHO (`0/1`).
+- **Active five-species catalog (`data/species.csv`):** three edible (*Agaricus bisporus*, *Pleurotus ostreatus*, *Lentinula edodes*) and two poisonous (*Agaricus xanthodermus*, *Amanita phalloides*), totaling **250** raw records in active scope.
+- **Preservation:** All 80 raw GenBank files for *A. muscaria* (50) and *C. molybdites* (30) remain completely unmodified on disk, verified in `qc_log.csv` as `benchmark_scope = historical_inactive`, and strictly excluded from `reference.fasta`, `metadata.csv`, `loso_folds.csv`, and `loho_folds.csv`.
+- **Study-scope limitation:** The 3+2 edible/poisonous category ratio and unequal per-species specimen counts (9 to 24) are explicitly documented; downstream evaluation uses macro-averaged metrics alongside per-species reporting, and the project remains an academic species-identification tool rather than a toxicity predictor or edibility guide.
+
+### 2. Final voucher-backed taxonomy resolutions
+
+`src/data/preprocessing.py` introduces an explicit `resolved_sh_conflict` curation decision in [its_taxonomy_evidence.csv](../data/its_taxonomy_evidence.csv). Unlike generic `"supported"` entries (which still cannot override a discordant UNITE SH), `"resolved_sh_conflict"` resolves reviewed SH discrepancies only with peer-reviewed voucher and sequence evidence while preserving the original UNITE SH ID and label in [taxonomy_review.csv](../results/tables/taxonomy_review.csv):
+
+- ***Lentinula edodes* (`7 → 9` verified specimens, `6 → 7` haplotypes):** Accepted `MH856832.1` (`CBS:226.51`, 667 bp, 0/667 bp diffs vs. accepted `PP923909.1`) and `MH859349.1` (`CBS:454.69 / IFO 8340`, 667 bp, 1/667 bp diff vs. `PV501006.1`, distinct haplotype `hap_b1cbe29f732f`). Both are published Westerdijk CBS fungal barcode cultures (Vu et al., 2019, [PMID 29955203](https://pubmed.ncbi.nlm.nih.gov/29955203/)) whose coarse `Agaricomycetes` UNITE SH (`SH1178588.10FU`) reflects class-level clustering rather than a species contradiction.
+- ***Agaricus xanthodermus* (`4 → 12` verified specimens, `4 → 5` haplotypes):** Resolved `PP998784.1` (`HAY-F-007314`, California, UNITE `SH1082540.10FU` labeled *A. karstomyces*) and its 7 verified independent voucher peers (`PZ179932.1`, `PZ179936.1`, `PZ239150.1`–`PZ239153.1`, `PZ454499.1`), all sharing haplotype `hap_b86f773e4665`. Direct comparison against `.venv/p04r-itsx/qc-references.gb` confirmed all 8 match published Spanish *A. xanthodermus* voucher `LAPAG387` (`KM657923.1`, Bashir et al., 2021, [Scientific Reports](https://www.nature.com/articles/s41598-021-92261-5)) at **0/651 bp (100.00%)** and differ from *A. karstomyces* holotype `ZRL2011048` (`KM657899.1`) at **8/651 bp (98.77%)**. `KM657923.1` is a `qc_only` reference (`qc_only_barcode_match` warning retained).
+- **Retained unresolved holds:** `OM859367.1` (*A. xanthodermus*, `DBG:F-022575`, 5 diffs from `LAPAG387` and 12 from `ZRL2011048`) stays `decision = hold` (`taxonomy_hold`); `OR676996.1` (voucher `"61"`, Direct Submission) stays `specimen_provenance_unresolved`.
+
+### 3. Final five-species benchmark counts ([p04_final_dataset_summary.csv](../results/tables/p04_final_dataset_summary.csv))
+
+| Species | Category | Raw | Complete full ITS | Accepted records | Verified specimens | Unique haplotypes | Uncertain (clean ITS) | Remaining taxonomy holds | LOSO eligible (known / unseen) | LOHO eligible | ITS length (bp) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| *Agaricus bisporus* | edible | 50 | 16 | 12 | **12** | **6** | 1 | 0 | 12 (9 / 3) | 12 | 649–672 |
+| *Pleurotus ostreatus* | edible | 50 | 19 | 14 | **14** | **10** | 0 | 0 | 14 (6 / 8) | 14 | 587–634 |
+| *Lentinula edodes* | edible | 50 | 25 | 12 | **9** | **7** | 9 | 0 | 9 (3 / 6) | 9 | 667–668 |
+| *Agaricus xanthodermus* | poisonous | 50 | 14 | 12 | **12** | **5** | 1 | 1 | 12 (8 / 4) | 12 | 651–651 |
+| *Amanita phalloides* | poisonous | 50 | 26 | 24 | **24** | **4** | 1 | 0 | 24 (22 / 2) | 24 | 592–604 |
+| **Active total (5 species)** | **3 edible / 2 poisonous** | **250** | **100** | **74** | **71** | **32** | **12** | **1** | **71 (48 / 23)** | **71** | **587–672** |
+
+*Every active species meets or exceeds the practical 8–12 verified specimen planning target and supports both LOSO (71/71 = 100%) and LOHO (71/71 = 100%). The difference between 74 accepted records and 71 verified specimens is strictly the 4 repeat accessions of L. edodes isolate MP15 (`PX626617.1`–`PX626620.1`), which collapse to 1 canonical specimen.*
+
+### 4. Published final files, evaluation contract, and Duhan integration
+
+| File | Purpose |
+| --- | --- |
+| [data/processed/reference.fasta](../data/processed/reference.fasta) | Fixed 71-sequence full-ITS reference library (`>sequence_id`, clean uppercase A/C/G/T, one canonical representative per verified active specimen) for Streamlit app, P09 similarity/distance matrices, and P10 phylogeny |
+| [data/processed/metadata.csv](../data/processed/metadata.csv) | Exact 11-column shared metadata schema (`sequence_id,accession,source,species,category,length_bp,voucher_id,region,source_url,retrieved_at,split`) matching `reference.fasta` 1-to-1 (`region="ITS_full"`, `split="reference"`) |
+| [data/processed/loso_folds.csv](../data/processed/loso_folds.csv) | 71 deterministic Leave-One-Specimen-Out (primary) folds; excludes the query specimen group while allowing independent specimens sharing a barcode (`known_barcode` vs. `unseen_barcode` tagged) |
+| [data/processed/loho_folds.csv](../data/processed/loho_folds.csv) | 71 deterministic Leave-One-Haplotype-Out (secondary) folds; excludes the query specimen group plus every reference sharing its haplotype or boundary-standardized equivalent |
+| [data/processed/qc_log.csv](../data/processed/qc_log.csv) | Full 330-record offline QC audit log (`active` vs. `historical_inactive` tagged) |
+| [results/tables/p04_final_dataset_summary.csv](../results/tables/p04_final_dataset_summary.csv) | Final per-species specimen, haplotype, LOSO/LOHO, and ITS length summary |
+| [results/tables/p04_final_specimen_haplotype_map.csv](../results/tables/p04_final_specimen_haplotype_map.csv) | Complete 330-record specimen–haplotype mapping table |
+| [results/itsx/p04r4.*](../results/itsx/README.md) | Archived 330-record ITSx 1.1.3 outputs (with SHA-256 checksums) for offline reproduction without a local ITSx install |
+| [results/figures/p04_final_dataset_composition.png](../results/figures/p04_final_dataset_composition.png) | Final five-species verified specimen (LOSO known vs. unseen) and haplotype diversity figure |
+
+- **No static `validation.fasta` / `test.fasta`:** Deliberately omitted so downstream benchmarks do not conflate a static 60/20/20 split with LOSO/LOHO.
+- **Duhan's integration contract (P05, P11, P13, P14):**
+  1. Load `data/processed/reference.fasta` and `data/processed/metadata.csv` into `ReferenceRecord` objects using the existing shared model (`src/models.py`).
+  2. For application lookup and P09/P10 analyses, use the fixed 71-record reference library.
+  3. For P13 identification benchmarks (NW, SW with `+2/-1/-2`, and local BLAST+ across full and partial queries), iterate through `loso_folds.csv` (primary) and `loho_folds.csv` (secondary) and filter the reference library dynamically to each fold's pipe-delimited `reference_sequence_ids`. Never evaluate a query against the unfiltered `reference.fasta`, and keep parameter/threshold selection strictly independent of held-out evaluation queries.
+
+### 5. Exact offline reproduction command
+
+From the repository root in PowerShell (zero network access or local ITSx required):
 
 ```powershell
-# 1. Download curated publication-first Chlorophyllum molybdites candidates (20 initial; expand to 30 only if needed)
-$env:NCBI_EMAIL = Read-Host 'NCBI contact email'
-.\.venv\Scripts\python.exe -m scripts.prepare_data --supplement --marker full --species "Chlorophyllum molybdites" --max-per-species 20
-
-# 2. Export combined archive (300 historical P03 + supplementary Chlorophyllum molybdites) for ITSx 1.1.3
-.\.venv\Scripts\python.exe -m scripts.prepare_data --export-itsx .venv\p04r4-combined.fasta --include-supplement
-
-# 3. Run the existing local ITSx 1.1.3 / HMMER 3.3.2 installation via Git Bash (or WSL Ubuntu using the command below)
-& "C:\Program Files\Git\bin\bash.exe" -lc 'export PATH="$PWD/.venv/p04r-itsx/hmmer:$PATH"; perl .venv/p04r-itsx/ITSx_1.1.3/ITSx-local -p .venv/p04r-itsx/ITSx_1.1.3/ITSx_db/HMMs -i .venv/p04r4-combined.fasta -o .venv/p04r4-itsx -t F --complement T --save_regions ITS1,5.8S,ITS2 --only_full T --preserve T --positions T --cpu 2'
-
-# 4. Run P04-R3 QC, LOSO/LOHO feasibility, and guarded catalog finalization (updates data/species.csv ONLY if >=8 verified specimens)
-.\.venv\Scripts\python.exe -m scripts.prepare_data --preprocess --marker full --include-supplement --itsx-prefix .venv\p04r4-itsx --replace-species "Amanita muscaria=Chlorophyllum molybdites" --finalize-replacement
+.\.venv\Scripts\python.exe -m scripts.prepare_data --publish-final
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
-*Pending *L. edodes* and *A. xanthodermus* taxonomy holds and final benchmark dataset publication remain deferred to P04-FINAL.*
+## P04-R4 · *Chlorophyllum molybdites* replacement audit (historical record)
+
+Following joint team approval (Zeynep and Duhan) of the P04-R3 methodology and conditional replacement of *Amanita muscaria* with *Chlorophyllum molybdites*:
+
+- **Historical archive preservation:** `read_archive()` in [preprocessing.py](../src/data/preprocessing.py) continues verifying all **300** original P03 GenBank files (including all 50 *A. muscaria* records) and their SHA-256 checksums even after `data/species.csv` updates the active catalog. Retired historical records are never deleted or relabeled; they remain in `qc_log.csv` tagged `benchmark_scope = historical_inactive` and are excluded from active `specimen_units()`, `analysis_units()`, and LOSO/LOHO folds.
+- **30-record *C. molybdites* audit outcome (12 December 2026):** After fixing the `marker` `UnboundLocalError` in `scripts/prepare_data.py` and expanding `data/raw/supplementary/` from 20 to **30** candidates (0 download failures, 0 SHA-256 mismatches) with `COMPLETE_FLANK_CLAUSE`, ITSx 1.1.3 (`results/itsx/p04r4.*`) confirmed **20** partial ITS rejections, **9** unresolved-boundary review holds, and only **1** verified complete specimen (`PZ466444.1`, 667 bp, 1 haplotype). `--finalize-replacement` properly refused to update `data/species.csv`, leading directly to the P04-FINAL five-species scope closure above.
 
 ## P04-R3 · Specimen and haplotype recovery and LOSO/LOHO feasibility
 

@@ -298,4 +298,32 @@ All curated candidate leads are archived in [p04r4_chlorophyllum_candidates.csv]
    - **Maubet et al. (2022/2023, Paraguay, `FACEN`):** `OQ060564` (`FACEN 004302`), `OQ060565` (`FACEN 004889`), `OQ060566` (`FACEN 004890`), `OQ060567` (`FACEN 004891`).
    - **Other herbarium references:** `KP012712` (`MEL:2382837`, Australia), `MF773607` (`MCJ0001` / `TENN`, USA), `U85303` (Johnson & Vilgalys 1998 / Vellinga, USA).
 
-Actual ITS completeness, sequence quality, specimen independence, and haplotype diversity remain to be verified by live GenBank retrieval, ITSx 1.1.3 extraction, and P04-R3 QC locally once `NCBI_EMAIL` is set.
+Actual ITS completeness, sequence quality, specimen independence, and haplotype diversity were then verified by live GenBank retrieval, ITSx 1.1.3 extraction, and P04-R3 offline QC.
+
+## P04-FINAL · Five-species scope closure, 12 December 2026
+
+### Live *Chlorophyllum molybdites* feasibility outcome
+
+All **30** curated and complete-flank supplementary *C. molybdites* candidates were downloaded cleanly into `data/raw/supplementary/` (0 failures, 0 SHA-256 mismatches) and processed with ITSx 1.1.3 across the combined 330-record archive (`results/itsx/p04r4.*`, 327 fungal ITS detections, 0 chimeras):
+
+- **20 rejected** (`partial_its` × 19; `partial_its; specimen_provenance_unresolved` × 1) — trimmed phylogenetic deposits lacking intact SSU and/or LSU flanking boundaries.
+- **9 held on review** (`unresolved_boundaries`) — neither GenBank component annotations nor ITSx validated a contiguous SSU–ITS1–5.8S–ITS2–LSU cassette.
+- **1 accepted** (`PZ466444.1`, 667 bp, 1 verified specimen, 1 haplotype `hap_c77153030755`).
+
+Because a single verified specimen cannot support either LOSO (`0/1`) or LOHO (`0/1`), the guarded `--finalize-replacement` gate properly rejected replacing *Amanita muscaria* with *Chlorophyllum molybdites*.
+
+### Final approved five-species catalog
+
+To close data preparation on a scientifically defensible foundation before downstream algorithm development (P09–P14), the team approved revising the active benchmark catalog (`data/species.csv`) to **five verified species**:
+
+| Species | Academic category | Verified specimens | Unique full-ITS haplotypes | Active benchmark status |
+| --- | --- | ---: | ---: | --- |
+| *Agaricus bisporus* | edible | 12 | 6 | Active |
+| *Pleurotus ostreatus* | edible | 14 | 10 | Active |
+| *Lentinula edodes* | edible | 9 | 7 | Active |
+| *Agaricus xanthodermus* | poisonous | 12 | 5 | Active |
+| *Amanita phalloides* | poisonous | 24 | 4 | Active |
+| *Amanita muscaria* | poisonous | 1 | 1 | `historical_inactive` (50 raw files preserved) |
+| *Chlorophyllum molybdites* | poisonous | 1 | 1 | `historical_inactive` (30 raw files preserved) |
+
+- **Study-scope limitation:** Moving from 3+3 to **3 edible + 2 poisonous** species introduces a category-count imbalance, and *Amanita phalloides* contributes more verified specimens (24) than *Lentinula edodes* (9). The active catalog preserves the key within-genus edible-vs.-poisonous *Agaricus* contrast (*A. bisporus* vs. *A. xanthodermus*) alongside three distinct basidiomycete genera (*Pleurotus*, *Lentinula*, *Amanita*), and all five active species meet or exceed the 8–12 verified specimen target with 100% LOSO and LOHO coverage. Downstream evaluation reports per-species metrics and macro-averaged precision/recall/F1 to account for class-size differences, and the system remains an academic species-identification tool rather than a toxicity predictor or edibility advisor.

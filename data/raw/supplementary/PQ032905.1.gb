@@ -1,0 +1,57 @@
+LOCUS       PQ032905                 743 bp    DNA     linear   PLN 12-JUL-2025
+DEFINITION  Chlorophyllum molybdites voucher D21 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PQ032905
+VERSION     PQ032905.1
+KEYWORDS    .
+SOURCE      Chlorophyllum molybdites
+  ORGANISM  Chlorophyllum molybdites
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Chlorophyllum.
+REFERENCE   1  (bases 1 to 743)
+  AUTHORS   Parnmen,S., Pringsulaka,O., Binchai,S., Naksuwankul,K. and
+            Rangsiruji,A.
+  TITLE     Novel SCAR markers for accurate discrimination of toxic
+            Chlorophyllum molybdites and C. globosum from morphologically
+            similar species of foraged mushrooms
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 743)
+  AUTHORS   Parnmen,S., Pringsulaka,O., Binchai,S., Naksuwankul,K. and
+            Rangsiruji,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (12-JUL-2024) Department of Medical Sciences, Toxicology
+            Center, National Institute of Health, Tawanon, Nonthaburi,
+            Nonthaburi 11000, Thailand
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..743
+                     /organism="Chlorophyllum molybdites"
+                     /mol_type="genomic DNA"
+                     /isolation_source="Tissue"
+                     /specimen_voucher="D21"
+                     /db_xref="taxon:34430"
+                     /geo_loc_name="Thailand"
+     misc_RNA        <1..>743
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gaagtaaaag tcgtaacaag gtttccgtag gtgaacctgc ggaaggatca ttattgaact
+       61 gtgtttttca aaaacactta ctcgatgggt tgtcgctggc tcctctggag catgtgcacg
+      121 cctgtcttga cttcattcat ccacctgtgc accacttgta gtctttgagg ggtctgagag
+      181 agtggctgac ttgtcgggaa ttctcccgga tgtgaggact gcagtgtgaa agcacggctc
+      241 tcttctacct ggccatgaac cctgcccctc gaggtctatg tatttattca tacactatgt
+      301 agcatgttac agaatgtctc aatgggcctt tgtgcctata aaatcatata caactttcag
+      361 caacggatct cttggctctc gcatcgatga agaacgcagc gaaatgcgat aagtaatgtg
+      421 aattgcagaa ttcagtgaat catcgaatct ttgaacgcac cttgcgctcc ttggtattcc
+      481 gaggagcatg cctgtttgag tgtcattaaa ttctcaactc ctccagcttt tgttaagttg
+      541 gctttggagc ttggattgtg gaggtttgct ggcccttcta ttgactgggt tcagctcctc
+      601 tgaaatacat tagcggaacc gtttgcaatc cgccacaggt gtgataatta tctacgccag
+      661 tgggttgctc tctgtgttcg gctgccaatc gtctctgctt caagagacaa ttttctgaat
+      721 gcttgacctc aaatcaggta gga
+//

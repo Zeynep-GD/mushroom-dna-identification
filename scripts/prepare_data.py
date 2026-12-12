@@ -20,7 +20,9 @@ def arguments() -> argparse.ArgumentParser:
     modes.add_argument("--approved", action="store_true",
                        help="Confirm both students approved the updated main catalog and reviewed the pilot.")
     modes.add_argument("--preprocess", action="store_true", help="Audit the verified P03 archive offline.")
-    modes.add_argument("--split", action="store_true", help="Check group counts before team approval of publication.")
+    modes.add_argument("--publish-final", action="store_true",
+                       help="Audit the verified archive offline and publish the final reference library and LOSO/LOHO folds.")
+    modes.add_argument("--split", action="store_true", help="Check legacy 60/20/20 static split group counts.")
     modes.add_argument("--compare-markers", action="store_true", help="Audit full ITS and ITS2 separately.")
     modes.add_argument("--supplement", action="store_true", help="Collect a targeted, separately archived batch.")
     modes.add_argument("--export-itsx", type=Path, metavar="FASTA", help="Export the checked raw archive for ITSx.")
@@ -70,18 +72,22 @@ def load_plans(path: Path) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = arguments()
     args = parser.parse_args(argv)
-    audit_mode = args.preprocess or args.split or args.compare_markers
+    audit_mode = args.preprocess or args.publish_final or args.split or args.compare_markers
     if args.itsx_prefix and not audit_mode:
         parser.error("--itsx-prefix requires an offline audit.")
     if args.include_supplement and not (audit_mode or args.export_itsx):
         parser.error("--include-supplement requires an offline audit or ITSx export.")
-    if args.replace_species and not audit_mode:
-        parser.error("--replace-species requires an offline audit.")
-    if args.finalize_replacement and not (args.preprocess and args.include_supplement and args.replace_species and marker == "full"):
-        parser.error("--finalize-replacement requires --preprocess --marker full --include-supplement --replace-species OLD=NEW.")
     if args.marker and (args.compare_markers or not (audit_mode or args.supplement)):
         parser.error("--marker applies to a single-marker audit or supplementary collection.")
     marker = args.marker or "full"
+    if args.publish_final and marker != "full":
+        parser.error("--publish-final requires the approved full-ITS marker (--marker full).")
+    if args.replace_species and not audit_mode:
+        parser.error("--replace-species requires an offline audit.")
+    if args.finalize_replacement and not (
+        args.preprocess and args.include_supplement and args.replace_species and marker == "full"
+    ):
+        parser.error("--finalize-replacement requires --preprocess --marker full --include-supplement --replace-species OLD=NEW.")
     if args.supplement:
         from src.data.supplementary_collection import collect_supplement
 
@@ -100,12 +106,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.species or args.extended or args.resume or args.max_per_species is not None:
             parser.error("Collection options do not apply to offline preprocessing or splitting.")
         from config import FIGURES_DIR, PROCESSED_DATA_DIR
-        from src.data.dataset_split import PROVISIONAL_SPECIMEN_TARGET_MIN, split_dataset
+        from src.data.dataset_split import PROVISIONAL_SPECIMEN_TARGET_MIN, split_dataset, write_final_dataset
         from src.data.itsx import export_fasta
         from src.data.preprocessing import (
             active_species_catalog, audit_archive, read_archive, read_supplement,
         )
-        from src.data.preprocessing_report import write_p04r3_reports, write_recovery_reports, write_reports
+        from src.data.preprocessing_report import (
+            plot_final_dataset, write_p04r3_reports, write_recovery_reports, write_reports,
+        )
         from src.data.supplementary_collection import finalize_species_replacement
 
         try:
@@ -119,33 +127,37 @@ def main(argv: list[str] | None = None) -> int:
             plans = load_plans(NCBI_RAW_DIR / "collection_plan.json")
             historical_records = read_archive(DATA_DIR, plans)
             records = list(historical_records)
-            supplement_records = read_supplement(DATA_DIR, records) if args.include_supplement else []
+            include_supplement = args.include_supplement or (
+                args.publish_final and (DATA_DIR / "raw" / "supplementary" / "manifest.csv").exists()
+            )
+            supplement_records = read_supplement(DATA_DIR, records) if include_supplement else []
             records.extend(supplement_records)
             if args.export_itsx:
                 if args.export_itsx.suffix.lower() not in {".fa", ".fasta"} or args.export_itsx.exists():
                     raise CollectionError("Choose a new .fa or .fasta file for the ITSx export.")
                 export_fasta(records, args.export_itsx)
                 return 0
-            if args.include_supplement and not args.itsx_prefix:
+            saved = TABLES_DIR.parent / "itsx" / ("p04r4" if include_supplement else "p04r")
+            if include_supplement and not args.itsx_prefix and not saved.with_suffix(".summary.txt").exists():
                 raise CollectionError("Specify --itsx-prefix for a new ITSx run over the combined archive.")
-            saved = TABLES_DIR.parent / "itsx" / "p04r"
             prefix = args.itsx_prefix or (saved if saved.with_suffix(".summary.txt").exists() else None)
             active_pool_count = sum(1 for row, _ in records if row["requested_species"] in active_catalog)
             print(f"Archive scope: {len(historical_records)} historical P03 records, "
                   f"{len(supplement_records)} supplementary records, "
-                  f"{active_pool_count} records in active 6-species scope.")
+                  f"{active_pool_count} records in active {len(active_catalog)}-species scope.")
             audits = {}
             for selected_marker in (("full", "its2") if args.compare_markers else (marker,)):
                 candidates = audit_archive(DATA_DIR, plans, prefix, selected_marker, records,
                                            active_species=set(active_catalog))
                 audits[selected_marker] = candidates
                 summary = write_reports(candidates, PROCESSED_DATA_DIR, TABLES_DIR, FIGURES_DIR,
-                                        marker=selected_marker, supplementary=args.include_supplement)
+                                        marker=selected_marker, supplementary=include_supplement,
+                                        canonical=args.publish_final)
                 for row in summary:
                     print(f"{selected_marker} | {row['species']}: {row['accepted']} accepted, "
                           f"{row['independent_analysis_units']} legacy groups.")
                 if selected_marker == "full":
-                    suffix = "_with_supplement" if args.include_supplement else ""
+                    suffix = "" if args.publish_final else ("_with_supplement" if include_supplement else "")
                     p04r3 = write_p04r3_reports(candidates, TABLES_DIR, suffix=suffix)
                     for row in p04r3:
                         print(f"p04r3 | {row['species']} [{row['benchmark_scope']}]: "
@@ -161,6 +173,14 @@ def main(argv: list[str] | None = None) -> int:
                                                      min_specimens=PROVISIONAL_SPECIMEN_TARGET_MIN)
                         print(f"Finalized data/species.csv: replaced {retired} with {replacement} "
                               f"({verified} verified specimens >= {PROVISIONAL_SPECIMEN_TARGET_MIN}).")
+                    if args.publish_final:
+                        final_summary = write_final_dataset(candidates, set(active_catalog),
+                                                            PROCESSED_DATA_DIR, TABLES_DIR)
+                        plot_final_dataset(final_summary, FIGURES_DIR)
+                        total_specimens = sum(int(row["verified_specimens"]) for row in final_summary)
+                        total_haplotypes = sum(int(row["unique_haplotypes"]) for row in final_summary)
+                        print(f"Published final {len(final_summary)}-species dataset: "
+                              f"{total_specimens} verified specimens, {total_haplotypes} unique haplotypes.")
             if args.compare_markers:
                 write_recovery_reports(audits, TABLES_DIR)
             if args.split:

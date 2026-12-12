@@ -45,6 +45,12 @@ def load_curated_candidates(data: Path, species: str) -> list[dict[str, str]]:
     return rows
 
 
+COMPLETE_FLANK_CLAUSE = (
+    '("small subunit"[Title] OR 18S[Title]) AND ("large subunit"[Title] OR 28S[Title]) '
+    'AND "complete sequence"[Title]'
+)
+
+
 def resolve_curated_accessions(data: Path, species: str, marker: str,
                                blocked: set[str], limit: int) -> list[dict]:
     """Resolve curated publication accession stems and voucher leads to live NCBI versions."""
@@ -55,8 +61,10 @@ def resolve_curated_accessions(data: Path, species: str, marker: str,
         return []
     result: list[dict] = []
     seen = set(blocked)
+    flank_filter = f" AND {COMPLETE_FLANK_CLAUSE}" if marker == "full" else ""
 
-    # 1. Resolve curated publication accession stems in exact priority order.
+    # 1. Resolve curated publication accession stems in exact priority order,
+    #    requiring complete-flank titles for full ITS so partial trimmed deposits do not consume slots.
     lookup_rows = [row for row in curated if row["resolution_mode"] == "accession_lookup" and row["accession_stem"]]
     pending_stems = []
     meta_by_stem: dict[str, dict[str, str]] = {}
@@ -69,7 +77,8 @@ def resolve_curated_accessions(data: Path, species: str, marker: str,
     resolved_by_stem: dict[str, str] = {}
     for start in range(0, len(pending_stems), 8):
         batch = pending_stems[start:start + 8]
-        query = " OR ".join(f"{stem}[ACCN]" for stem in batch)
+        stem_query = " OR ".join(f"{stem}[ACCN]" for stem in batch)
+        query = f"({stem_query}){flank_filter}" if flank_filter else stem_query
         _, hits = search_accessions(query, max(len(batch) * 2, 16))
         for accession in hits:
             if not ACCESSION.fullmatch(accession) or accession.startswith("NR_") or candidate_exclusions([accession]):
@@ -95,7 +104,7 @@ def resolve_curated_accessions(data: Path, species: str, marker: str,
     voucher_rows = [row for row in curated if row["resolution_mode"] == "voucher_query" and row["voucher_id"]]
     if voucher_rows and len(result) < limit:
         voucher_terms = " OR ".join(f'"{row["voucher_id"]}"[All Fields]' for row in voucher_rows)
-        query = f'"{species}"[Organism:noexp] AND ({voucher_terms}) NOT refseq[filter]'
+        query = f'"{species}"[Organism:noexp] AND ({voucher_terms}){flank_filter} NOT refseq[filter]'
         _, hits = search_accessions(query, max((limit - len(result)) * 3, 25))
         evidence_url = voucher_rows[0]["source_url"]
         for accession in hits:

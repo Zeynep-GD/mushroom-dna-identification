@@ -401,11 +401,11 @@ def taxonomy_decision(row: dict[str, str], evidence: dict[str, str], link: dict[
     source = evidence.get("evidence_url", row["source_url"])
     if submitted != species:
         decision, reason = "hold", "Submitted organism differs from the approved label."
-    elif label and label != species:
+    elif label and label != species and decision != "resolved_sh_conflict":
         decision = "hold"
         if not evidence:
             reason = "UNITE SH label requires voucher-backed review."
-    elif species == "Amanita muscaria" and decision != "supported":
+    elif species == "Amanita muscaria" and decision not in {"supported", "resolved_sh_conflict"}:
         decision = "hold"
         if not evidence:
             reason, source = "No verified narrow-lineage voucher assignment.", MUSCARIA_STUDY
@@ -490,9 +490,10 @@ def group_candidates(candidates: list[Candidate]) -> None:
             if conflicting:
                 item.flag("review", "conflicting_labels_in_leakage_group")
 
-    # A documented discordant SH is also relevant to any exact copies of that ITS or raw record.
-    contested = [item for item in candidates if item.taxonomy.get("unite_label") not in
-                 ("", None, "Agaricomycetes", item.species)]
+    # A documented, unresolved discordant SH is also relevant to any exact copies of that ITS or raw record.
+    contested = [item for item in candidates
+                 if item.taxonomy.get("decision") == "hold"
+                 and item.taxonomy.get("unite_label") not in ("", None, "Agaricomycetes", item.species)]
     contested_its = {digest for item in contested for digest in ({item.its_hash} | item.alternative_its_hashes)
                      if digest}
     contested_raw = {item.row["raw_sequence_sha256"] for item in contested}
@@ -693,7 +694,7 @@ def audit_archive(data: Path, plans: dict, itsx_prefix: Path | None = None, mark
     evidence = {}
     for entry in read_table(data / "its_taxonomy_evidence.csv", TAXON_EVIDENCE_FIELDS):
         accession = entry["accession"]
-        if (accession in evidence or entry["decision"] not in {"hold", "supported"}
+        if (accession in evidence or entry["decision"] not in {"hold", "supported", "resolved_sh_conflict"}
                 or not entry["reason"] or not entry["evidence_url"].startswith("https://")):
             raise CollectionError(f"Invalid or repeated taxonomy evidence for {accession}.")
         evidence[accession] = entry

@@ -1,0 +1,62 @@
+LOCUS       PZ466444                 747 bp    DNA     linear   PLN 02-JUN-2026
+DEFINITION  Chlorophyllum molybdites isolate CA FUNDIS iNaturalist # 319049590
+            small subunit ribosomal RNA gene, partial sequence; internal
+            transcribed spacer 1, 5.8S ribosomal RNA gene, and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   PZ466444
+VERSION     PZ466444.1
+KEYWORDS    .
+SOURCE      Chlorophyllum molybdites
+  ORGANISM  Chlorophyllum molybdites
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Chlorophyllum.
+REFERENCE   1  (bases 1 to 747)
+  AUTHORS   Singer,H., Ospina,S., Lema,F., Cardimona,W., Perry,B.A.,
+            Squazzo,S., Williams,J., Rosenberger,V., D'Elia,G., Mueller,G.,
+            Ononiwu Kaishian,P., Jakob,S., Lee Foster,A., DeMartino,A. and
+            Gleusenkamp,D.
+  TITLE     California Fungal Diversity Survey (CA FUNDIS) Collections Rescue
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 747)
+  AUTHORS   Squazzo,S., Lyons,D. and Singer,H.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (26-MAY-2026) Sequencing, Fungal Diversity Survey
+            (FUNDIS), 10385 Green Meadow Rd, Sebastopol, CA 95472, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: speconsense-summarize v. 0.7.7
+            Sequencing Technology :: Oxford Nanopore Technologies MinION;
+                                     Flongle 10.4.1
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..747
+                     /organism="Chlorophyllum molybdites"
+                     /mol_type="genomic DNA"
+                     /isolate="CA FUNDIS iNaturalist # 319049590"
+                     /db_xref="taxon:34430"
+                     /geo_loc_name="USA: California"
+                     /lat_lon="36.48 N 118.84 W"
+                     /collection_date="04-Oct-2025"
+                     /collected_by="Dean Lyons"
+                     /note="California Fungal Diversity Survey www.fundis.org;
+                     PCR_primers=fwd_name: ITS1F, rev_name: ITS4"
+     misc_RNA        <1..>747
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gtcgtaacaa ggtttccgta ggtgaacctg cggaaggatc attattgaac tgtgtttttc
+       61 aaaaacactt actcgatggg ttgtcgctgg ctcctctgga gcatgtgcac gcctgtcttg
+      121 actccattca tccacctgtg caccacttgt agtctttgag gggtctgaga gagtggctga
+      181 cttgtcggga attctcccgg atgtgaggac tgcagtgtga aagcacggct ctcttctacc
+      241 tggccatgaa ccctgcccct cgaggtctat gtatttattc atacactatg tagcatgtta
+      301 cagaatgtct caatgggcct ttgtgcctat aaaatcatat acaactttca gcaacggatc
+      361 tcttggctct cgcatcgatg aagaacgcag cgaaatgcga taagtaatgt gaattgcaga
+      421 attcagtgaa tcatcgaatc tttgaacgca ccttgcgctc cttggtattc cgaggagcat
+      481 gcctgtttga gtgtcattaa attctcaact cctccagctt ttgttaagtt ggctttggag
+      541 cttggattgt ggaggtttgc tggcccttct attgactggg ttcagctcct ctgaaataca
+      601 ttagcggaac cgtttgcaat ccgccacagg tgtgataatt atctacgcca gtgggttgct
+      661 ctctgtgttc ggctgccaat cgtctctgct tcaagagaca attttctgaa tgcttgacct
+      721 caaatcaggt aggactaccc gctgaac
+//

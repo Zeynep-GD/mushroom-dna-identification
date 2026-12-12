@@ -211,7 +211,7 @@ def duplicate_rows(candidates: list[Candidate]) -> list[dict]:
 
 
 def write_reports(candidates: list[Candidate], processed: Path, tables: Path, figures: Path, *,
-                  marker: str = "full", supplementary: bool = False) -> list[dict]:
+                  marker: str = "full", supplementary: bool = False, canonical: bool = False) -> list[dict]:
     summary = summarize(candidates)
     label_conflicts = {"exact_match_to_taxonomy_hold", "conflicting_labels_in_leakage_group",
                        "identical_raw_with_conflicting_labels"}
@@ -223,13 +223,14 @@ def write_reports(candidates: list[Candidate], processed: Path, tables: Path, fi
                 or item.qc_reference_accessions or item.specimen_evidence_url]
     taxonomy_fields = (*candidates[0].taxonomy, "qc_status", "qc_reasons",
                        "external_qc_reference_accessions", "specimen_evidence_url")
-    suffix = ("" if marker == "full" else "_its2") + ("_with_supplement" if supplementary else "")
+    suffix = "" if canonical else ("" if marker == "full" else "_its2") + ("_with_supplement" if supplementary else "")
     write_table(processed / f"qc_log{suffix}.csv", QC_FIELDS, qc_rows(candidates))
     write_table(tables / f"preprocessing_summary{suffix}.csv", SUMMARY_FIELDS, summary)
     write_table(tables / f"taxonomy_review{suffix}.csv", taxonomy_fields, taxonomy)
     write_table(tables / f"duplicate_groups{suffix}.csv", DUPLICATE_FIELDS, duplicate_rows(candidates))
     if not suffix:
-        write_comparison(candidates, summary, tables)
+        if not supplementary:
+            write_comparison(candidates, summary, tables)
         plot_qc(candidates, summary, figures)
     return summary
 
@@ -430,6 +431,8 @@ def write_p04r3_reports(candidates: list[Candidate], tables: Path, *, suffix: st
     write_table(tables / f"p04r3_boundary_decisions{suffix}.csv", BOUNDARY_DECISION_FIELDS, boundary_rows)
     write_table(tables / f"p04r3_comparison{suffix}.csv", P04R3_COMPARISON_FIELDS, comparison_rows)
     write_table(tables / f"p04r3_evaluation_folds{suffix}.csv", EVALUATION_FOLD_FIELDS, fold_rows)
+    if suffix == "":
+        write_table(tables / "p04_final_specimen_haplotype_map.csv", SPECIMEN_HAPLOTYPE_MAP_FIELDS, mapping_rows)
     return comparison_rows
 
 
@@ -440,36 +443,78 @@ def plot_qc(candidates: list[Candidate], summary: list[dict], figures: Path) -> 
     import matplotlib.pyplot as plt
 
     figures.mkdir(parents=True, exist_ok=True)
+    scope_by_species = {item.species: item.benchmark_scope for item in candidates}
     names = [row["species"] for row in summary]
-    short = [f"{name[0]}. {name.split()[1]}" for name in names]
+    short = [
+        f"{name[0]}. {name.split()[1]}"
+        + (" (inactive)" if scope_by_species.get(name) != "active" else "")
+        for name in names
+    ]
     ids = list(range(len(names)))
-    fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+    fig, ax = plt.subplots(figsize=(8.5, 4.4), layout="constrained")
     ax.barh(ids, [row["raw_records"] for row in summary], color="#d5e3e8", label="Raw records")
-    ax.barh(ids, [row["accepted"] for row in summary], color="#147d78", label="Accepted")
-    ax.set(yticks=ids, yticklabels=short, xlabel="GenBank records", title="Raw and accepted candidates")
+    colors = ["#147d78" if scope_by_species.get(name) == "active" else "#9aa8b4" for name in names]
+    ax.barh(ids, [row["accepted"] for row in summary], color=colors, label="Accepted (teal = active)")
+    ax.set(yticks=ids, yticklabels=short, xlabel="GenBank records", title="Raw and accepted candidates across archive")
     ax.invert_yaxis()
     ax.legend(loc="lower right")
     fig.savefig(figures / "p04_raw_vs_accepted.png", dpi=160)
     plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+    fig, ax = plt.subplots(figsize=(8.5, 4.4), layout="constrained")
     for index, name in enumerate(names):
         counts = Counter(len(item.sequence) for item in candidates if item.species == name and item.interval)
-        ax.scatter(list(counts), [index] * len(counts), s=[18 + 12 * n for n in counts.values()], color="#147d78")
+        color = "#147d78" if scope_by_species.get(name) == "active" else "#9aa8b4"
+        ax.scatter(list(counts), [index] * len(counts), s=[18 + 12 * n for n in counts.values()], color=color)
     ax.set(yticks=ids, yticklabels=short, xlabel="Extracted ITS length (bp)",
-           title="Bounded ITS intervals by species · marker area scales with count")
+           title="Bounded full-ITS intervals by species · marker area scales with count")
     ax.invert_yaxis()
     ax.grid(axis="x", alpha=.25)
     fig.savefig(figures / "p04_extracted_its_lengths.png", dpi=160)
     plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+    fig, ax = plt.subplots(figsize=(8.5, 4.4), layout="constrained")
     reasons = Counter(reason for item in candidates if item.status != "accepted" for reason in item.reasons)
     entries = reasons.most_common(7)
     ax.barh([name.replace("_", " ") for name, _ in entries], [count for _, count in entries], color="#546c84")
     ax.invert_yaxis()
     ax.set(xlabel="Records (one record can have several reasons)", title="Most frequent QC exclusions and holds")
     fig.savefig(figures / "p04_qc_reasons.png", dpi=160)
+    plt.close(fig)
+
+
+def plot_final_dataset(final_summary: list[dict], figures: Path) -> None:
+    """Plot verified biological specimens, unique ITS haplotypes, and LOSO barcode composition."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    figures.mkdir(parents=True, exist_ok=True)
+    species = [row["species"] for row in final_summary]
+    labels = [f"{name[0]}. {name.split()[1]} ({row['category']})" for name, row in zip(species, final_summary)]
+    y = list(range(len(species)))
+    height = 0.34
+
+    known = [int(row["loso_known_barcode"]) for row in final_summary]
+    unseen = [int(row["loso_unseen_barcode"]) for row in final_summary]
+    haplotypes = [int(row["unique_haplotypes"]) for row in final_summary]
+
+    fig, ax = plt.subplots(figsize=(8.8, 4.6), layout="constrained")
+    ax.axvspan(PROVISIONAL_SPECIMEN_TARGET_MIN, PROVISIONAL_SPECIMEN_TARGET_MAX,
+               color="#edf5f4", alpha=0.85, zorder=0, label="Planning target (8–12 specimens)")
+    ax.barh([pos - height / 2 for pos in y], known, height=height, color="#147d78",
+            label="Verified specimens (LOSO known barcode)")
+    ax.barh([pos - height / 2 for pos in y], unseen, left=known, height=height, color="#56b4a9",
+            label="Verified specimens (LOSO unseen barcode)")
+    ax.barh([pos + height / 2 for pos in y], haplotypes, height=height, color="#de9f54",
+            label="Unique ITS haplotypes (LOHO diversity)")
+    ax.set(yticks=y, yticklabels=labels, xlabel="Count per active species", xlim=(0, 26),
+           title="Final five-species benchmark: verified specimens and ITS haplotype diversity")
+    ax.invert_yaxis()
+    ax.grid(axis="x", alpha=0.25)
+    ax.legend(loc="upper right", fontsize=8.5)
+    fig.savefig(figures / "p04_final_dataset_composition.png", dpi=160)
     plt.close(fig)
 
 

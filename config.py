@@ -26,6 +26,10 @@ DEFAULT_SCORING = ScoringConfig()
 MIN_SEQUENCE_LENGTH_BP: int | None = None
 MAX_SEQUENCE_LENGTH_BP: int | None = None
 MAX_AMBIGUOUS_BASE_FRACTION: float = 0.0
+# Practical per-species specimen planning target (P04-R3 / P04-FINAL).
+TARGET_SPECIMENS_PER_SPECIES_MIN = 8
+TARGET_SPECIMENS_PER_SPECIES_MAX = 12
+# Legacy P04/P04-R2 60/20/20 static split settings retained for historical split_dataset() compatibility.
 MIN_GROUPS_PER_SPECIES = 15
 MAX_GROUPS_PER_SPECIES = 30
 

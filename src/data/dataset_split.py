@@ -23,6 +23,13 @@ EVALUATION_FOLD_FIELDS = (
     "barcode_status", "same_species_reference_count", "total_reference_count",
     "excluded_accessions", "reference_sequence_ids",
 )
+FINAL_SUMMARY_FIELDS = (
+    "species", "category", "raw_records", "extracted_complete_its", "accepted_records",
+    "verified_specimens", "unique_haplotypes", "uncertain_specimen_with_its",
+    "remaining_taxonomy_holds", "loso_eligible_specimens", "loso_known_barcode",
+    "loso_unseen_barcode", "loso_feasible", "loho_eligible_specimens", "loho_feasible",
+    "min_its_bp", "max_its_bp",
+)
 
 
 def analysis_units(candidates: list[Candidate]) -> dict[str, list[Candidate]]:
@@ -325,3 +332,143 @@ def summarize_evaluation_feasibility(candidates: list[Candidate]) -> list[dict]:
             shortfall_to_12_specimens=max(0, PROVISIONAL_SPECIMEN_TARGET_MAX - len(specimens)),
         ))
     return rows
+
+
+def validate_final_dataset(candidates: list[Candidate], expected_species: set[str]
+                           ) -> tuple[list[Candidate], list[dict[str, str]], list[dict[str, str]]]:
+    """Validate the active verified-specimen reference pool and its deterministic LOSO/LOHO folds."""
+    if not expected_species or len(expected_species) < 2:
+        raise CollectionError("Final dataset publication requires at least two active species.")
+    units = specimen_units(candidates)
+    if set(units) != expected_species:
+        missing = ", ".join(sorted(expected_species - set(units))) or "none"
+        extra = ", ".join(sorted(set(units) - expected_species)) or "none"
+        raise CollectionError(f"Active species mismatch for final dataset (missing: {missing}; extra: {extra}).")
+
+    pool = [item for species in sorted(units) for item in units[species]]
+    if any(item.marker != "full" for item in pool):
+        raise CollectionError("Final dataset publication requires the approved full-ITS marker.")
+
+    shortages = [f"{species} ({len(items)})" for species, items in sorted(units.items()) if len(items) < 2]
+    if shortages:
+        raise CollectionError("Final dataset requires at least 2 verified specimens per active species for LOSO: "
+                              + ", ".join(shortages) + ".")
+
+    seen_ids: set[str] = set()
+    seen_accessions: set[str] = set()
+    seen_stems: set[str] = set()
+    seen_specimens: set[str] = set()
+    seen_specimen_keys: set[str] = set()
+    for item in pool:
+        identifier = item.row["sequence_id"]
+        stem = item.accession.split(".")[0]
+        if (item.benchmark_scope != "active" or item.species not in expected_species
+                or item.status != "accepted" or item.specimen_independence != "verified"
+                or not identifier or any(char.isspace() for char in identifier)
+                or not item.sequence or set(item.sequence) - DNA
+                or not item.specimen_group or not item.haplotype_group):
+            raise CollectionError(f"Invalid final reference record: {identifier or item.accession}.")
+        if (identifier in seen_ids or item.accession in seen_accessions or stem in seen_stems
+                or item.specimen_group in seen_specimens or not seen_specimen_keys.isdisjoint(item.specimen_keys)):
+            raise CollectionError(f"Duplicate sequence, accession, or biological specimen in final pool: {identifier}.")
+        seen_ids.add(identifier)
+        seen_accessions.add(item.accession)
+        seen_stems.add(stem)
+        seen_specimens.add(item.specimen_group)
+        seen_specimen_keys.update(item.specimen_keys)
+
+    by_id = {item.row["sequence_id"]: item for item in pool}
+    _, haplotypes_by_specimen, hashes_by_specimen = _accepted_specimen_metadata(candidates)
+    loso_folds = build_loso_folds(candidates)
+    loho_folds = build_loho_folds(candidates)
+
+    for scenario, folds in (("loso", loso_folds), ("loho", loho_folds)):
+        if len(folds) != len(pool):
+            raise CollectionError(f"Unexpected {scenario.upper()} fold count: {len(folds)} != {len(pool)}.")
+        for fold in folds:
+            query_id = fold["query_sequence_id"]
+            if query_id not in by_id:
+                raise CollectionError(f"{fold['fold_id']}: query {query_id} is absent from final reference pool.")
+            query = by_id[query_id]
+            ref_ids = [ref_id for ref_id in fold["reference_sequence_ids"].split("|") if ref_id]
+            if fold["eligible"] != "true":
+                if ref_ids:
+                    raise CollectionError(f"{fold['fold_id']}: ineligible fold must not list reference sequences.")
+                continue
+            if query_id in ref_ids or any(ref_id not in by_id for ref_id in ref_ids):
+                raise CollectionError(f"{fold['fold_id']}: invalid or self-leaking reference IDs.")
+            same_species = 0
+            query_haps = haplotypes_by_specimen[query.specimen_group] | {query.haplotype_group}
+            query_hashes = hashes_by_specimen[query.specimen_group]
+            for ref_id in ref_ids:
+                ref = by_id[ref_id]
+                if _same_specimen(query, ref):
+                    raise CollectionError(f"{fold['fold_id']}: same-specimen leakage for {query_id}.")
+                if scenario == "loho" and (
+                    bool(haplotypes_by_specimen[ref.specimen_group] & query_haps)
+                    or bool(hashes_by_specimen[ref.specimen_group] & query_hashes)
+                ):
+                    raise CollectionError(f"{fold['fold_id']}: haplotype leakage for {query_id}.")
+                if ref.species == query.species:
+                    same_species += 1
+            if same_species < 1 or same_species != int(fold["same_species_reference_count"]):
+                raise CollectionError(f"{fold['fold_id']}: same-species reference count mismatch.")
+    return pool, loso_folds, loho_folds
+
+
+def write_final_dataset(candidates: list[Candidate], expected_species: set[str],
+                        processed: Path, tables: Path) -> list[dict]:
+    """Publish the final verified reference library, metadata, and deterministic LOSO/LOHO fold manifests."""
+    pool, loso_folds, loho_folds = validate_final_dataset(candidates, expected_species)
+    fasta_text = "".join(f'>{item.row["sequence_id"]}\n{item.sequence}\n' for item in pool)
+    expected = {item.row["sequence_id"]: item.sequence for item in pool}
+    parsed = {entry.id: str(entry.seq) for entry in SeqIO.parse(io.StringIO(fasta_text), "fasta")}
+    if parsed != expected:
+        raise CollectionError("FASTA serialization mismatch in final reference.fasta.")
+
+    metadata = []
+    for item in pool:
+        row = {key: item.row[key] for key in ("sequence_id", "accession", "source", "category",
+                                              "voucher_id", "source_url", "retrieved_at")}
+        row.update(species=item.species, length_bp=len(item.sequence), region="ITS_full", split="reference")
+        metadata.append(row)
+
+    feasibility = {row["species"]: row for row in summarize_evaluation_feasibility(candidates)}
+    summary = []
+    for species in sorted(expected_species):
+        items = [item for item in candidates if item.species == species]
+        accepted = [item for item in items if item.status == "accepted"]
+        extracted = [item for item in items if item.interval]
+        specimens = [item for item in pool if item.species == species]
+        lengths = [len(item.sequence) for item in specimens]
+        eval_row = feasibility[species]
+        taxonomy_holds = sum(
+            1 for item in items
+            if item.taxonomy.get("decision") == "hold" or "exact_match_to_taxonomy_hold" in item.reasons
+        )
+        summary.append(dict(
+            species=species,
+            category=specimens[0].row["category"],
+            raw_records=len(items),
+            extracted_complete_its=len(extracted),
+            accepted_records=len(accepted),
+            verified_specimens=eval_row["verified_specimens"],
+            unique_haplotypes=eval_row["unique_specimen_haplotypes"],
+            uncertain_specimen_with_its=eval_row["uncertain_specimen_with_its"],
+            remaining_taxonomy_holds=taxonomy_holds,
+            loso_eligible_specimens=eval_row["loso_eligible_specimens"],
+            loso_known_barcode=eval_row["loso_known_barcode"],
+            loso_unseen_barcode=eval_row["loso_unseen_barcode"],
+            loso_feasible=eval_row["loso_feasible"],
+            loho_eligible_specimens=eval_row["loho_eligible_specimens"],
+            loho_feasible=eval_row["loho_feasible"],
+            min_its_bp=min(lengths),
+            max_its_bp=max(lengths),
+        ))
+
+    atomic_write(processed / "reference.fasta", fasta_text)
+    write_table(processed / "metadata.csv", METADATA_FIELDS, metadata)
+    write_table(processed / "loso_folds.csv", EVALUATION_FOLD_FIELDS, loso_folds)
+    write_table(processed / "loho_folds.csv", EVALUATION_FOLD_FIELDS, loho_folds)
+    write_table(tables / "p04_final_dataset_summary.csv", FINAL_SUMMARY_FIELDS, summary)
+    return summary

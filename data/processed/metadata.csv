@@ -1,0 +1,72 @@
+sequence_id,accession,source,species,category,length_bp,voucher_id,region,source_url,retrieved_at,split
+ncbi_MH856148.1,MH856148.1,ncbi,Agaricus bisporus,edible,649,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/MH856148.1,2026-12-12,reference
+ncbi_MH856840.1,MH856840.1,ncbi,Agaricus bisporus,edible,649,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/MH856840.1,2026-12-12,reference
+ncbi_MH858885.1,MH858885.1,ncbi,Agaricus bisporus,edible,672,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/MH858885.1,2026-12-12,reference
+ncbi_MH860762.1,MH860762.1,ncbi,Agaricus bisporus,edible,649,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/MH860762.1,2026-12-12,reference
+ncbi_MH863182.1,MH863182.1,ncbi,Agaricus bisporus,edible,649,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/MH863182.1,2026-12-12,reference
+ncbi_PP850282.1,PP850282.1,ncbi,Agaricus bisporus,edible,649,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PP850282.1,2026-12-12,reference
+ncbi_PV109338.1,PV109338.1,ncbi,Agaricus bisporus,edible,649,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV109338.1,2026-12-12,reference
+ncbi_PV109339.1,PV109339.1,ncbi,Agaricus bisporus,edible,649,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV109339.1,2026-12-12,reference
+ncbi_PV501041.1,PV501041.1,ncbi,Agaricus bisporus,edible,649,iNAT:202232219,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV501041.1,2026-12-12,reference
+ncbi_PX626627.1,PX626627.1,ncbi,Agaricus bisporus,edible,649,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PX626627.1,2026-12-12,reference
+ncbi_PZ233994.1,PZ233994.1,ncbi,Agaricus bisporus,edible,649,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ233994.1,2026-12-12,reference
+ncbi_QB135990.1,QB135990.1,ncbi,Agaricus bisporus,edible,649,Jebel-Akhdar-22-1,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/QB135990.1,2026-12-12,reference
+ncbi_PP463017.1,PP463017.1,ncbi,Agaricus xanthodermus,poisonous,651,NSK 1017117,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PP463017.1,2026-12-12,reference
+ncbi_PP998784.1,PP998784.1,ncbi,Agaricus xanthodermus,poisonous,651,HAY-F-007314,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PP998784.1,2026-12-12,reference
+ncbi_PQ210881.1,PQ210881.1,ncbi,Agaricus xanthodermus,poisonous,651,CKU20230713-07,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PQ210881.1,2026-12-12,reference
+ncbi_PV661634.1,PV661634.1,ncbi,Agaricus xanthodermus,poisonous,651,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV661634.1,2026-12-12,reference
+ncbi_PZ179932.1,PZ179932.1,ncbi,Agaricus xanthodermus,poisonous,651,NSK 1017017,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ179932.1,2026-12-12,reference
+ncbi_PZ179936.1,PZ179936.1,ncbi,Agaricus xanthodermus,poisonous,651,NSK 1017413,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ179936.1,2026-12-12,reference
+ncbi_PZ239150.1,PZ239150.1,ncbi,Agaricus xanthodermus,poisonous,651,OKA-TR2690,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ239150.1,2026-12-12,reference
+ncbi_PZ239151.1,PZ239151.1,ncbi,Agaricus xanthodermus,poisonous,651,OKA-TR2691,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ239151.1,2026-12-12,reference
+ncbi_PZ239152.1,PZ239152.1,ncbi,Agaricus xanthodermus,poisonous,651,OKA-TR2692,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ239152.1,2026-12-12,reference
+ncbi_PZ239153.1,PZ239153.1,ncbi,Agaricus xanthodermus,poisonous,651,OKA-TR2693,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ239153.1,2026-12-12,reference
+ncbi_PZ454499.1,PZ454499.1,ncbi,Agaricus xanthodermus,poisonous,651,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ454499.1,2026-12-12,reference
+ncbi_PZ454679.1,PZ454679.1,ncbi,Agaricus xanthodermus,poisonous,651,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ454679.1,2026-12-12,reference
+ncbi_KT003193.1,KT003193.1,ncbi,Amanita phalloides,poisonous,594,GDGM 41101,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/KT003193.1,2026-12-12,reference
+ncbi_MH458939.1,MH458939.1,ncbi,Amanita phalloides,poisonous,604,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/MH458939.1,2026-12-12,reference
+ncbi_OQ200155.1,OQ200155.1,ncbi,Amanita phalloides,poisonous,592,AD,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/OQ200155.1,2026-12-12,reference
+ncbi_OQ200156.1,OQ200156.1,ncbi,Amanita phalloides,poisonous,592,AD,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/OQ200156.1,2026-12-12,reference
+ncbi_OQ200157.1,OQ200157.1,ncbi,Amanita phalloides,poisonous,592,AD:56046,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/OQ200157.1,2026-12-12,reference
+ncbi_OQ200158.1,OQ200158.1,ncbi,Amanita phalloides,poisonous,592,MELU,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/OQ200158.1,2026-12-12,reference
+ncbi_OQ200159.1,OQ200159.1,ncbi,Amanita phalloides,poisonous,592,AD,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/OQ200159.1,2026-12-12,reference
+ncbi_PP156287.1,PP156287.1,ncbi,Amanita phalloides,poisonous,592,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PP156287.1,2026-12-12,reference
+ncbi_PP850738.1,PP850738.1,ncbi,Amanita phalloides,poisonous,593,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PP850738.1,2026-12-12,reference
+ncbi_PV529713.1,PV529713.1,ncbi,Amanita phalloides,poisonous,592,FDS-CA-02849,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV529713.1,2026-12-12,reference
+ncbi_PV544749.1,PV544749.1,ncbi,Amanita phalloides,poisonous,592,Ap5,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV544749.1,2026-12-12,reference
+ncbi_PV544750.1,PV544750.1,ncbi,Amanita phalloides,poisonous,592,Ap6,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV544750.1,2026-12-12,reference
+ncbi_PV544753.1,PV544753.1,ncbi,Amanita phalloides,poisonous,592,Ap1,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV544753.1,2026-12-12,reference
+ncbi_PV544755.1,PV544755.1,ncbi,Amanita phalloides,poisonous,592,Ap3,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV544755.1,2026-12-12,reference
+ncbi_PV544756.1,PV544756.1,ncbi,Amanita phalloides,poisonous,592,Ap4,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV544756.1,2026-12-12,reference
+ncbi_PV544757.1,PV544757.1,ncbi,Amanita phalloides,poisonous,592,Ap9,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV544757.1,2026-12-12,reference
+ncbi_PV544758.1,PV544758.1,ncbi,Amanita phalloides,poisonous,593,Ap10,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV544758.1,2026-12-12,reference
+ncbi_PV659656.1,PV659656.1,ncbi,Amanita phalloides,poisonous,592,iNAT:236175267,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV659656.1,2026-12-12,reference
+ncbi_PV804301.1,PV804301.1,ncbi,Amanita phalloides,poisonous,592,HAY-F-011690,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV804301.1,2026-12-12,reference
+ncbi_PX663121.1,PX663121.1,ncbi,Amanita phalloides,poisonous,593,MEL 2567897,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PX663121.1,2026-12-12,reference
+ncbi_PZ271462.1,PZ271462.1,ncbi,Amanita phalloides,poisonous,592,MICH:71376,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ271462.1,2026-12-12,reference
+ncbi_PZ382592.1,PZ382592.1,ncbi,Amanita phalloides,poisonous,592,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ382592.1,2026-12-12,reference
+ncbi_PZ454457.1,PZ454457.1,ncbi,Amanita phalloides,poisonous,592,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ454457.1,2026-12-12,reference
+ncbi_PZ466496.1,PZ466496.1,ncbi,Amanita phalloides,poisonous,592,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ466496.1,2026-12-12,reference
+ncbi_MH856831.1,MH856831.1,ncbi,Lentinula edodes,edible,668,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/MH856831.1,2026-12-12,reference
+ncbi_MH856832.1,MH856832.1,ncbi,Lentinula edodes,edible,667,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/MH856832.1,2026-12-12,reference
+ncbi_MH859349.1,MH859349.1,ncbi,Lentinula edodes,edible,667,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/MH859349.1,2026-12-12,reference
+ncbi_PP923909.1,PP923909.1,ncbi,Lentinula edodes,edible,667,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PP923909.1,2026-12-12,reference
+ncbi_PV501006.1,PV501006.1,ncbi,Lentinula edodes,edible,667,iNAT:201971307,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV501006.1,2026-12-12,reference
+ncbi_PV501061.1,PV501061.1,ncbi,Lentinula edodes,edible,667,iNAT:203264160,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV501061.1,2026-12-12,reference
+ncbi_PX626617.1,PX626617.1,ncbi,Lentinula edodes,edible,667,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PX626617.1,2026-12-12,reference
+ncbi_PZ234000.1,PZ234000.1,ncbi,Lentinula edodes,edible,667,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ234000.1,2026-12-12,reference
+ncbi_PZ404871.1,PZ404871.1,ncbi,Lentinula edodes,edible,668,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ404871.1,2026-12-12,reference
+ncbi_MH395968.1,MH395968.1,ncbi,Pleurotus ostreatus,edible,587,TENN:TENN-F-056960,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/MH395968.1,2026-12-12,reference
+ncbi_MH395969.1,MH395969.1,ncbi,Pleurotus ostreatus,edible,587,TENN:TENN-F-050911,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/MH395969.1,2026-12-12,reference
+ncbi_MH395978.1,MH395978.1,ncbi,Pleurotus ostreatus,edible,589,PDD 70563,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/MH395978.1,2026-12-12,reference
+ncbi_PV501046.1,PV501046.1,ncbi,Pleurotus ostreatus,edible,587,iNAT:202228271,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV501046.1,2026-12-12,reference
+ncbi_PV501056.1,PV501056.1,ncbi,Pleurotus ostreatus,edible,587,iNAT:202232179,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV501056.1,2026-12-12,reference
+ncbi_PV501058.1,PV501058.1,ncbi,Pleurotus ostreatus,edible,587,iNAT:202558998,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PV501058.1,2026-12-12,reference
+ncbi_PX064108.1,PX064108.1,ncbi,Pleurotus ostreatus,edible,587,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PX064108.1,2026-12-12,reference
+ncbi_PZ234003.1,PZ234003.1,ncbi,Pleurotus ostreatus,edible,587,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ234003.1,2026-12-12,reference
+ncbi_PZ234004.1,PZ234004.1,ncbi,Pleurotus ostreatus,edible,587,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/PZ234004.1,2026-12-12,reference
+ncbi_QB044644.1,QB044644.1,ncbi,Pleurotus ostreatus,edible,634,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/QB044644.1,2026-12-12,reference
+ncbi_QB181443.1,QB181443.1,ncbi,Pleurotus ostreatus,edible,589,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/QB181443.1,2026-12-12,reference
+ncbi_QB228936.1,QB228936.1,ncbi,Pleurotus ostreatus,edible,587,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/QB228936.1,2026-12-12,reference
+ncbi_QB228992.1,QB228992.1,ncbi,Pleurotus ostreatus,edible,588,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/QB228992.1,2026-12-12,reference
+ncbi_QB382405.1,QB382405.1,ncbi,Pleurotus ostreatus,edible,587,,ITS_full,https://www.ncbi.nlm.nih.gov/nuccore/QB382405.1,2026-12-12,reference

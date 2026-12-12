@@ -280,3 +280,51 @@ def test_historical_archive_validates_after_species_replacement(tmp_path: Path, 
     plans = {f"approved|{retired}|1|False": {"accessions": [record.id]}}
     item, = qc.audit_archive(tmp_path, plans)
     assert item.species == retired and item.benchmark_scope == "historical_inactive"
+
+
+def test_resolved_sh_conflict_preserves_unite_traceability_and_lifts_propagation():
+    base_row = {
+        "accession": "TEST000010.1", "requested_species": "Agaricus xanthodermus",
+        "reported_species": "Agaricus xanthodermus", "source_url": "https://example.test/record",
+        "raw_sequence_sha256": "raw10",
+        **dict.fromkeys(("voucher_id", "isolate_id", "strain_id", "culture_collection",
+                         "collection_location", "reference"), ""),
+    }
+    unite_conflict = {"species_hypothesis": "SH1082540.10FU", "sh_taxon_label": "Agaricus karstomyces",
+                      "source_url": "https://unite.ut.ee/bl_forw_sh.php?sh_name=SH1082540.10FU"}
+    # Generic "supported" must NOT silently override a conflicting UNITE SH label.
+    generic = dict(decision="supported", reason="Generic support", evidence_url="https://example.test/study")
+    assert qc.taxonomy_decision(base_row, generic, unite_conflict)["decision"] == "hold"
+
+    # Explicit "resolved_sh_conflict" resolves the hold while preserving original SH metadata.
+    resolved = dict(decision="resolved_sh_conflict", reason="Matches published LAPAG387 voucher.",
+                    evidence_url="https://www.nature.com/articles/s41598-021-92261-5")
+    tax = qc.taxonomy_decision(base_row, resolved, unite_conflict)
+    assert tax["decision"] == "resolved_sh_conflict"
+    assert tax["unite_sh"] == "SH1082540.10FU"
+    assert tax["unite_label"] == "Agaricus karstomyces"
+
+    # A resolved record does NOT propagate exact_match_to_taxonomy_hold to independent peers,
+    # whereas an unresolved hold with a conflicting SH still does.
+    seq = "AACCGGTT"
+    c_resolved = qc.Candidate(base_row, sequence=seq, its_hash=p03.sequence_hash(seq),
+                              specimen_keys={"hay:1"}, taxonomy=tax)
+    peer_row = dict(base_row, accession="TEST000011.1", raw_sequence_sha256="raw11")
+    c_peer = qc.Candidate(peer_row, sequence=seq, its_hash=p03.sequence_hash(seq),
+                          specimen_keys={"nsk:2"},
+                          taxonomy=qc.taxonomy_decision(peer_row, {}, {}))
+    qc.group_candidates([c_resolved, c_peer])
+    assert c_resolved.status == "accepted" and c_peer.status == "accepted"
+    assert "exact_match_to_taxonomy_hold" not in c_peer.reasons
+
+    unresolved_row = dict(base_row, accession="TEST000012.1", raw_sequence_sha256="raw12")
+    unresolved_tax = qc.taxonomy_decision(unresolved_row, {}, unite_conflict)
+    c_held = qc.Candidate(unresolved_row, sequence="TTGGCCAA", its_hash=p03.sequence_hash("TTGGCCAA"),
+                          specimen_keys={"dbg:3"}, taxonomy=unresolved_tax)
+    c_held.flag("review", "taxonomy_hold")
+    peer_held_row = dict(base_row, accession="TEST000013.1", raw_sequence_sha256="raw13")
+    c_held_peer = qc.Candidate(peer_held_row, sequence="TTGGCCAA", its_hash=p03.sequence_hash("TTGGCCAA"),
+                               specimen_keys={"other:4"},
+                               taxonomy=qc.taxonomy_decision(peer_held_row, {}, {}))
+    qc.group_candidates([c_held, c_held_peer])
+    assert c_held_peer.status == "review" and "exact_match_to_taxonomy_hold" in c_held_peer.reasons

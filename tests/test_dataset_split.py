@@ -212,3 +212,130 @@ def test_inactive_historical_species_excluded_from_active_evaluation_pool():
     loso = split.build_loso_folds(candidates)
     assert [row["species"] for row in loso] == ["Chlorophyllum molybdites", "Chlorophyllum molybdites"]
     assert all(retired.row["sequence_id"] not in row["reference_sequence_ids"] for row in loso)
+
+
+def test_write_final_dataset_publishes_reference_and_folds_without_static_splits(tmp_path):
+    active_species = {"Agaricus bisporus", "Agaricus xanthodermus"}
+    a1 = synthetic_candidate(1, "Agaricus bisporus", method="itsx_profile", specimen="cbs:1")
+    a2 = synthetic_candidate(2, "Agaricus bisporus", method="itsx_profile", specimen="cbs:2")
+    x1 = synthetic_candidate(3, "Agaricus xanthodermus", method="itsx_profile", specimen="nsk:1")
+    x2 = synthetic_candidate(4, "Agaricus xanthodermus", method="itsx_profile", specimen="nsk:2")
+    x2.sequence = x1.sequence
+    x2.its_hash = x1.its_hash
+    x3 = synthetic_candidate(5, "Agaricus xanthodermus", method="itsx_profile", specimen="nsk:3")
+    for item in (x1, x2, x3):
+        item.row["category"] = "poisonous"
+    inactive_am = synthetic_candidate(6, "Amanita muscaria", method="itsx_profile", specimen="bjtc:1")
+    inactive_am.benchmark_scope = "historical_inactive"
+    inactive_cm = synthetic_candidate(7, "Chlorophyllum molybdites", method="itsx_profile", specimen="hkas:1")
+    inactive_cm.benchmark_scope = "historical_inactive"
+
+    candidates = [a1, a2, x1, x2, x3, inactive_am, inactive_cm]
+    qc.group_candidates(candidates)
+    processed = tmp_path / "processed"
+    tables = tmp_path / "tables"
+    summary = split.write_final_dataset(candidates, active_species, processed, tables)
+    assert [row["species"] for row in summary] == ["Agaricus bisporus", "Agaricus xanthodermus"]
+    assert (processed / "reference.fasta").exists()
+    assert (processed / "metadata.csv").exists()
+    assert (processed / "loso_folds.csv").exists()
+    assert (processed / "loho_folds.csv").exists()
+    assert not (processed / "validation.fasta").exists()
+    assert not (processed / "test.fasta").exists()
+
+    fasta = {rec.id: str(rec.seq) for rec in SeqIO.parse(processed / "reference.fasta", "fasta")}
+    with (processed / "metadata.csv").open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        assert tuple(reader.fieldnames) == split.METADATA_FIELDS
+        meta = list(reader)
+    assert {row["sequence_id"] for row in meta} == fasta.keys()
+    assert {row["species"] for row in meta} == active_species
+    assert all(row["split"] == "reference" and row["region"] == "ITS_full" for row in meta)
+    assert inactive_am.row["sequence_id"] not in fasta and inactive_cm.row["sequence_id"] not in fasta
+
+
+def test_published_five_species_dataset_contract_and_leakage_invariants():
+    import config
+    from src.data.download_sequences import load_species
+    from src.models import ReferenceRecord
+
+    expected_active = {
+        "Agaricus bisporus",
+        "Pleurotus ostreatus",
+        "Lentinula edodes",
+        "Agaricus xanthodermus",
+        "Amanita phalloides",
+    }
+    inactive_species = {"Amanita muscaria", "Chlorophyllum molybdites"}
+    catalog = load_species(config.DATA_DIR / "species.csv")
+    assert {item.name for item in catalog} == expected_active
+    assert sum(item.category == "edible" for item in catalog) == 3
+    assert sum(item.category == "poisonous" for item in catalog) == 2
+
+    processed = config.PROCESSED_DATA_DIR
+    assert (processed / "reference.fasta").is_file()
+    assert (processed / "metadata.csv").is_file()
+    assert (processed / "loso_folds.csv").is_file()
+    assert (processed / "loho_folds.csv").is_file()
+    assert not (processed / "validation.fasta").exists()
+    assert not (processed / "test.fasta").exists()
+
+    fasta = {rec.id: str(rec.seq) for rec in SeqIO.parse(processed / "reference.fasta", "fasta")}
+    with (processed / "metadata.csv").open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        assert tuple(reader.fieldnames) == split.METADATA_FIELDS
+        meta_rows = list(reader)
+
+    assert len(meta_rows) == len(fasta) == 71
+    meta_by_id = {row["sequence_id"]: row for row in meta_rows}
+    assert meta_by_id.keys() == fasta.keys()
+    assert {row["species"] for row in meta_rows} == expected_active
+    assert inactive_species.isdisjoint({row["species"] for row in meta_rows})
+
+    # Verify compatibility with shared ReferenceRecord model and strict A/C/G/T uppercase contract.
+    records = [
+        ReferenceRecord(
+            sequence_id=row["sequence_id"],
+            species=row["species"],
+            category=row["category"],
+            sequence=fasta[row["sequence_id"]],
+        )
+        for row in meta_rows
+    ]
+    assert all(rec.sequence and set(rec.sequence) <= qc.DNA for rec in records)
+    assert all(int(meta_by_id[rec.sequence_id]["length_bp"]) == len(rec.sequence) for rec in records)
+    assert all(meta_by_id[rec.sequence_id]["region"] == "ITS_full"
+               and meta_by_id[rec.sequence_id]["split"] == "reference" for rec in records)
+
+    # Verify specimen/haplotype lookup and zero leakage across all LOSO and LOHO folds.
+    with (config.TABLES_DIR / "p04_final_specimen_haplotype_map.csv").open(encoding="utf-8", newline="") as handle:
+        map_by_id = {row["sequence_id"]: row for row in csv.DictReader(handle)}
+
+    for scenario, filename in (("loso", "loso_folds.csv"), ("loho", "loho_folds.csv")):
+        with (processed / filename).open(encoding="utf-8", newline="") as handle:
+            folds = list(csv.DictReader(handle))
+        assert len(folds) == 71
+        assert all(row["eligible"] == "true" and row["species"] in expected_active for row in folds)
+        for row in folds:
+            qid = row["query_sequence_id"]
+            ref_ids = row["reference_sequence_ids"].split("|")
+            assert qid in meta_by_id and qid not in ref_ids
+            assert all(rid in meta_by_id for rid in ref_ids)
+            q_spec = map_by_id[qid]["specimen_group"]
+            q_hap = map_by_id[qid]["haplotype_group"]
+            assert all(map_by_id[rid]["specimen_group"] != q_spec for rid in ref_ids)
+            if scenario == "loho":
+                assert all(map_by_id[rid]["haplotype_group"] != q_hap for rid in ref_ids)
+                assert all(fasta[rid] != fasta[qid] for rid in ref_ids)
+            same_species = sum(meta_by_id[rid]["species"] == row["species"] for rid in ref_ids)
+            assert same_species >= 1 and same_species == int(row["same_species_reference_count"])
+
+    # Verify resolved holds retain original UNITE traceability while OM859367.1 stays held.
+    with (config.TABLES_DIR / "taxonomy_review.csv").open(encoding="utf-8", newline="") as handle:
+        tax_by_acc = {row["accession"]: row for row in csv.DictReader(handle)}
+    for acc in ("MH856832.1", "MH859349.1", "PP998784.1"):
+        assert tax_by_acc[acc]["decision"] == "resolved_sh_conflict"
+        assert tax_by_acc[acc]["qc_status"] == "accepted"
+        assert tax_by_acc[acc]["unite_sh"] != ""
+    assert tax_by_acc["OM859367.1"]["decision"] == "hold"
+    assert tax_by_acc["OM859367.1"]["qc_status"] == "review"

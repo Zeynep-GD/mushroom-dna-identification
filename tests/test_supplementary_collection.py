@@ -81,8 +81,10 @@ def test_curated_publication_first_collection_for_replacement_species(tmp_path: 
 
     def fake_search(query, limit):
         if "MG741985[ACCN]" in query:
+            assert supplement.COMPLETE_FLANK_CLAUSE in query
             return 1, ["MG741985.1"]
         if "SWU-C01" in query:
+            assert supplement.COMPLETE_FLANK_CLAUSE in query
             return 1, ["PQ000101.1"]
         return 1, ["OQ000202.1"]
 
@@ -117,3 +119,58 @@ def test_finalize_species_replacement_enforces_specimen_minimum(tmp_path: Path):
 
     supplement.finalize_species_replacement(tmp_path, "Amanita muscaria", "Chlorophyllum molybdites", 10)
     assert [item.name for item in collector.load_species(catalog)] == ["Agaricus bisporus", "Chlorophyllum molybdites"]
+
+
+def test_cli_finalize_replacement_initializes_marker_before_validation(tmp_path: Path, monkeypatch):
+    from scripts import prepare_data as cli
+    from src.data import preprocessing as qc
+    from src.data import preprocessing_report as report
+
+    # Passing --marker its2 with --finalize-replacement must fail argument validation cleanly,
+    # never raising UnboundLocalError.
+    with pytest.raises(SystemExit) as err:
+        cli.main([
+            "--preprocess", "--marker", "its2", "--include-supplement",
+            "--itsx-prefix", str(tmp_path / "itsx"),
+            "--replace-species", "Amanita muscaria=Chlorophyllum molybdites",
+            "--finalize-replacement",
+        ])
+    assert err.value.code == 2
+
+    # Exercising the real CLI entry point with --marker full reaches the preprocessing workflow
+    # and enforces the guarded finalization threshold cleanly.
+    finalized = []
+    monkeypatch.setattr(cli, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(cli, "NCBI_RAW_DIR", tmp_path / "raw" / "ncbi")
+    monkeypatch.setattr(cli, "TABLES_DIR", tmp_path / "tables")
+    monkeypatch.setattr(cli, "load_plans", lambda path: {})
+    monkeypatch.setattr(qc, "active_species_catalog", lambda data, rep: {"Chlorophyllum molybdites": "poisonous"})
+    monkeypatch.setattr(qc, "read_archive", lambda data, plans: [])
+    monkeypatch.setattr(qc, "read_supplement", lambda data, recs: [])
+    monkeypatch.setattr(qc, "audit_archive", lambda *args, **kwargs: [])
+    monkeypatch.setattr(report, "write_reports", lambda *args, **kwargs: [])
+    monkeypatch.setattr(report, "write_p04r3_reports", lambda *args, **kwargs: [dict(
+        species="Chlorophyllum molybdites", benchmark_scope="active",
+        p04r3_verified_specimens=8, p04r3_unique_accepted_haplotypes=3,
+        loso_eligible_specimens=8, loso_feasible="yes",
+        loho_eligible_specimens=8, loho_feasible="yes",
+    )])
+    monkeypatch.setattr(supplement, "finalize_species_replacement",
+                        lambda data, old, new, n, min_specimens=8: finalized.append((old, new, n, min_specimens)))
+
+    exit_code = cli.main([
+        "--preprocess", "--marker", "full", "--include-supplement",
+        "--itsx-prefix", str(tmp_path / "itsx"),
+        "--replace-species", "Amanita muscaria=Chlorophyllum molybdites",
+        "--finalize-replacement",
+    ])
+    assert exit_code == 0
+    assert finalized == [("Amanita muscaria", "Chlorophyllum molybdites", 8, 8)]
+
+
+def test_cli_publish_final_requires_full_marker():
+    from scripts import prepare_data as cli
+
+    with pytest.raises(SystemExit) as err:
+        cli.main(["--publish-final", "--marker", "its2"])
+    assert err.value.code == 2

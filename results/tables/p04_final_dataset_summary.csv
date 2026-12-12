@@ -1,0 +1,6 @@
+species,category,raw_records,extracted_complete_its,accepted_records,verified_specimens,unique_haplotypes,uncertain_specimen_with_its,remaining_taxonomy_holds,loso_eligible_specimens,loso_known_barcode,loso_unseen_barcode,loso_feasible,loho_eligible_specimens,loho_feasible,min_its_bp,max_its_bp
+Agaricus bisporus,edible,50,16,12,12,6,1,0,12,9,3,yes,12,yes,649,672
+Agaricus xanthodermus,poisonous,50,14,12,12,5,1,1,12,8,4,yes,12,yes,651,651
+Amanita phalloides,poisonous,50,26,24,24,4,1,0,24,22,2,yes,24,yes,592,604
+Lentinula edodes,edible,50,25,12,9,7,9,0,9,3,6,yes,9,yes,667,668
+Pleurotus ostreatus,edible,50,19,14,14,10,0,0,14,6,8,yes,14,yes,587,634

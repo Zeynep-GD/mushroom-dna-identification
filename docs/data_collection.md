@@ -11,12 +11,15 @@ To avoid broad search attrition, `src/data/supplementary_collection.py` now chec
 3. Falls back to the voucher/author ESearch query only if fewer than `--max-per-species` candidates (recommended initial batch: **20**, expandable to **30** only if needed) are found.
 4. Stores all downloaded GenBank flat files, `selection.csv`, and `manifest.csv` separately under `data/raw/supplementary/`, leaving the 300 historical P03 files untouched.
 
-**Local execution status (12 December 2026):** Running the collector in this environment stopped cleanly at the `NCBI_EMAIL` check (`exit 2`; **0 records downloaded**). Run the command below in a local PowerShell session with a real `NCBI_EMAIL`:
+**Local execution status (12 December 2026):**
+- Batch 1 (`--max-per-species 20`) downloaded **20 / 20** curated *C. molybdites* records into `data/raw/supplementary/` with **0 failures** (all 20 SHA-256 checksums verified). However, ITSx 1.1.3 and P04-R3 QC confirmed **20 / 20** were trimmed/partial ITS deposits lacking SSU and/or LSU flanking anchors (**0 complete full-ITS intervals**).
+- Because **65 / 65 (100%)** of accepted full-ITS records in the 300-record archive carry `(small subunit OR 18S) AND (large subunit OR 28S) AND "complete sequence"` in their GenBank title, `src/data/supplementary_collection.py` (`COMPLETE_FLANK_CLAUSE`) and `data/p04r2_collection_queries.csv` were updated to enforce that complete-flank filter for full-ITS selection.
+- Expand locally up to the agreed **30-candidate** cap (reusing the 20 cached files and adding 10 new complete-flank, voucher-backed candidates) in PowerShell with a real `NCBI_EMAIL`:
 
 ```powershell
 $env:NCBI_EMAIL = Read-Host 'NCBI contact email'
 # Optional: $env:NCBI_API_KEY = Read-Host 'NCBI API key' -MaskInput
-.\.venv\Scripts\python.exe -m scripts.prepare_data --supplement --marker full --species "Chlorophyllum molybdites" --max-per-species 20
+.\.venv\Scripts\python.exe -m scripts.prepare_data --supplement --marker full --species "Chlorophyllum molybdites" --max-per-species 30
 ```
 
 ## Scope and current results
@@ -91,3 +94,11 @@ The [UNITE verification table](../data/raw/unite/verification.csv) stores the UN
 Track the 300 original GenBank files together with the manifest, saved accession selection, and collection evidence. The [README](../README.md#shared-dataset-and-duhans-setup) gives the offline checkout check. Cite NCBI accessions and the source studies. For any future UNITE export, record its exact DOI/version and record-specific terms. The v10.2 General FASTA metadata declares CC BY 4.0, which requires attribution and identification of modifications when sharing a subset. [NCBI data usage policies](https://www.ncbi.nlm.nih.gov/home/about/policies/) · [UNITE release metadata and license](https://api.plutof.ut.ee/v1/public/dois/?identifier=10.15156%2FBIO%2F3671841)
 
 P04 can use the verified archive for QC. Resolve *A. muscaria* narrow-sense assignments and *A. xanthodermus* SH discrepancies using vouchers and study evidence. Establish homologous ITS boundaries, orient records, and review ambiguity and completeness. Group repeated specimens and identical normalized ITS across sources, including the 20-record *A. phalloides* group, before assessing independent counts and split feasibility. Seek targeted supplementary records if those checks confirm gaps, especially voucher-backed *A. muscaria* and distinct *A. phalloides* ITS groups. *A. bisporus*, *P. ostreatus*, and *A. xanthodermus* each have fewer than 15 unflagged likely-complete records at handoff. [Schoch et al. on fungal ITS barcoding](https://doi.org/10.1073/pnas.1117018109)
+
+## P04-R4 / P04-FINAL · Supplementary *Chlorophyllum molybdites* collection and 330-record archive
+
+During P04-R4, the targeted supplementary collector (`src/data/supplementary_collection.py`) downloaded **30** *Chlorophyllum molybdites* GenBank records into `data/raw/supplementary/` with **0** failed downloads and **0** SHA-256 mismatches (`data/raw/supplementary/manifest.csv`, `selection.csv`, and `full_collection.csv`). The original **300** P03 GenBank files in `data/raw/ncbi/` and `data/raw/manifest.csv` remained completely untouched (0 SHA-256 mismatches).
+
+- **Total archived GenBank files:** **330** (300 historical P03 + 30 supplementary *C. molybdites*).
+- **Active five-species candidate pool:** **250** records (50 each for *Agaricus bisporus*, *Pleurotus ostreatus*, *Lentinula edodes*, *Agaricus xanthodermus*, and *Amanita phalloides*).
+- **Archived inactive species (preserved for provenance and offline audit):** **50** *Amanita muscaria* records (P03) and **30** *Chlorophyllum molybdites* records (P04-R4). Both remain untouched on disk and are excluded from the published final dataset (`data/processed/reference.fasta`, `metadata.csv`, `loso_folds.csv`, `loho_folds.csv`). See [P04-FINAL preprocessing](data_preprocessing.md#p04-final--five-species-dataset-finalization-and-evaluation-contract) for final QC yields and offline reproduction commands.
