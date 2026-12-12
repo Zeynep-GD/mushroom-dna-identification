@@ -19,7 +19,7 @@ QC_FIELDS = (
     "method_comparison", "external_qc_reference_accessions",
     "specimen_evidence_url", "specimen_evidence_reason",
     "specimen_independence", "haplotype_group", "boundary_decision",
-    "external_qc_reference_roles", "external_qc_reference_match_type",
+    "external_qc_reference_roles", "external_qc_reference_match_type", "benchmark_scope",
 )
 SUMMARY_FIELDS = (
     "species", "raw_records", "p03_likely_complete", "p03_partial", "p03_uncertain", "p03_manual_review",
@@ -33,7 +33,7 @@ COMPARED_FIELDS = ("extracted_complete_its", "accepted", "rejected", "manual_rev
                    "unique_normalized_its", "potential_specimen_groups", "accepted_specimen_groups",
                    "independent_analysis_units")
 SPECIMEN_HAPLOTYPE_MAP_FIELDS = (
-    "sequence_id", "accession", "species", "status", "reason",
+    "sequence_id", "accession", "species", "benchmark_scope", "status", "reason",
     "specimen_independence", "specimen_group", "specimen_keys",
     "haplotype_group", "normalized_its_sha256", "legacy_leakage_group",
     "extraction_method", "method_comparison", "boundary_decision",
@@ -47,7 +47,7 @@ BOUNDARY_DECISION_FIELDS = (
     "boundary_decision", "revised_status", "revised_reason",
 )
 P04R3_COMPARISON_FIELDS = (
-    "species",
+    "species", "benchmark_scope",
     "p04r2_extracted_complete_its", "p04r3_extracted_complete_its",
     "p04r2_accepted", "p04r3_accepted",
     "p04r2_independent_groups",
@@ -121,7 +121,8 @@ def write_comparison(candidates: list[Candidate], summary: list[dict], tables: P
 def summarize(candidates: list[Candidate]) -> list[dict]:
     groups = analysis_units(candidates)
     result = []
-    for species, units in groups.items():
+    for species in sorted({item.species for item in candidates}):
+        units = groups.get(species, [])
         entries = [item for item in candidates if item.species == species]
         extracted = [item for item in entries if item.interval]
         accepted = [item for item in entries if item.status == "accepted"]
@@ -170,6 +171,7 @@ def qc_rows(candidates: list[Candidate]) -> list[dict]:
             boundary_decision=item.boundary_decision,
             external_qc_reference_roles="; ".join(item.qc_reference_roles),
             external_qc_reference_match_type=item.qc_reference_match_type,
+            benchmark_scope=item.benchmark_scope,
         ))
     return rows
 
@@ -294,7 +296,7 @@ def write_recovery_reports(audits: dict[str, list[Candidate]], tables: Path) -> 
         write_table(tables / filename, tuple(rows[0]), rows)
 
 
-def write_p04r3_reports(candidates: list[Candidate], tables: Path) -> list[dict]:
+def write_p04r3_reports(candidates: list[Candidate], tables: Path, *, suffix: str = "") -> list[dict]:
     """Write P04-R3 specimen/haplotype mappings, boundary ledger, baseline comparison, and candidate folds."""
     p04r2_dir = tables / "p04r2_baseline"
     p04r2_qc_fields = QC_FIELDS[:QC_FIELDS.index("specimen_independence")]
@@ -313,6 +315,7 @@ def write_p04r3_reports(candidates: list[Candidate], tables: Path) -> list[dict]
             sequence_id=item.row["sequence_id"],
             accession=item.accession,
             species=item.species,
+            benchmark_scope=item.benchmark_scope,
             status=item.status,
             reason="; ".join(item.reasons) or "passed",
             specimen_independence=item.specimen_independence,
@@ -350,10 +353,11 @@ def write_p04r3_reports(candidates: list[Candidate], tables: Path) -> list[dict]
 
     feasibility = {row["species"]: row for row in summarize_evaluation_feasibility(candidates)}
     comparison_rows = []
-    for species in sorted(feasibility):
+    for species in sorted({item.species for item in candidates}):
         items = [item for item in candidates if item.species == species]
+        scope = items[0].benchmark_scope
         prior_row = p04r2_summary.get(species, {})
-        eval_row = feasibility[species]
+        eval_row = feasibility.get(species)
         accepted = [item for item in items if item.status == "accepted"]
         extracted = [item for item in items if item.interval]
         recovered_boundary_extracted = sum(
@@ -385,37 +389,47 @@ def write_p04r3_reports(candidates: list[Candidate], tables: Path) -> list[dict]
             if item.interval is not None
             and (item.taxonomy.get("decision") == "hold" or "exact_match_to_taxonomy_hold" in item.reasons)
         )
+        uncertain_clean = sum(
+            1 for item in items
+            if item.interval and item.status != "rejected" and item.specimen_independence == "uncertain"
+        )
+        verified_count = (eval_row["verified_specimens"] if eval_row
+                          else len({item.specimen_group for item in accepted
+                                    if item.specimen_independence == "verified" and item.specimen_group}))
+        unique_haps = (eval_row["unique_specimen_haplotypes"] if eval_row
+                       else len({item.haplotype_group for item in accepted if item.haplotype_group}))
         comparison_rows.append(dict(
             species=species,
+            benchmark_scope=scope,
             p04r2_extracted_complete_its=prior_row.get("extracted_complete_its", ""),
             p04r3_extracted_complete_its=len(extracted),
             p04r2_accepted=prior_row.get("accepted", ""),
             p04r3_accepted=len(accepted),
             p04r2_independent_groups=prior_row.get("independent_analysis_units", ""),
-            p04r3_verified_specimens=eval_row["verified_specimens"],
-            p04r3_unique_accepted_haplotypes=eval_row["unique_specimen_haplotypes"],
-            p04r3_uncertain_specimen_with_its=eval_row["uncertain_specimen_with_its"],
+            p04r3_verified_specimens=verified_count,
+            p04r3_unique_accepted_haplotypes=unique_haps,
+            p04r3_uncertain_specimen_with_its=uncertain_clean,
             recovered_boundary_disagreements_extracted=recovered_boundary_extracted,
             recovered_boundary_disagreements_accepted=recovered_boundary_accepted,
             qc_overlap_reclassified_records=qc_reclassified,
             recovered_qc_overlap_accepted=recovered_qc_accepted,
             remaining_taxonomy_holds_total=taxonomy_holds_total,
             remaining_taxonomy_holds_with_full_its=taxonomy_holds_full,
-            loso_eligible_specimens=eval_row["loso_eligible_specimens"],
-            loso_known_barcode=eval_row["loso_known_barcode"],
-            loso_unseen_barcode=eval_row["loso_unseen_barcode"],
-            loso_feasible=eval_row["loso_feasible"],
-            loho_eligible_specimens=eval_row["loho_eligible_specimens"],
-            loho_feasible=eval_row["loho_feasible"],
-            shortfall_to_8_specimens=eval_row["shortfall_to_8_specimens"],
-            shortfall_to_12_specimens=eval_row["shortfall_to_12_specimens"],
+            loso_eligible_specimens=eval_row["loso_eligible_specimens"] if eval_row else 0,
+            loso_known_barcode=eval_row["loso_known_barcode"] if eval_row else 0,
+            loso_unseen_barcode=eval_row["loso_unseen_barcode"] if eval_row else 0,
+            loso_feasible=eval_row["loso_feasible"] if eval_row else "inactive",
+            loho_eligible_specimens=eval_row["loho_eligible_specimens"] if eval_row else 0,
+            loho_feasible=eval_row["loho_feasible"] if eval_row else "inactive",
+            shortfall_to_8_specimens=eval_row["shortfall_to_8_specimens"] if eval_row else "",
+            shortfall_to_12_specimens=eval_row["shortfall_to_12_specimens"] if eval_row else "",
         ))
 
     fold_rows = build_loso_folds(candidates) + build_loho_folds(candidates)
-    write_table(tables / "p04r3_specimen_haplotype_map.csv", SPECIMEN_HAPLOTYPE_MAP_FIELDS, mapping_rows)
-    write_table(tables / "p04r3_boundary_decisions.csv", BOUNDARY_DECISION_FIELDS, boundary_rows)
-    write_table(tables / "p04r3_comparison.csv", P04R3_COMPARISON_FIELDS, comparison_rows)
-    write_table(tables / "p04r3_evaluation_folds.csv", EVALUATION_FOLD_FIELDS, fold_rows)
+    write_table(tables / f"p04r3_specimen_haplotype_map{suffix}.csv", SPECIMEN_HAPLOTYPE_MAP_FIELDS, mapping_rows)
+    write_table(tables / f"p04r3_boundary_decisions{suffix}.csv", BOUNDARY_DECISION_FIELDS, boundary_rows)
+    write_table(tables / f"p04r3_comparison{suffix}.csv", P04R3_COMPARISON_FIELDS, comparison_rows)
+    write_table(tables / f"p04r3_evaluation_folds{suffix}.csv", EVALUATION_FOLD_FIELDS, fold_rows)
     return comparison_rows
 
 

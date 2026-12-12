@@ -1,0 +1,56 @@
+LOCUS       MT181061                 725 bp    DNA     linear   PLN 13-JUL-2020
+DEFINITION  Chlorophyllum molybdites voucher CUH AM704 internal transcribed
+            spacer 1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   MT181061
+VERSION     MT181061.1
+KEYWORDS    .
+SOURCE      Chlorophyllum molybdites
+  ORGANISM  Chlorophyllum molybdites
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Chlorophyllum.
+REFERENCE   1  (bases 1 to 725)
+  AUTHORS   Dutta,A.K., Bera,S., Paloi,S., Rakshit,S., Tarafder,E., Sherpa,A.R.
+            and Acharya,K.
+  TITLE     Lepiotaceous fungi of West Bengal, India: the genus Chlorophyllum
+  JOURNAL   Phytotaxa 451 (2), 113-131 (2020)
+  REMARK    DOI: 10.11646/phytotaxa.451.2.2
+REFERENCE   2  (bases 1 to 725)
+  AUTHORS   Dutta,A.K., Bera,S. and Sherpa,A.R.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (12-MAR-2020) Botany, West Bengal State University,
+            Barasat, District - North-24-Parganas, Kolkata, West Bengal 700126,
+            India
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..725
+                     /organism="Chlorophyllum molybdites"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="CUH AM704"
+                     /db_xref="taxon:34430"
+                     /geo_loc_name="India"
+                     /collection_date="31-Jul-2019"
+                     /collected_by="A.K. Dutta & A.R. Sherpa"
+     misc_RNA        <1..>725
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 gaaggatcat tattgaactg tgtttttcaa aaacacttac tcgatgggtt gtcgctggct
+       61 cctctggagc atgtgcacgc ctgtcttgac ttcattcatc cacctgtgca ccacttgtag
+      121 tctttgaggg gtctgagaga ttggctgact tgtcgggaat tctcccggat gtgaggactg
+      181 cagtgtgaaa gcacggctct cttctacctg gccatgaacc ctgcccctcg aggtctatgt
+      241 atttattcat acactatgta gcatgttaca gaatgtctca atgggccttt gtgcctataa
+      301 aatcatatac aactttcagc aacggatctc ttggctctcg catcgatgaa gaacgcagcg
+      361 aaatgcgata agtaatgtga attgcagaat tcagtgaatc atcgaatctt tgaacgcacc
+      421 ttgcgctcct tggtattccg aggagcatgc ctgtttgagt gtcattaaat tctcaactcc
+      481 tccagctttt gttaagttgg ctttggagct tggattgtgg aggtttgctg gcccttctat
+      541 tgactgggtt cagctcctct gaaatacatt agcggaaccg tttgcaatcc gccacaggtg
+      601 tgataattat ctacgccagt gggttgctct ctgtgttcgg ctgccaatcg tctctgcttc
+      661 aagagacaat tttctgaatg cttgacctca aatcaggtag gactacccgc tgaacttaag
+      721 catat
+//

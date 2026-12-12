@@ -1,0 +1,56 @@
+LOCUS       KM190077                 614 bp    DNA     linear   PLN 13-JUL-2020
+DEFINITION  Chlorophyllum molybdites voucher AM150 (CUH) internal transcribed
+            spacer 1, partial sequence; 5.8S ribosomal RNA gene, complete
+            sequence; and internal transcribed spacer 2, partial sequence.
+ACCESSION   KM190077
+VERSION     KM190077.1
+KEYWORDS    .
+SOURCE      Chlorophyllum molybdites
+  ORGANISM  Chlorophyllum molybdites
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Chlorophyllum.
+REFERENCE   1  (bases 1 to 614)
+  AUTHORS   Dutta,A.K., Bera,S., Paloi,S., Rakshit,S., Tarafder,E., Sherpa,A.R.
+            and Acharya,K.
+  TITLE     Lepiotaceous fungi of West Bengal, India: the genus Chlorophyllum
+  JOURNAL   Phytotaxa 451 (2), 113-131 (2020)
+  REMARK    DOI: 10.11646/phytotaxa.451.2.2
+REFERENCE   2  (bases 1 to 614)
+  AUTHORS   Sarkar,J., Dutta,A.K. and Acharya,K.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (12-JUL-2014) Department of Botany, University of
+            Calcutta, 35 Ballygunge Circular Road, Kolkata, West Bengal 700019,
+            India
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..614
+                     /organism="Chlorophyllum molybdites"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="AM150 (CUH)"
+                     /db_xref="taxon:34430"
+                     /tissue_type="fruiting body"
+                     /geo_loc_name="India"
+                     /collection_date="11-Aug-2010"
+                     /collected_by="Arun Kumar Dutta and Prakash Pradhan"
+     misc_RNA        <1..273
+                     /product="internal transcribed spacer 1"
+     rRNA            274..449
+                     /product="5.8S ribosomal RNA"
+     misc_RNA        450..>614
+                     /product="internal transcribed spacer 2"
+ORIGIN      
+        1 acacttactc gatgggttgt cgctggctcc tctggagcat gtgcacgcct gtcttgactc
+       61 cattcatcca cctgtgcacc acttgtagtc tttgaggggt ctgagagagt ggctgacttg
+      121 tcgggaattc tcccggatgt gaggactgca gtgtgaaagc acggctctct tctacctggc
+      181 catgaaccct gcccctcgag gtctatgtat ttattcatac actatgtagc atgttacaga
+      241 atgtctcaat gggcctttgt gcctataaaa tcatatacaa ctttcagcaa cggatctctt
+      301 ggctctcgca tcgatgaaga acgcagcgaa atgcgataag taatgtgaat tgcagaattc
+      361 agtgaatcat cgaatctttg aacgcacctt gcgctccttg gtattccgag gagcatgcct
+      421 gtttgagtgt cattaaattc tcaactcctc cagcttttgt taagttggct ttggagcttg
+      481 gattgtggag gtttgctggc ccttctattg actgggttca gctcctctga aatacattag
+      541 cggaaccgtt tgcaatccgc cacaggtgtg ataattatct acgccagtgg gttgctctct
+      601 gtgttcggct gcca
+//

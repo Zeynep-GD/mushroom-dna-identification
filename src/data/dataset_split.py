@@ -26,12 +26,13 @@ EVALUATION_FOLD_FIELDS = (
 
 
 def analysis_units(candidates: list[Candidate]) -> dict[str, list[Candidate]]:
-    """Use one accepted member per group, preferring locally annotated boundaries."""
+    """Use one accepted member per group across active species, preferring locally annotated boundaries."""
     if len({item.marker for item in candidates}) > 1:
         raise CollectionError("A benchmark cannot mix full ITS and ITS2 intervals.")
-    result = {species: [] for species in sorted({item.species for item in candidates})}
+    active = [item for item in candidates if item.benchmark_scope == "active"]
+    result = {species: [] for species in sorted({item.species for item in active})}
     members = defaultdict(list)
-    for item in candidates:
+    for item in active:
         if item.status == "accepted":
             if not item.leakage_group or not item.interval or not item.sequence:
                 raise CollectionError(f"{item.accession}: accepted record has no extract or leakage group.")
@@ -141,12 +142,13 @@ def write_dataset(partitions: dict[str, list[Candidate]], expected_species: set[
 
 
 def specimen_units(candidates: list[Candidate]) -> dict[str, list[Candidate]]:
-    """Select one canonical accepted record per verified biological specimen."""
+    """Select one canonical accepted record per verified biological specimen in active benchmark scope."""
     if len({item.marker for item in candidates}) > 1:
         raise CollectionError("Evaluation pools cannot mix full ITS and ITS2 intervals.")
-    result: dict[str, list[Candidate]] = {species: [] for species in sorted({item.species for item in candidates})}
+    active = [item for item in candidates if item.benchmark_scope == "active"]
+    result: dict[str, list[Candidate]] = {species: [] for species in sorted({item.species for item in active})}
     members: dict[str, list[Candidate]] = defaultdict(list)
-    for item in candidates:
+    for item in active:
         if item.status != "accepted":
             continue
         if item.specimen_independence != "verified" or not item.specimen_group:
@@ -178,12 +180,13 @@ def specimen_units(candidates: list[Candidate]) -> dict[str, list[Candidate]]:
 
 
 def _accepted_specimen_metadata(candidates: list[Candidate]):
-    """Collect all accepted accessions, haplotype groups, and hashes linked to each verified specimen."""
+    """Collect all accepted accessions, haplotype groups, and hashes linked to each verified active specimen."""
     accessions_by_specimen: dict[str, set[str]] = defaultdict(set)
     haplotypes_by_specimen: dict[str, set[str]] = defaultdict(set)
     hashes_by_specimen: dict[str, set[str]] = defaultdict(set)
     for item in candidates:
-        if item.status == "accepted" and item.specimen_independence == "verified" and item.specimen_group:
+        if (item.benchmark_scope == "active" and item.status == "accepted"
+                and item.specimen_independence == "verified" and item.specimen_group):
             accessions_by_specimen[item.specimen_group].add(item.accession)
             if item.haplotype_group:
                 haplotypes_by_specimen[item.specimen_group].add(item.haplotype_group)

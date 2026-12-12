@@ -1,4 +1,28 @@
-# P04 through P04-R3 · ITS preprocessing and dataset feasibility
+# P04 through P04-R4 · ITS preprocessing and dataset feasibility
+
+## P04-R4 · *Chlorophyllum molybdites* replacement workflow and historical archive preservation
+
+Following joint team approval (Zeynep and Duhan) of the P04-R3 methodology (full ITS, provisional 8–12 verified specimens/species, separate specimen and haplotype tracking, LOSO primary + LOHO secondary) and conditional replacement of *Amanita muscaria* with *Chlorophyllum molybdites*:
+
+- **Historical archive preservation:** `read_archive()` in [preprocessing.py](../src/data/preprocessing.py) continues verifying all **300** original P03 GenBank files (including all 50 *A. muscaria* records) and their SHA-256 checksums even after `data/species.csv` updates the active six-species catalog. Retired historical records are never deleted or relabeled; they remain in `qc_log*.csv` tagged `benchmark_scope = historical_inactive` and are excluded from active `specimen_units()`, `analysis_units()`, and LOSO/LOHO folds.
+- **Guarded catalog finalization:** `data/species.csv` has **not** yet been modified because `NCBI_EMAIL` was unavailable during this run (`0` *C. molybdites* records downloaded). Once Zeynep runs the local commands below, `--finalize-replacement` verifies that *C. molybdites* passes **≥8 verified independent full-ITS specimens** before updating `data/species.csv` (and refuses to update it if feasibility is unmet).
+
+```powershell
+# 1. Download curated publication-first Chlorophyllum molybdites candidates (20 initial; expand to 30 only if needed)
+$env:NCBI_EMAIL = Read-Host 'NCBI contact email'
+.\.venv\Scripts\python.exe -m scripts.prepare_data --supplement --marker full --species "Chlorophyllum molybdites" --max-per-species 20
+
+# 2. Export combined archive (300 historical P03 + supplementary Chlorophyllum molybdites) for ITSx 1.1.3
+.\.venv\Scripts\python.exe -m scripts.prepare_data --export-itsx .venv\p04r4-combined.fasta --include-supplement
+
+# 3. Run the existing local ITSx 1.1.3 / HMMER 3.3.2 installation via Git Bash (or WSL Ubuntu using the command below)
+& "C:\Program Files\Git\bin\bash.exe" -lc 'export PATH="$PWD/.venv/p04r-itsx/hmmer:$PATH"; perl .venv/p04r-itsx/ITSx_1.1.3/ITSx-local -p .venv/p04r-itsx/ITSx_1.1.3/ITSx_db/HMMs -i .venv/p04r4-combined.fasta -o .venv/p04r4-itsx -t F --complement T --save_regions ITS1,5.8S,ITS2 --only_full T --preserve T --positions T --cpu 2'
+
+# 4. Run P04-R3 QC, LOSO/LOHO feasibility, and guarded catalog finalization (updates data/species.csv ONLY if >=8 verified specimens)
+.\.venv\Scripts\python.exe -m scripts.prepare_data --preprocess --marker full --include-supplement --itsx-prefix .venv\p04r4-itsx --replace-species "Amanita muscaria=Chlorophyllum molybdites" --finalize-replacement
+```
+
+*Pending *L. edodes* and *A. xanthodermus* taxonomy holds and final benchmark dataset publication remain deferred to P04-FINAL.*
 
 ## P04-R3 · Specimen and haplotype recovery and LOSO/LOHO feasibility
 

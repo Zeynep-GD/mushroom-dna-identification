@@ -197,3 +197,18 @@ def test_loso_and_loho_exclusions_species_representation_and_determinism():
     assert summary["Amanita phalloides"]["loho_feasible"] == "no"
     assert summary["Amanita muscaria"]["loso_feasible"] == "no"
     assert summary["Amanita muscaria"]["loho_feasible"] == "no"
+
+
+def test_inactive_historical_species_excluded_from_active_evaluation_pool():
+    c1 = synthetic_candidate(1, "Chlorophyllum molybdites", method="itsx_profile", specimen="hkas:45051")
+    c2 = synthetic_candidate(2, "Chlorophyllum molybdites", method="itsx_profile", specimen="hkas:101322")
+    retired = synthetic_candidate(3, "Amanita muscaria", method="itsx_profile", specimen="bjtc:l491")
+    retired.benchmark_scope = "historical_inactive"
+
+    candidates = [c1, c2, retired]
+    qc.group_candidates(candidates)
+    units = split.specimen_units(candidates)
+    assert list(units) == ["Chlorophyllum molybdites"]
+    loso = split.build_loso_folds(candidates)
+    assert [row["species"] for row in loso] == ["Chlorophyllum molybdites", "Chlorophyllum molybdites"]
+    assert all(retired.row["sequence_id"] not in row["reference_sequence_ids"] for row in loso)

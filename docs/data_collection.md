@@ -1,6 +1,23 @@
 # P03 · Automated ITS candidate collection
 
-P04-R2 adds a bounded, separately archived supplementary mode to this collector. The P03 manifest, saved selection and 300 GenBank files remain the frozen baseline. See the [supplementary workflow](data_preprocessing.md#bounded-supplementary-run) for query evidence, the exact PowerShell command, and the credential check result.
+P04-R2 adds a bounded, separately archived supplementary mode to this collector, and **P04-R4** extends it with publication-first curated accession resolution for the replacement candidate ***Chlorophyllum molybdites*** (`data/p04r4_chlorophyllum_candidates.csv`). The P03 manifest, saved selection and 300 GenBank files (including all 50 *Amanita muscaria* records) remain the frozen historical baseline. See [P04-R4 collection](#p04-r4--publication-first-chlorophyllum-molybdites-collection) below and the [preprocessing guide](data_preprocessing.md#p04-r4--chlorophyllum-molybdites-replacement-workflow) for exact local PowerShell commands.
+
+## P04-R4 · Publication-first *Chlorophyllum molybdites* collection
+
+To avoid broad search attrition, `src/data/supplementary_collection.py` now checks [p04r4_chlorophyllum_candidates.csv](../data/p04r4_chlorophyllum_candidates.csv) before falling back to title/voucher ESearch queries in [p04r2_collection_queries.csv](../data/p04r2_collection_queries.csv):
+
+1. Resolves curated peer-reviewed accession stems (`MG741985`, `MG741987`, `MG741988`, `MG741992`, `MG741993`, `MG741990`, `MG741991`, `MG741994`, `MG741986`, `MG741984`, `KJ524557`–`KJ524559`, `MT181061`, `KM190077`, `OQ060564`–`OQ060567`, `KP012712`, `MF773607`, `U85303`) to their exact live NCBI `accession.version` via `search_accessions()`.
+2. Queries NCBI for the nine Thailand vouchers from Parnmen et al. (2025, `PMC11905836`: `D21`, `SWU-C01`, `D328`, `D357`, `D392`, `D407`, `D449`, `SWU-C02`, `SWU-C03`) if slots remain.
+3. Falls back to the voucher/author ESearch query only if fewer than `--max-per-species` candidates (recommended initial batch: **20**, expandable to **30** only if needed) are found.
+4. Stores all downloaded GenBank flat files, `selection.csv`, and `manifest.csv` separately under `data/raw/supplementary/`, leaving the 300 historical P03 files untouched.
+
+**Local execution status (12 December 2026):** Running the collector in this environment stopped cleanly at the `NCBI_EMAIL` check (`exit 2`; **0 records downloaded**). Run the command below in a local PowerShell session with a real `NCBI_EMAIL`:
+
+```powershell
+$env:NCBI_EMAIL = Read-Host 'NCBI contact email'
+# Optional: $env:NCBI_API_KEY = Read-Host 'NCBI API key' -MaskInput
+.\.venv\Scripts\python.exe -m scripts.prepare_data --supplement --marker full --species "Chlorophyllum molybdites" --max-per-species 20
+```
 
 ## Scope and current results
 

@@ -1,0 +1,60 @@
+LOCUS       MG741994                 675 bp    DNA     linear   PLN 06-MAY-2018
+DEFINITION  Chlorophyllum molybdites voucher HKAS 101319 18S ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1 and 5.8S
+            ribosomal RNA gene, complete sequence; and internal transcribed
+            spacer 2, partial sequence.
+ACCESSION   MG741994
+VERSION     MG741994.1
+KEYWORDS    .
+SOURCE      Chlorophyllum molybdites
+  ORGANISM  Chlorophyllum molybdites
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Chlorophyllum.
+REFERENCE   1  (bases 1 to 675)
+  AUTHORS   Ge,Z.W., Jacobs,A., Vellinga,E.C., Sysouphanthong,P., van der
+            Walt,R., Lavorato,C., An,Y.F. and Yang,Z.L.
+  TITLE     A multi-gene phylogeny of Chlorophyllum (Agaricaceae,
+            Basidiomycota): new species, new combination and infrageneric
+            classification
+  JOURNAL   MycoKeys (32), 65-90 (2018)
+   PUBMED   29681738
+REFERENCE   2  (bases 1 to 675)
+  AUTHORS   Ge,Z.-W.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (26-DEC-2017) Key Laboratory for Plant Diversity and
+            Biogeography of East Asia, Kunming Institute of Botany, Chinese
+            Academy of Sciences, 132 Lanhei Road, Kunming, Yunnan 650201, China
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: DNAStar SeqMan v. 5.01
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..675
+                     /organism="Chlorophyllum molybdites"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="HKAS 101319"
+                     /db_xref="taxon:34430"
+                     /geo_loc_name="Thailand: Bangkok"
+     rRNA            <1..18
+                     /product="18S ribosomal RNA"
+     misc_RNA        19..315
+                     /product="internal transcribed spacer 1"
+     rRNA            316..473
+                     /product="5.8S ribosomal RNA"
+     misc_RNA        474..>675
+                     /product="internal transcribed spacer 2"
+ORIGIN      
+        1 cctgcggaag gatcattatt gaactgtgtt tttcaaaaac acttactcga tgggttgtcg
+       61 ctggctcctc tggagcatgt gcacgcctgt cttgacttca ttcatccacc tgtgcaccac
+      121 ttgtagtctt tgaggggtct gagagagtgg ctgacttgtc gggaattctc ccggatgtga
+      181 ggactgcagt gtgaaagcac ggctctcttc tacctggcca tgaaccctgc ccctcgaggt
+      241 ctatgtattt attcatacac tatgtagcat gttacagaat gtctcaatgg gcctttgtgc
+      301 ctataaaatc atatacaact ttcagcaacg gatctcttgg ctctcgcatc gatgaagaac
+      361 gcagcgaaat gcgataagta atgtgaattg cagaattcag tgaatcatcg aatctttgaa
+      421 cgcaccttgc gctccttggt attccgagga gcatgcctgt ttgagtgtca ttaaattctc
+      481 aactcctcca gcttttgtta agttggcttt ggagcttgga ttgtggaggt ttgctggccc
+      541 ttctattgac tgggttcagc tcctctgaaa tacattagcg gaaccgtttg caatccgcca
+      601 caggtgtgat aattatctac gccagtgggt tgctctctgt gttcggctgc caatcgtctc
+      661 tgcttcaaga gacaa
+//

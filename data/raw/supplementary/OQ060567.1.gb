@@ -1,0 +1,51 @@
+LOCUS       OQ060567                 657 bp    DNA     linear   PLN 15-JUL-2023
+DEFINITION  Chlorophyllum molybdites voucher FACEN004891 internal transcribed
+            spacer 1, partial sequence; 5.8S ribosomal RNA gene, complete
+            sequence; and internal transcribed spacer 2, partial sequence.
+ACCESSION   OQ060567
+VERSION     OQ060567.1
+KEYWORDS    .
+SOURCE      Chlorophyllum molybdites
+  ORGANISM  Chlorophyllum molybdites
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Chlorophyllum.
+REFERENCE   1  (bases 1 to 657)
+  AUTHORS   Maubet,Y., Campi,M., Cristaldo,E. and Robledo,G.
+  TITLE     Introducing a new member of the genus Chlorophyllum: Chlorophyllum
+            sapukai sp. nov., and new records from Paraguay
+  JOURNAL   Plant Fungal Syst (2023) In press
+REFERENCE   2  (bases 1 to 657)
+  AUTHORS   Maubet,Y. and Campi,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-DEC-2022) Micology Lab, Universidad Nacional de
+            Asuncion Facultad de Ciencias Exactas y Naturales, Avda. Mcal.
+            Lopez, San Lorenzo, Central 2160, Paraguay
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..657
+                     /organism="Chlorophyllum molybdites"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="FACEN004891"
+                     /db_xref="taxon:34430"
+                     /tissue_type="fruiting body"
+                     /geo_loc_name="Paraguay"
+                     /collected_by="Y Maubet 454"
+     misc_RNA        <1..>657
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 ttgaactgtg tttttcaaaa acacttactc gatgggttgt cgctggctcc tctggagcat
+       61 gtgcacgcct gtcttgactt cattcatcca cctgtgcacc acttgtagtc tttgaggggt
+      121 ctgagagagt ggctgacttg tcgggaattc tcccggatgt gaggactgca gtgtgaaagc
+      181 acggctctct tctacctggc catgaaccct gcccctcgag gtctatgtat ttattcatac
+      241 actatgtagc atgttacaga atgtctcaat gggcctttgt gcctataaaa tcatatacaa
+      301 ctttcagcaa cggatctctt ggctctcgca tcgatgaaga acgcagcgaa atgcgataag
+      361 taatgtgaat tgcagaattc agtgaatcat cgaatctttg aacgcacctt gcgctccttg
+      421 gtattccgag gagcatgcct gtttgagtgt cattaaattc tcaactcctc cagcttttgt
+      481 taagttggct ttggagcttg gattgtggag gtttgctggc ccttctattg actgggttca
+      541 gctcctctga aatacattag cggaaccgtt tgcaatccgc cacaggtgtg ataattatct
+      601 acgccagtgg gttgctctct gtgttcggct gccaatcgtc tctgcttcaa gagacaa
+//

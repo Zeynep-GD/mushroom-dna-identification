@@ -43,7 +43,7 @@ In VS Code, use **Python: Select Interpreter** and choose `.venv\Scripts\python.
 
 The P01 foundation includes the shared configuration and models, import and layout smoke tests, and a Streamlit welcome page that runs without data. P01 awaits both students’ setup confirmation. Each student should run the commands above and record the resolved versions with `python -m pip list`. Confirm the versions together before pinning them, and review and integrate P01 into `main` before starting independent development on `zeynep` and `duhan`.
 
-The [P02 species feasibility report](docs/species_research.md) records the species evidence and alternatives. Both students approved the six species in [the collection catalog](data/species.csv). P03 is complete with 300 verified GenBank records, 50 per species. P04-R3 re-audited the frozen archive offline with separate biological specimen and haplotype tracking, validated ITSx flank standardization, and role-aware QC-reference handling: full ITS now yields **112 complete intervals, 65 accepted records, 62 verified independent specimens, and 31 unique accepted haplotypes** (preserving the 31 legacy P04-R2 groups). Five of six species support both LOSO and LOHO evaluation (61/62 specimens); *Amanita muscaria* (1 verified specimen) remains blocked pending targeted recovery and joint team approval. No final benchmark FASTAs have been published yet.
+The [P02 species feasibility report](docs/species_research.md) records the species evidence and alternatives. P03 is complete with 300 verified GenBank records, 50 per species. P04-R3 re-audited the frozen archive offline with separate biological specimen and haplotype tracking, validated ITSx flank standardization, and role-aware QC-reference handling: full ITS yields **112 complete intervals, 65 accepted records, 62 verified independent specimens, and 31 unique accepted haplotypes** (preserving the 31 legacy P04-R2 groups). Both students jointly approved full ITS, the 8–12 verified specimen target, LOSO (primary) + LOHO (secondary) evaluation, and replacing *Amanita muscaria* with ***Chlorophyllum molybdites*** subject to live QC verification. P04-R4 prepared the curated publication-first *C. molybdites* candidate ledger (`data/p04r4_chlorophyllum_candidates.csv`), active-species filtering, and guarded catalog finalization (54 passing tests); live NCBI retrieval awaits a local PowerShell session with `NCBI_EMAIL`. No final benchmark FASTAs have been published yet.
 
 ## Shared dataset and Duhan’s setup
 
@@ -100,12 +100,13 @@ Run the audit from the repository root in PowerShell. It verifies the saved arch
 
 `--preprocess --marker its2` runs only the ITS2 audit. `--split` still enforces the existing 15-group gate while dataset publication awaits joint approval of the P04-R3 target, taxonomy holds, and LOSO/LOHO evaluation contract. For a fresh profile run, use `--export-itsx` to write an input FASTA and `--itsx-prefix` to import completed output. [P04-R3 audit and evaluation feasibility](docs/data_preprocessing.md#p04-r3--specimen-and-haplotype-recovery-and-losoloho-feasibility)
 
-For the first targeted full-ITS supplementary batch, run this from a PowerShell session with `NCBI_EMAIL` set.
+For the P04-R4 publication-first *Chlorophyllum molybdites* replacement batch, run this from a PowerShell session with `NCBI_EMAIL` set:
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.prepare_data --supplement --marker full --max-per-species 20
+$env:NCBI_EMAIL = Read-Host 'NCBI contact email'
+.\.venv\Scripts\python.exe -m scripts.prepare_data --supplement --marker full --species "Chlorophyllum molybdites" --max-per-species 20
 ```
 
-The batch resumes saved selections in `data/raw/supplementary/`. To prioritize one species, add `--species "Amanita muscaria"`. [Supplementary workflow](docs/data_preprocessing.md#bounded-supplementary-run)
+The batch prioritizes curated peer-reviewed accessions in `data/p04r4_chlorophyllum_candidates.csv`, saves records in `data/raw/supplementary/`, and leaves all 300 historical GenBank files untouched. See the [P04-R4 replacement workflow](docs/data_preprocessing.md#p04-r4--chlorophyllum-molybdites-replacement-workflow-and-historical-archive-preservation) for the follow-up ITSx and guarded `--finalize-replacement` commands.
 
 See the [project plan](PROJECT_PLAN.md) for the shared contracts and task assignments and the [decision log](docs/decisions.md) for the rationale behind the foundation.

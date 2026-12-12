@@ -11,10 +11,12 @@ from Bio.SeqRecord import SeqRecord
 
 import config
 from src.data.download_sequences import (
-    UNITE_FIELDS, CollectionError, candidate_exclusions, inspect_record, load_manifest,
+    UNITE_FIELDS, CollectionError, Species, candidate_exclusions, inspect_record, load_manifest,
     load_species, normalized_region_label, parse_record, read_table, sequence_hash,
 )
-from src.data.supplementary_collection import SELECTION_FIELDS, SUPPLEMENT_PATH, accession_stem
+from src.data.supplementary_collection import (
+    REPLACEMENT_SPECIES_CATALOG, SELECTION_FIELDS, SUPPLEMENT_PATH, accession_stem,
+)
 
 DNA = frozenset("ACGT")
 IUPAC_DNA = DNA | frozenset("RYSWKMBDHVN")
@@ -83,6 +85,7 @@ class Candidate:
     specimen_evidence_url: str = ""
     specimen_evidence_reason: str = ""
     marker: str = "full"
+    benchmark_scope: str = "active"
 
     @property
     def accession(self) -> str:
@@ -98,15 +101,29 @@ class Candidate:
             self.status = status
 
 
+def active_species_catalog(data: Path, replacements: dict[str, str] | None = None) -> dict[str, str]:
+    """Load the active species catalog and optionally apply an in-memory replacement preview."""
+    active = {item.name: item.category for item in load_species(data / "species.csv")}
+    for retired, replacement in (replacements or {}).items():
+        if retired not in active:
+            raise CollectionError(f"Retired species {retired} is not in the active catalog.")
+        if replacement not in REPLACEMENT_SPECIES_CATALOG and replacement not in active:
+            raise CollectionError(f"Replacement species {replacement} has no verified catalog entry.")
+        del active[retired]
+        active[replacement] = (REPLACEMENT_SPECIES_CATALOG[replacement]["category"]
+                               if replacement in REPLACEMENT_SPECIES_CATALOG else active[replacement])
+    return active
+
+
 def read_archive(data: Path, plans: dict) -> list[tuple[dict[str, str], SeqRecord]]:
-    """Require exact agreement among saved selection, catalog, manifest and raw files."""
-    catalog = {item.name: item for item in load_species(data / "species.csv")}
-    if {name: item.category for name, item in catalog.items()} != APPROVED_CATEGORIES:
-        raise CollectionError("The catalog differs from the six approved species and categories.")
+    """Require exact agreement among the frozen P03 selection, manifest and raw files."""
+    # Validate data/species.csv syntax while preserving historical P03 archive integrity even after species replacement.
+    load_species(data / "species.csv")
+    historical_catalog = {name: Species(name, category) for name, category in APPROVED_CATEGORIES.items()}
     raw_dir = data / "raw" / "ncbi"
     manifest = load_manifest(raw_dir.parent / "manifest.csv")
     expected = {}
-    for item in catalog.values():
+    for item in historical_catalog.values():
         plan = plans.get(f"approved|{item.name}|{ARCHIVE_SIZE_PER_SPECIES}|False")
         if plan is None:
             raise CollectionError(f"Saved approved selection missing for {item.name}.")
@@ -155,6 +172,8 @@ def read_supplement(data: Path, archive: list[tuple[dict[str, str], SeqRecord]]
     entries = read_table(directory / "selection.csv", SELECTION_FIELDS)
     selections = {entry["accession"]: entry["species"] for entry in entries}
     catalog = {item.name: item for item in load_species(data / "species.csv")}
+    for name, entry in REPLACEMENT_SPECIES_CATALOG.items():
+        catalog.setdefault(name, Species(entry["species"], entry["category"]))
     blocked = {accession_stem(row["accession"]) for row, _ in archive}
     if (len(selections) != len(entries) or not manifest.keys() <= selections.keys()
             or set(manifest) != {path.stem for path in directory.glob("*.gb")}):
@@ -356,6 +375,11 @@ def specimen_keys(row: dict[str, str]) -> set[str]:
                 # Some GenBank vouchers repeat the collection code after the colon.
                 number = number.removeprefix(catalogue[1]) if number.startswith(catalogue[1]) else number
                 keys.add(f"{catalogue[1]}:{number}")
+            elif re.fullmatch(r"([a-z]\.\s*(?:[a-z]\.\s*)?[a-z]{2,15})\s+([0-9][a-z0-9.-]*)", text):
+                study = row.get("reference", "").strip().casefold()
+                if study and study not in {"direct submission", "unpublished"}:
+                    collector_code = re.sub(r"\s+", "", text)
+                    keys.add(f"study:{study}:{collector_code}")
             elif re.fullmatch(r"[a-z]{1,10}[-.]?\d+[a-z]?(?:[-.][a-z0-9]+)*", text):
                 study = row.get("reference", "").strip().casefold()
                 if not study or study in {"direct submission", "unpublished"}:
@@ -650,10 +674,13 @@ def hold_qc_reference_overlaps(candidates: list[Candidate], path: Path) -> None:
 
 
 def audit_archive(data: Path, plans: dict, itsx_prefix: Path | None = None, marker: str = "full",
-                  records: list[tuple[dict[str, str], SeqRecord]] | None = None) -> list[Candidate]:
+                  records: list[tuple[dict[str, str], SeqRecord]] | None = None,
+                  active_species: set[str] | None = None) -> list[Candidate]:
     if marker not in {"full", "its2"}:
         raise CollectionError(f"Unknown marker: {marker}.")
     records = read_archive(data, plans) if records is None else records
+    active_set = (set(active_species) if active_species is not None
+                  else {item.name for item in load_species(data / "species.csv")})
     specimen_evidence = {}
     path = data / "its_specimen_evidence.csv"
     if path.exists():
@@ -691,7 +718,8 @@ def audit_archive(data: Path, plans: dict, itsx_prefix: Path | None = None, mark
 
     candidates = []
     for row, record in records:
-        item = Candidate(row, marker=marker)
+        item = Candidate(row, marker=marker,
+                         benchmark_scope="active" if row["requested_species"] in active_set else "historical_inactive")
         interval, reason = intervals[record.id]
         raw = normalize(str(record.seq))
         if reason == "unresolved_boundaries" and row["region"] == "likely_complete":

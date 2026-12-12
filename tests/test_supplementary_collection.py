@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import pytest
+
 from src.data import download_sequences as collector
 from src.data import supplementary_collection as supplement
 
@@ -52,3 +54,66 @@ def test_supplement_preflight_preserves_original_manifest(tmp_path: Path, monkey
         assert rows[0]["selected"] == rows[0]["failed"] == 1
         assert original.read_bytes() == original_content
     assert calls == [["EU000123.1"], ["EU000123.1"]]
+
+
+def test_curated_publication_first_collection_for_replacement_species(tmp_path: Path, monkeypatch):
+    collector.write_table(tmp_path / "raw" / "manifest.csv", collector.MANIFEST_FIELDS, [])
+    collector.write_table(tmp_path / "species.csv", collector.SPECIES_FIELDS, [
+        dict(species="Amanita muscaria", category="poisonous",
+             taxonomy_source_url="https://www.ncbi.nlm.nih.gov/taxonomy/41956",
+             category_source_url="https://pubmed.ncbi.nlm.nih.gov/1347320/"),
+    ])
+    collector.write_table(tmp_path / "p04r2_collection_queries.csv", supplement.QUERY_FIELDS, [
+        dict(species="Chlorophyllum molybdites", study_filter="Ge[Author]", diversity_filter="voucher[Title]",
+             evidence_url="https://pmc.ncbi.nlm.nih.gov/articles/PMC5904524/"),
+    ])
+    collector.write_table(tmp_path / "p04r4_chlorophyllum_candidates.csv", supplement.CURATED_CANDIDATE_FIELDS, [
+        dict(accession_stem="MG741985", species="Chlorophyllum molybdites", voucher_id="HKAS 45051",
+             origin="China", source_publication="Ge et al. 2018",
+             source_url="https://pmc.ncbi.nlm.nih.gov/articles/PMC5904524/",
+             taxonomy_evidence="4-locus", resolution_mode="accession_lookup"),
+        dict(accession_stem="", species="Chlorophyllum molybdites", voucher_id="SWU-C01",
+             origin="Thailand", source_publication="Parnmen et al. 2025",
+             source_url="https://pmc.ncbi.nlm.nih.gov/articles/PMC11905836/",
+             taxonomy_evidence="Table 1", resolution_mode="voucher_query"),
+    ])
+    monkeypatch.setattr(supplement, "configure_entrez", lambda: None)
+
+    def fake_search(query, limit):
+        if "MG741985[ACCN]" in query:
+            return 1, ["MG741985.1"]
+        if "SWU-C01" in query:
+            return 1, ["PQ000101.1"]
+        return 1, ["OQ000202.1"]
+
+    monkeypatch.setattr(supplement, "search_accessions", fake_search)
+    collected = []
+
+    def fake_collect(item, accessions, directory, path, manifest, *, raw_path):
+        assert item.name == "Chlorophyllum molybdites" and item.category == "poisonous"
+        collected.append(accessions)
+        return [], {"retrieved": len(accessions), "cached": 0, "failed": 0}
+
+    monkeypatch.setattr(supplement, "collect_species", fake_collect)
+    rows = supplement.collect_supplement(tmp_path, "full", "Chlorophyllum molybdites", 3)
+    assert rows[0]["selected"] == 3 and rows[0]["retrieved"] == 3
+    # Curated accession first, then Study 1 voucher query, then fallback diversity search.
+    assert collected == [["MG741985.1", "PQ000101.1", "OQ000202.1"]]
+
+
+def test_finalize_species_replacement_enforces_specimen_minimum(tmp_path: Path):
+    catalog = tmp_path / "species.csv"
+    collector.write_table(catalog, collector.SPECIES_FIELDS, [
+        dict(species="Agaricus bisporus", category="edible",
+             taxonomy_source_url="https://www.ncbi.nlm.nih.gov/taxonomy/5341",
+             category_source_url="https://doi.org/10.3390/molecules26092463"),
+        dict(species="Amanita muscaria", category="poisonous",
+             taxonomy_source_url="https://www.ncbi.nlm.nih.gov/taxonomy/41956",
+             category_source_url="https://pubmed.ncbi.nlm.nih.gov/1347320/"),
+    ])
+    with pytest.raises(collector.CollectionError, match="below the minimum 8"):
+        supplement.finalize_species_replacement(tmp_path, "Amanita muscaria", "Chlorophyllum molybdites", 7)
+    assert [item.name for item in collector.load_species(catalog)] == ["Agaricus bisporus", "Amanita muscaria"]
+
+    supplement.finalize_species_replacement(tmp_path, "Amanita muscaria", "Chlorophyllum molybdites", 10)
+    assert [item.name for item in collector.load_species(catalog)] == ["Agaricus bisporus", "Chlorophyllum molybdites"]

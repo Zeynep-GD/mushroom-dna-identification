@@ -98,6 +98,10 @@ def test_alphabet_and_explicit_review_holds():
     assert qc.specimen_keys({"isolate_id": "isolate 1"}) == set()
     assert qc.specimen_keys({"voucher_id": "AD"}) == set()
     assert qc.specimen_keys({"culture_collection": "CBS:123.4", "strain_id": "CBS 123.4"}) == {"cbs:1234"}
+    assert qc.specimen_keys({"voucher_id": "Z. W. Ge 3146", "reference": "Multi-gene phylogeny of Chlorophyllum"}) == {
+        "study:multi-gene phylogeny of chlorophyllum:z.w.ge3146"
+    }
+    assert qc.specimen_keys({"voucher_id": "Z. W. Ge 3146", "reference": "Direct Submission"}) == set()
     held = {"accession": "TEST000001.1", "requested_species": "Amanita muscaria",
             "reported_species": "Amanita muscaria", "source_url": "https://example.test/record",
             **dict.fromkeys(("voucher_id", "isolate_id", "strain_id", "culture_collection",
@@ -248,3 +252,31 @@ def test_archive_integrity_and_read_only_behavior(tmp_path: Path, monkeypatch):
     filepath.unlink()
     with pytest.raises(p03.CollectionError, match="raw files differ"):
         qc.read_archive(tmp_path, plans)
+
+
+def test_historical_archive_validates_after_species_replacement(tmp_path: Path, monkeypatch):
+    retired = "Amanita muscaria"
+    replacement = "Chlorophyllum molybdites"
+    monkeypatch.setattr(qc, "APPROVED_CATEGORIES", {retired: "poisonous"})
+    monkeypatch.setattr(qc, "ARCHIVE_SIZE_PER_SPECIES", 1)
+    # Active catalog already replaced Amanita muscaria with Chlorophyllum molybdites.
+    p03.write_table(tmp_path / "species.csv", p03.SPECIES_FIELDS, [
+        dict(species=replacement, category="poisonous",
+             taxonomy_source_url="https://www.ncbi.nlm.nih.gov/taxonomy/34430",
+             category_source_url="https://pubmed.ncbi.nlm.nih.gov/1406900/"),
+    ])
+    record = synthetic_record()
+    record.annotations["organism"] = retired
+    raw_dir = tmp_path / "raw" / "ncbi"
+    raw_dir.mkdir(parents=True)
+    flatfile = io.StringIO()
+    SeqIO.write(record, flatfile, "genbank")
+    block = flatfile.getvalue()
+    (raw_dir / f"{record.id}.gb").write_bytes(block.encode())
+    manifest = p03.inspect_record(p03.parse_record(block), block, p03.Species(retired, "poisonous"), "2026-12-12")
+    p03.write_table(tmp_path / "raw" / "manifest.csv", p03.MANIFEST_FIELDS, [manifest])
+    p03.write_table(tmp_path / "raw" / "unite" / "verification.csv", p03.UNITE_FIELDS, [])
+    p03.write_table(tmp_path / "its_taxonomy_evidence.csv", qc.TAXON_EVIDENCE_FIELDS, [])
+    plans = {f"approved|{retired}|1|False": {"accessions": [record.id]}}
+    item, = qc.audit_archive(tmp_path, plans)
+    assert item.species == retired and item.benchmark_scope == "historical_inactive"

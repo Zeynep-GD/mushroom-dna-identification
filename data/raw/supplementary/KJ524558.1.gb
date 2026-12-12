@@ -1,0 +1,50 @@
+LOCUS       KJ524558                 709 bp    DNA     linear   PLN 15-JUN-2014
+DEFINITION  Chlorophyllum molybdites voucher MFLU121775 internal transcribed
+            spacer 1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and 28S ribosomal RNA
+            gene, partial sequence.
+ACCESSION   KJ524558
+VERSION     KJ524558.1
+KEYWORDS    .
+SOURCE      Chlorophyllum molybdites
+  ORGANISM  Chlorophyllum molybdites
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Chlorophyllum.
+REFERENCE   1  (bases 1 to 709)
+  AUTHORS   Sysouphanthong,P.
+  TITLE     Chlorophyllum and Macrolepiota (Agaricaceae) from northern Thailand
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 709)
+  AUTHORS   Sysouphanthong,P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (03-MAR-2014) Key Laboratory of Biodiversity and
+            Biogeography, Kunming Institute of Botany, Chinese Academy of
+            Sciences, Kunming 650201, China
+FEATURES             Location/Qualifiers
+     source          1..709
+                     /organism="Chlorophyllum molybdites"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="MFLU121775"
+                     /db_xref="taxon:34430"
+                     /geo_loc_name="Thailand: Chiang Rai, Muang District, Mae
+                     Fah Luang University Campus, 05 August 2012, P.
+                     Sysouphanthong, 2012-12"
+     misc_RNA        <1..>709
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and 28S
+                     ribosomal RNA"
+ORIGIN      
+        1 aaaaacactt actcgatggg ttgtcgctgg ctcctctgga gcatgtgcac gcctgtcttg
+       61 acttcattca tccacctgtg caccacttgt agtctttgag gggtctgaga gagtggctga
+      121 cttgtcggga attctcccgg atgtgaggac tgcagtgtga aagcacggct ctcttctacc
+      181 tggccatgaa ccctgcccct cgaggtctat gtatttattc atacactatg tagcatgtta
+      241 cagaatgtct caatgggcct ttgtgcctat aaaatcatat acaactttca gcaacggatc
+      301 tcttggctct cgcatcgatg aagaacgcag cgaaatgcga taagtaatgt gaattgcaga
+      361 attcagtgaa tcatcgaatc tttgaacgca ccttgcgctc cttggtattc cgaggagcat
+      421 gcctgtttga gtgtcattaa attctcaact cctccagctt ttgttaagtt ggctttggag
+      481 cttggattgt ggaggtttgc tggcccttct attgactggg ttcagctcct ctgaaataca
+      541 ttagcggaac cgtttgcaat ccgccacagg tgtgataatt atctacgcca gtgggttgct
+      601 ctctgtgttc ggctgccaat cgtctctgct tcaagagaca attttctgaa tgcttgacct
+      661 caatcaggta ggactacccg ctgaacttaa gcatatcaat aagcggagg
+//

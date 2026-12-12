@@ -1,0 +1,69 @@
+LOCUS       KP012712                1300 bp    DNA     linear   PLN 23-FEB-2015
+DEFINITION  Chlorophyllum molybdites voucher MEL:2382837 internal transcribed
+            spacer 1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   KP012712
+VERSION     KP012712.1
+KEYWORDS    .
+SOURCE      Chlorophyllum molybdites
+  ORGANISM  Chlorophyllum molybdites
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Chlorophyllum.
+REFERENCE   1  (bases 1 to 1300)
+  AUTHORS   Bonito,G., Barrett,M., Udovicic,F. and Lebel,T.
+  TITLE     Fleshy Macrofungi of Northern Tropical Australia: Filling in the
+            sampling gap
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 1300)
+  AUTHORS   Bonito,G., Barrett,M., Udovicic,F. and Lebel,T.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (19-OCT-2014) Herbarium, Royal Botanic Gardens,
+            Melbourne, Birdwood Avenue, Melbourne, Victoria 3141, Australia
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Geneious v. 7.1.6
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1300
+                     /organism="Chlorophyllum molybdites"
+                     /mol_type="genomic DNA"
+                     /isolation_source="fruiting body"
+                     /specimen_voucher="MEL:2382837"
+                     /db_xref="taxon:34430"
+                     /geo_loc_name="Australia: NT, Darwin, Casuarina coastal
+                     Reserve, 1st parking area, next to tables outside Darwin
+                     surf club"
+                     /lat_lon="12.3622 S 130.8672 E"
+                     /collection_date="22-Jan-2014"
+                     /collected_by="T. Lebel, G.M. Bonito, M.D. Barrett, C.N.
+                     Barrett"
+     misc_RNA        <1..>1300
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 ttattgaact gtgtttttca aaacacttac tcgatgggtt gtcgctggct cctctggagc
+       61 atgtgcacgc ctgtcttgac tccattcatc cacctgtgca ccacttgtag tctttgaggg
+      121 gtctgagaga gtggctgact tgtcgggaat tctcccggat gtgaggactg cagtgtgaaa
+      181 gcacggctct cttctacctg gccatgaacc ctgcccctcg aggtctatgt atttattcat
+      241 acactatgta gcatgttaca gaatgtctca atgggccttt gtgcctataa aatcatatac
+      301 aactttcagc aacggatctc ttggctctcg catcgatgaa gaacgcagcg aaatgcgata
+      361 agtaatgtga attgcagaat tcagtgaatc atcgaatctt tgaacgcacc ttgcgctcct
+      421 tggtattccg aggagcatgc ctgtttgagt gtcattaaat tctcaactcc tccagctttt
+      481 gttaagttgg ctttggagct tggattgtgg aggtttgctg gcccttctat tgactgggtt
+      541 cagctcctct gaaatacatt agcggaaccg tttgcaatcc gccacaggtg tgataattat
+      601 ctacgccagt gggttgctct ctgtgttcgg ctgccaatcg tctctgcttc aagagacaat
+      661 tttctgaatg cttgacctca aatcaggtag gactacccgc tgaacttaag catatcaata
+      721 agcggaggaa aagaaactaa caaggattcc cctagtaact gcgagtgaag cgggaaaagc
+      781 tcaaatttaa aatctggcgg tctctggccg tccgagttgt aatctagaga agtaatgccc
+      841 gcgctggacc gtgtacaagt ctcctggaat ggagcgtcat agagggtgag aatcccgtct
+      901 ctgacacgga ctaccagggc tttgtggtat gctctcaaag agtcgagttg tttgggaatg
+      961 cagctcaaaa tgggtggtaa attccatcta aagctaaata ttggcgagag accgatagcg
+     1021 aacaagtacc gtgagggaaa gatgaaaaga actttggaaa gagagttaaa cagtacgtga
+     1081 aattgctgaa agggaaacgc ttgaagtcag tcgcgttggc cagggatcag cctcgctctt
+     1141 gcgtggtgta cttcctggtt gacgggtcag catcaattct gaccgctgga aaaaggcctg
+     1201 gggaatgtgg cagcttcggc tgtgttatag cccctggtca catacggcgg ttgggattga
+     1261 ggaactcagc acgccgcaag gccgggtttc gaccacgttc
+//
