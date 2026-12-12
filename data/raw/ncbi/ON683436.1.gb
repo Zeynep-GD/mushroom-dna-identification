@@ -1,0 +1,48 @@
+LOCUS       ON683436                 663 bp    DNA     linear   PLN 31-JUL-2023
+DEFINITION  Amanita phalloides voucher HMJAU-F-1039 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   ON683436
+VERSION     ON683436.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 663)
+  AUTHORS   Hu,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (05-JUN-2022) agriculture, JIlin agriculture university,
+            jilin agriculture university, Changchun city, jilin province
+            130118, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..663
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="HMJAU-F-1039"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="China"
+                     /collection_date="22-Jul-2013"
+     misc_RNA        <1..>663
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 cggggtatga tggctagagg ctgtcgctgg cccctctggg gcatgtgcac gtctctggtc
+       61 attaccaatt ccacctgtgc acacttgtag acacttggga atgagagacc ttgaccagtc
+      121 tcttgagaaa ttgaaaaatc tgggtgtcta tgccatttta ttaaacacta gttgcatgtt
+      181 tatagaatga tgatttgatt aaatataaag tacaactttc aacaacggat ctcttggctc
+      241 tcgcatcgat gaagaacgca gcgaaatgcg ataagtaatg tgaattgcag aattcagtga
+      301 atcatcgaat ctttgaacgc accttgcgct ccttggcatt ccgaggagca tgcctgtttg
+      361 agtgtcatta aattctcaag acctgtctgc ttttttgata ggtattggat tttgggggtt
+      421 gcaggctgtt tcaaataaat agccttgctc tccttgaatg tattagtgga gaaaagccat
+      481 tgaactccat tggtgtgata aaacctatca atgccaggag caatatcact tctctctgct
+      541 gtctaactgt gactgtctgt attaattaat atggatgggg acaacttgac caacttgacc
+      601 tcaaatcagg taggactacc cgctgaactt aagcatatca taagccggag gaacctgatt
+      661 aac
+//

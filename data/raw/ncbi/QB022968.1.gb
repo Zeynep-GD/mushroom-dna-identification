@@ -1,0 +1,48 @@
+LOCUS       QB022968                 705 bp    DNA     linear   PLN 22-SEP-2026
+DEFINITION  Agaricus xanthodermus isolate BM61_ITS1_4 small subunit ribosomal
+            RNA gene, partial sequence; internal transcribed spacer 1 and 5.8S
+            ribosomal RNA gene, complete sequence; and internal transcribed
+            spacer 2, partial sequence.
+ACCESSION   QB022968
+VERSION     QB022968.1
+KEYWORDS    .
+SOURCE      Agaricus xanthodermus
+  ORGANISM  Agaricus xanthodermus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 705)
+  AUTHORS   Yamac,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (17-SEP-2026) Biology Department, Eskisehir Osmangazi
+            University, Meselik, Eskisehir 26480, Turkey
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..705
+                     /organism="Agaricus xanthodermus"
+                     /mol_type="genomic DNA"
+                     /isolate="BM61_ITS1_4"
+                     /db_xref="taxon:83518"
+                     /geo_loc_name="Turkey: Ulupinar Village, Central District,
+                     Bilecik"
+                     /collection_date="21-May-2023"
+     misc_RNA        <1..>705
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, and internal
+                     transcribed spacer 2"
+ORIGIN      
+        1 ctacaaccga tccagaaaac ataattcaat aatgatccct acttccgtag ggtgaacctg
+       61 cggaaggatc attattgaat tatgttttct agatgggttg tagctggctc ctaggagcat
+      121 gtgcacgcct gtctggactt cattttcatc cacctgtgca ccttttgtag tctttgttgg
+      181 gtatggagga agtggtcagc cttatcagct cttgctggat atgaggactt gcagtgtgaa
+      241 agcagtgctg tccgctactt ggccatggaa tctgtttccc gtcagagtct atattattca
+      301 ctatacccta taaactgtta ttgaatgttt ttacatgggc ttctatgcct atgaaaatta
+      361 taatacaact ttcagcaacg gatctcttgg ctctcgcatc gatgaagaac gcagcgaaat
+      421 gcgataagta atgtgaattg cagaattcag tgaatcatcg aatctttgaa cgcatcttgc
+      481 gctccttggt attccgagga gcatgcctgt ttgagtgtca ttaaattctc aactctccta
+      541 tactttgttg taaaggaggg cttggactgt ggaggcttgc tggccgcttg atgtggtcag
+      601 ctcctctgaa atgcattagc agaactgttt gcgatctgcc acaagtgtga taaattatct
+      661 acactagcga ggggattgct ctctgtgttc agcttctaat cagtc
+//

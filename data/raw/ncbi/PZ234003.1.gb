@@ -1,0 +1,54 @@
+LOCUS       PZ234003                 715 bp    DNA     linear   PLN 01-DEC-2026
+DEFINITION  Pleurotus ostreatus isolate SWU-A065 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PZ234003
+VERSION     PZ234003.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 715)
+  AUTHORS   Kumrisu,M., Parnmen,S., Binchai,S., Pringsulaka,O. and
+            Rangsiruji,A.
+  TITLE     Rapid detection of lethal hepatotoxic Amanita species using
+            recombinase polymerase amplification-lateral flow biosensor
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 715)
+  AUTHORS   Kumrisu,M., Parnmen,S., Binchai,S., Pringsulaka,O. and
+            Rangsiruji,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-APR-2026) Department of Biology, Faculty of science,
+            Srinakharinwirot University, Sukhumvit 23, Bangkok 10110, Thailand
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..715
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /isolate="SWU-A065"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="Thailand: Bangkok"
+                     /collection_date="Feb-2026"
+     misc_RNA        <1..>715
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 cttggtcatt tagaggaagt aaaagtcgta acaaggtttc cgtaggtgaa cctgcggaag
+       61 gatcattaat gaattcacta tggagttgtt gctggcctct aggggcatgt gcacgcttca
+      121 ctaggctttc aaccacctgt gaacttttga tagatctgtg aagtcgtctt tcaagtcgtc
+      181 agacttggtt tgctgggatt taaacgtctc ggtgtgacaa cgcagtctat ttacttaaca
+      241 caccccaaat gtatgtctac gaatgtcatt taatgggcct tgtgcctata aaccataata
+      301 caactttcaa caacggatct cttggctctc gcatcgatga agaacgcaga gaaatgcgat
+      361 aagtaatgtg aattgcagaa ttcagtgaat catcgaatct ttgaacgcac cttgcgcccc
+      421 ttggtattcc gaggggcatg cctgtttgtg tgtcattaaa ttctcaaact cactttggtt
+      481 tttccaattg tgatgtttgg attgttgggg gctgctggcc ttgacaggtc ggctcctctt
+      541 aaatgcatta gcaggacttc tcattgcctc tgcgcatgat gtgataatta tcactcatca
+      601 atagcacgca tgaatagagt ccagctctct aatcgtccgc aaggacaatt tgacaatttg
+      661 acctcaaatc aggtaggact acccgctgaa cttaagcata tcaataagcg gagga
+//

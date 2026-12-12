@@ -1,0 +1,66 @@
+LOCUS       MH856831                 756 bp    DNA     linear   PLN 08-JUL-2026
+DEFINITION  Lentinula edodes strain CBS 225.51 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   MH856831
+VERSION     MH856831.1
+DBLINK      BioProject: PRJNA422523
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 756)
+  AUTHORS   Vu,D., Groenewald,M., de Vries,M., Gehrmann,T., Stielow,B.,
+            Eberhardt,U., Al-Hatmi,A., Groenewald,J.Z., Cardinali,G.,
+            Houbraken,J., Boekhout,T., Crous,P.W., Robert,V. and Verkley,G.J.M.
+  TITLE     Large-scale generation and analysis of filamentous fungal DNA
+            barcodes boosts coverage for kingdom fungi and reveals thresholds
+            for fungal species and higher taxon delimitation
+  JOURNAL   Stud. Mycol. 92, 135-154 (2019)
+   PUBMED   29955203
+REFERENCE   2  (bases 1 to 756)
+  AUTHORS   Vu,D., Groenewald,M., De Vries,M., Gehrmann,T., Stielow,B.,
+            Eberhard,U., Al-Hatmi,A.M., Groenewald,J.Z., Cardinali,G.,
+            Boekhout,T., Crous,P., Robert,V. and Verkleij,G.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-DEC-2017) Bioinformatics group, Westerdijk Fungal
+            Biodiversity Institute, Upsalalaan, Utrecht 3584CT, Netherlands
+COMMENT     This submission replaces the Targeted Locus Study (TLS) project
+            KBUW00000000, which included the individual sequences
+            KBUW01000001-KBUW01024118.
+            
+            ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..756
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 225.51"
+                     /culture_collection="CBS:225.51"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="Japan"
+                     /identified_by="K. Kominami, No. 3022"
+                     /note="CBS sequencing project"
+     misc_RNA        <1..>756
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 aacaaggttt ccgtaggtga acctgcggaa ggatcattat tgaatttttt ggtggtggat
+       61 tgttgctggc ctttgggtat gtgcacatcc tcctccgatt ttctattcat ccacctgtgc
+      121 actttttgta ggagttcttt catcgggttt ttgaaggtgc tcattatgag ttacttgaaa
+      181 agactagttg acaaggcttc tatgttctta taaaccattg aagtatgtta tagaatgatc
+      241 ttgttattgg gactttattg accctttaaa cttaatacaa ctttcagcaa cggatctctt
+      301 ggctctccca tcgatgaaga acgcagcgaa atgcgataag taatgtgaat tgcagaattc
+      361 agtgaatcat cgaatctttg aacgcacctt gcgccctctg gtattccgga gggcatgcct
+      421 gtttgagtgt cattaaattc tcaactttat aagtttttac ttattaaagc ttggatgttg
+      481 gaggcttgca ggcgtttgtc agctcctctt aaatttatta gtgggaaccc tgttttgtta
+      541 gttctaacct tggtgtgata attatctaca ttttggtgga accttacaat aataaagctc
+      601 tattggtttg ggttgttgca tttagtttgc tcaatctgtt ctattcattg gagaaaaagg
+      661 gaagttctgc tttctaactg tcttgattga ctatatataa cttatttgct tgacctcaaa
+      721 tcaggtagga ttacccgctg aacttaagca tatcaa
+//

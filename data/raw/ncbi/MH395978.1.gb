@@ -1,0 +1,57 @@
+LOCUS       MH395978                 710 bp    DNA     linear   PLN 23-NOV-2026
+DEFINITION  Pleurotus ostreatus culture ICMP:21913 strain ICMP 21913 voucher
+            PDD 70563 small subunit ribosomal RNA gene, partial sequence;
+            internal transcribed spacer 1, 5.8S ribosomal RNA gene, and
+            internal transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   MH395978
+VERSION     MH395978.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 710)
+  AUTHORS   Weir,B.S., Park,D., Cooper,J.A. and Buchanan,P.K.
+  TITLE     Pleurotus in New Zealand
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 710)
+  AUTHORS   Weir,B.S., Park,D., Cooper,J.A. and Buchanan,P.K.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (28-MAY-2018) Mycology and Bacteriology, Bevan Weir's
+            shared submissions, 231 Morrin Road, St. Johns, Auckland 1072, New
+            Zealand
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..710
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /strain="ICMP 21913"
+                     /isolation_source="supermarket mushrooms"
+                     /specimen_voucher="PDD 70563"
+                     /culture_collection="ICMP:21913"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="New Zealand: (imported mushrooms)"
+                     /collection_date="19-Sep-1995"
+                     /collected_by="I. R. Hall"
+     misc_RNA        <1..>710
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 cttggtcatt tagaggaagt aaaagtcgta acaaggtttc cgtaggtgaa cctgcggaag
+       61 gatcattaat gaattcacta tggagttgtt gctggcctct aggggcatgt gcacgcttca
+      121 ctagtctttc aaccacctgt gaacttttga tagatctgtg aagtcgtctt tcaagtcgtc
+      181 agacttggtt tgctgggatt taaacgtctc ggtgtgacaa cgcagtctat ttacttaaca
+      241 caccccaaat gtatgtctac gaatgtcatt taatgggcct tgtgcctata aaccataata
+      301 caactttcaa caacggatct cttggctctc gcatcgatga agaacgcagc gaaatgcgat
+      361 aagtaatgtg aattgcagaa ttcagtgaat catcgaatct ttgaacgcac cttgcgcccc
+      421 ttggtattcc gaggggcatg cctgtttgag tgtcattaaa ttctcaaact cactttggtt
+      481 tctttccaat tgtgatgttt ggattgttgg gggctgctgg ccttgacagg tcggctcctc
+      541 ttaaatgcat tagcaggact tctcattgcc tctgcgcatg atgtgataat tatcactcat
+      601 caatagcacg catgaataga gtccagctct ctaatcgtcc gcaaggacaa tttgacaatt
+      661 tgacctcaaa tcaggtagga ctacccgctg aacttaagca tatcaataag
+//

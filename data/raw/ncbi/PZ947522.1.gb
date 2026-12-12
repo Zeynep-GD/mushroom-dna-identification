@@ -1,0 +1,52 @@
+LOCUS       PZ947522                 560 bp    DNA     linear   PLN 09-SEP-2026
+DEFINITION  Agaricus bisporus strain JU-FM208 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene and internal transcribed
+            spacer 2, complete sequence; and large subunit ribosomal RNA gene,
+            partial sequence.
+ACCESSION   PZ947522
+VERSION     PZ947522.1
+KEYWORDS    .
+SOURCE      Agaricus bisporus (cultivated mushroom)
+  ORGANISM  Agaricus bisporus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 560)
+  AUTHORS   Moustafa,S.M.N.
+  TITLE     Harnessing wasted mushroom peel aqueous extract for mycogenic
+            synthesis of zinc oxide nanoparticles for solar photocatalysis and
+            antimicrobial applications
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 560)
+  AUTHORS   Moustafa,S.M.N.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-SEP-2026) Biology Department, College of Science,
+            Jouf University, Jouf University, Sakaka, Jouf 2014, Saudi Arabia
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..560
+                     /organism="Agaricus bisporus"
+                     /mol_type="genomic DNA"
+                     /strain="JU-FM208"
+                     /isolation_source="Market in Sakaka, Saudi Arabia"
+                     /db_xref="taxon:5341"
+                     /geo_loc_name="Saudi Arabia"
+                     /collection_date="Oct-2022"
+     misc_RNA        <1..>560
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 gctggatgta aggacttgca gtgtgaaaac agtgctgtcc tttaccttgg ccatggaatc
+       61 tttttcctgt tagagtctat gttattcatt atactcttag aatgtcattg aatgtcttta
+      121 catgggctat gcctatgaaa attattatac aactttcagc aacggatctc ttggctctcg
+      181 catcgatgaa gaacgcagcg aaatgcgata agtaatgtga attgcagaat tcagtgaatc
+      241 atcgaatctt tgaacgcatc ttgcgctcct tggtattccg aggagcatgc ctgtttgagt
+      301 gtcattatat tctcaactct ccaatacttt gttgtaaagg agagcttgga ttgtggaggt
+      361 ttgctggccc cttacttggg gtcagctcct ctgaaatgca ttagcggaac cgtctgcgat
+      421 ctgccacaag tgtgataact tatctacact ggcgagggga ttgctttctg atgttcagct
+      481 tctaatcgtc taaggacaat ttcttgaatg cttgacctca aatcaggtag gactacccgc
+      541 tgaacttaag catatcaata
+//

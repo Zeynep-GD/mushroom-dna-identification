@@ -1,0 +1,45 @@
+LOCUS       QB145285                 634 bp    DNA     linear   PLN 13-OCT-2026
+DEFINITION  Pleurotus ostreatus isolate WS4122 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene, complete sequence; and
+            internal transcribed spacer 2, partial sequence.
+ACCESSION   QB145285
+VERSION     QB145285.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 634)
+  AUTHORS   Shang,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-OCT-2026) School of Biological Science and
+            Engineering, North Minzu University, No. 204, Wenchang North
+            Street, Yinchuan, Ningxia 750001, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..634
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /isolate="WS4122"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="China: Heilongjiang"
+                     /collection_date="2021"
+     misc_RNA        <1..>634
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 gtatagatta ctatggagtt gttgctggcc cctaggggca tgtgcacgct tcactagtct
+       61 ttcaaccacc tgtgaacttt tgatagatct gtgaagtcgt ctctcaagtc gtcagacttg
+      121 gttggtggga tttaaacctc tccgtgggaa taccccatcc atttacctac acacccccca
+      181 tgtgtgtctc caaatgtgac ttattgggcc ttgtgcctct ataccatatt acacctttct
+      241 acaccggata tctcgtgtct ctcatctatg agaaaaacac cgaaatgcga taaataatgt
+      301 gaatagcgca aatcactgag acatctcaac tctgaacaca ccttgcgccc cttgtgatac
+      361 ccagaggcat gtctgtgtga gtgtgattaa attctctcac tctctttggt ttctttccca
+      421 ttgggaagtt tggattggtg ggggctgctg gccttgacag gtcggctcct cttaatgcaa
+      481 ttgcaggact tctcattgcc tctgcgcatg atgtgataat tatcactcat caatagcacg
+      541 catgaataga gtccagctct ctaatcgtcg caaggacatt tgacatttga cctcaatcgg
+      601 tagactaccg ctgacttagc catcaaccgg aaga
+//

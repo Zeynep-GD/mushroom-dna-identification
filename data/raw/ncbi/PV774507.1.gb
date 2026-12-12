@@ -1,0 +1,45 @@
+LOCUS       PV774507                 314 bp    DNA     linear   PLN 01-JUL-2026
+DEFINITION  Amanita muscaria voucher PH82 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, partial sequence.
+ACCESSION   PV774507
+VERSION     PV774507.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 314)
+  AUTHORS   Hampe,P. and Lopez-Villalba,A.
+  TITLE     'Quick n' Cheap' for Fungi - A Barcoding Method Tested on Dikarya
+            Around Greifswald
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 314)
+  AUTHORS   Hampe,P. and Lopez-Villalba,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (10-JUN-2025) Institute of Botany and Landscape Ecology,
+            University of Greifswald, Soldmannstrasse 15, Greifswald,
+            Mecklenburg-Vorpommern 17489, Germany
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..314
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="PH82"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="Germany: Weitenhagen"
+                     /collection_date="23-Oct-2024"
+                     /note="PCR_primers=fwd_name: ITS7, rev_name: ITS4"
+     misc_RNA        <1..>314
+                     /note="contains 5.8S ribosomal RNA and internal
+                     transcribed spacer 2"
+ORIGIN      
+        1 gtgagtcatc gagtctttga acgcatcttg cgctccttgg tattccgagg agcatgcctg
+       61 tttgagtgtc attaaattct gtcaaaacat gcacttgagt gtgttttgga ttgtgggagt
+      121 gtctgctggc tttatgagcc agctctcctg aaatacatta gctttggggg ggaggtgcca
+      181 agtcacttct gcctttccat tggtgtgata gatgaattaa cttatctaca ccaggaaagc
+      241 aggcttcagg tgatgcactg tgatctctct ctgctctcta attgacattt gtctgataac
+      301 tgacctcaaa tcag
+//

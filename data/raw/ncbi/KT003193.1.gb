@@ -1,0 +1,56 @@
+LOCUS       KT003193                 658 bp    DNA     linear   PLN 31-OCT-2015
+DEFINITION  Amanita phalloides voucher GDGM 41101 18S ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and 28S
+            ribosomal RNA gene, partial sequence.
+ACCESSION   KT003193
+VERSION     KT003193.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 658)
+  AUTHORS   Tang,S.S., Zhou,Q., He,Z.M., Zhang,P., Yang,Z.L. and Chen,Z.H.
+  TITLE     Cyclopeptide toxins of lethal amanitas and the implication for the
+            phylogeny
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 658)
+  AUTHORS   Chen,Z.H., Zhang,P. and He,Z.M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (03-JUN-2015) College of Life Science, Hunan Normal
+            University, Lushan road No. 36, Changsha, Hunan 410081, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..658
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="GDGM 41101"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="Italy"
+     rRNA            <1..2
+                     /product="18S ribosomal RNA"
+     misc_RNA        3..212
+                     /product="internal transcribed spacer 1"
+     rRNA            213..368
+                     /product="5.8S ribosomal RNA"
+     misc_RNA        369..596
+                     /product="internal transcribed spacer 2"
+     rRNA            597..>658
+                     /product="28S ribosomal RNA"
+ORIGIN      
+        1 taatgaaatg aaccttgagg ctgtcgctgg cccctctggg gcatgtgcac gtctctggtc
+       61 attaccaatt ccacctgtgc acacttgtag acacttggga atgagagacc ttgaccagtc
+      121 tcttgagaag ttgaaaatct gggtgtctat gccattttat taaacactag ttgcatgttt
+      181 atagaatgat gatttgatta aatataaagt acaactttca acaacggatc tcttggctct
+      241 cgcatcgatg aagaacgcag cgaaatgcga taagtaatgt gaattgcaga attcagtgaa
+      301 tcatcgaatc tttgaacgca ccttgcgctc cttggcattc cgaggagcat gcctgtttga
+      361 gtgtcattaa attctcaaga cctgtctgct tttttgatag gtattggatt tttgggggtt
+      421 gcaggctgtt tcaaataaaa atagccttgc tctctttgaa tgtattagtg gagaaaagcc
+      481 attgaactcc attggtgtga taaaacctat caatgccagg agcaatatca cttctctctg
+      541 ctgtctaact gtgactgtct gtataaattt atatggatgg ggacaacttg accaacttga
+      601 cctcaaatca ggtaggacta cccgctgaac ttaagcatat catgaggcgg agggggaa
+//

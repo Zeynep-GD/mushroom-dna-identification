@@ -1,0 +1,54 @@
+LOCUS       PX663121                 665 bp    DNA     linear   PLN 09-DEC-2025
+DEFINITION  Amanita phalloides isolate FT0189 small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and
+            large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PX663121
+VERSION     PX663121.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 665)
+  AUTHORS   Vaughan,L.J., Holmes,G.D. and May,T.W.
+  TITLE     DNA barcoding of fungi in the National Herbarium of Victoria
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 665)
+  AUTHORS   Vaughan,L.J., Holmes,G.D. and May,T.W.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (02-DEC-2025) Science, Royal Botanic Gardens Victoria,
+            Birdwood Ave, Melbourne, VIC 3004, Australia
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..665
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /isolate="FT0189"
+                     /specimen_voucher="MEL 2567897"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="Australia: New South Wales"
+                     /lat_lon="33.75558442 S 151.11087596 E"
+                     /collection_date="10-Jun-2024"
+                     /collected_by="S. Zvolanek"
+     misc_RNA        <1..>665
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 tttccgtagg tgaacctgcg gaaggatcat taatgaaatg aaccttgagg ctgtcgctgg
+       61 cccctctggg gcatgtgcac gtctctggtc attaccaatt ccacctgtgc acacttgtag
+      121 acacttggga atgagagacc ttgaccagtc tcttgagaag ttgaaaatct gggtgtctat
+      181 gccattttat taaacactag ttgcatgttt atagaatgat gatttgatta aatataaagt
+      241 acaactttca acaacggatc tcttggctct cgcatcgatg aagaacgcag cgaaatgcga
+      301 taagtaatgt gaattgcaga attcagtgaa tcatcgaatc tttgaacgca ccttgcgctc
+      361 cttggcattc cgaggagcat gcctgtttga gtgtcattaa attctcaaga cctgtctgct
+      421 tttttgatag gtattggatt tttgggggtt gcaggctgtt tcaaataaaa atagccttgc
+      481 tctctttgaa tgtattagtg gagaaaagcc attgaactcc attggtgtga taaaacctat
+      541 caatgccagg agcaatatca cttctctctg ctgtctaact gtgactgtct gtataaattt
+      601 atatggatgg gggacaactt gaccaacttg acctcaaatc aggtaggact acccgctgaa
+      661 cttaa
+//

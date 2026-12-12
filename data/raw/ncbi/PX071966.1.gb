@@ -1,0 +1,50 @@
+LOCUS       PX071966                 426 bp    DNA     linear   PLN 01-SEP-2026
+DEFINITION  Amanita muscaria voucher AM-NQ internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene, complete sequence; and
+            internal transcribed spacer 2, partial sequence.
+ACCESSION   PX071966
+VERSION     PX071966.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 426)
+  AUTHORS   Giles,P.V., Salgado Salomon,M.E., Carrion,N. and Barroetavena,C.
+  TITLE     Amanita muscaria invasion in native Nothofagus dombeyi and
+            Lophozonia alpina in Patagonia, Argentina: unravel bellowground
+            associations
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 426)
+  AUTHORS   Carrion,N. and Salgado Salomon,M.E.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (05-AUG-2025) Fitopatologia y Microbiologia Aplicada,
+            CIEFAP Forest Research Center, Ruta N 259 km 16, 24, Esquel, Chubut
+            9200, Argentina
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..426
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /host="Nothofagus alpina"
+                     /specimen_voucher="AM-NQ"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="Argentina: Neuquen Province"
+                     /collection_date="Apr-2025"
+                     /collected_by="Elba Huanque"
+     misc_RNA        <1..>426
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 gttttcagga tgtgctaaaa atagtaatac aactttcaac aacggatctc ttggctctcg
+       61 catcgatgaa gaacgcagcg aaatgcgata agtaatgtga attgcagaat tcagtgaatc
+      121 atcgaatctt tgaacgcatc ttgcgctcct tggtattccg aggagcatgc ctgtttgagt
+      181 gtcattaaat tctgtcaaaa catgcacttg agtgtgtttt ggattgtggg agtgtctgct
+      241 ggctttatga gccagctctc ctgaaataca ttagctttgg gggggaggtg ccaagtcact
+      301 tctgcctttc cattggtgtg atagatgaat taacttatct acgccaggaa agcaggcttc
+      361 aggtgatgca ctgtgatctc tctctgctct ctaattgaca tttgtctgat aactgacctc
+      421 aaatca
+//

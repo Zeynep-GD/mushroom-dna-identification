@@ -1,0 +1,50 @@
+LOCUS       PX623172                 706 bp    DNA     linear   PLN 02-DEC-2025
+DEFINITION  Agaricus xanthodermus isolate FY002-MINA1 small subunit ribosomal
+            RNA gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PX623172
+VERSION     PX623172.1
+KEYWORDS    .
+SOURCE      Agaricus xanthodermus
+  ORGANISM  Agaricus xanthodermus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 706)
+  AUTHORS   Martin,M. and Taylor,D.L.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (27-NOV-2025) Department of Biology, University of New
+            Mexico, 1700 Lomas Boulevard Northeast, Albuquerque, NM 87106, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..706
+                     /organism="Agaricus xanthodermus"
+                     /mol_type="genomic DNA"
+                     /isolate="FY002-MINA1"
+                     /specimen_voucher="315050049"
+                     /db_xref="taxon:83518"
+                     /geo_loc_name="USA: Bernalillo County, Albuquerque, New
+                     Mexico"
+                     /lat_lon="35.06932 N 106.59913 W"
+                     /collection_date="19-Sep-2025"
+     misc_RNA        <1..>706
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 cctgcggaag gatcattatt gaattatgtt ttctagatgg gttgtagctg gctcctagga
+       61 gcatgtgcac gcctgtctgg acttcatttt catccacctg tgcacctttt gtagtctttg
+      121 ttgggtatgg aggaagtggt cagccttatc agctcttgct ggatatgagg acttgcagtg
+      181 tgaaagcagt gctgtccgct acttggccat ggaatctgtt tcccgtcaga gtctatgtta
+      241 ttcactatac cctataaact gttattgaat gtttttacat gggcttctat gcctatgaaa
+      301 attgtaatac aactttcagc aacggatctc ttggctctcg catcgatgaa gaacgcagcg
+      361 aaatgcgata agtaatgtga attgcagaat tcagtgaatc atcgaatctt tgaacgcatc
+      421 ttgcgctcct tggtattccg aggagcatgc ctgtttgagt gtcattaaat tctcaactct
+      481 cctatacttt gttgtaaagg agggcttgga ctgtggaggc ttgctggccg cttgatgtgg
+      541 tcagctcctc tgaaatgcat tagcagaact gtttgcgatc tgccacaagt gtgataaatt
+      601 atctacacta gcgaggggat tgctctctgt gttcagcttc taatcgtctt cagtgacaat
+      661 tttttgaatg cttgacctca aatcaggtag gactacccgc tgaact
+//

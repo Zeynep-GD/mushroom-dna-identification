@@ -1,0 +1,62 @@
+LOCUS       PX657721                 652 bp    DNA     linear   PLN 08-DEC-2025
+DEFINITION  Amanita phalloides voucher OSC:iNat#248491324 internal transcribed
+            spacer 1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   PX657721
+VERSION     PX657721.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 652)
+  AUTHORS   Roy,B.A., Dawson,H.A., Schmitt,K., Delevich,C.A., Lodge,J.,
+            Arnold,A.E., Wilson,A.W., Smith,M.E., Kennedy,P., U'Ren,J. and
+            Frey,S.
+  TITLE     Macrofungi of Willamette Valley prairies and oak savanna (Quercus
+            garryana and Quercus kelloggii)
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 652)
+  AUTHORS   Roy,B.A., Dawson,H.A., Schmitt,K., Delevich,C.A., Lodge,J.,
+            Arnold,A.E., Wilson,A.W., Smith,M.E., Kennedy,P., U'Ren,J. and
+            Frey,S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-DEC-2025) Institute of Ecology and Evolution,
+            University of Oregon, 272 Onyx Bridge, 5289, Eugene, OR 97403, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: VSEARCH v. 2024
+            Sequencing Technology :: PacBio
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..652
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="OSC:iNat#248491324"
+                     /db_xref="taxon:67723"
+                     /tissue_type="sporocarp"
+                     /geo_loc_name="USA: Lane County, OR"
+                     /lat_lon="44.079197 N 123.246041 W"
+                     /collection_date="19-Oct-2024"
+                     /collected_by="K. Schmitt"
+                     /note="most abundant variant, trimmed post-processing
+                     (ITS4 end);
+                     PCR_primers=fwd_name: ITS1catta, rev_name: LR5"
+     misc_RNA        <1..>652
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 atgaaatgaa ccttgaggct gtcgctggcc cctctggggc atgtgcacgt ctctggtcat
+       61 taccaattcc acctgtgcac acttgtagac acttgggaat gagagacctt gaccagtctc
+      121 ttgagaagtt gaaaatctgg gtgtctatgc cattttatta aacactagtt gcatgtttat
+      181 agaatgatga tttgattaaa tataaagtac aactttcaac aacggatctc ttggctctcg
+      241 catcgatgaa gaacgcagcg aaatgcgata agtaatgtga attgcagaat tcagtgaatc
+      301 atcgaatctt tgaacgcacc ttgcgctcct tggcattccg aggagcatgc ctgtttgagt
+      361 gtcattaaat tctcaagacc tgtctgcttt tttgataggt attggatttt tgggggttgc
+      421 aggctgtttc aaataaaaat agccttgctc tctttgaatg tattagtgga gaaaagccat
+      481 tgaactccat tggtgtgata aaacctatca atgccaggag caatatcact tctctctgct
+      541 gtctaactgt gactgtctgt ataaatttat atggatgggg acaacttgac caacttgacc
+      601 tcaaatcagg taggactacc cgctgaactt aagcatatca ataagcggag ga
+//

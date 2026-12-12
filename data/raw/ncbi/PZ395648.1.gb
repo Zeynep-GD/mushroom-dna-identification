@@ -1,0 +1,53 @@
+LOCUS       PZ395648                 747 bp    DNA     linear   PLN 18-MAY-2026
+DEFINITION  Lentinula edodes isolate LeN internal transcribed spacer 1, partial
+            sequence; 5.8S ribosomal RNA gene and internal transcribed spacer
+            2, complete sequence; and large subunit ribosomal RNA gene, partial
+            sequence.
+ACCESSION   PZ395648
+VERSION     PZ395648.1
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 747)
+  AUTHORS   Kakon,A.J. and Ferdous,R.
+  TITLE     Molecular Identification of Two Novel Shiitake Mushroom Strains
+            Available at the Mushroom Development Institute in 2025
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 747)
+  AUTHORS   Kakon,A.J. and Ferdous,R.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (12-MAY-2026) Research, Mushroom Development Institute,
+            Sobhanbagh, Dhaka 1340, Bangladesh
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..747
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /isolate="LeN"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="Nepal"
+                     /collection_date="2025"
+     misc_RNA        <1..>747
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 ggttcggagt gactgcggag gatcattatt gaattttttg gtggtggatt gttgctggcc
+       61 tttgggtatg tgcacatcct cctccgattt ctattcatcc acctgtgcag ctttttgtag
+      121 gagttctttc agcgggtttt tgaaggtgct cattatgagt tacttgaaaa gactagttga
+      181 caaggcttct atgttcttat aaaccattga agtatgttat agaatgatct tgttattggg
+      241 actttattga ccctttaaac ttaatacaac tttcagcaac ggatctcttg gctctcccat
+      301 cgatgaagaa cgcagcgaaa tgcgataagt aatgtgaatt gcagaattca gtgaatcatc
+      361 gaatctttga acgcaccttg cgccctctgg tattccggag ggcatgcctg tttgagtgtc
+      421 attaaattct caactttata agtttttact tattaaagct tggatggtgg aggcttgcag
+      481 gcgtttggca gctcctctta aatttattaa tgggaaccct ggtttggtag ttctaacctt
+      541 ggtgtgataa ttatctacct tttggtggaa ccttacacat aataaaagct ctattggttt
+      601 gggtggtgca tttagtttgc tcaatctgtc tattcattgg agaaaaaggg aaggtccgct
+      661 ttctaactgg cttgattgac tatatataac ttatttgctt gacctccaat cagggaggat
+      721 tacccgctga acttaagcat attcata
+//

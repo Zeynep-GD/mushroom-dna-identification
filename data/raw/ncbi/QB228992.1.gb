@@ -1,0 +1,67 @@
+LOCUS       QB228992                1778 bp    DNA     linear   PLN 31-OCT-2026
+DEFINITION  Pleurotus ostreatus strain CBS 102513 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   QB228992
+VERSION     QB228992.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 1778)
+  AUTHORS   Steindorff,A., LaButti,K., Ng,V., Barry,K. and Grigoriev,I.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (21-OCT-2026) JGI, DOE Joint Genome Institute, 1
+            Cyclotron Road, Berkeley, CA 94720, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Flye v. 2.9
+            Sequencing Technology :: PacBio
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1778
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 102513"
+                     /culture_collection="CBS:102513"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="not collected"
+                     /collection_date="not collected"
+     misc_RNA        <1..>1778
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 ttgaatggct aagtgaggtc tccggattgg ctttggggag ccggcgacgg caccctattg
+       61 ctgagaagtt gatcaaactt ggtcatttag aggaagtaaa agtcgtaaca aggtttccgt
+      121 aggtgaacct gcggaaggat cattaatgaa ttcactatgg agttgttgct ggcctctagg
+      181 ggcatgtgca cgcttcacta gtctttcaac cacctgtgaa cttttgatag atctgtgaag
+      241 tcgtctttca agtcgtcaga cttggtgtgc tgggatttaa acgtctcggt gtgacaacgc
+      301 agtctattta cttaacacac cccaaatgta tgtctacgaa tgtcatttaa tgggccttgt
+      361 gcctataaac cataatacaa ctttcaacaa cggatctctt ggctctcgca tcgatgaaga
+      421 acgcagcgaa atgcgataag taatgtgaat tgcagaattc agtgaatcat cgaatctttg
+      481 aacgcacctt gcgccccttg gtattccgag gggcatgcct gtttgagtgt cattaaattc
+      541 tcaaactcac tttggttttt tccaattgtg atgtttggat tgttgggggc tgctggcctt
+      601 gacaggtcgg ctcctcttaa atgcattagc aggacttctc attgcctctg cgcatgatgt
+      661 gataattatc actcatcaat agcacgcatg aatagagtcc agctctctaa tcgtccgcaa
+      721 ggacaatttg acaatttgac ctcaaatcag gtaggactac ccgctgaact taagcatatc
+      781 aataagcgga ggaaaagaaa ctaacaagga ttcccctagt aactgcgagt gaagcgggaa
+      841 aagctcaaat ttaaaatctg gtggtctttg gccatccgag ttgtaatcta gagaagtgtt
+      901 atccgcgctg gaccgtgtac aagtcccctg gaatggggcg tcatagaggg tgagaatccc
+      961 gtctttgaca cggactacca gggctttgtg atgcactctc aaagagtcga gttgtttggg
+     1021 aatgcagctc aaaatgggtg gtaaattcca tctaaagcta aatattggcg agagaccgat
+     1081 agcgaacaag taccgtgagg gaaagatgaa aagaactttg gaaagagagt taaacagtac
+     1141 gtgaaattgt tgaaagggaa acgcttgaag tcagtcgcgt ctgccaggga tcaaccttac
+     1201 ttttgtgagg cgtacttcct ggttgatggg tcagcatcag ttttggtcgc tggataaagg
+     1261 tcagagaaat gtggcacctt cgggtgtgtt atagtctttg atcagataca gtggctggga
+     1321 ctgaggaact cagcgccgca aggctgtctt aggatgctgg caaaatggct ttaatcgacc
+     1381 cgtcttgaaa cacggaccaa ggagtctaac atgcctgcga gtgtttgggt ggaaaacccg
+     1441 agcgcgtaat gaaagtgaaa gttgggatcc ctgtcatggg gagcaccgac gcccatacca
+     1501 gaagtttacg gacggatatg cggtggagca tgtatgttgg gacccgaaag atggtgaact
+     1561 atgcctgaat agggcgaagc cagaggaaac tctggtggag gctcgtagcg attctgacgt
+     1621 gcaaatcgat cgtcgaattt gggtataggg gcgaaagact aatcgaacca tctagtagct
+     1681 ggttcctgcc gaagtttccc tcaggatagc agaaactcat atcagattta tgtggtaaag
+     1741 cgaatgatta gaggccttgg ggttgaaaca accttaac
+//

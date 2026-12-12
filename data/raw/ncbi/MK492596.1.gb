@@ -1,0 +1,58 @@
+LOCUS       MK492596                 738 bp    DNA     linear   PLN 07-OCT-2026
+DEFINITION  Amanita muscaria voucher 31N internal transcribed spacer 1, partial
+            sequence; 5.8S ribosomal RNA gene and internal transcribed spacer
+            2, complete sequence; and large subunit ribosomal RNA gene, partial
+            sequence.
+ACCESSION   MK492596
+VERSION     MK492596.1
+DBLINK      BioProject: PRJNA1540384
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 738)
+  AUTHORS   Santolamazza-Carbone,S., Calvino Cancela,M. and Duran-Otero,M.
+  TITLE     Ectomycorrhizal community associated with Eucalyptus nitens in NW
+            Spain
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 738)
+  AUTHORS   Santolamazza-Carbone,S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-FEB-2019) Animal Ecology and Biology, EUET Forestal,
+            University of Vigo, Campus A Xunqueira, Pontevedra 36005, Spain
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..738
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /isolation_source="ectomycorrhizae"
+                     /host="Eucalyptus nitens"
+                     /specimen_voucher="31N"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="Spain"
+                     /PCR_primers="fwd_name: its1f, fwd_seq:
+                     cttggtcatttagaggaagtaa, rev_name: its4b, rev_seq:
+                     caggagacttgtacacggtccag"
+     misc_RNA        <1..>738
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 ggagatggtt gtagctggcc tctaggggca tgtgcacact gtgtctctct tgcttgtttc
+       61 ttcattctct ccacttgtgc actgcttgta ggcagccctg gcattgttca ggctgtctat
+      121 gattttattt acatacatga acaattgttg taaagaatgt gataaaaaaa tattaatcca
+      181 attttcaaca acggatcttt tggttctcgc atcgataaaa aacgcaccga aatgcaataa
+      241 gtaatgtgaa ttgcaaaatt caggaatcat cgaatctttg aacgcatctg gcgctccttg
+      301 gtattccaag gagcatgcct gtttgagtgt cattaaattc tgtcaaaaca tgcacttgag
+      361 tgtgttttgg attgtgggag tgtctgctgg ctttatgagc cagctctcct gaaatacatt
+      421 agctttgggg gggaggtgcc aagtcacttc tgcctttcca ttggtgtgat agatgaatta
+      481 acttatctac gccaggaaag caggcttcag gtgatgcact gtgatctctc tctgctctct
+      541 aattgacatt tgtctgataa cttgacctca aatcaggtag gactacccgc tgaacttaag
+      601 catatcaata agcggaggaa aagaaactaa caaggattcc cttagtaact gcgagtgaag
+      661 agggaagagc tcaaatttaa aatctggcag tgttttgctg tccgagttgt aatctagaga
+      721 agtgctgccc gtgctgga
+//

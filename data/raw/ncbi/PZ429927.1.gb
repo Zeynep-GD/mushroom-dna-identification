@@ -1,0 +1,44 @@
+LOCUS       PZ429927                 649 bp    DNA     linear   PLN 25-MAY-2026
+DEFINITION  Lentinula edodes voucher CLZhao 1476 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene, complete sequence; and
+            internal transcribed spacer 2, partial sequence.
+ACCESSION   PZ429927
+VERSION     PZ429927.1
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 649)
+  AUTHORS   Zhao,C.L.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (19-MAY-2026) Academy of Forestry, Southwest Forestry
+            University, Qingyun Street, Kunming 650224, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..649
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="CLZhao 1476"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="China"
+                     /collection_date="2019"
+     misc_RNA        <1..>649
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 aaccacgctt gtctcggagg acattattga ttttttggtg gtggattgtt gctggccttt
+       61 gggtatgtgc acatcctcct ccgatttctt ttcttccccc tgggcctttt ttgtagaatt
+      121 tctttcttcg ggtttttgaa ggtgctcatt atgagttact tgaaaaagac taattgacaa
+      181 ggcttctatg ttcttataaa ccattgaaat atgttataaa atgatcttgg tattgggact
+      241 ttattgaccc ctttaacttt atacaacttt tcacaacgga tctcttggct ctcccatcca
+      301 tgaaaaaccc caccaaatgc caaaaataat gggaattgca aaattccgtg aatcatccaa
+      361 tctttgaacc caccttgccc cctctggtat tcccgaaggc atgcctggtt gaatggcatt
+      421 aaattctcaa ctttataagt ttttacttat caaaacttgg atgttggaag gttgcaggcc
+      481 tttggccact tctcttaatt gattaaggga acctgttttg ttagtttcac cttgggtgaa
+      541 aatatctact tttgtgtgaa ccttcaataa taaaatcctt agttgggtgt gcattaatta
+      601 gcacactcag tctattcact gaacaaaagg aagtaccgct tctaactgc
+//

@@ -1,0 +1,54 @@
+LOCUS       PZ787759                 670 bp    DNA     linear   PLN 09-AUG-2026
+DEFINITION  Lentinula edodes isolate RC02 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene and internal transcribed
+            spacer 2, complete sequence; and large subunit ribosomal RNA gene,
+            partial sequence.
+ACCESSION   PZ787759
+VERSION     PZ787759.1
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 670)
+  AUTHORS   Choudhary,R., Ngomle,S. and Singh,Y.D.
+  TITLE     Molecular strategies for identification and characterization of
+            some wild edible mushrooms of Arunachal Pradesh, India
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 670)
+  AUTHORS   Choudhary,R., Ngomle,S. and Singh,Y.D.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-AUG-2026) Department of Plant Pathology, College of
+            Agriculture(Central Agricultural University), Pasighat, East Siang,
+            Arunachal Pradesh 791102, India
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..670
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /isolate="RC02"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="India: Arunachal Pradesh"
+                     /collection_date="19-Apr-2025"
+                     /collected_by="Ramesh Choudhary"
+     misc_RNA        <1..>670
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 gggtggattg ttgctggcct ttgggtatgt gcacatcctc ctccgattca tccacctgtg
+       61 cactttttgt gttctttcat cgggtttttg aaggtcatta tgagttactt gaaaagacta
+      121 gttgacaagg cttctatgtt cttataaacc attgaagtat gttatagaat gatcttgtta
+      181 ttgggacttt attgtttaaa cttaatacaa ctttcagcaa cggatctctt ggctctccca
+      241 tcgatgaaga acgcagcgaa atgcgataag taatgtgaat tgcagaattc agtgaatcat
+      301 cgaatctttg aacgcacctt gcgccctctg gtattccgga gggcctgttt gagtgtcatt
+      361 aaattctcaa ctttataagt ttacttatta aagcttggaa ggtggaaggt tggcagggtt
+      421 tggtcctcct aaatttatta atgggaaccc tggtttggta attctaacct tgggtggaaa
+      481 attaactacc tttttgggga aacttacaat aattaaactc tattggtttg gggtggtgca
+      541 tttaatttgc ttcatctggt ccaatccttg gaaaaaaagg gaagttccgg cttccaactg
+      601 gcctgattga ctaatataaa ttaattgctt ggactccaaa tcaggaagaa ttcccgctta
+      661 acttaaccta
+//

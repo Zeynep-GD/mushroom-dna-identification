@@ -1,0 +1,67 @@
+LOCUS       QB242282                1857 bp    DNA     linear   PLN 02-NOV-2026
+DEFINITION  Lentinula edodes strain VB361 small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and
+            large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   QB242282
+VERSION     QB242282.1
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 1857)
+  AUTHORS   Steindorff,A., LaButti,K., Ng,V., Barry,K. and Grigoriev,I.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (21-OCT-2026) JGI, DOE Joint Genome Institute, 1
+            Cyclotron Road, Berkeley, CA 94720, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: AllPathsLG v. R52488
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1857
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /strain="VB361"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="not collected"
+                     /collection_date="not collected"
+     misc_RNA        <1..>1857
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 ttgaatggct tagtgaggtc tccggattgg cttcggggag ccggcaacgg cactctgtcg
+       61 ctgagaagct gatcaaactt ggtcatttag aggaagtaaa agtcgtaaca aggtttccgt
+      121 aggtgaacct gcggaaggat cattattgaa ttttttggtg gtggattgtt gctggccttt
+      181 gggtatgtgc acatcctcct ccgatttcta ttcatccacc tgtgcacttt ttgtaggagt
+      241 tctttcatcg ggtttttgaa ggtgctcatt atgagttact tgaaaagact agttgacaag
+      301 gcttctatgt tcttataaac cattgaagta tgttatagaa tgatcttgtt attgggactt
+      361 tattgaccct ttaaacttaa tacaactttc agcaacggat ctcttggctc tcccatcgat
+      421 gaagaacgca gcgaaatgcg ataagtaatg tgaattgcag aattcagtga atcatcgaat
+      481 ctttgaacgc accttgcgcc ctctggtatt ccggagggca tgcctgtttg agtgtcatta
+      541 aattctcaac tttataagtt tttacttatt aaagcttgga tgttggaggc ttgcaggcgt
+      601 ttgtcagctc ctcttaaatt tattagtggg aaccctgttt tgttagttct aaccttggtg
+      661 tgataattat ctacattttg gtggaacctt acaataataa agctctattg gtttgggttg
+      721 ttgcatttag tttgctcaat ctgttctatt cattggagaa aaagggaagt tccgctttct
+      781 aactgtcttg attgactata tataacttat ttgcttgacc tcaaatcagg taggattacc
+      841 cgctgaactt aagcatatca ataagcggag gaaaagaaac taacaaggat tcccctagta
+      901 actgcgagtg aagagggaaa agctcaaatt taaaatctgg cagtctctga ttgtccgagt
+      961 tgtaatttag agaagtgtta cccgtgttgg accgtgtaca agtctcctgg aatggagcgt
+     1021 catagagggt gagaatcccg tctttgatac ggatcccaat acattgtggt acactctcga
+     1081 agagtcgagt tgtttgggaa tgcagctcta aatgggtggt aaattccatc taaagctaaa
+     1141 tattggggag agaccgatag cgaacaagta ccgtgaggga aagatgaaaa gaactttgga
+     1201 aagagagtta aacagtacgt gaaattgctg aaagggaaac gcttgaagtc agtcgcgttg
+     1261 gtcggggatc agccttcctt atggttggtg catttcctga tcaacgggtc aacatcagtt
+     1321 ttgatcaatg gataaaagtt tgagggatgt ggcatcttcg ggtgtgttat aacctcttgc
+     1381 tatatacatt gattgggact gaggaactca gcacgccgca aggccgggtt tttaaccacg
+     1441 ttcgtgctta ggatgttggc ataatggctt taatcgaccc gtcttgaaac acggaccaag
+     1501 gagtctaaca tgcctgcgag tgtttgggtg gaaaacccga gcgcgcaatg aaagtgaaag
+     1561 ttaggatctc tgtcgtggag agcactgacg cccggcccag accttttgtg acggtgccgc
+     1621 ggttgagcat gtatgttggg acccgaaaga tggtgaacta tgcctgaata gggtgaagcc
+     1681 agaggaaact ctggtggagg ctcgtagcga ttctgacgtg caaatcgatc gtcgaatttg
+     1741 ggtatagggg cgaaagacta atcgaaccat ctagtagctg gttcctgccg aagtttccct
+     1801 caggatagca gaaactcatt gtcagattta tgtggtaaag cgaatgatta gaggcct
+//

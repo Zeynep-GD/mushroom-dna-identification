@@ -1,0 +1,56 @@
+LOCUS       PZ999459                 583 bp    DNA     linear   PLN 16-SEP-2026
+DEFINITION  Pleurotus ostreatus isolate MJ25-921 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene, complete sequence; and
+            internal transcribed spacer 2, partial sequence.
+ACCESSION   PZ999459
+VERSION     PZ999459.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 583)
+  AUTHORS   Jerusalem,M., Mietton,L., Carteret,X., Maurice,S., Buyck,B.,
+            Invernon,V. and Selosse,M.-A.
+  TITLE     Funif-Col project
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 583)
+  AUTHORS   Jerusalem,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-SEP-2026) DGDC, Museum national histoire naturelle,
+            Rue cuvier 57, Paris 75005, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..583
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /isolate="MJ25-921"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="France: Drome, Beaumont-les-Valence, Les
+                     Chirons"
+                     /lat_lon="44.869 N 4.929 E"
+                     /altitude="145 m"
+                     /collection_date="17-Dec-2015"
+                     /collected_by="Helene Dumesny"
+                     /PCR_primers="fwd_name: ITS1, fwd_seq:
+                     tccgtaggtgaacctgcgg, rev_name: ITS4, rev_seq:
+                     tcctccgcttattgatatgc"
+                     /note="collector number: HD905"
+     misc_RNA        <1..>583
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 ttgttgctgg cctctagggg catgtgcacg cttcactagt ctttcaacca cctgtgaact
+       61 tttgatagat ctgtgaagtc gtctttcaag tcgtcagact tggtttgctg ggatttaaac
+      121 gtctcggtgt gacaacacag tctatttact taacacaccc caaatgtatg tctacgaatg
+      181 tcatttaatg ggccttgtgc ctataaacca taatacaact ttcaacaacg gatctcttgg
+      241 ctctcgcatc gatgaagaac gcagcgaaat gcgataagta atgtgaattg cagaattcag
+      301 tgaatcatcg aatctttgaa cgcaccttgc gccccttggt attccgaggg gcatgcctgt
+      361 ttgagtgtca ttaaattctc aaactcactt tggttttttt tccaattgtg atgtttggat
+      421 tgttgggggc tgctggcctt gacaggtcgg ctcctcttaa atgcattagc aggacttctc
+      481 attgcctctg cgcatgatgt gataattatc actcatcaat agcacgcatg aatagagtcc
+      541 agctctccaa tcgtccgcaa ggacaatttg acaattgacc tca
+//

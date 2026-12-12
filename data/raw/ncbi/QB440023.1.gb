@@ -1,0 +1,55 @@
+LOCUS       QB440023                 663 bp    DNA     linear   PLN 08-DEC-2026
+DEFINITION  Lentinula edodes isolate HONBA-A01 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene and internal transcribed
+            spacer 2, complete sequence; and large subunit ribosomal RNA gene,
+            partial sequence.
+ACCESSION   QB440023
+VERSION     QB440023.1
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 663)
+  AUTHORS   Van,H.C., Pham,T.M.T., Khuc,T.A., Le,V.N., Pham,M.H., Mang,V.L.,
+            Nguyen,D.H., Nguyen,P.Q.N., Pham,L.K.H. and Nguyen,Q.C.
+  TITLE     Macrofungi in Hon Ba Nature Reserve, Khanh Hoa: Diversity, Resource
+            Value, and Molecular Identification
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 663)
+  AUTHORS   Van,H.C., Pham,T.M.T., Khuc,T.A., Le,V.N., Pham,M.H., Mang,V.L.,
+            Nguyen,D.H., Nguyen,P.Q.N., Pham,L.K.H. and Nguyen,Q.C.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (03-DEC-2026) Biotechnology, Nha Trang University, 2
+            Nguyen Dinh Chieu, Nha Trang, Khanh Hoa 650000, Viet Nam
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..663
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /isolate="HONBA-A01"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="Viet Nam: Hon Ba Nature Reserve, Khanh oa
+                     province"
+                     /collection_date="13-Oct-2024"
+     misc_RNA        <1..>663
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 cgatttctat tcatccacct gtgcactttt tgtaggagtt ctttcatcgg gtttttgaag
+       61 gtgctcatta tgagttactt gaaaagacta gttgacaagg cttctatgtt cttataaacc
+      121 attgaagtat gttatagaat gatcttgtta ttgggacttt attgaccctt taaacttaat
+      181 acaactttca gcaacggatc tcttggctct cccatcgatg aagaacgcag cgaaatgcga
+      241 taagtaatgt gaattgcaga attcagtgaa tcatcgaatc tttgaacgca ccttgcgccc
+      301 tctggtattc cggagggcat gcctgtttga gtgtcattaa attctcaact ttataagttt
+      361 ttacttatta aagcttggat gttggaagct tgcaggcgtt tgtcagctcc tcttaaattt
+      421 attaatggga accctgtttt gttagttcta accttggtgt gataattatc tacattttgg
+      481 tggaacctta caataataaa gctctattgg tttgggttgt tgcatttagt ttgctcaatc
+      541 tgttctattc attggagaaa aagggaagtt ccgctttcta actgtcttga ttgactatat
+      601 ataacttatt tgcttgacct caaatcaggt aagattaacc gctgaactta agcatatcta
+      661 taa
+//

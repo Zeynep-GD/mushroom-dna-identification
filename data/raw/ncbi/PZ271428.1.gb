@@ -1,0 +1,53 @@
+LOCUS       PZ271428                 325 bp    DNA     linear   PLN 15-APR-2026
+DEFINITION  Amanita muscaria isolate MICH CIB voucher MICH:191089 5.8S
+            ribosomal RNA gene, partial sequence; internal transcribed spacer
+            2, complete sequence; and large subunit ribosomal RNA gene, partial
+            sequence.
+ACCESSION   PZ271428
+VERSION     PZ271428.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 325)
+  AUTHORS   Russell,S.D., Peace,R., James,T., Harrington,A. and Gluesenkamp,D.
+  TITLE     Barcoding CA specimens at MICH
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 325)
+  AUTHORS   Russell,S.D., Peace,R., James,T., Harrington,A. and Gluesenkamp,D.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-APR-2026) Administration, Mycota Lab, 46701 Commerce
+            Center Dr., Plymouth, MI 48170, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. 0.1.2.1
+            Sequencing Technology :: Oxford Nanopore MinION; Flongle 10.4.1
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..325
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /isolate="MICH CIB"
+                     /specimen_voucher="MICH:191089"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="USA: California, Jackson State Forest"
+                     /collection_date="1962-11-03"
+                     /collected_by="M. Pantedou"
+                     /note="DNA Barcoding California Specimens at the
+                     University of Michigan; MyCoPortal.org #2133895; ONT
+                     MinION nanopore sequencing; Flongle 10.4.1;
+                     SQK-LSK114;Funded by the California Institute of
+                     Biodiversity; Original fungarium ID: Amanita;
+                     PCR_primers=fwd_name: gITS7, rev_name: ITS4"
+     misc_RNA        <1..>325
+                     /note="contains 5.8S ribosomal RNA, internal transcribed
+                     spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gaacgcatct tgcgctcctt ggtattccga ggagcatgcc tgtttgagtg tcattaaatt
+       61 ctctcaaagc atacacttga gtgtgtgttt tggattgtgg gagtgtttgc tggctttatt
+      121 atgagccagc tctcctgaaa gacattagct ttggggggga ggtgccaagt cacttctgcc
+      181 tttccattgg tgtgatagat gaattaactt atctacgcca ggaaagcagg ctgcaggtga
+      241 tgcactgtga tctctctctg ctctctaatt gacatttgtc tgataacttg acctcaaatc
+      301 aggtaggact acccgctgaa cttaa
+//

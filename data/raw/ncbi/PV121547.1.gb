@@ -1,0 +1,58 @@
+LOCUS       PV121547                 611 bp    DNA     linear   PLN 19-FEB-2025
+DEFINITION  Amanita muscaria isolate XC23-191 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene, complete sequence; and
+            internal transcribed spacer 2, partial sequence.
+ACCESSION   PV121547
+VERSION     PV121547.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 611)
+  AUTHORS   Jerusalem,M.
+  TITLE     Funif-Col and FUNDIVE project, fungal biodiversity survey of France
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 611)
+  AUTHORS   Jerusalem,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (14-FEB-2025) DGDC, Funif-col project - Museum national
+            histoire naturelle, Rue cuvier 57, Paris 75005, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..611
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /isolate="XC23-191"
+                     /isolation_source="High-altitude beech-fir forest
+                     (1100-1300m)"
+                     /specimen_voucher="MNHN-PC-PC0676071"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="France: Cantal, Le Falgoux, Route des
+                     Italiens"
+                     /lat_lon="45.118 N 2.65 E"
+                     /altitude="1140 m"
+                     /collection_date="06-Oct-2023"
+                     /collected_by="Matthieu Jerusalem & Xavier carteret"
+                     /PCR_primers="fwd_name: ITS1, fwd_seq:
+                     tccgtaggtgaacctgcgg, rev_name: ITS4, rev_seq:
+                     tcctccgcttattgatatgc"
+     misc_RNA        <1..>611
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 atcattattg aaagaaacct caggcagggg gagatggttg tagctggcct ctaggggcat
+       61 gtgcacactg tgtctctctt gcttgtttct tcattctctc cacttgtgca ctgcttgtag
+      121 gcagccctgg cattgttcag gctgtctatg attttattta catacatgaa caattgttgt
+      181 acagaatgtg atwaaaaata gtaatacaac tttcaacaac ggatctcttg gctctcgcat
+      241 cgatgaagaa cgcagcgaaa tgcgataagt aatgtgaatt gcagaattca gtgaatcatc
+      301 gaatctttga acgcatcttg cgctccttgg tattccgagg agcatgcctg tttgagtgtc
+      361 attaaattct gtcaaaacat gcacttgagt gtgttttgga ttgtgggagt gtctgctggc
+      421 tttatgagcc agctctcctg aaatacatta gctttggggg ggaggtgcca agtcacttct
+      481 gcctttccat tggtgtgata gatgaattaa cttatctacg ccaggaaagc aggcttcagg
+      541 tgatgcactg tgatctctct ctgctctcta attgacattt gtctgataac ttgacctcaa
+      601 atcaggtagg a
+//

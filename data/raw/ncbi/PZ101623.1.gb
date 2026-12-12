@@ -1,0 +1,57 @@
+LOCUS       PZ101623                 676 bp    DNA     linear   PLN 04-AUG-2026
+DEFINITION  Agaricus xanthodermus voucher FJAU66999 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   PZ101623
+VERSION     PZ101623.1
+KEYWORDS    .
+SOURCE      Agaricus xanthodermus
+  ORGANISM  Agaricus xanthodermus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 676)
+  AUTHORS   Qi,Z., Qian,K., Jia,P., Shi,L., Wu,D., Wang,L., Li,X., Li,Y. and
+            Zhang,B.
+  TITLE     Integrative Taxonomy of Agaricus subgen. Pseudochitonia in Arid
+            Northwestern China: Species Diversity and Habitat-Associated
+            Morphological Differentiation
+  JOURNAL   J Fungi (Basel) 12 (7), 512 (2026)
+  REMARK    DOI: 10.3390/jof12070512
+REFERENCE   2  (bases 1 to 676)
+  AUTHORS   Qi,Z.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (05-MAR-2026) Jilin agricultural university, Engineering
+            Research Centre of Edible and Medicinal Fungi, No. 2888, Xincheng,
+            changchun, jilin 130118, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..676
+                     /organism="Agaricus xanthodermus"
+                     /mol_type="genomic DNA"
+                     /isolation_source="fruitbody"
+                     /specimen_voucher="FJAU66999"
+                     /db_xref="taxon:83518"
+                     /geo_loc_name="China"
+                     /collection_date="13-Jul-2024"
+     misc_RNA        <1..>676
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 gggttgtagc tggccctttg gggcatgtgc acgcctgtcc ggacttcatt ttcatccacc
+       61 tgtgcaccta ttgtagtctt tgtcgggatg cattgaggaa gtggtcagcc ttatcagcag
+      121 ttgctggatg tgaggacttg caatgcagca gtgcgttgct gtcctttact tggccacgga
+      181 atcggtttcc tgtcggagtc tatgtcattt attataccct gcagcatgtc attgaatgtc
+      241 tatacatggg cttgtatgcc tatgaaaatt gtaatacaac tttcagcaac ggatctcttg
+      301 gctctcgcat cgatgaagaa cgcagcgaaa tgcgataagt aatgtgaatt gcagaattca
+      361 gtgaatcatc gaatctttga acgcatcttg cgctccttgg tattccgagg agcatgcctg
+      421 tttgagtgtc attaaattct caactctctt atactttgtt gtagaagagg gcttggattg
+      481 tggaggcttg ctggccactt gctggggtca gctcctctga aatgcattag cggaaccgtt
+      541 tgcgatctgc cacaagtgtg ataaattatc tacactggcg aggggattgc tctctgttgt
+      601 tcagcttcca atcgtctcag gacaattttt ctgaatgctt gacctcaaat caggtaggac
+      661 tacccgctga acttaa
+//

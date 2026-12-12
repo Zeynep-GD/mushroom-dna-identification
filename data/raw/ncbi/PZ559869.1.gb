@@ -1,0 +1,53 @@
+LOCUS       PZ559869                 669 bp    DNA     linear   PLN 27-JUN-2026
+DEFINITION  Amanita muscaria voucher OTA:76284 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PZ559869
+VERSION     PZ559869.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 669)
+  AUTHORS   Dennison,O.N., Nilsen,A.R. and Orlovich,D.A.
+  TITLE     New Zealand fungi
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 669)
+  AUTHORS   Oscar,D.N., Nilsen,A.R. and Orlovich,D.A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (21-JUN-2026) Department of Botany, University of Otago,
+            PO Box 56, Dunedin, Otago 9054, New Zealand
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: speconsense v. 0.8.4
+            Sequencing Technology :: Oxford Nanopore
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..669
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="OTA:76284"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="New Zealand"
+                     /collection_date="18-Feb-2026"
+                     /note="iNaturalist #339115088"
+     misc_RNA        <1..>669
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 aagtcgtaac aaggtttccg taggtgaacc tgcggaagga tcattattga aagaaacctc
+       61 aggcaggggg gagatggttg tagctggcct ctaggggcat gtgcacactg tgtctctctt
+      121 gcttgtttct tcattctctc cacttgtgca ctgcttgtag gcagccctgg cattgttcag
+      181 gctgtctatg attttattta catacatgaa caattgttgt acagaatgtg ataaaaaaat
+      241 agtaatacaa ctttcaacaa cggatctctt ggctctcgca tcgatgaaga acgcagcgaa
+      301 atgcgataag taatgtgaat tgcagaattc agtgaatcat cgaatctttg aacgcatctt
+      361 gcgctccttg gtattccgag gagcatgcct gtttgagtgt cattaaattc tgtcaaaaca
+      421 tgcacttgag tgtgttttgg attgtgggag tgtctgctgg ctttatgagc cagctctcct
+      481 gaaatacatt agctttgggg gggaggtgcc aagtcacttc tgcctttcca ttggtgtgat
+      541 agatgaatta acttatctac gccaggaaag caggcttcag gtgatgcact gtgatctctc
+      601 tctgctctct aattgacatt tgtctgataa cttgacctca aatcaggtag gactacccgc
+      661 tgaacttaa
+//

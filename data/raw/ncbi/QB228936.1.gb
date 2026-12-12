@@ -1,0 +1,67 @@
+LOCUS       QB228936                1777 bp    DNA     linear   PLN 31-OCT-2026
+DEFINITION  Pleurotus ostreatus strain DSM 11191 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   QB228936
+VERSION     QB228936.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 1777)
+  AUTHORS   Steindorff,A., LaButti,K., Ng,V., Barry,K. and Grigoriev,I.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (21-OCT-2026) JGI, DOE Joint Genome Institute, 1
+            Cyclotron Road, Berkeley, CA 94720, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Flye v. 2.9
+            Sequencing Technology :: PacBio
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1777
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /strain="DSM 11191"
+                     /culture_collection="DSM:11191"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="not collected"
+                     /collection_date="not collected"
+     misc_RNA        <1..>1777
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 ttgaatggct tagtgaggtc tccggattgg ctttggggag ccggcgacgg caccctattg
+       61 ctgagaagtt gatcaaactt ggtcatttag aggaagtaaa agtcgtaaca aggtttccgt
+      121 aggtgaacct gcggaaggat cattaatgaa ttcactatgg agttgttgct ggcctctagg
+      181 ggcatgtgca cgcttcacta gtctttcaac cacctgtgaa cttttgatag atctgtgaag
+      241 tcgtctctca agtcgtcaga cttggttgct gggatttaaa cgtctcggtg tgactacgca
+      301 gtctatttac ttacacaccc caaatgtatg tctacgaatg ttatttaatg ggccttgtgc
+      361 ctataaacca taatacaact ttcaacaacg gatctcttgg ctctcgcatc gatgaagaac
+      421 gcagcgaaat gcgataagta atgtgaattg cagaattcag tgaatcatcg aatctttgaa
+      481 cgcaccttgc gccccttggt attccgaggg gcatgcctgt ttgagtgtca ttaaattctc
+      541 aaactcactt tggtttcttt ccaattgtga tgtttggatt gttgggggct gctggccttg
+      601 acaggtcggc tcctcttaaa tgcattagca ggacttctca ttgcctctgc gcatgatgtg
+      661 ataattatca ctcatcaata gcacgcatga atagagtcca gctctctaat cgtccgcaag
+      721 gacaatttga caatttgacc tcaaatcagg taggactacc cgctgaactt aagcatatca
+      781 ataagcggag gaaaagaaac taacaaggat tcccctagta actgcgagtg aagcgggaaa
+      841 agctcaaatt taaaatctgg tggtctttgg ccatccgagt tgtaatctag agaagtgtta
+      901 tccgcgctgg accgtgtaca agtcccctgg aatggggcgt catagagggt gagaatcccg
+      961 tctttgacac ggactaccag ggctttgtga tgcactctca aagagtcgag ttgtttggga
+     1021 atgcagctca aaatgggtgg taaattccat ctaaagctaa atattggcga gagaccgata
+     1081 gcgaacaagt accgtgaggg aaagatgaaa agaactttgg aaagagagtt aaacagtacg
+     1141 tgaaattgtt gaaagggaaa cgcttgaagt cagtcgcgtc tgccagggat caaccttact
+     1201 tttgtgaggc gtacttcctg gttgatgggt cagcatcagt tttggtcgct ggataaaggt
+     1261 cagagaaatg tggcaccttc gggtgtgtta tagtctttga tcagatacag tggctgggac
+     1321 tgaggaactc agcgccgcaa ggctgtctta ggatgctggc aaaatggctt taatcgaccc
+     1381 gtcttgaaac acggaccaag gagtctaaca tgcctgcgag tgtttgggtg gaaaacccga
+     1441 gcgcgtaatg aaagtgaaag ttgggatccc tgtcatgggg agcaccgacg cccataccag
+     1501 aagtttacgg acggatatgc ggtggagcat gtatgttggg acccgaaaga tggtgaacta
+     1561 tgcctgaata gggcgaagcc agaggaaact ctggtggagg ctcgtagcga ttctgacgtg
+     1621 caaatcgatc gtcgaatttg ggtatagggg cgaaagacta atcgaaccat ctagtagctg
+     1681 gttcctgccg aagtttccct caggatagca gaaactcata tcagatttat gtggtaaagc
+     1741 gaatgattag aggccttggg gttgaaacaa ccttaac
+//

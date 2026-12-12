@@ -1,0 +1,42 @@
+LOCUS       MK895674                 237 bp    DNA     linear   PLN 15-AUG-2023
+DEFINITION  Amanita phalloides internal transcribed spacer 1, partial sequence.
+ACCESSION   MK895674
+VERSION     MK895674.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 237)
+  AUTHORS   Meiklejohn,K.A., Damaso,N. and Robertson,J.M.
+  TITLE     Assessment of BOLD and GenBank - Their accuracy and reliability for
+            the identification of biological materials
+  JOURNAL   PLoS ONE 14 (6), e0217084 (2019)
+   PUBMED   31216285
+REFERENCE   2  (bases 1 to 237)
+  AUTHORS   Meiklejohn,K.A., Damaso,N. and Robertson,J.M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-MAY-2019) Population Health and Pathobiology, North
+            Carolina State University, 1060 William Moore Drive, Raleigh, NC
+            27607, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..237
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /isolation_source="Herbarium material"
+                     /specimen_voucher="USDA:BPI 750711"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="Austria: Vienna Woods"
+                     /collection_date="18-Aug-1975"
+     misc_RNA        <1..>237
+                     /product="internal transcribed spacer 1"
+ORIGIN      
+        1 cctgcggaag gatcattaat gaaatgaacc ttgaggctgt cgctggcccc tctggggcat
+       61 gtgcacgtct ctggtcatta ccaattccac ctgtgcacac ttgtagacac ttgggaatga
+      121 gagaccttga ccagtctctt gagaagttga aaatctgggt gtctatgcca ttttattaaa
+      181 cactagttgc atgtttatag aatgatgatt tgattaaata taaagtacaa ctttcaa
+//

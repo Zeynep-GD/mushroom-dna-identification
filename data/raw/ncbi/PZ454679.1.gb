@@ -1,0 +1,79 @@
+LOCUS       PZ454679                1664 bp    DNA     linear   PLN 31-MAY-2026
+DEFINITION  Agaricus xanthodermus isolate F-6395 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PZ454679
+VERSION     PZ454679.1
+KEYWORDS    .
+SOURCE      Agaricus xanthodermus
+  ORGANISM  Agaricus xanthodermus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 1664)
+  AUTHORS   Fritzson,P. and Bravander,B.
+  TITLE     Citizen Science Fungal Diversity Survey in Sweden
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 1664)
+  AUTHORS   Fritzson,P. and Bravander,B.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (21-MAY-2026) Fritzson, P. and Bravander, B., Uppsala
+            Svampklubb/Department of Ecology and Genetics, Uppsala University,
+            Kaabovaegen 4, Uppsala SE-752 36, Sweden
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. APRIL-2024
+            Sequencing Technology :: Oxford Nanopore MinION Flowcell R10.4.1
+                                     Native Barcoding Kit 24
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1664
+                     /organism="Agaricus xanthodermus"
+                     /mol_type="genomic DNA"
+                     /isolate="F-6395"
+                     /db_xref="taxon:83518"
+                     /geo_loc_name="Sweden: Uppland province, Uppsala parish,
+                     locality Carolinaparken"
+                     /lat_lon="59.855538 N 17.6284763 E"
+                     /collection_date="16-Jul-2025"
+                     /collected_by="Patrick Fritzson"
+                     /PCR_primers="fwd_name: ITS1FToju, fwd_seq:
+                     tagaggaagtaaaagtcgtaa, rev_name: LR5, rev_seq:
+                     tcctgagggaaacttcg"
+                     /note="Detailed specimen information including pictures is
+                     available in the Swedish Species Observation System
+                     https://www.artportalen.se/Sighting/132101311"
+     misc_RNA        <1..>1664
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 caaggtttcc gtaggtgaac ctgcggaagg atcattattg aattatgttt tctagatggg
+       61 ttgtagctgg ctcctaggag catgtgcacg cctgtctgga cttcattttc atccacctgt
+      121 gcaccttttg tagtctttgt tgggtatgga ggaagtggtc agccttatca gctcttgctg
+      181 gatatgagga cttgcagtgt gaaagcagtg ctgtccgcta cttggccatg gaatctgttt
+      241 cctgtcagag tctatgttat tcactatacc ctataaactg ttattgaatg tttttacatg
+      301 ggcttctatg cctatgaaaa ttgtaataca actttcagca acggatctct tggctctcgc
+      361 atcgatgaag aacgcagcga aatgcgataa gtaatgtgaa ttgcagaatt cagtgaatca
+      421 tcgaatcttt gaacgcatct tgcgctcctt ggtattccga ggagcatgcc tgtttgagtg
+      481 tcattaaatt ctcaactctc ctatactttg ttgtaaagga gggcttggac tgtggaggct
+      541 tgctggccgc ttgatgtggt cagctcctct gaaatgcatt agcagaactg tttgcgatct
+      601 gccacaagtg tgataaatta tctacactag cgaggggatt gctctctgtg ttcagcttct
+      661 aatcgtcttc agtgacaatt ttttgaatgc ttgacctcaa atcaggtagg actacccgct
+      721 gaacttaagc atatcaataa gcggaggaaa agaaactaac aaggattccc ctagtaactg
+      781 cgagtgaagc gggaaaagct caaatttaaa atctggcggt ctttggtcgt ccgagttgta
+      841 atctagagaa gtaatgcccg tgctggaccg tgtataagtc tcctgggatg gggcgtcata
+      901 gagggtgaga atcccgtctt tgacacggac taccagtgca ttgtggtatg ctctcaaaga
+      961 gtcgagttgt ttgggaatgc agctcaaaat gggtggtaaa ttccatctaa agctaaatat
+     1021 tggcgagaga ccgatagcga acaagtaccg tgagggaaag atgaaaagaa ctttggaaag
+     1081 agagttaaac agtacgtgaa attgctgaaa gggaaacgct tgaagtcagt cgcgttggcc
+     1141 ggggatcagc cttgcttttg catggtgtac tttctggttg acgggtcagc atcaattttg
+     1201 accgctggaa aagggcctgg ggaatgtggc agcttcggct gtgttatagc ccctggtcac
+     1261 atacggcggt tgggattgag gaactcagca cgccgcaagg ccgggtttcg accacgttcg
+     1321 tgcttaggat gctggcataa tggctttaag cgacccgtct tgaaacacgg accaaggagt
+     1381 ctaacatgcc tgcgagtatt tgggtgaaaa acccgagtgc gcaatgaaag tgaaagttga
+     1441 gatccctgtc gtggggagca tcgacgcccg gaccagaact tttgggacgg atccgcggtg
+     1501 gagcatgtat gttgggaccc gaaagatggt gaactatgcc tgaatagggt gaagccagag
+     1561 gaaactctgg tggaggctcg tagcgattct gacgtgcaaa tcgatcgtca aatttgggta
+     1621 taggggcgaa agactaatcg aaccatctag tagctggttc ctgc
+//

@@ -1,0 +1,44 @@
+LOCUS       PX582889                 622 bp    DNA     linear   PLN 26-NOV-2025
+DEFINITION  Lentinula edodes isolate LE05 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene, complete sequence; and
+            internal transcribed spacer 2, partial sequence.
+ACCESSION   PX582889
+VERSION     PX582889.1
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 622)
+  AUTHORS   Gautam,S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (14-OCT-2025) plant pathology, dr ys parmar, solan,
+            Nauni, himachal pradesh 173230, India
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..622
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /isolate="LE05"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="India"
+                     /collection_date="21-Apr-2025"
+     misc_RNA        <1..>622
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 tgctggcctt ggggtatgtg cacatcctcc tccgatttct attcatccac ctgtgcactt
+       61 ttggtaggag ttctttcatc gggttttgga aggtgctcat tatgagttac tggaaaagac
+      121 tagttgacaa ggcttctatg ttcttataaa ccattgaagt atgttataga atgatcttgt
+      181 tattgggact ttattgaccc tttaaactta atacaacttt cagcaacgga tctctgggct
+      241 ctcccatcga ggaagaacgc agcgaaatgc gataagtaat gtgaattcca gaatccaggg
+      301 aatcatcgaa tcttggaacc caccttgcgc cctctggtat tccggaggcc agccctgttg
+      361 gagtgccatt aaattctcaa ctttataagt ttttacttat taaagcttgg aaggtggaag
+      421 cttgcaggcg ttggccactc ctcctaaatt tattaatggg aaccctggtt tggtaagtct
+      481 aaccctggtg ggataattat ctaaattttg gtggaacctt acaataataa agctccattg
+      541 gtttggggtg gtgcatttaa gttgctcaat ccggtctatt cattggaaaa aaagggaaag
+      601 tccgctttct aactggcctg at
+//

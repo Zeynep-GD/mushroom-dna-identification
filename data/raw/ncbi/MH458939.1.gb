@@ -1,0 +1,55 @@
+LOCUS       MH458939                 806 bp    DNA     linear   PLN 16-JUN-2018
+DEFINITION  Amanita phalloides isolate WDG4 small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and
+            large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   MH458939
+VERSION     MH458939.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 806)
+  AUTHORS   Botes,A.
+  TITLE     Amanita poisoning - Case Study
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 806)
+  AUTHORS   Botes,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (11-JUN-2018) School of Molecular and Cell Biology,
+            University of the Witwatersrand, 1 Jan Smuts Ave; Braamfontein,
+            Johannesburg, Gauteng 2000, South Africa
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..806
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /isolate="WDG4"
+                     /isolation_source="Mushroom specimen"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="South Africa"
+                     /note="PCR_primers=fwd_name: ITS-1, rev_name: ITS-4"
+     misc_RNA        <1..>806
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 ggaagtaaaa agtcgtaaca aggtttcccg taggtgaacc tgcggaagga tcattaatga
+       61 aatgaacctt gaggctgtcg ctggccccct ctggggcatg tgcacgtctc tggtcattac
+      121 caattccacc tgtgcacact tgtagacact tgggaatgag agaccttgac cagtctcttg
+      181 agaagttgaa aatctgggtg tctatgccat ttttattaaa cactagttgc atgttttata
+      241 gaatgatgat ttgattaaat ataaaagtac aactttcaac aacggatctc ttggctctcg
+      301 catcgatgaa gaacgcagcg aaaatgcgat aagtaatgtg aattgcagaa ttcagtgaat
+      361 catcgaatct ttgaacgcac ccttgcgctc cttggcattc cgaggagcat gcctgtttga
+      421 gtgtcattaa aattctcaag acctgtctcc tttttttttg ttaggtattg gatttttggg
+      481 ggttgcaggc tgtttcaaat aaaaatagcc ttgctctctt tgaatgtatt agtggagaaa
+      541 agccattgaa ctccattggt gtgataaaac ctatcaatgc caggagcaat atcacatctc
+      601 tctgctgtct aactgtgact gtctgtataa atttatatgg atggggggac aacttgacca
+      661 acttgacctc aaatcaggta ggactacccg ctgaacttaa gcatatcaat aagcggagga
+      721 aaaagaaact aacaaggatt cccctagtaa ctgcgagtga agcgggaaaa gctcaaattt
+      781 aaaatctggc agatgtttgt ctgtcc
+//

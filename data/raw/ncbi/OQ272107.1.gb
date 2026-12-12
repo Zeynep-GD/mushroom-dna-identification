@@ -1,0 +1,50 @@
+LOCUS       OQ272107                 626 bp    DNA     linear   PLN 10-FEB-2024
+DEFINITION  Amanita phalloides voucher JPB65674 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene and internal transcribed
+            spacer 2, complete sequence; and large subunit ribosomal RNA gene,
+            partial sequence.
+ACCESSION   OQ272107
+VERSION     OQ272107.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 626)
+  AUTHORS   Wartchow,F., Koroiva,R. and Borges,F.C.
+  TITLE     Notes on the deadly poisonous mushroom Amanita phalloides in South
+            Brazil
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 626)
+  AUTHORS   Wartchow,F., Koroiva,R. and Borges,F.C.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (18-JAN-2023) DSE, Federal University of Paraiba, Castelo
+            Branco, Joao Pessoa, Paraiba 58051-900, Brazil
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..626
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /isolation_source="Brazil"
+                     /specimen_voucher="JPB65674"
+                     /db_xref="taxon:67723"
+     misc_RNA        <1..>626
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 ttgaggctgt cgctggcccc tctggggcat gtgcacgtct ctggtcatta ccaattccac
+       61 ctgtgcacac ttgtagacac ttgggaatga gagaccttga ccagtctctt gagaagttga
+      121 aaatctgggt gtctatgcca ttttattaaa cactagttgc atgtttatag aatgatgatt
+      181 tgattaaata taaagtacaa ctttcaacaa cggatctctt ggctctcgca tcgatgaaga
+      241 acgcagcgaa atgcgataag taatgtgaat tgcagaattc agtgaatcat cgaatctttg
+      301 aacgcacctt gcgctccttg gcattccgag gagcatgcct gtttgagtgt cattaaattc
+      361 tcaagacctg tctgcttttt tgataggtat tggatttttg ggggttgcag gctgtttcaa
+      421 ataaaaatag ccttgctctc tttgaatgta ttagtggaga aaagccattg aactccattg
+      481 gtgtgataaa acctatcaat gccaggagca atatcacttc tctctgctgt ctaactgtga
+      541 ctgtctgtat aaatttatat ggatggggac aacttgacca acttgacctc aaatcaggta
+      601 ggactacccg ctgaacttaa gcatat
+//

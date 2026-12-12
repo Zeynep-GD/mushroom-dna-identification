@@ -1,0 +1,40 @@
+LOCUS       QB079443                 374 bp    DNA     linear   PLN 04-OCT-2026
+DEFINITION  Pleurotus ostreatus isolate PO139_ITS1_4 internal transcribed
+            spacer 1, partial sequence; 5.8S ribosomal RNA gene, complete
+            sequence; and internal transcribed spacer 2, partial sequence.
+ACCESSION   QB079443
+VERSION     QB079443.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 374)
+  AUTHORS   Yamac,M. and Soylu,M.K.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (29-SEP-2026) Biology Department, Eskisehir Osmangazi
+            University, Meselik, Eskisehir 26480, Turkey
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..374
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /isolate="PO139_ITS1_4"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="Turkey: Iznik"
+                     /collection_date="29-Nov-2017"
+     misc_RNA        <1..>374
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 tgtgcacgct tcactagtct ttcaaccacc tgtgaacttt tgatagatct gtgaagtcgt
+       61 ctttcaagtc gtcagacttg gtttgctggg atttaaacgt ctcggtgtga caacgcagtc
+      121 tatttactta acacacccca aatgtatgtc tacgaatgtc atttaatggg ccttgtgcct
+      181 ataaaccata atacaacttt caacaacgga tctcttggct ctcgcatcga tgaagaacgc
+      241 agcgaaatgc gataagtaat gtgaattgca gaattcagtg aatcatcgaa tctttgaacg
+      301 catcttgcgc cccttggtat tccgaggggc atgcctgttt gagtgtcatt aaattctcaa
+      361 actcactttg gttt
+//

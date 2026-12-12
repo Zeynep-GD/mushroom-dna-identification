@@ -1,0 +1,52 @@
+LOCUS       PP782121                 650 bp    DNA     linear   PLN 15-MAY-2024
+DEFINITION  Amanita phalloides isolate 6a internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene and internal transcribed
+            spacer 2, complete sequence; and large subunit ribosomal RNA gene,
+            partial sequence.
+ACCESSION   PP782121
+VERSION     PP782121.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 650)
+  AUTHORS   Ferreira,I.
+  TITLE     First Steps in Developing a Fast, Cheap, and Reliable Method to
+            Distinguish Wild Mushroom and Truffle Species
+  JOURNAL   Resources (Basel) 12 (12), 139-139 (2023)
+REFERENCE   2  (bases 1 to 650)
+  AUTHORS   Ferreira,I.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (10-MAY-2024) Departamento de Biologia Vegetal, Faculdade
+            de Ciencias da Universidade de Lisboa, Campo Grande, Lisboa, Lisboa
+            1749-016, Portugal
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..650
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /isolate="6a"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="Portugal"
+                     /collection_date="2023"
+     misc_RNA        <1..>650
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 tgaatgaacc ttgaggctgt cgctggcccc tctggggcat gtgcacgtct ctggtcatta
+       61 ccaattccac ctgtgcacac ttgtagacac ttgggaatga gagaccttga ccagtctctt
+      121 gagaagttga aaatctgggt gtctatgcca ttttattaaa cactagttgc atgtttatag
+      181 aatgatgatt tgattaaata taaagtacaa ctttcaacaa cggatctctt ggctctcgca
+      241 tcgatgaaga acgcagcgaa atgcgataag taatgtgaat tgcagaattc agtgaatcat
+      301 cgaatctttg aacgcacctt gcgctccttg gcattccgag gagcatgcct gtttgagtgt
+      361 cattaaattc tcaagacctg tctgcttttt tgataggtat tggatttttg ggggttgcag
+      421 gctgtttcaa ataaaaatag ccttgctctc tttgaatgta ttagtggaga aaagccattg
+      481 aactccattg gtgtgataaa acctatcaat gccaggagca atatcacttc tctctgctgt
+      541 ctaactgtga ctgtctgtat aaatttatat ggatggggac aacttgacca acttgacctc
+      601 aaatcaggta ggactacccg ctgaacttaa gcatatcaat aagcggagga
+//

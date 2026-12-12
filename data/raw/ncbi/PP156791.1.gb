@@ -1,0 +1,56 @@
+LOCUS       PP156791                 692 bp    DNA     linear   PLN 31-AUG-2025
+DEFINITION  Lentinula edodes isolate Musm15 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene, complete sequence; and
+            internal transcribed spacer 2, partial sequence.
+ACCESSION   PP156791
+VERSION     PP156791.1
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 692)
+  AUTHORS   Igwe,D.O., Ude,G.N., Ihearahu,O.C., Sam,R., Quinteros,F.,
+            Ayiwue,P., Obahiagbon,O.E., Grave,J., Damilola,M., Kazadi,M.,
+            Kelly,C., Hailstock,T., Crockett,B., Martinez,C., Moreno,A.,
+            Veasley,T., Haskins,A., Smallwood,G., Ajanaku,O., Cooper,W.,
+            Daniels,L., Gardner,D., Smith,O., Ray,S., Mufti,Z., Jenkins,K.,
+            Wanjau,B., White,L., Aku-Garba,R., Dodson,A., Gbadamosi,I.,
+            Roberts-Gunther,R., Stevenson,M., Ogunride,O., Andrew,K.,
+            Coleman,J.-K., Sabron,C., Mersha,K. and Esimai,C.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (18-JAN-2024) Natural Science Department, Bowie State
+            University, 14000 Jericho Park Road, Bowie, MD 20715, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..692
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /isolate="Musm15"
+                     /isolation_source="7595 Greenbelt Road, Greenbelt, MD
+                     20771"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="USA"
+                     /lat_lon="38.9940425 N 76.8750299 W"
+                     /collection_date="10-Apr-2019"
+                     /collected_by="Ruth Sam"
+     misc_RNA        <1..>692
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 gggatcatta ttgaattttt tggtggtgga ttgttgctgg cctttgggta tgtgcacatc
+       61 ctcctccgat ttctattcat ccacctgtgc actttttgta ggagttcttt catcgggttt
+      121 ttgaaggtgc tcattatgag ttacttgaaa agactagttg acaaggcttc tatgttctta
+      181 taaaccattg aagtatgtta tagaatgatc ttgttattgg gactttattg accctttaaa
+      241 cttaatacaa ctttcagcaa cggatctctt ggctctccca tcgatgaaga acgcagcgaa
+      301 atgcgataag taatgtgaat tgcagaattc agtgaatcat cgaatctttg aacgcacctt
+      361 gcgccctctg gtattccgga gggcatgcct gtttgagtgt cattaaattc tcaactttat
+      421 aagtttttac ttattaaagc ttggatgttg gaagcttgca ggcgtttgtc agctcctctt
+      481 aaatttatta ctgggaaccc tgttttgtta nttctaacct tggtgtgata attatctaca
+      541 ttttggtgga accttacaat aataaagctc tattggtttg ggttgttgca tttagtttgc
+      601 tcaatctgtt ctattcattg gagaaaaagg gaagttccgc tttctaactg tcttgattga
+      661 ctatatataa cttatttgct tgacctcaaa tc
+//

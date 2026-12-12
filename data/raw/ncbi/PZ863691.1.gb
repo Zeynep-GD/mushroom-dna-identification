@@ -1,0 +1,49 @@
+LOCUS       PZ863691                 485 bp    DNA     linear   PLN 25-AUG-2026
+DEFINITION  Pleurotus ostreatus isolate MR142 5.8S ribosomal RNA gene, partial
+            sequence; internal transcribed spacer 2, complete sequence; and
+            large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PZ863691
+VERSION     PZ863691.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 485)
+  AUTHORS   Choudhary,R., Ngomle,S., Singh,Y.D. and Kumar,A.
+  TITLE     Molecular identification and characterization of edible mushrooms
+            in Arunachal Pradesh, India
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 485)
+  AUTHORS   Choudhary,R., Ngomle,S., Singh,Y.D. and Kumar,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (20-AUG-2026) Department of Plant Pathology, College of
+            Agriculture(Central Agricultural University), Pasighat, East Siang,
+            Arunachal Pradesh 791102, India
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..485
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /isolate="MR142"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="India: Arunachal Pradesh"
+                     /collection_date="22-Apr-2025"
+                     /collected_by="Ramesh Choudhary"
+     misc_RNA        <1..>485
+                     /note="contains 5.8S ribosomal RNA, internal transcribed
+                     spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gagaatctca tataaggcgc cgtgcgccta taacatatta tacaatttac cacagggtat
+       61 cttgggtctc gcgcagagga gaagagcaca gagaaatgct atataaaatg agaagcgcag
+      121 atcacagagt ctcatagtat ttgagaacgc cccgtgcgcc ccgttatttt gaggggcgca
+      181 cccctgtgag agtctcttta atttctcaat ctctctgggt tttttccaat tgtgatgttt
+      241 ggattgttgg gggctgctgg ccttgacagg tcggctcctc ttaaatgcat tagcaggact
+      301 tctcattgcc tctgcgcatg atgtgataat tatcactcat caatagcacg catgaataga
+      361 gtccagctct ctaatcgtcc gcaaggacaa tttgacaatt tgacctcaaa tcaggtagga
+      421 ctacccgctg aacttaagca tatcaataag cggaggaaaa gaaactaaca aggattcccc
+      481 tagta
+//

@@ -1,0 +1,53 @@
+LOCUS       QB319816                 671 bp    DNA     linear   PLN 16-NOV-2026
+DEFINITION  Amanita muscaria voucher 401714825 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   QB319816
+VERSION     QB319816.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 671)
+  AUTHORS   McConnell,A.S. and Taylor,D.L.
+  TITLE     Fantastic Fungi Course at UNM
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 671)
+  AUTHORS   McConnell,A.S. and Taylor,D.L.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (11-NOV-2026) Department of Biology, University of New
+            Mexico, 1 University of New Mexico, Albuquerque, NM 87131, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..671
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /isolation_source="fruiting body"
+                     /specimen_voucher="401714825"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="USA: New Mexico, Mt. Taylor."
+                     /lat_lon="35.24639165 N 107.60041809 W"
+                     /collection_date="09-Sep-2026"
+     misc_RNA        <1..>671
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 aagtcgtaac aaggtttccg taggtgaacc tgcggaagga tcattattga aagaaacctc
+       61 aggcaggggg aggtggttgt agctggccct tagggcatgt gcacactgtg tctctcttgc
+      121 ttgtttcttc attctctcca cttgtgcact gcttgtaggc agccttggca ttgttcaggt
+      181 tgtctatgat tttctttaca tacatgaaca cttgttgtac agaatgtgat aacaaaatag
+      241 taatacaact ttcaacaacg gatctcttgg ctctcgcatc gatgaagaac gcagcgaaat
+      301 gcgataagta atgtgaattg cagaattcag tgaatcatcg aatctttgaa cgcatcttgc
+      361 gctccttggt attccgagga gcatgcctgt ttgagtgtca ttaaattctc tcaaagcata
+      421 cacttgagtg tgtgttttgg attgtgggag tgtctgctgg ctttatgagc cagctctcct
+      481 gaaagacatt agctttgggg ggggaggtgc caagtcactt ctgcctttcc attggtgtga
+      541 tagatgaatt aacttatcta cgccaggaaa scaggctgca ggtgatgcac tgtgatctct
+      601 ctctgctctc taattgacat ttgtcttgat aacttgacct caaatcaggt aggactaccc
+      661 gctgaactta a
+//

@@ -1,0 +1,53 @@
+LOCUS       QB181443                 675 bp    DNA     linear   PLN 21-OCT-2026
+DEFINITION  Pleurotus ostreatus isolate IBRN777 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   QB181443
+VERSION     QB181443.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 675)
+  AUTHORS   Bharti,I. and Naraian,R.
+  TITLE     Pleurotus ostreatus an edible fleshy Oyster mushroom isolate
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 675)
+  AUTHORS   Bharti,I. and Naraian,R.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (16-OCT-2026) Department of Biotechnology, Faculty of
+            Science, Veer Bahadur Singh Purvanchal University, Shahganj Road,
+            Jaunpur, Uttar Pradesh 222003, India
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..675
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /isolate="IBRN777"
+                     /host="Mango Tree"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="India: Jaunpur, Uttar Pradesh"
+                     /collection_date="16-Jan-2025"
+     misc_RNA        <1..>675
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gtaggtgaac ctgcggaagg atcattaatg aattcactat ggagttgttg ctggcctcta
+       61 ggggcatgtg cacgcttcac tagtctttca accacctgtg aacttttgat agatctgtga
+      121 agtcgtcttt caagtcgtca gacttggttt gctgggattt aaacgtctcg gtgtgacaac
+      181 gcagtctatt tacttaacac accccaaatg tatgtctacg aatgtcattt aatgggcctt
+      241 gtgcctataa accataatac aactttcaac aacggatctc ttggctctcg catcgatgaa
+      301 gaacgcagcg aaatgcgata agtaatgtga attgcagaat tcagtgaatc atcgaatctt
+      361 tgaacgcacc ttgcgcccct tggtattccg aggggcatgc ctgtttgagt gtcattaaat
+      421 tctcaaactc actttggttt ctttccaatt gtgatgtttg gattgttggg ggctgctggc
+      481 cttgacaggt cggctcctct taaatgcatt agcaggactt ctcattgcct ctgcgcatga
+      541 tgtgataatt atcactcatc aatagcacgc atgaatagag tccagctctc taatcgtccg
+      601 caaggacaat ttgacaattt gacctcaaat caggtaggac tacccgctga acttaagcat
+      661 atcaataagc ggagg
+//

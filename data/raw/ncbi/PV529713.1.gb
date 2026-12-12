@@ -1,0 +1,58 @@
+LOCUS       PV529713                 742 bp    DNA     linear   PLN 21-APR-2025
+DEFINITION  Amanita phalloides isolate CA FUNDIS iNaturalist # 258493071 small
+            subunit ribosomal RNA gene, partial sequence; internal transcribed
+            spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer
+            2, complete sequence; and large subunit ribosomal RNA gene, partial
+            sequence.
+ACCESSION   PV529713
+VERSION     PV529713.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 742)
+  AUTHORS   Ostuni,S., Williams,J., Singer,H., Paulin,J., Jakob,S., Squazzo,S.,
+            Warhol,V. and Rozanoff,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-APR-2025) Sequencing, Fungal Diversity Survey
+            (FUNDIS), 10385 Green Meadow Rd, Sebastopol, CA 95472, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. 0.3.0
+            Sequencing Technology :: Oxford Nanopore Technologies MinION;
+                                     Flongle 10.4.1
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..742
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /isolate="CA FUNDIS iNaturalist # 258493071"
+                     /specimen_voucher="FDS-CA-02849"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="USA: California"
+                     /lat_lon="35.20 N 120.73 W"
+                     /collection_date="14-Jan-2025"
+                     /collected_by="Michelle C. Torres-Grant"
+                     /note="California Fungal Diversity Survey www.fundis.org;
+                     iNaturalist.org #258493071; RiC 444;
+                     PCR_primers=fwd_name: ITS1F, rev_name: ITS4"
+     misc_RNA        <1..>742
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 cttggtcata tgctagacat cgcttggtca tttagaggaa gtaaaagtcg taacaaggtt
+       61 tccgtaggtg aacctgcgga aggatcatta atgaaatgaa ccttgaggct gtcgctggcc
+      121 cctctggggc atgtgcacgt ctctggtcat taccaattcc acctgtgcac acttgtagac
+      181 acttgggaat gagagacctt gaccagtctc ttgagaagtt gaaaatctgg gtgtctatgc
+      241 cattttatta aacactagtt gcatgtttat agaatgatga tttgattaaa tataaagtac
+      301 aactttcaac aacggatctc ttggctctcg catcgatgaa gaacgcagcg aaatgcgata
+      361 agtaatgtga attgcagaat tcagtgaatc atcgaatctt tgaacgcacc ttgcgctcct
+      421 tggcattccg aggagcatgc ctgtttgagt gtcattaaat tctcaagacc tgtctgcttt
+      481 tttgataggt attggatttt tgggggttgc aggctgtttc aaataaaaat agccttgctc
+      541 tctttgaatg tattagtgga gaaaagccat tgaactccat tggtgtgata aaacctatca
+      601 atgccaggag caatatcact tctctctgct gtctaactgt gactgtctgt ataaatttat
+      661 atggatgggg acaacttgac caacttgacc tcaaatcagg taggactacc cgctgaactt
+      721 aagcatatca ataagcggag ga
+//

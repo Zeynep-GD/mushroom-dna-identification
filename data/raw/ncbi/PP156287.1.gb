@@ -1,0 +1,63 @@
+LOCUS       PP156287                 679 bp    DNA     linear   PLN 18-FEB-2026
+DEFINITION  Amanita phalloides isolate OMDL iNat # 188832323 small subunit
+            ribosomal RNA gene, partial sequence; internal transcribed spacer
+            1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2,
+            complete sequence; and large subunit ribosomal RNA gene, partial
+            sequence.
+ACCESSION   PP156287
+VERSION     PP156287.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 679)
+  AUTHORS   Canan,K., Quark,M., Coulon,A., Geurin,Z., Ostuni,S., Williams,J.,
+            Rockefeller,A., Jakob,S., Borosch,L., Rozanoff,M., Culliton,S. and
+            Birkebak,J.
+  TITLE     Ohio Mushroom DNA Lab: Nanopore Strikes Back, One Year of
+            Achievements and Challenges
+  JOURNAL   McIlvainea 34, 1-28 (2025)
+REFERENCE   2  (bases 1 to 679)
+  AUTHORS   Ostuni,S., Canan,K., Rockefeller,A., Williams,J., Birkebak,J. and
+            Culliton,S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (17-JAN-2024) Mycology, Ohio Mushroom DNA Lab, 2855
+            Alternate State Route 49, Arcanum, OH 45304, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. 0.3.0
+            Sequencing Technology :: Oxford Nanopore Technologies MinION;
+                                     Flongle 10.4.1
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..679
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /isolate="OMDL iNat # 188832323"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="USA: Pennsylvania, Chester County,
+                     Coatesville"
+                     /collection_date="07-Oct-2023"
+                     /collected_by="Mandie Quark"
+                     /note="Ohio Mushrooom DNA Lab: OMDL7; iNaturalist.org
+                     #188832323;
+                     PCR_primers=fwd_name: ITS1F, rev_name: ITS4"
+     misc_RNA        <1..>679
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 aagtcgtaac aaggtttccg taggtgaacc tgcggaagga tcattaatga aatgaacctt
+       61 gaggctgtcg ctggcccctc tggggcatgt gcacgtctct ggtcattacc aattccacct
+      121 gtgcacactt gtagacactt gggaatgaga gaccttgacc agtctcttga gaagttgaaa
+      181 atctgggtgt ctatgccatt ttattaaaca ctagttgcat gtttatagaa tgatgatttg
+      241 attaaatata aagtacaact ttcaacaacg gatctcttgg ctctcgcatc gatgaagaac
+      301 gcagcgaaat gcgataagta atgtgaattg cagaattcag tgaatcatcg aatctttgaa
+      361 cgcaccttgc gctccttggc attccgagga gcatgcctgt ttgagtgtca ttaaattctc
+      421 aagacctgtc tgcttttttg ataggtattg gatttttggg ggttgcaggc tgtttcaaat
+      481 aaaaatagcc ttgctctctt tgaatgtatt agtggagaaa agccattgaa ctccattggt
+      541 gtgataaaac ctatcaatgc caggagcaat atcacttctc tctgctgtct aactgtgact
+      601 gtctgtataa atttatatgg atggggacaa cttgaccaac ttgacctcaa atcaggtagg
+      661 actacccgct gaacttaag
+//

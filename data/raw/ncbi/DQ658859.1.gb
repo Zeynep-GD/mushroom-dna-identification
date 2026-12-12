@@ -1,0 +1,54 @@
+LOCUS       DQ658859                 639 bp    DNA     linear   PLN 31-MAY-2007
+DEFINITION  Amanita muscaria isolate UP500 18S ribosomal RNA gene, partial
+            sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene,
+            and internal transcribed spacer 2, complete sequence; and 28S
+            ribosomal RNA gene, partial sequence.
+ACCESSION   DQ658859
+VERSION     DQ658859.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 639)
+  AUTHORS   Nygren,C.M., Edqvist,J., Elfstrand,M., Heller,G. and Taylor,A.F.
+  TITLE     Detection of extracellular protease activity in different species
+            and genera of ectomycorrhizal fungi
+  JOURNAL   Mycorrhiza 17 (3), 241-248 (2007)
+   PUBMED   17216502
+REFERENCE   2  (bases 1 to 639)
+  AUTHORS   Nygren,C.M.R., Edqvist,J., Elfstrand,M., Heller,G. and
+            Taylor,A.F.S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (25-MAY-2006) Forest Mycology & Pathology, Swedish
+            University of Agricultural Sciences, Box 7026, Uppsala SE-75007,
+            Sweden
+FEATURES             Location/Qualifiers
+     source          1..639
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /isolate="UP500"
+                     /db_xref="taxon:41956"
+     rRNA            <1..20
+                     /product="18S ribosomal RNA"
+     misc_RNA        21..219
+                     /product="internal transcribed spacer 1"
+     rRNA            220..340
+                     /product="5.8S ribosomal RNA"
+     misc_RNA        341..602
+                     /product="internal transcribed spacer 2"
+     rRNA            603..>639
+                     /product="28S ribosomal RNA"
+ORIGIN      
+        1 gaacctgcgg aagatcatta ttgaaagaaa cctcaggcag ggggagatgg ttgtagctgg
+       61 cctctagggg catgtgcaca ctgtgtctct cttgcttgtt tcttcattct ctccacttgt
+      121 gcactgcttg taggcagccc tggcattgtt caggctgtct agattttatt tacatacatg
+      181 aacaattgtt gtacagaatg tgataaaaaa tagtaataca actttcaaca acggatctct
+      241 tggctctcgc atcgatgaag aacgcagcga aatgcgataa gtaatgtgaa ttgcagaatt
+      301 cagtgaatca tcgaatcttt gaacgcatct tgcgctcctt ggtattccga ggagcatgcc
+      361 tgtttgagtg tcattaaatt ctgtcaaaac atgcacttga gtgtgtttgg attgtgggag
+      421 tgtctgctgg ctttatgagc cagctctcct gaaatacatt agctttgggg gggaggtgcc
+      481 aagtcacttc tgcctttcca ttggtgtgat agatgaatta acttatctac gccaggaaag
+      541 caggcttcag gtgatgcact gtgatctctc tctgctctct aattgacatt tgtctgataa
+      601 cttgacctca aatcaggtag gactacccgc tgaacttaa
+//

@@ -1,0 +1,60 @@
+LOCUS       PX064108                 681 bp    DNA     linear   PLN 18-NOV-2026
+DEFINITION  Pleurotus ostreatus isolate OMDL iNat # 180421842 small subunit
+            ribosomal RNA gene, partial sequence; internal transcribed spacer
+            1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2,
+            complete sequence; and large subunit ribosomal RNA gene, partial
+            sequence.
+ACCESSION   PX064108
+VERSION     PX064108.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 681)
+  AUTHORS   Ostuni,S., Canan,K., Rockefeller,A., Williams,J., Birkebak,J.,
+            Jakob,S., Guerin,Z., Borosch,L., Quark,M. and Rozanoff,M.
+  TITLE     Ohio Mushroom DNA Lab (OMDL)
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 681)
+  AUTHORS   Ostuni,S., Rockefeller,A., Canan,K., Birkebak,J., Jakob,S.,
+            Borosch,L., Williams,J., Rozanoff,M. and Borosch,L.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-AUG-2025) Mycology, Ohio Mushroom DNA Lab, 2855
+            Alternate State Route 49, Arcanum, OH 45304, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. 0.3.0
+            Sequencing Technology :: Oxford Nanopore Technologies MinION;
+                                     Flongle 10.4.1
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..681
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /isolate="OMDL iNat # 180421842"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="USA: Ohio, Highland County, Bainbridge"
+                     /collection_date="26-Aug-2023"
+                     /collected_by="Penny Cooper"
+                     /note="Ohio Mushroom DNA Lab: OMDL26; iNaturalist.org
+                     #180421842;
+                     PCR_primers=fwd_name: ITS1F, rev_name: ITS4"
+     misc_RNA        <1..>681
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gaagtaaaag tcgtaacaag gtttccgtag gtgaacctgc ggaaggatca ttaatgaatt
+       61 cactatggag ttgttgctgg cctctagggg catgtgcacg cttcactagt ctttcaacca
+      121 cctgtgaact tttgatagat ctgtgaagtc gtctctcaag tcgtcagact tggttgctgg
+      181 gatttaaacg tctcggtgtg actacgcagt ctatttactt acacacccca aatgtatgtc
+      241 tacgaatgtc atttaatggg ccttgtgcct ataaaccata atacaacttt caacaacgga
+      301 tctcttggct ctcgcatcga tgaagaacgc agcgaaatgc gataagtaat gtgaattgca
+      361 gaattcagtg aatcatcgaa tctttgaacg caccttgcgc cccttggtat tccgaggggc
+      421 atgcctgttt gagtgtcatt aaattctcaa actcactttg gtttctttcc aattgtgatg
+      481 tttggattgt tgggggctgc tggccttgac aggtcggctc ctcttaaatg cattagcagg
+      541 acttctcatt gcctctgcgc atgatgtgat aattatcact catcaatagc acgcatgaat
+      601 agagtccagc tctctaatcg tccgcaagga caatttgaca atttgacctc aaatcaggta
+      661 ggactacccg ctgaacttaa a
+//

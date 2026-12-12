@@ -1,0 +1,54 @@
+LOCUS       PZ271181                 305 bp    DNA     linear   PLN 15-APR-2026
+DEFINITION  Agaricus bisporus isolate MICH CIB voucher MICH:197842 5.8S
+            ribosomal RNA gene, partial sequence; internal transcribed spacer
+            2, complete sequence; and large subunit ribosomal RNA gene, partial
+            sequence.
+ACCESSION   PZ271181
+VERSION     PZ271181.1
+KEYWORDS    .
+SOURCE      Agaricus bisporus (cultivated mushroom)
+  ORGANISM  Agaricus bisporus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 305)
+  AUTHORS   Russell,S.D., Peace,R., James,T., Harrington,A. and Gluesenkamp,D.
+  TITLE     Barcoding CA specimens at MICH
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 305)
+  AUTHORS   Russell,S.D., Peace,R., James,T., Harrington,A. and Gluesenkamp,D.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-APR-2026) Administration, Mycota Lab, 46701 Commerce
+            Center Dr., Plymouth, MI 48170, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. 0.1.2.1
+            Sequencing Technology :: Oxford Nanopore MinION; Flongle 10.4.1
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..305
+                     /organism="Agaricus bisporus"
+                     /mol_type="genomic DNA"
+                     /isolate="MICH CIB"
+                     /specimen_voucher="MICH:197842"
+                     /db_xref="taxon:5341"
+                     /geo_loc_name="USA: California, In a field, Mission
+                     Canyon."
+                     /collection_date="1943-02-27"
+                     /collected_by="J. Lewis"
+                     /note="DNA Barcoding California Specimens at the
+                     University of Michigan; MyCoPortal.org #2152316; ONT
+                     MinION nanopore sequencing; Flongle 10.4.1;
+                     SQK-LSK114;Funded by the California Institute of
+                     Biodiversity; Original fungarium ID: Agaricus villaticus;
+                     PCR_primers=fwd_name: gITS7, rev_name: ITS4"
+     misc_RNA        <1..>305
+                     /note="contains 5.8S ribosomal RNA, internal transcribed
+                     spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gtctttgaac gcatcttgcg ctccttggta ttccgaggag catgcctgtt tgagtgtcat
+       61 tatattctca actctccaat actttgttgt aaaggagagc ttggattgtg gaggtttgct
+      121 ggctccttac ttggggtcag ctcctctgaa atgcattagc ggaatcgtct gcgatctgcc
+      181 acaagtgtga taacttatct acactggcga ggggattgct ttctgatgtt cagcttctaa
+      241 tcgtctaagg acaatttctt gaatgcttga cctcaaatca ggtaggacta cccgctgaac
+      301 ttaag
+//

@@ -1,0 +1,56 @@
+LOCUS       PZ538856                 661 bp    DNA     linear   PLN 15-NOV-2026
+DEFINITION  Pleurotus ostreatus voucher NGOY24E001 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   PZ538856
+VERSION     PZ538856.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 661)
+  AUTHORS   Bankole,F.A., Ogunremi,O.R., Oladipo,O.G., Olawoye,B.O. and
+            Salami,A.O.
+  TITLE     Morphological and molecular characterization of wild edible
+            mushrrom in South West Nigeria
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 661)
+  AUTHORS   Bankole,F.A., Ogunremi,O.R., Oladipo,O.G., Olawoye,B.O. and
+            Salami,A.O.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (16-JUN-2026) Microbiology and Biotechnology, Abiola
+            Ajimobi Technical University, KM 11, Lagos-Ibadan Expressway,
+            Ibadan, Nigeria, 200255, P.M.B. 5015, G.P.O. Dugbe, Ibadan.,
+            Ibadan, OYO 200263, Nigeria
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..661
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="NGOY24E001"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="Nigeria: Oyo, Ibadan"
+                     /collection_date="27-Aug-2024"
+     misc_RNA        <1..>661
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 ctgcggagga tcattatgaa ttcactatgg agttgttgct ggcctctagg ggcatgtgca
+       61 cgcttcacta gtctttcaac cacctgtgaa cttttgatag atctgtgaag tcgtctctca
+      121 agtcgtcaga cttggttgcg ggatttaaac gttttggggg ggctacccag tttattttat
+      181 ttcacacccc aaatgtatgt ctacgaaagt catttaatgg gcctcgtgcg tttaaaccat
+      241 aatacacctt tcaacaaagg atatcttggg tctctcatag atgaagaaag cacagaaatg
+      301 tgataagtaa tgtgaatttc agaattcaga gaatcatcga atatttgtac caccctgtgc
+      361 cccttggtat ttcgaggggc atgcctgtgt gagagtcatt aaattttctc actctctttg
+      421 gggtttttcc aattgtgatg tttggattgt tgggggctgc tggccttgac aggtcggctc
+      481 ctcttaaatg cattagcagg acttctcatt gcctctgcgc atgatgtgat aattatcact
+      541 catcaatagc acgcatgaat agagtccagc tctctaatcg tccgcaagga caatttgaca
+      601 atttgacctc caccaggaag actacccgct gaacttaagc atatcaataa gcggaggaaa
+      661 a
+//

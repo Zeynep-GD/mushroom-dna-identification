@@ -1,0 +1,55 @@
+LOCUS       PZ233994                 777 bp    DNA     linear   PLN 01-DEC-2026
+DEFINITION  Agaricus bisporus isolate SWU-A067 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PZ233994
+VERSION     PZ233994.1
+KEYWORDS    .
+SOURCE      Agaricus bisporus (cultivated mushroom)
+  ORGANISM  Agaricus bisporus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 777)
+  AUTHORS   Kumrisu,M., Parnmen,S., Binchai,S., Pringsulaka,O. and
+            Rangsiruji,A.
+  TITLE     Rapid detection of lethal hepatotoxic Amanita species using
+            recombinase polymerase amplification-lateral flow biosensor
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 777)
+  AUTHORS   Kumrisu,M., Parnmen,S., Binchai,S., Pringsulaka,O. and
+            Rangsiruji,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-APR-2026) Department of Biology, Faculty of science,
+            Srinakharinwirot University, Sukhumvit 23, Bangkok 10110, Thailand
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..777
+                     /organism="Agaricus bisporus"
+                     /mol_type="genomic DNA"
+                     /isolate="SWU-A067"
+                     /db_xref="taxon:5341"
+                     /geo_loc_name="Thailand: Bangkok"
+                     /collection_date="Feb-2026"
+     misc_RNA        <1..>777
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 cttggtcatt tagaggaagt aaaagtcgta acaaggtttc cgtaggtgaa cctgcggaag
+       61 gatcattatt gaattatgtt ttctagatgg gttgtagctg gctcttcgga gtatgtgcac
+      121 gcctgtctgg acttcatttt catccacctg tgcacctttt gtagtctttt tcaggtattg
+      181 gaggaagtgg tcagcctatc agctctttgc tggatgtaag gacttgcagt gtgaaaacag
+      241 tgctgtcctt taccttggcc atggaatctt tttcctgtta gagtctatgt tattcattat
+      301 actcttagaa tgtcattgaa tgtctttaca tgggctatgc ctatgaaaat tattatacaa
+      361 ctttcagcaa cggatctctt ggctctcgca tcgatgaaga acgcagcgaa atgcgataag
+      421 taatgtgaat tgcagaattc agtgaatcat cgaatctttg aacgcatctt gcgctccttg
+      481 gtattccgag gagcatgcct gtttgagtgt cattatattc tcaactctcc aatactttgt
+      541 tgtaaaggag agcttggatt gtggaggttt gctggctcct tacttggggt cagctcctct
+      601 gaaatgcatt agcggaatcg tctgcgatct gccacaagtg tgataactta tctacactgg
+      661 cgaggggatt gctttctgat gttcagcttc taatcgtcta aggacaattt cttgaatgct
+      721 tgacctcaaa tcaggtagga ctacccgctg aacttaagca tatcaataag cggagga
+//

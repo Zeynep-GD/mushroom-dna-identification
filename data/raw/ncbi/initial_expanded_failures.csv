@@ -1,0 +1,12 @@
+run_date,selection,species,accession,failure,disposition,evidence
+2026-12-12,approved|Agaricus bisporus|50|False,Agaricus bisporus,KJME00000000.1,no_valid_local_file,project_master_no_individual_sequence,saved selection and GenBank master accession format
+2026-12-12,approved|Amanita muscaria|50|False,Amanita muscaria,QB249444.1,http_429_reported,retry_on_resume,reported terminal HTTP 429 and missing accession in saved selection
+2026-12-12,approved|Amanita muscaria|50|False,Amanita muscaria,PZ839894.1,http_429_reported,retry_on_resume,reported terminal HTTP 429 and missing accession in saved selection
+2026-12-12,approved|Amanita muscaria|50|False,Amanita muscaria,PX313693.1,http_429_reported,retry_on_resume,reported terminal HTTP 429 and missing accession in saved selection
+2026-12-12,approved|Amanita muscaria|50|False,Amanita muscaria,MK492596.1,http_429_reported,retry_on_resume,reported terminal HTTP 429 and missing accession in saved selection
+2026-12-12,approved|Amanita muscaria|50|False,Amanita muscaria,PZ997221.1,http_429_reported,retry_on_resume,reported terminal HTTP 429 and missing accession in saved selection
+2026-12-12,approved|Amanita muscaria|50|False,Amanita muscaria,PX071966.1,http_429_reported,retry_on_resume,reported terminal HTTP 429 and missing accession in saved selection
+2026-12-12,approved|Amanita muscaria|50|False,Amanita muscaria,PV774507.1,http_429_reported,retry_on_resume,reported terminal HTTP 429 and missing accession in saved selection
+2026-12-12,approved|Amanita muscaria|50|False,Amanita muscaria,PZ267451.1,http_429_reported,retry_on_resume,reported terminal HTTP 429 and missing accession in saved selection
+2026-12-12,approved|Amanita muscaria|50|False,Amanita muscaria,KIXY00000000.1,no_valid_local_file,project_master_no_individual_sequence,saved selection and GenBank master accession format
+2026-12-12,approved|Amanita phalloides|50|False,Amanita phalloides,KIEV00000000.1,no_valid_local_file,project_master_no_individual_sequence,saved selection and GenBank master accession format

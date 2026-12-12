@@ -1,0 +1,48 @@
+LOCUS       OQ200161                 355 bp    DNA     linear   PLN 10-APR-2023
+DEFINITION  Amanita phalloides strain PSC3287 internal transcribed spacer 1 and
+            5.8S ribosomal RNA gene, partial sequence.
+ACCESSION   OQ200161
+VERSION     OQ200161.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 355)
+  AUTHORS   Lebel,T., May,T.W., Cooper,J.A., Catcheside,D., Catcheside,P. and
+            Haska,J.
+  TITLE     Confirming the presence of five exotic species of Amanita in
+            Australia and New Zealand
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 355)
+  AUTHORS   Lebel,T., Holmes,G. and May,T.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (30-DEC-2022) Science, State Herbarium of South
+            Australia, Goodman Building, Hackney Road, Adelaide, SA 5000,
+            Australia
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..355
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /strain="PSC3287"
+                     /isolate="PSC3287"
+                     /host="Quercus"
+                     /specimen_voucher="AD:57073"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="Australia: South Australia"
+                     /collection_date="08-May-2010"
+     misc_RNA        <1..>355
+                     /note="contains internal transcribed spacer 1 and 5.8S
+                     ribosomal RNA"
+ORIGIN      
+        1 cttgaggctg tcgctggccc ctctggggca tgtgcacgtc tctggtcatt accaattcca
+       61 cctgtgcaca cttgtagaca cttgggaatg agagaccttg accagtctct tgagaagttg
+      121 aaaatctggg tgtctatgcc attttattaa acactagttg catgtttata gaatgatgat
+      181 ttgattaaat ataaagtaca actttcaaca acggatctct tggctctcgc atcgatgaag
+      241 aacgcagcga aatgcgataa gtaatgtgaa ttgcagaatt cagtgaatca tcgaatcttt
+      301 gaacgcacct tgcgctcctt ggcattccga ggagcatgcc tgtttgagtg tcatt
+//

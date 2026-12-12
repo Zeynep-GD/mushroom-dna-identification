@@ -1,0 +1,52 @@
+LOCUS       QB247113                 467 bp    DNA     linear   PLN 03-NOV-2026
+DEFINITION  Pleurotus ostreatus strain PATKA744 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene, complete sequence; and
+            internal transcribed spacer 2, partial sequence.
+ACCESSION   QB247113
+VERSION     QB247113.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 467)
+  AUTHORS   Jyrimaa,K., Vester,M., Adamson,K., Drenkhan,R., Kytt,K. and
+            Drenkhan-Maaten,T.
+  TITLE     Growth and Fruiting Performance of Wild Strains of Pleurotus
+            pulmonarius and Pleurotus ostreatus under Controlled and Forest
+            Conditions
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 467)
+  AUTHORS   Jyrimaa,K., Vester,M., Adamson,K., Drenkhan,R., Kytt,K. and
+            Drenkhan-Maaten,T.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (29-OCT-2026) Institute of Forestry and Rural
+            Engineering, Estonian University of Life Scienses, Kreutzwaldi 5,
+            Tartu, Tartumaa 51006, Estonia
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..467
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /strain="PATKA744"
+                     /host="Salix sp."
+                     /specimen_voucher="TFC 102050"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="Estonia"
+                     /collection_date="31-Oct-2021"
+     misc_RNA        <1..>467
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 cattaatgaa ttcactatgg agttgttgct ggcctctagg ggcatgtgca cgcttcacta
+       61 gtctttcaac cacctgtgaa cttttgatag atctgtgaag tcgtctttca agtcgtcaga
+      121 cttggtttgc tgggatttaa acgtctcggt gtgacaacac agtctattta cttaacacac
+      181 cccaaatgta tgtctacgaa tgtcatttaa tgggccttgt gcctataaac cataatacaa
+      241 ctttcaacaa cggatctctt ggctctcgca tcgatgaaga acgcagcgaa atgcgataag
+      301 taatgtgaat tgcagaattc agtgaatcat cgaatctttg aacgcacctt gcgccccttg
+      361 gtattccgag gggcatgcct gtttgagtgt cattaaattc tcaaactcac tttggttttt
+      421 ttccaattgt gatgtttgga ttgttggggg ctgctggcct tgacagg
+//

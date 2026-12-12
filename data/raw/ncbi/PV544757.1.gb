@@ -1,0 +1,58 @@
+LOCUS       PV544757                 698 bp    DNA     linear   PLN 02-JUL-2025
+DEFINITION  Amanita phalloides voucher Ap9 small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and
+            large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PV544757
+VERSION     PV544757.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 698)
+  AUTHORS   Jagora,A., Chaibou,M., Bellanger,J.-M., Moreau,P.-A.,
+            Gallard,J.-F., Charpentier,T., Courio,P.-Y., Heriveau,P.,
+            Moussa,I., Ikhiri,K., van der Rest,G., Beniddir,M.A. and Le
+            Pogam,P.
+  TITLE     Computational Mass Spectrometry-Based Metabolomics of Amanita
+            Species from Section Phalloideae Cyclopeptidome Reveals an Awaited
+            Phallotoxin Precursor to Viroidin-Type Virotoxins and Seco
+            Proline-Containing Virotoxins
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 698)
+  AUTHORS   Bellanger,J.-M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (19-APR-2025) CEFE, CNRS, 1919 route de Mende,
+            Montpellier 34293, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..698
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="Ap9"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="France: Haut-de-Seine, Chatenay-Malabry"
+                     /collection_date="24-Oct-2019"
+                     /collected_by="Pierre Le Pogam"
+     misc_RNA        <1..>698
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 aagtaaaaag tcgtaacaag gtttccgtag gtgaacctgc ggaaggatca ttaatgaaat
+       61 gaaccttgag gctgtcgctg gcccctctgg ggcatgtgca cgtctctggt cattaccaat
+      121 tccacctgtg cacacttgta gacacttggg aatgagagac cttgaccagt ctcttgagaa
+      181 gttgaaaatc tgggtgtcta tgccatttta ttaaacacta gttgcatgtt tatagaatga
+      241 tgatttgatt aaatataaag tacaactttc aacaacggat ctcttggctc tcgcatcgat
+      301 gaagaacgca gcgaaatgcg ataagtaatg tgaattgcag aattcagtga atcatcgaat
+      361 ctttgaacgc accttgcgct ccttggcatt ccgaggagca tgcctgtttg agtgtcatta
+      421 aattctcaag acctgtctgc ttttttgata ggtattggat ttttgggggt tgcaggctgt
+      481 ttcaaataaa aatagccttg ctctctttga atgtattagt ggagaaaagc cattgaactc
+      541 cattggtgtg ataaaaccta tcaatgccag gagcaatatc acttctctct gctgtctaac
+      601 tgtgactgtc tgtataaatt tatatggatg gggacaactt gaccaacttg acctcaaatc
+      661 aggtaggact acccgctgaa cttaagcata tcaataag
+//

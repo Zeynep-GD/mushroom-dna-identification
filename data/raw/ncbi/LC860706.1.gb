@@ -1,0 +1,51 @@
+LOCUS       LC860706                 621 bp    DNA     linear   PLN 08-JUL-2025
+DEFINITION  Amanita muscaria HYNK457 genes for ITS1, 5.8S rRNA, ITS2, partial
+            and complete sequence.
+ACCESSION   LC860706
+VERSION     LC860706.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1
+  AUTHORS   Higuma,Y., Miura,K., Funatsu,S., Suzuki,Y., Takahashi,K. and
+            Masumoto,H.
+  TITLE     Macrofungi Collected from the Nishikoma Experimental Forest of
+            Shinshu University
+  JOURNAL   Bull. Shinshu Univ. AFC 23, 25-48 (2025)
+REFERENCE   2  (bases 1 to 621)
+  AUTHORS   Masumoto,H. and Higuma,Y.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (26-JAN-2025) Contact:Hiroshi Masumoto Shinshu
+            University, Faculty of Agriculture; 8304, Minami-Minowa, Nagano
+            399-4598, Japan URL
+            :https://www.shinshu-u.ac.jp/faculty/agriculture/
+FEATURES             Location/Qualifiers
+     source          1..621
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /isolate="HYNK457"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="Japan:Nagano, Ina, Nishikoma Station
+                     Shinshu University Forest"
+                     /lat_lon="35.820708 N 137.845700 E"
+                     /collection_date="2024-09-25"
+                     /collected_by="Yo Higuma"
+     misc_RNA        <1..>621
+                     /note="contains transcribed spacer 1, 5.8S ribosomal RNA,
+                     and internal transcribed spacer 2"
+ORIGIN      
+        1 acctgcggaa ggatcattat tgaaagaaac ctcaggcagg gggagatggt tgtagctggc
+       61 ctctaggggc atgtgcacac tgtgtctctc ttgcttgttt cttcattctc tccacttgtg
+      121 cactgcttgt aggcagccct ggcattgttc aggctgtcta tgattttatt tacatacatg
+      181 aacaattgtt gtacagaatg tgataaaaaa tagtaataca actttcaaca acggatctct
+      241 tggctctcgc atcgatgaag aacgcagcga aatgcgataa gtaatgtgaa ttgcagaatt
+      301 cagtgaatca tcgaatcttt gaacgcatct tgcgctcctt ggtattccga ggagcatgcc
+      361 tgtttgagtg tcattaaatt ctgtcaaaac atgcacttga gtgtgttttg gattgtggga
+      421 gtgtctgctg gctttatgag ccagctctcc tgaaatacat tagctttggg ggggaggtgc
+      481 caagtcactt ctgcctttcc attggtgtga tagatgaatt aacttatcta cgccaggaaa
+      541 gcaggcttca ggtgatgcac tgtgatctct ctctgctctc taattgacat ttgtctgata
+      601 acttgacctc aaatcaggta g
+//

@@ -1,0 +1,65 @@
+LOCUS       PP998784                 733 bp    DNA     linear   PLN 15-JUL-2024
+DEFINITION  Agaricus xanthodermus voucher HAY-F-007314 small subunit ribosomal
+            RNA gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PP998784
+VERSION     PP998784.1
+KEYWORDS    .
+SOURCE      Agaricus xanthodermus
+  ORGANISM  Agaricus xanthodermus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 733)
+  AUTHORS   D'Elia,G., Singer,H., Schwarz,C., Lema,F., Ospina,S., Quark,M.,
+            Perry,B.A., Buegeleisen,K., Cardimona,W., Tighe,D., Lyons,D.,
+            Pickell,S., Hackney,M., Hickey,S., Diaz,R., Tupac,A., Bright,T.,
+            Vardeh,B., Hockert,J., Chesney,T., Torres-Grant,M., Jakob,S.,
+            Ostuni,S., Squazzo,S., Bednash,I., Warhol,V., Williams,J.,
+            Rozanoff,M., Paulin,J., Quintero,J., Mueller,G., Stevenson,R.,
+            Hart,L., Kaishian,P.O., DeMartino,A. and Gleusenkamp,D.
+  TITLE     California Fungal Diversity Survey (CA FUNDIS) 2022-2023
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 733)
+  AUTHORS   Rozanoff,M., Singer,H., Squazzo,S., Paulin,J., Warhol,V.,
+            Bednash,I., Ostuni,S., Williams,J. and Jakob,S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-JUL-2024) Sequencing, Fungal Diversity Survey
+            (FUNDIS), 10385 Green Meadow Rd, Sebastopol, CA 95472, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. 0.3.0
+            Sequencing Technology :: Oxford Nanopore Technologies MinION;
+                                     Flongle 10.4.1
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..733
+                     /organism="Agaricus xanthodermus"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="HAY-F-007314"
+                     /bio_material="iNAT:190546725"
+                     /db_xref="taxon:83518"
+                     /geo_loc_name="USA"
+                     /collection_date="07-Nov-2023"
+                     /collected_by="Taye Bright"
+                     /note="RiC 296;
+                     PCR_primers=fwd_name: ITS1F, rev_name: ITS4"
+     misc_RNA        <1..>733
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gtcgtaacaa ggtttccgta ggtgaacctg cggaaggatc attattgaat tatgttttct
+       61 agatgggttg tagctggctc ctaggagcat gtgcacgcct gtctggactt cattttcatc
+      121 cacctgtgca ccttttgtag tctttgttgg gtatggagga agtggtcagc cttatcagct
+      181 cttgctggat atgaggactt gcagtgtgaa agcagtgctg tccgctactt ggccatggaa
+      241 tctgtttccc gtcagagtct atgttattca ctatacccta taaactgtta ttgaatgttt
+      301 ttacatgggc ttctatgcct atgaaaattg taatacaact ttcagcaacg gatctcttgg
+      361 ctctcgcatc gatgaagaac gcagcgaaat gcgataagta atgtgaattg cagaattcag
+      421 tgaatcatcg aatctttgaa cgcatcttgc gctccttggt attccgagga gcatgcctgt
+      481 ttgagtgtca ttaaattctc aactctccta tactttgttg taaaggaggg cttggactgt
+      541 ggaggcttgc tggccgcttg atgtggtcag ctcctctgaa atgcattagc agaactgttt
+      601 gcgatctgcc acaagtgtga taaattatct acactagcga ggggattgct ctctgtgttc
+      661 agcttctaat cgtcttcagt gacaattttt tgaatgcttg acctcaaatc aggtaggact
+      721 acccgctgaa ctt
+//

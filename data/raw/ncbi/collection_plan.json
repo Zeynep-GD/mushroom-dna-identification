@@ -1,0 +1,551 @@
+{
+  "pilot|Agaricus bisporus|6|False": {
+    "search_date": "2026-12-12",
+    "queries": {
+      "both_spacer": {
+        "query": "\"Agaricus bisporus\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+        "count": 311
+      },
+      "primary": {
+        "query": "\"Agaricus bisporus\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title])",
+        "count": 342
+      }
+    },
+    "accessions": [
+      "PX626627.1",
+      "PZ233994.1",
+      "PV501041.1",
+      "QB135990.1",
+      "MH863182.1",
+      "PV501057.1"
+    ]
+  },
+  "pilot|Pleurotus ostreatus|6|False": {
+    "search_date": "2026-12-12",
+    "queries": {
+      "both_spacer": {
+        "query": "\"Pleurotus ostreatus\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+        "count": 779
+      },
+      "primary": {
+        "query": "\"Pleurotus ostreatus\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title])",
+        "count": 846
+      }
+    },
+    "accessions": [
+      "PZ234004.1",
+      "PZ234003.1",
+      "QB382405.1",
+      "MH395978.1",
+      "MH395969.1",
+      "QB440024.1"
+    ]
+  },
+  "pilot|Lentinula edodes|6|False": {
+    "search_date": "2026-12-12",
+    "queries": {
+      "both_spacer": {
+        "query": "\"Lentinula edodes\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+        "count": 1004
+      },
+      "primary": {
+        "query": "\"Lentinula edodes\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title])",
+        "count": 1038
+      }
+    },
+    "accessions": [
+      "MH859349.1",
+      "MH856832.1",
+      "PX830852.1",
+      "PV962405.1",
+      "PZ234000.1",
+      "QB440023.1"
+    ]
+  },
+  "pilot|Agaricus xanthodermus|6|False": {
+    "search_date": "2026-12-12",
+    "queries": {
+      "both_spacer": {
+        "query": "\"Agaricus xanthodermus\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+        "count": 119
+      },
+      "primary": {
+        "query": "\"Agaricus xanthodermus\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title])",
+        "count": 126
+      }
+    },
+    "accessions": [
+      "PZ454499.1",
+      "PZ179936.1",
+      "OR676996.1",
+      "PQ210881.1",
+      "PP998784.1",
+      "QB416755.1"
+    ]
+  },
+  "pilot|Amanita phalloides|6|False": {
+    "search_date": "2026-12-12",
+    "queries": {
+      "both_spacer": {
+        "query": "\"Amanita phalloides\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+        "count": 112
+      },
+      "primary": {
+        "query": "\"Amanita phalloides\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title])",
+        "count": 122
+      }
+    },
+    "accessions": [
+      "KT003193.1",
+      "PZ382592.1",
+      "PX306931.1",
+      "PP850738.1",
+      "PZ466496.1",
+      "PZ454457.1"
+    ]
+  },
+  "pilot|Amanita muscaria|6|False": {
+    "search_date": "2026-12-12",
+    "queries": {
+      "both_spacer": {
+        "query": "\"Amanita muscaria\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+        "count": 316
+      },
+      "primary": {
+        "query": "\"Amanita muscaria\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title])",
+        "count": 346
+      }
+    },
+    "accessions": [
+      "MF908458.1",
+      "PZ559869.1",
+      "OR058506.1",
+      "MW589123.1",
+      "DQ658859.1",
+      "QB319816.1"
+    ]
+  },
+  "approved|Agaricus bisporus|50|False": {
+    "search_date": "2026-12-12",
+    "queries": {
+      "both_spacer": {
+        "query": "\"Agaricus bisporus\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+        "count": 311
+      },
+      "primary": {
+        "query": "\"Agaricus bisporus\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title])",
+        "count": 342
+      }
+    },
+    "accessions": [
+      "PX626627.1",
+      "PZ233994.1",
+      "PV501041.1",
+      "QB135990.1",
+      "MH863182.1",
+      "PV501057.1",
+      "QB135728.1",
+      "PZ961854.1",
+      "KJME00000000.1",
+      "PZ947522.1",
+      "PZ101516.1",
+      "PZ101515.1",
+      "PZ101514.1",
+      "PZ101513.1",
+      "PZ101512.1",
+      "PZ101511.1",
+      "PZ101510.1",
+      "PZ101509.1",
+      "PZ101508.1",
+      "PZ101507.1",
+      "MH861238.1",
+      "MH860762.1",
+      "MH859081.1",
+      "MH859080.1",
+      "MH858885.1",
+      "MH856840.1",
+      "MH856149.1",
+      "MH856148.1",
+      "PX830770.1",
+      "PZ543362.1",
+      "MH855773.1",
+      "PZ506219.1",
+      "PP850282.1",
+      "PZ168047.1",
+      "PV109617.1",
+      "PV109616.1",
+      "PZ355142.1",
+      "PV109559.1",
+      "PZ271181.1",
+      "PV109558.1",
+      "PV109557.1",
+      "PV109556.1",
+      "PV109555.1",
+      "PV109475.1",
+      "PV109474.1",
+      "PV109473.1",
+      "PV109472.1",
+      "PV109471.1",
+      "PV109468.1",
+      "PV109339.1"
+    ],
+    "exclusions": {
+      "KJME00000000.1": "project_master_no_individual_sequence"
+    },
+    "replacements": [
+      "PV109338.1"
+    ],
+    "replacement_search": {
+      "query": "\"Agaricus bisporus\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+      "count": 311,
+      "search_date": "2026-12-12"
+    }
+  },
+  "approved|Pleurotus ostreatus|50|False": {
+    "search_date": "2026-12-12",
+    "queries": {
+      "both_spacer": {
+        "query": "\"Pleurotus ostreatus\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+        "count": 779
+      },
+      "primary": {
+        "query": "\"Pleurotus ostreatus\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title])",
+        "count": 846
+      }
+    },
+    "accessions": [
+      "PZ234004.1",
+      "PZ234003.1",
+      "QB382405.1",
+      "MH395978.1",
+      "MH395969.1",
+      "QB440024.1",
+      "QB382436.1",
+      "QB382339.1",
+      "MH395968.1",
+      "PX064108.1",
+      "PZ538856.1",
+      "QB303184.1",
+      "QB247117.1",
+      "QB247116.1",
+      "QB247115.1",
+      "QB247114.1",
+      "QB247113.1",
+      "QB247112.1",
+      "QB247111.1",
+      "QB247110.1",
+      "QB247109.1",
+      "QB247108.1",
+      "QB247107.1",
+      "QB247106.1",
+      "QB247105.1",
+      "PV501058.1",
+      "PV501056.1",
+      "PV501046.1",
+      "PV501007.1",
+      "PV501000.1",
+      "PZ675532.1",
+      "QB228992.1",
+      "QB228936.1",
+      "QB227462.1",
+      "QB181443.1",
+      "QB145285.1",
+      "QB079443.1",
+      "QB079442.1",
+      "QB079441.1",
+      "QB070373.1",
+      "QB052993.1",
+      "QB044644.1",
+      "PX418369.1",
+      "PZ999459.1",
+      "LC920512.1",
+      "PX857501.1",
+      "PX857500.1",
+      "PZ843846.1",
+      "PZ863691.1",
+      "PZ843845.1"
+    ]
+  },
+  "approved|Lentinula edodes|50|False": {
+    "search_date": "2026-12-12",
+    "queries": {
+      "both_spacer": {
+        "query": "\"Lentinula edodes\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+        "count": 1004
+      },
+      "primary": {
+        "query": "\"Lentinula edodes\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title])",
+        "count": 1038
+      }
+    },
+    "accessions": [
+      "MH859349.1",
+      "MH856832.1",
+      "PX830852.1",
+      "PV962405.1",
+      "PZ234000.1",
+      "QB042312.1",
+      "PZ404871.1",
+      "QB440023.1",
+      "PX626620.1",
+      "PX626619.1",
+      "PX626618.1",
+      "PX626617.1",
+      "QB287331.1",
+      "QB249146.1",
+      "PP923909.1",
+      "QB242282.1",
+      "PV501068.1",
+      "PV501061.1",
+      "PV501039.1",
+      "PV501006.1",
+      "PZ787759.1",
+      "PZ656422.1",
+      "MH862235.1",
+      "MH856831.1",
+      "PZ545925.1",
+      "PZ429927.1",
+      "PZ429926.1",
+      "PZ395649.1",
+      "PZ395648.1",
+      "PV107999.1",
+      "PV107748.1",
+      "PV107709.1",
+      "PX956995.1",
+      "PX582983.1",
+      "PV962353.1",
+      "PV938752.1",
+      "PV938736.1",
+      "PX692130.1",
+      "PX583578.1",
+      "PX582984.1",
+      "PX583107.1",
+      "PX582889.1",
+      "PX457878.1",
+      "PX411615.1",
+      "PP156831.1",
+      "PP156809.1",
+      "PP156802.1",
+      "PP156791.1",
+      "PP156787.1",
+      "PP156779.1"
+    ]
+  },
+  "approved|Agaricus xanthodermus|50|False": {
+    "search_date": "2026-12-12",
+    "queries": {
+      "both_spacer": {
+        "query": "\"Agaricus xanthodermus\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+        "count": 119
+      },
+      "primary": {
+        "query": "\"Agaricus xanthodermus\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title])",
+        "count": 126
+      }
+    },
+    "accessions": [
+      "PZ454499.1",
+      "PZ179936.1",
+      "OR676996.1",
+      "PQ210881.1",
+      "PP998784.1",
+      "PP463017.1",
+      "OM859367.1",
+      "PZ239153.1",
+      "PX623172.1",
+      "PV661634.1",
+      "QB416755.1",
+      "QB022968.1",
+      "PZ997601.1",
+      "PZ101623.1",
+      "PZ101622.1",
+      "PZ101621.1",
+      "PZ101620.1",
+      "PZ101619.1",
+      "PZ101618.1",
+      "PZ101617.1",
+      "PZ101616.1",
+      "PZ101615.1",
+      "PZ101614.1",
+      "PZ101613.1",
+      "PZ101612.1",
+      "PZ101611.1",
+      "PZ101610.1",
+      "PZ101609.1",
+      "PZ101608.1",
+      "PZ101607.1",
+      "PZ101606.1",
+      "PZ101605.1",
+      "PZ101604.1",
+      "PZ101603.1",
+      "PZ455918.1",
+      "PZ455711.1",
+      "PZ455435.1",
+      "PZ454679.1",
+      "PZ340493.1",
+      "PZ271292.1",
+      "PZ239152.1",
+      "PZ271291.1",
+      "PZ239151.1",
+      "PZ239150.1",
+      "PZ179932.1",
+      "PV107988.1",
+      "PV107986.1",
+      "PV107964.1",
+      "PX751201.1",
+      "PX966616.1"
+    ]
+  },
+  "approved|Amanita phalloides|50|False": {
+    "search_date": "2026-12-12",
+    "queries": {
+      "both_spacer": {
+        "query": "\"Amanita phalloides\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+        "count": 112
+      },
+      "primary": {
+        "query": "\"Amanita phalloides\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title])",
+        "count": 122
+      }
+    },
+    "accessions": [
+      "KT003193.1",
+      "PZ382592.1",
+      "PX306931.1",
+      "PP850738.1",
+      "PZ466496.1",
+      "PZ454457.1",
+      "PZ271462.1",
+      "PP156287.1",
+      "MW589127.1",
+      "PX663121.1",
+      "MH458939.1",
+      "PZ271465.1",
+      "PZ271464.1",
+      "PZ271463.1",
+      "PX657721.1",
+      "PX657718.1",
+      "PX657713.1",
+      "PV987796.1",
+      "PV553916.1",
+      "PV544758.1",
+      "PV544757.1",
+      "PV544756.1",
+      "PV544755.1",
+      "PV544754.1",
+      "PV544753.1",
+      "PV544750.1",
+      "PV544749.1",
+      "PP911738.1",
+      "PV804301.1",
+      "PV659656.1",
+      "PV529713.1",
+      "PP375798.1",
+      "PP782121.1",
+      "OQ272107.1",
+      "MF954673.1",
+      "KX231819.1",
+      "KX231818.1",
+      "KIEV00000000.1",
+      "KX231817.1",
+      "KX231816.1",
+      "ON683436.1",
+      "OQ200160.1",
+      "OQ200159.1",
+      "OQ200158.1",
+      "OQ200157.1",
+      "MK895674.1",
+      "OQ200156.1",
+      "OQ200155.1",
+      "OQ200161.1",
+      "OQ200138.1"
+    ],
+    "exclusions": {
+      "KIEV00000000.1": "project_master_no_individual_sequence"
+    },
+    "replacements": [
+      "OQ653430.1"
+    ],
+    "replacement_search": {
+      "query": "\"Amanita phalloides\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+      "count": 112,
+      "search_date": "2026-12-12"
+    }
+  },
+  "approved|Amanita muscaria|50|False": {
+    "search_date": "2026-12-12",
+    "queries": {
+      "both_spacer": {
+        "query": "\"Amanita muscaria\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+        "count": 316
+      },
+      "primary": {
+        "query": "\"Amanita muscaria\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title])",
+        "count": 346
+      }
+    },
+    "accessions": [
+      "MF908458.1",
+      "PZ559869.1",
+      "OR058506.1",
+      "MW589123.1",
+      "DQ658859.1",
+      "QB319816.1",
+      "QB249444.1",
+      "PZ839894.1",
+      "PX313693.1",
+      "MK492596.1",
+      "PZ997221.1",
+      "PX071966.1",
+      "PV774507.1",
+      "PZ267451.1",
+      "LC912536.1",
+      "PZ271429.1",
+      "PX702458.1",
+      "PZ271428.1",
+      "PX657765.1",
+      "PX654248.1",
+      "PX654247.1",
+      "PX637648.1",
+      "LC860706.1",
+      "PP762851.1",
+      "PV587943.1",
+      "PP490763.1",
+      "PP490762.1",
+      "KIXY00000000.1",
+      "PP490761.1",
+      "PP490760.1",
+      "PP490759.1",
+      "PP490758.1",
+      "PP490757.1",
+      "PP490756.1",
+      "PP490755.1",
+      "PP490754.1",
+      "PP490753.1",
+      "PP490752.1",
+      "PP490751.1",
+      "PP490750.1",
+      "PP490749.1",
+      "PP490748.1",
+      "PP490747.1",
+      "PP490746.1",
+      "PP490745.1",
+      "PP490744.1",
+      "PP490743.1",
+      "PP490742.1",
+      "PP490741.1",
+      "PV121547.1"
+    ],
+    "exclusions": {
+      "KIXY00000000.1": "project_master_no_individual_sequence"
+    },
+    "replacements": [
+      "PP796248.1"
+    ],
+    "replacement_search": {
+      "query": "\"Amanita muscaria\"[Organism:noexp] AND (\"internal transcribed spacer\"[Title] OR ITS1[Title] OR ITS2[Title]) AND ((ITS1[Title] AND ITS2[Title]) OR (\"internal transcribed spacer 1\"[Title] AND \"internal transcribed spacer 2\"[Title]))",
+      "count": 316,
+      "search_date": "2026-12-12"
+    }
+  }
+}

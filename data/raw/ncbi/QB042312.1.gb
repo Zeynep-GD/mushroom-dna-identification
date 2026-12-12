@@ -1,0 +1,58 @@
+LOCUS       QB042312                 758 bp    DNA     linear   PLN 27-SEP-2026
+DEFINITION  Lentinula edodes isolate BBC-LE1 small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and
+            large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   QB042312
+VERSION     QB042312.1
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 758)
+  AUTHORS   Saravanan,R., Ragul,G., Anusha,S., Nisarga,T.V., Saravanan,J.,
+            Santhosh,S., Anil Kumar,B. and Mohamed Adil,A.
+  TITLE     Lentinula edodes (BBC-LE1)
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 758)
+  AUTHORS   Saravanan,R., Ragul,G., Anusha,S., Nisarga,T.V., Saravanan,J.,
+            Santhosh,S., Anil Kumar,B. and Mohamed Adil,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-SEP-2026) Agriculture, Bangalore Bioinnovation
+            Centre, Bangalore bioinnovation centre, heleix biotech park,
+            Bengaluru Urban, Karnataka 560100, India
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..758
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /isolate="BBC-LE1"
+                     /isolation_source="Decayed wood"
+                     /host="Grevillea robusta"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="India: Kodagu, Karnatka"
+                     /collection_date="09-Mar-2025"
+                     /collected_by="Saravanan Ravi"
+     misc_RNA        <1..>758
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 ttttgggggg gggaaaaaaa aaatttgaca ggttccgtag gtgaacctgc ggaaggatca
+       61 ttattgaatt ttttggtggt ggattgttgc tggcctttgg gtatgtgcac atcctcctcc
+      121 gatttctatt catccacctg tgcacttttt gtaggagttc tttcatcggg tttttgaagg
+      181 tgctcattat gagttacttg aaaagactag ttgacaaggc ttctatgttc ttataaacca
+      241 ttgaagtatg ttatagaatg atcttgttat tgggacttta ttgacccttt aaacttaata
+      301 caactttcag caacggatct cttggctctc ccatcgatga agaacgcagc gaaatgcgat
+      361 aagtaatgtg aattgcagaa ttcagtgaat catcgaatct ttgaacgcac cttgcgccct
+      421 ctggtattcc ggagggcatg cctgtttgag tgtcattaaa ttctcaactt tataagtttt
+      481 tacttatcaa agcttggatg ttggaggctt gcaggcgttt gtcagctcct cttaaattga
+      541 ttagtgggaa ccctgttttg ttagttctaa ccttggtgtg ataattatct acattttggt
+      601 ggaaccttac aataataaag ctctattggt ttgggttgtt gcatttagtt tgctcaatct
+      661 gttctattca ttggagcaca agggaagtcc cgctttctaa ctgtcttgat tgactatata
+      721 taacttattt gcttgacctc aaatcaggta ggaagccc
+//

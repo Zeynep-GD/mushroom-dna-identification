@@ -1,0 +1,45 @@
+LOCUS       QB416755                 661 bp    DNA     linear   PLN 06-DEC-2026
+DEFINITION  Agaricus xanthodermus isolate H1-64089 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene, complete sequence;
+            and internal transcribed spacer 2, partial sequence.
+ACCESSION   QB416755
+VERSION     QB416755.1
+KEYWORDS    .
+SOURCE      Agaricus xanthodermus
+  ORGANISM  Agaricus xanthodermus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 661)
+  AUTHORS   Benigni,F.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-DEC-2026) Jesi, Accademia Micologia E Botanica, Costa
+            Mezzalancia, Jesi, Ancona 60035, Italy
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..661
+                     /organism="Agaricus xanthodermus"
+                     /mol_type="genomic DNA"
+                     /isolate="H1-64089"
+                     /db_xref="taxon:83518"
+                     /geo_loc_name="Italy: Jesi"
+                     /collection_date="20-Oct-2026"
+     misc_RNA        <1..>661
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 ggatcattat tgaattatgt tttctagatg ggttgtagct ggctcctagg agcatgtgca
+       61 cgcctgtctg gacttcattt tcatccacct gtgcaccttt tgtagtcttt gttgggtatg
+      121 gaggaagtgg tcagccttat cagctcttgc tggatatgag gacttgcagt gtgaaagcag
+      181 tgctgtccgc tacttggcca tggaatctgt ttcccgtcag agtctatgtt attcactata
+      241 ccctataaac tgttattgaa tgtttttaca tgggcttcta tgcctatgaa aattgtaata
+      301 caactttcag caacggatct cttggctctc gcatcgatga agaacgcagc gaaatgcgat
+      361 aagtaatgtg aattgcagaa ttcagtgaat catcgaatct ttgaacgcat cttgcgctcc
+      421 ttggtattcc gaggagcatg cctgtttgag tgtcattaaa ttctcaactc tcctatactt
+      481 tgttgtaaag gagggcttgg actgtggagg cttgctggcc gcttgatgtg gtcagctcct
+      541 ctgaaatgca ttagcagaac tgtttgcgat ctgccacaag tgtgataaat tatctacact
+      601 agcgagggga ttgctctctg tgttcagctt ctaatcgtct tcagtgacaa ttttttgaat
+      661 g
+//

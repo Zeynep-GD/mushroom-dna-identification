@@ -1,0 +1,58 @@
+LOCUS       PX751201                 654 bp    DNA     linear   PLN 01-MAR-2026
+DEFINITION  Agaricus xanthodermus voucher VAL_Myco 1774 internal transcribed
+            spacer 1, partial sequence; 5.8S ribosomal RNA gene, complete
+            sequence; and internal transcribed spacer 2, partial sequence.
+ACCESSION   PX751201
+VERSION     PX751201.1
+KEYWORDS    .
+SOURCE      Agaricus xanthodermus
+  ORGANISM  Agaricus xanthodermus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 654)
+  AUTHORS   Garrido-Benavent,I., Conca,A., Hernandez,R.A., Villanueva,A.,
+            Arnanz,B., Lluch,J., Garcia,G., Arguelles,B., Caba,E., Cervera,A.,
+            de la Vega,C.L., Gallego,A., Ibarra,E., Lahoz,A., Lopez,S.,
+            Martin,I., Montesinos,N., Ramos,M., Tomova,E. and Duart,M.
+  TITLE     Funga Valentina: notes 41-70
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 654)
+  AUTHORS   Garrido-Benavent,I., Conca,A., Hernandez,R.A., Villanueva,A.,
+            Arnanz,B., Lluch,J., Garcia,G., Arguelles,B., Caba,E., Cervera,A.,
+            de la Vega,C.L., Gallego,A., Ibarra,E., Lahoz,A., Lopez,S.,
+            Martin,I., Montesinos,N., Ramos,M., Tomova,E. and Duart,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-DEC-2025) Department of Botany and Geology,
+            University of Valencia, Doctor Moliner 50, Burjassot, Valencia
+            46100, Spain
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..654
+                     /organism="Agaricus xanthodermus"
+                     /mol_type="genomic DNA"
+                     /host="Under Olea europaea on clayish soil"
+                     /specimen_voucher="VAL_Myco 1774"
+                     /db_xref="taxon:83518"
+                     /geo_loc_name="Spain: Valencia province, Quatretonda, La
+                     Febra"
+                     /collection_date="09-Nov-2024"
+                     /collected_by="I. Garrido-Benavent IGB1986"
+     misc_RNA        <1..>654
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 ttgaattatg ttttctagat gggttgtagc tggctcctag gagcatgtgc acgcctgtct
+       61 ggacttcatt ttcatccacc tgtgcacctt ttgtagtctt tgttgggtat ggaggaagtg
+      121 gtcagcctta tcagctcttg ctggatatga ggacttgcag tgtgaaagca gtgctgtccg
+      181 ctacttggcc atggaatctg tttcccgtca gagtctatgt tattcactat accctataaa
+      241 ctgttattga atgtttttac atgggcttct atgcctatga aaattgtaat acaactttca
+      301 gcaacggatc tcttggctct cgcatcgatg aagaacgcag cgaaatgcga taagtaatgt
+      361 gaattgcaga attcagtgaa tcatcgaatc tttgaacgca tcttgcgctc cttggtattc
+      421 cgaggagcat gcctgtttga gtgtcattaa attctcaact ctcctatact ttgttgtaaa
+      481 ggagggcttg gactgtggag gcttgctggc cgcttgatgt ggtcagctcc tctgaaatgc
+      541 attagcagaa ctgtttgcga tctgccacaa gtgtgataaa ttatctacac tagcgagggg
+      601 attgctctct gtgttcagct tctaatcgtc ttcagtgaca attttttgaa tgct
+//

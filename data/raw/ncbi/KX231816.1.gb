@@ -1,0 +1,55 @@
+LOCUS       KX231816                 594 bp    DNA     linear   PLN 20-NOV-2023
+DEFINITION  Amanita phalloides voucher UBC F26423 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene, complete sequence;
+            and internal transcribed spacer 2, partial sequence.
+ACCESSION   KX231816
+VERSION     KX231816.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 594)
+  AUTHORS   Miao,V.
+  TITLE     Amanita species in southwestern British Columbia
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 594)
+  AUTHORS   Miao,V.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (10-MAY-2016) Dept. of Microbiology and Immunology,
+            University of British Columbia, 2350 Health Sciences Mall,
+            Vancouver, BC V6T1Z3, Canada
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..594
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="UBC F26423"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="Canada: Oak Bay, Vancouver Island, British
+                     Columbia"
+                     /collection_date="21-Aug-2014"
+                     /collected_by="K. Brothers"
+                     /identified_by="K. Brothers"
+                     /note="in flower beds, near Garry oak (Quercus garryana)"
+     misc_RNA        <1..210
+                     /product="internal transcribed spacer 1"
+     rRNA            211..367
+                     /product="5.8S ribosomal RNA"
+     misc_RNA        368..>594
+                     /product="internal transcribed spacer 2"
+ORIGIN      
+        1 atgaaatgaa ccttgaggct gtcgctggcc cctctggggc atgtgcacgt ctctggtcat
+       61 taccaattcc acctgtgcac acttgtagac acttgggaat gagagacctt gaccagtctc
+      121 ttgagaagtt gaaaatctgg gtgtctatgc cattttatta aacactagtt gcatgtttat
+      181 agaatgatga tttgattaaa tataaagtac aactttcaac aacggatctc ttggctctcg
+      241 catcgatgaa gaacgcagcg aaatgcgata agtaatgtga attgcagaat tcagtgaatc
+      301 atcgaatctt tgaacgcacc ttgcgctcct tggcattccg aggagcatgc ctgtttgagt
+      361 gtcattaaat tctcaagacc tgtctgcttt tttgataggt attggatttt tgggggttgc
+      421 aggctgtttc aaataaaaat agccttgctc tctttgaatg tattagtgga gaaaagccat
+      481 tgaactccat tggtgtgata aaacctatca atgccaggag caatatcact tctctctgct
+      541 gtctaactgt gactgtctgt ataaatttat atggatgggg acaacttgac caac
+//

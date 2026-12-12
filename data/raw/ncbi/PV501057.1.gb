@@ -1,0 +1,64 @@
+LOCUS       PV501057                 736 bp    DNA     linear   PLN 02-NOV-2026
+DEFINITION  Agaricus bisporus isolate OMDL / VSVC bio-material iNAT:202559443
+            small subunit ribosomal RNA gene, partial sequence; internal
+            transcribed spacer 1, 5.8S ribosomal RNA gene, and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   PV501057
+VERSION     PV501057.1
+KEYWORDS    .
+SOURCE      Agaricus bisporus (cultivated mushroom)
+  ORGANISM  Agaricus bisporus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 736)
+  AUTHORS   Birkebak,J.M., Quark,M., Canan,K., Singer,H., Young,K., Taylor,G.,
+            III,J.P., Williams,J., Miller,K., Coulon,A., MacPherson,A.,
+            Ostuni,S., Jakob,S. and Russell,S.
+  TITLE     Mushroom Product Labeling in North America: The Good, The Bad, and
+            The Complicated
+  JOURNAL   Murrillia 2, 3 (2026)
+REFERENCE   2  (bases 1 to 736)
+  AUTHORS   Ostuni,S., Singer,H., Canan,K., Birkebak,J., MacPherson,A.,
+            Hunt,B., Williams,J., Young,K., Miller,K. and Taylor,G.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (13-APR-2025) Mycology, Ohio Mushroom DNA Lab, 2855
+            Alternate State Route 49, Arcanum, OH 45304, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. 0.3.0
+            Sequencing Technology :: Oxford Nanopore Technologies MinION;
+                                     Flongle 10.4.1
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..736
+                     /organism="Agaricus bisporus"
+                     /mol_type="genomic DNA"
+                     /isolate="OMDL / VSVC"
+                     /bio_material="iNAT:202559443"
+                     /db_xref="taxon:5341"
+                     /geo_loc_name="USA"
+                     /collection_date="15-Mar-2024"
+                     /collected_by="Jessica Williams"
+                     /note="Ohio Mushroom DNA Lab; Commericial Mycoblitz 01;
+                     OMDL18GS: iNaturalist.org #202559443;
+                     PCR_primers=fwd_name: ITS1F, rev_name: ITS4"
+     misc_RNA        <1..>736
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 aagtcgtaac aaggtttccg taggtgaacc tgcggaagga tcattattga attatgtttt
+       61 ctagatgggt tgtagctggc tcttyggagt atgtgcacgc ctgtctggac ttcattttca
+      121 tccacctgtg caccttttgt agtctttttc aggtattgga ggaagtggtc agcctatcag
+      181 ctctttgctg gatgtaagga cttgcagtgt gaaaacagtg ctgtccttta ccttggccat
+      241 ggaatctttt tcctgttaga gtctatgtta ttcattatac tcttagaatg tcattgaatg
+      301 tctttacatg ggctatgcct atgaaaatta ttatacaact ttcagcaacg gatctcttgg
+      361 ctctcgcatc gatgaagaac gcagcgaaat gcgataagta atgtgaattg cagaattcag
+      421 tgaatcatcg aatctttgaa cgcatcttgc gctccttggt attccgagga gcatgcctgt
+      481 ttgagtgtca ttatattctc aactctccaa tactttgttg taaaggagag cttggattgt
+      541 ggaggtttgc tggctcctta cttggggtca gctcctctga aatgcattag cggaatcgtc
+      601 tgcgatctgc cacaagtgtg ataacttatc tacactggcg aggggattgc tttctgatgt
+      661 tcagcttcta atcgtctaag gacaatttct tgaatgcttg acctcaaatc aggtaggact
+      721 acccgctgaa cttaag
+//

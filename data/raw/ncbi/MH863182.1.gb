@@ -1,0 +1,66 @@
+LOCUS       MH863182                 755 bp    DNA     linear   PLN 08-JUL-2026
+DEFINITION  Agaricus bisporus strain CBS 122262 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   MH863182
+VERSION     MH863182.1
+DBLINK      BioProject: PRJNA422523
+KEYWORDS    .
+SOURCE      Agaricus bisporus (cultivated mushroom)
+  ORGANISM  Agaricus bisporus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 755)
+  AUTHORS   Vu,D., Groenewald,M., de Vries,M., Gehrmann,T., Stielow,B.,
+            Eberhardt,U., Al-Hatmi,A., Groenewald,J.Z., Cardinali,G.,
+            Houbraken,J., Boekhout,T., Crous,P.W., Robert,V. and Verkley,G.J.M.
+  TITLE     Large-scale generation and analysis of filamentous fungal DNA
+            barcodes boosts coverage for kingdom fungi and reveals thresholds
+            for fungal species and higher taxon delimitation
+  JOURNAL   Stud. Mycol. 92, 135-154 (2019)
+   PUBMED   29955203
+REFERENCE   2  (bases 1 to 755)
+  AUTHORS   Vu,D., Groenewald,M., De Vries,M., Gehrmann,T., Stielow,B.,
+            Eberhard,U., Al-Hatmi,A.M., Groenewald,J.Z., Cardinali,G.,
+            Boekhout,T., Crous,P., Robert,V. and Verkleij,G.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-DEC-2017) Bioinformatics group, Westerdijk Fungal
+            Biodiversity Institute, Upsalalaan, Utrecht 3584CT, Netherlands
+COMMENT     This submission replaces the Targeted Locus Study (TLS) project
+            KBUW00000000, which included the individual sequences
+            KBUW01000001-KBUW01024118.
+            
+            ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..755
+                     /organism="Agaricus bisporus"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 122262"
+                     /culture_collection="CBS:122262"
+                     /db_xref="taxon:5341"
+                     /geo_loc_name="Netherlands"
+                     /identified_by="G. Fritsche"
+                     /note="CBS sequencing project"
+     misc_RNA        <1..>755
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 ggaagtaaaa gtcgtaacaa ggtttccgta ggtgaacctg cggaaggatc attattgaat
+       61 tatgttttct agatgggttg tagctggctc tttggagtat gtgcacgcct gtctggactt
+      121 cattttcatc cacctgtgca ccttttgtag tctttttcag gtattggagg aagtggtcag
+      181 cctatcagct ctttgctgga tgtaaggact tgcagtgtga aaacagtgct gtcctttacc
+      241 ttggccatgg aatctttttc ctgttagagt ctatgttatt cattatactc ttagaatgtc
+      301 attgaatgtc tttacatggg ctatgcctat gaaaattatt atacaacttt cagcaacgga
+      361 tctcttggct ctcgcatcga tgaagaacgc agcgaaatgc gataagtaat gtgaattgca
+      421 gaattcagtg aatcatcgaa tctttgaacg catcttgcgc tccttggtat tccgaggagc
+      481 atgcctgttt gagtgtcatt atattctcaa ctctccaata ctttgttgta aaggagagct
+      541 tggattgtgg aggtttgctg gctccttact tggggtcagc tcctctgaaa tgcattagcg
+      601 gaatcgtctg cgatctgcca caagtgtgat aacttatcta cactggcgag gggattgctt
+      661 tctgatgttc agcttctaat cgtctaagga caatttcttg aatgcttgac ctcaaatcag
+      721 gtaggactac ccgctgaact taagcatatc aatag
+//

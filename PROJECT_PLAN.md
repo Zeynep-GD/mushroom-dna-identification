@@ -2,14 +2,14 @@
 
 **Ders:** CENG461 Bioinformatics | **Grup:** 23 | **Ekip:** Zeynep Gerçekdoğan, Duhan Demir  
 **Teslim hedefi:** 25 Aralık 2026 (ekip tarafından belirtilen tarih) | **İç bitirme hedefi:** 23 Aralık 2026  
-**Durum:** v1.3 — 12 Aralık 2026. P02-R2 araştırması, tür listesi ve yöntem önerisi ekip incelemesine hazır. **Sıradaki adım: Zeynep ve Duhan'ın kapsamı onaylaması.** P01 için Duhan'ın yerel testi ve ortak sürüm sabitleme teyidi bekliyor.
+**Durum:** v1.7 — 12 Aralık 2026. P03 tamamlandı. Onaylı altı türün her biri için 50, toplam 300 GenBank dosyası manifest ile doğrulandı. P01 için Duhan'ın yerel testi ve ortak sürüm sabitleme teyidi bekliyor.
 **Repository:** `mushroom-dna-identification` | **Git aracı:** GitHub Desktop. “Mushroom DNA Identification” açıklayıcı kısa başlıktır; yeni bir ürün adı kullanılmaz.
 
 > Bu dosya projenin tek ortak teknik referansıdır. Her ajan, herhangi bir görevde kod yazmadan önce bu dosyayı ve ilgili mevcut kodu okumalıdır. Ortak sözleşmeler ancak iki ekip üyesinin onayıyla değiştirilir.
 
 ## 0. Güncel durum ve hızlı başlangıç (12 Aralık 2026)
 
-- **Zeynep:** P02-R2 kanıtlarını Duhan ile incele. Önerilen altılı, önceki seçenekteki *O. olearius* yerine *A. muscaria* içerir. Koşullu hedef 15/tür, tercih edilen aralık yeterli bağımsız örnek bulunduğunda 20–30/tür. Ekip kararı P03'ün önkoşuludur (Bölüm 15).
+- **Zeynep:** P04'te Bölüm 16'daki tür, ITS sınırı ve tekrar incelemeleriyle başla. 15/tür asgari planlama hedefi, 20/tür tercih edilen hedef ve 30/tür üst hedeftir.
 - **Duhan:** Önce Bölüm 13'teki kurulum ve P01 ortak temel doğrulamasını tamamla. Ardından P05 FASTA Reader ile başla; gerçek veri setini bekleme.
 - **İki ekip üyesi:** 11 Aralık incelemesinde yerel `main` ve `zeynep` ile yerel `origin/main` ve `origin/zeynep` referansları, P01/P02'yi içeren `aff623e` commit'indeydi. Duhan kendi çalışma dalını ve yerel kurulumunu doğrular.
 - P02'de 42 kayıtta 23, P02-R'de 90 kayıtta 24, P02-R2'de 78 yeni kayıtta 21 ön eleme geçişi kaydedildi. Nihai QC ve bağımsız örnek sayıları P04'te belirlenecek.
@@ -50,13 +50,13 @@ Mantarların ITS DNA dizilerini toplamak, Needleman–Wunsch (NW) ve Smith–Wat
 ## 3. Veri planı
 
 - Ana kaynak: NCBI GenBank ([Nucleotide](https://www.ncbi.nlm.nih.gov/nuccore/)); öncelik güvenilir/voucher bilgili tam ITS kayıtları. Destekleyici kaynak: [UNITE](https://unite.ut.ee/). İki kaynak, tek bir ortak veri koleksiyonuna birleştirilir. UNITE'dan alınan kayıtlar ve/veya doğrulamalar ayrı izlenir; aynı kayıt iki kere sayılmaz.
-- Geçici katalogdaki 6 tür: *Agaricus bisporus*, *Pleurotus ostreatus*, *Amanita caesarea*, *Amanita phalloides*, *Agaricus xanthodermus*, *Omphalotus olearius*. İlk üçü ve son üçü araştırma kapsamında literatür etiketi adaylarıdır. P02-R, *A. caesarea* yerine *Lentinula edodes* önerisini iki ekip üyesinin incelemesine sunar (Bölüm 14).
-- Başlangıç hedefi tür başına 30 uygun kayıt, toplam 180 idi. Güncel P02-R2 önerisi en az 15 bağımsız ve kullanılabilir kayıt/tür (90 toplam), mümkünse 20–30/tür (120–180 toplam) hedefidir. Tür listesi ve hedef ortak onayla belirlenir. Örnek sayısı yetersiz kalırsa tasarım ekipçe tekrar değerlendirilir.
+- Onaylı katalogdaki altı tür *Agaricus bisporus*, *Pleurotus ostreatus*, *Lentinula edodes*, *Agaricus xanthodermus*, *Amanita phalloides* ve *Amanita muscaria*. İlk üçü edible, son üçü poisonous literatür etiketini taşır. Tür listesi ve kaynakları `data/species.csv` dosyasındadır.
+- Koşullu planlama hedefleri 15, 20 ve 30 bağımsız ve kullanılabilir kayıt/tür (90, 120 ve 180 toplam). Örnek sayısı yetersiz kalırsa tasarım ekipçe tekrar değerlendirilir.
 - Aynı bölge: mümkün olduğunca tam ITS1–5.8S–ITS2; flanking bölgeleri, yönü (reverse complement gerekirse), uzunluk ve belirsiz baz oranı kontrol edilir. Kesin kalite eşikleri P04'te gerekçelendirilip `config.py` ve veri hazırlama kaydında tutulur. Başlangıç hedefi A/C/G/T karakterlerinden oluşan temiz diziler; belirsiz karakterli kayıtlar raporlanarak elenir. Yapay diziler gerçek veri olarak kullanılmaz.
 - Ham dosyalar değişmez. Kaynak, erişim tarihi, accession sürümü, voucher/örnek bilgisi, eleme gerekçesi saklanır. NCBI/UNITE verisinin kullanım ve atıf koşulları kontrol edilir. API e-posta/anahtarları ortam değişkeni ile alınır, repoya yazılmaz.
 - Tekrarlanan kayıtlar, aynı biyolojik örnek ve birebir aynı diziler split'ler arasında paylaşılmaz. Aynı dizinin farklı tür etiketiyle kaydedilmesi durumunda otomatik etiket seçilmez; kayıtlar ayrı incelemeye alınır. Veri sızıntısı kontrolü yapılır.
 - Tür bazında mümkün olduğunca dengeli, gruplu ve seed=42 ile tekrar üretilebilir %60 reference / %20 validation / %20 test ayrımı. Bölme aynı biyolojik örneği/özdeş diziyi ayırmaz; gerçekleşen oran ve sınıf dağılımı kaydedilir. Test seti eşik seçmek için kullanılmaz.
-- Veriyi ve deneyleri çevrimdışı yeniden çalıştırabilmek için küçük temiz veri seti, kaynak manifesti ve split dosyaları (dağıtım izinleri uygunsa) repoda tutulur; aksi halde deterministik indirme talimatı ve accession listesi teslim edilir.
+- Çevrimdışı tekrar üretim için 300 özgün GenBank dosyası (881.623 bayt), manifest, kayıtlı accession seçimleri ve toplama kanıtları aynı Git veri sürümünde tutulur. Git, manifest SHA-256 kontrolleri için GenBank dosyalarının baytlarını korur. P04'te onaylanan işlenmiş veri ve split dosyaları `data/processed/` altında izlenir. NCBI GenBank dağıtımına kendi kısıtlamasını koymaz. Kaynak ve accession atıfları ile varsa gönderici hakları korunur. [GenBank veri kullanımı](https://www.ncbi.nlm.nih.gov/genbank/about/)
 
 ### 3.1 Ortak veri sözleşmesi
 
@@ -70,7 +70,7 @@ sequence_id,accession,source,species,category,length_bp,voucher_id,region,source
 - `species`: bilimsel iki parçalı ad, örn. `Agaricus bisporus`; `category`: `edible` / `poisonous` (kaynaklı literatür etiketi, tüketim önerisi değildir); `source`: `ncbi` / `unite`.
 - `length_bp`: temiz dizinin uzunluğu; `region`: `ITS_full`; `retrieved_at`: ISO tarih; voucher bilinmiyorsa boş bırakılır. `split`: `reference`, `validation`, `test`.
 - FASTA başlığı yalnızca `>sequence_id`; dizi uppercase A/C/G/T, boşluk ve gap içermez. Tür etiketi yalnızca metadata'da bulunur.
-- `data/raw/manifest.csv`: ham kaynak kayıtları; `data/processed/qc_log.csv`: sequence_id, status, reason ve gerektiğinde dönüşüm bilgisi. `data/species.csv`: species, category, taxonomy_source_url, category_source_url.
+- `data/raw/manifest.csv`: ham kaynak kayıtları ve ön inceleme alanları (Bölüm 16). `data/processed/qc_log.csv`: sequence_id, status, reason ve gerektiğinde dönüşüm bilgisi. `data/species.csv`: species, category, taxonomy_source_url, category_source_url.
 - `reference.fasta`, `validation.fasta`, `test.fasta` birlikte temiz veri setini oluşturur; metadata ile tutarlılık test edilir. Tür tanımlama referans olarak yalnız `reference.fasta` kullanır.
 
 ## 4. Klasör ve dosya yapısı
@@ -241,7 +241,7 @@ Durumlar: `[ ]` başlamadı, `[~]` uygulama/araştırma yapıldı; inceleme veya
 | [~] | P02 | Zeynep | Araştırma hazır: 42 kayıt incelendi, 23 ön eleme; CSV takibi ve nihai karar P02-R’de | P01 | 2–3 s |
 | [~] | P02-R | Zeynep (karar ortak) | 90 yeni GenBank kaydı incelendi, 24 ön eleme geçişi; *L. edodes* ve koşullu 15/tür (90) önerisi ekip onayında | P02 | 1–2 s (ek araştırma) |
 | [~] | P02-R2 | Zeynep (karar ortak) | Beş alternatif, 78 yeni kayıt, 21 ön eleme; önerilen 6 tür, hedef ve yöntem planı ekip incelemesinde | P02-R | Ek araştırma |
-| [ ] | P03 | Zeynep | NCBI indirme, UNITE araştırma/veri veya doğrulama, ham manifest | P02-R2 (nihai tür listesi ve hedef onayı) | 4–6 s |
+| [x] | P03 | Zeynep | Altı onaylı türün her birinde 50 GenBank kaydı, tutarlı manifest ve 15 UNITE bağlantısı doğrulandı | Karşılandı | 4–6 s |
 | [ ] | P04 | Zeynep | QC, orientation/duplicate kontrolü, split, metadata; veri testleri ve sayım tablosu | P03,P05 | 4–6 s |
 | [ ] | P05 | Duhan | FASTA okuma, geçersiz giriş kontrolü; pytest fixture/test | P01 | 2–3 s |
 | [ ] | P06 | Duhan | NW skor matrisi + traceback; elle hesaplanmış örneklerle test | P01 | 4–5 s |
@@ -323,10 +323,9 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 ```
 
-P01’de `python -m streamlit run app.py` başlangıç ekranı ve `python -m pytest -q` smoke testleri çalışmıştır (ajan raporu ve Zeynep test çıktısı). Sonraki görevlerde aşağıdaki diğer giriş noktaları oluşturulacaktır; henüz çalışır oldukları iddia edilmez:
+P01’de `python -m streamlit run app.py` başlangıç ekranı ve `python -m pytest -q` smoke testleri çalışmıştır (ajan raporu ve Zeynep test çıktısı). P03 komutu `python -m scripts.prepare_data --pilot` gerçek `NCBI_EMAIL` gerektirir. Aynı seçeneklerle `--resume` kayıtlı accession seçimini kullanır. Sonraki görevlerde aşağıdaki diğer giriş noktaları oluşturulacaktır:
 
 ```powershell
-python -m scripts.prepare_data
 python -m scripts.run_analysis
 python -m experiments.alignment_comparison
 python -m experiments.identification_benchmark
@@ -438,6 +437,7 @@ Daha önce önerilen görev commit mesajları: P01 `feat(P01): initialize projec
 3. P02 araştırması Zeynep dalında kalmışsa aynı güncel `PROJECT_PLAN.md` dosyasını ve gerekli araştırma commit'lerini ekipçe paylaş. P01 temeli ile güncel planın hangi commit/dalda olduğu doğrulanmalıdır. Başkasının uncommitted değişikliklerini ezme.
 4. Kendi `duhan` dalını ortak, onaylanmış `main` tabanından aç veya mevcut dalı güncelle. Merge/PR işlemlerini ekip onayıyla yap. Zeynep'in kişisel dalında kendi kodlarını geliştirme.
 5. `README.md`, `PROJECT_PLAN.md` (özellikle 0, 3, 5, 6, 9, 12–14), `docs/decisions.md`, `config.py`, `src/models.py`, `tests/test_initialization.py` dosyalarını oku. Ortak sözleşmelerin aynılığını doğrula.
+6. Ortak P03 veri sürümü paylaşıldığında GitHub Desktop'ta ekibin belirlediği dalı güncelle. README'deki PowerShell kontrolüyle 300 GenBank dosyasının manifest SHA-256 değerlerini doğrula. Bu arşiv çevrimdışı kullanılır. Otomatik indirici eksik dosyaları kayıtlı accession sürümleriyle yeniden almak için korunur.
 
 ### 13.2 Yerel kurulum (Windows + VS Code)
 
@@ -518,4 +518,16 @@ to explain every major implementation decision and algorithm at the presentation
 
 **Önerilen altılı (C).** Akademik edible etiketi *Agaricus bisporus*, *Pleurotus ostreatus*, *Lentinula edodes*. Akademik poisonous etiketi *Agaricus xanthodermus*, *Amanita phalloides*, *Amanita muscaria*. *Agaricus* cins içi farklı kategori karşılaştırması korunur. *Amanita* çifti aynı kategori içinde yorumlanır. *A. muscaria* için dar tür kapsamı ve kaynak voucher teyidi, *A. phalloides* için birbirinden ayrılabilir ITS grupları önceliklidir.
 
-**Onay ve devir.** Her iki öğrenci tür listesini ve koşullu hedefi onayladıktan sonra `data/species.csv` mevcut şemayla güncellenir ve P03 başlar. P03, önce sınırlayıcı türlerde voucher, izolat ve accession ilişkilerini denetler. P04 aynı örnek ve özdeş ITS gruplarını ayırmadan split yapar. Araç ve görev kapsamı ortak onaya tabidir. P02-R kayıtları geçmiş araştırma kanıtı olarak tutulur. [Tür seçenekleri](results/tables/species_selection_options.csv) · [Karar günlüğü](docs/decisions.md)
+**Onay ve devir.** Zeynep ve Duhan C seçeneğindeki altı türü onayladı. `data/species.csv` mevcut şemayla güncellendi. P03 önce sınırlayıcı türlerde voucher, izolat ve accession ilişkilerini denetler. P04 aynı örnek ve özdeş ITS gruplarını ayırmadan split yapar. Araç ve görev kapsamı ortak onaya tabidir. P02-R kayıtları geçmiş araştırma kanıtı olarak tutulur. [Tür seçenekleri](results/tables/species_selection_options.csv) · [Karar günlüğü](docs/decisions.md)
+
+## 16. P03 — Automated Data Collection
+
+**12 Aralık 2026 çalışma kaydı.** Her iki öğrenci altı türü onayladı. Pilot ve genişletme için tek katalog `data/species.csv`. Geçici pilot kataloğu emekliye ayrıldı. Önceki araştırma tabloları ve pilotun kaydedilmiş sorgu ve accession listesi korunuyor.
+
+`src/data/download_sequences.py` ve `scripts/prepare_data.py` Entrez araması, sürümlü GenBank indirme, kaldığı yerden devam etme ve ön eleme sağlar. Zeynep'in kaydettiği 36 canlı pilot kaydı ve manifesti doğrulandı. Altı türün her birinde altı dosya ve sıfır pilot indirme hatası var. 33 kayıt muhtemelen tam ITS, üçü kısmi ve 23 kayıtta manuel inceleme bayrağı bulunmuyor. Çevrimdışı tekrar 36 dosyanın tamamını yeniden kullandı. 15 UNITE INSD bağlantısı var, ek UNITE dizisi yok. Öncelikler *A. muscaria* dar tür ataması, *A. phalloides* özdeş ITS grupları ve *A. xanthodermus* UNITE SH etiketi uyuşmazlığıdır. [Toplama sonuçları](docs/data_collection.md) · [UNITE kanıtı](data/raw/unite/verification.csv)
+
+Ham manifest `sequence_id,accession,source,requested_species,reported_species,category,length_bp,voucher_id,isolate_id,strain_id,region,source_url,retrieved_at,raw_file,preliminary_status,notes` alanlarıyla başlar. İlaveler kayıt açıklaması, özellikler, kültür ve koleksiyon bilgisi, yayın, accession alias'ları, bütünlük ve dizi hash'leri ile ITS aralığı/grup dayanağını kaydeder. Bölüm 3.1'deki işlenmiş metadata sözleşmesi geçerlidir.
+
+Genişletilmiş çalışmada 253 yeni indirme ve 36 pilot dosyası olmak üzere 289 GenBank dosyası alındı. Telafi çalışması sekiz *A. muscaria* erişimini ve üç TLS proje ana kaydının yerine seçilen adayları indirdi. Son seçimde altı türün her birinde 50, toplam 300 kayıt doğrulandı. *L. edodes* adımındaki `WinError 5` sonrasında ham dosyalar ve manifest tutarlı bulundu. Eski hata durumundaki özet satırı çevrimdışı doğrulamayla düzeltildi. [İlk hata kaydı](data/raw/ncbi/initial_expanded_failures.csv) · [Toplama özeti](results/tables/data_collection_summary.csv)
+
+116 kayıt muhtemelen tam ITS ve bunların 84'ünde manuel inceleme bayrağı yok. P04'te *A. muscaria* dar tür atamaları, *A. phalloides* özdeş ITS grupları ve *A. xanthodermus* SH uyuşmazlıkları incelenir. ITS sınırları, yön, belirsiz bazlar ve tekrar eden örnekler kontrol edildikten sonra 90/120/180 bağımsız dizi hedefleri ve bölme uygunluğu değerlendirilir. [Tür bazında sonuçlar](docs/data_collection.md)

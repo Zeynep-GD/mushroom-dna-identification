@@ -1,0 +1,48 @@
+LOCUS       PX654247                 679 bp    DNA     linear   PLN 08-DEC-2025
+DEFINITION  Amanita muscaria voucher He9494 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene and internal transcribed
+            spacer 2, complete sequence; and large subunit ribosomal RNA gene,
+            partial sequence.
+ACCESSION   PX654247
+VERSION     PX654247.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 679)
+  AUTHORS   Chen,J. and He,S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (03-DEC-2025) Institute of Microbiology, Beijing Forestry
+            University, 35 Qinghua East Road, Beijing 100083, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..679
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="He9494"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="China: Heilongjiang Province,Mohe
+                     City,Ammur Town"
+                     /collection_date="2025"
+     misc_RNA        <1..>679
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 ggtgaggatt tgacgagtga ctgcggagga cattattgaa gaaccctcag gcagggggag
+       61 atggttgtag ctggcctcta ggggcatgtg cacactgtgt ctctcttgct tgtttcttca
+      121 ttctctccac ttgtgcactg cttgtaggca gccctggcat tgttcaggct gtctatgatt
+      181 ttatttacat acatgaacaa ttgttgtaca gaatgtgata aaaaaatagt aatacaactt
+      241 tcaacaacgg atctcttggc tctcgcatcg atgaagaacg cagcgaaatg cgataagtaa
+      301 tgtgaattgc agaattcagt gaatcatcga atctttgaac gcatcttgcg ctccttggta
+      361 ttccgaggag catgcctgtt tgagtgtcat taaattctgt caaaacatgc acttgagtgt
+      421 gttttggatt gtgggagtgt ctgctggctt tatgagccag ctctcctgaa atacattagc
+      481 tttggggggg aggtgccaag tcacttctgc ctttccattg gtgtgataga tgaattaact
+      541 tatctacgcc aggaaagcag gcttcaggtg atgcactgtg atctctctct gctctctaat
+      601 tgacatttgt ctgataactt gacctcaaat caggtaggac tacccgctga acttaagcat
+      661 atcaataagg cgggaggaa
+//

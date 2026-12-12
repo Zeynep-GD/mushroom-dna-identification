@@ -1,0 +1,48 @@
+LOCUS       PZ168047                 668 bp    DNA     linear   PLN 24-MAR-2026
+DEFINITION  Agaricus bisporus voucher NSK 1017719 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   PZ168047
+VERSION     PZ168047.1
+KEYWORDS    .
+SOURCE      Agaricus bisporus (cultivated mushroom)
+  ORGANISM  Agaricus bisporus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 668)
+  AUTHORS   Vlasenko,V.A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (19-MAR-2026) Laboratory of Mycology, Algology and
+            Lichenology, CSBG SB RAS, Zolotodolinskaya 101, Novosibirsk,
+            Novosibirsk Region 630090, Russia
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..668
+                     /organism="Agaricus bisporus"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="NSK 1017719"
+                     /db_xref="taxon:5341"
+                     /geo_loc_name="Russia: Novosibirsk Region"
+                     /collection_date="07-Aug-2022"
+     misc_RNA        <1..>668
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 tggatgtaag gacttgcagt gtgaaaacag tgctgtcctt taccttggcc atggaatctt
+       61 tttcctgtta gagtctatgt tattcattat actcttagaa tgtcattgaa tgtctttaca
+      121 tgggctatgc ctatgaaaat tattatacaa ctttcagcaa cggatctctt ggctctcgca
+      181 tcgatgaaga acgcagcgaa atgcgataag taatgtgaat tgcagaattc agtgaatcat
+      241 cgaatctttg aacgcatctt gcgctccttg gtattccgag gagcatgcct gtttgagtgt
+      301 cattatattc tcaactctcc aatactttgt tgtaaaggag agcttggatt gtggaggttt
+      361 gctggctcct tacttggggt cagctcctct gaaatgcatt agcggaatcg tctgcgatct
+      421 gccacaagtg tgataactta tctacactgg cgaggggatt gctttctgat gttcagcttc
+      481 taatcgtcta aggacaattt cttgaatgct tgacctcaaa tcaggtagga ctacccgctg
+      541 aacttaagca tatcaataag cggaggaaaa gaaactaaca aggattcccc tagtaactgc
+      601 gagtgaagcg ggaaaagctc aaatttaaaa tctggcggtc tttggccgtc cgagttgtaa
+      661 tctagaga
+//

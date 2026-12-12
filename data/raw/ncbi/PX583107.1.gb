@@ -1,0 +1,39 @@
+LOCUS       PX583107                 480 bp    DNA     linear   PLN 26-NOV-2025
+DEFINITION  Lentinula edodes isolate LE01 internal transcribed spacer region,
+            partial sequence.
+ACCESSION   PX583107
+VERSION     PX583107.1
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 480)
+  AUTHORS   Gautam,S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (13-OCT-2025) Plant Pathology, Dr Ys Parmar, Solan,
+            Nauni, Himachal Pradesh 173230, India
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..480
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /isolate="LE01"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="India"
+                     /collection_date="10-Jul-2025"
+     misc_RNA        <1..>480
+                     /note="internal transcribed spacer region"
+ORIGIN      
+        1 gtggattgtt gctggccttg gggtatgtgc acatcctcct ccgatttcta ttcatccacc
+       61 tgtgcacttt tggtaggagt tctttcatcg ggttttggaa ggtgctcatt atgagttact
+      121 ggaaaagact agttgacaag gcttctatgt tcttataaac cattgaagta tgttatagaa
+      181 tgatcttgtt attgggactt tattgaccct ttaaacttaa tataagtttt tacttattaa
+      241 agcttggatg gtggaggctt gcaggcggtt ggcagctcct cttaaattta ttaatgggaa
+      301 ccctggtttg gtaattctaa ccttggtggg ataattatct acattttggt ggaaccttac
+      361 aataataaag ctctattggt ttggggtggt gcatttaatt tgctcaatct ggtctattca
+      421 ttggaaaaaa agggaagttc cgctttctaa ctggcttgat tgactatata taacttattt
+//

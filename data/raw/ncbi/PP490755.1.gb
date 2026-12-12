@@ -1,0 +1,45 @@
+LOCUS       PP490755                 593 bp    DNA     linear   PLN 15-APR-2025
+DEFINITION  Amanita muscaria voucher HCFC 5794 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene, complete sequence; and
+            internal transcribed spacer 2, partial sequence.
+ACCESSION   PP490755
+VERSION     PP490755.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 593)
+  AUTHORS   Giles,P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-MAR-2024) Fitopatologia y Microbiologia Aplicada,
+            CIEFAP Forest Research Center, Ruta N 259 km 16, 24, Esquel, Chubut
+            9200, Argentina
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..593
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="HCFC 5794"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="Argentina"
+                     /collection_date="2023-04-08"
+                     /collected_by="G. Paramoz & F. Corvalan"
+     misc_RNA        <1..>593
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 gaaagaaacc tcaggcaggg ggagatggtt gtagctggcc tctaggggca tgtgcacact
+       61 ggtttttttc ttgtttgttt cttcattttc tccacttgtg cactgttggt aggcagcccg
+      121 gccattgttc aggctgttta tgattttatt tacatacatg accaattgtt gtccagaatg
+      181 tgataaaaaa atagtaatac aactttcaac aacggatctc ttggctctcg catcgatgaa
+      241 gaacgcagcg aaatgcgata agtaatgtga attgcagaat tcagtgaatc atcgaatctt
+      301 tgaacgcatc ttgcgctcct tggtattccg aggagcatgc ctgtttgagt gtcattaaat
+      361 tctgtcaaaa catgcacttg agtgtgtttt ggattgtggg agtgtctgct ggctttatga
+      421 gccagctctc ctgaaataca ttagctttgg gggggaggtg ccaagtcact tctgcctttc
+      481 cattggtgtg atagatgaat taacttatct acgccaggaa agcaggcttc aggtgatgca
+      541 ctgtgatctc tctctgctct ctaattgaca tttgtctgat aactgacctc aaa
+//

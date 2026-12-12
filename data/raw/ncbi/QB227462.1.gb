@@ -1,0 +1,52 @@
+LOCUS       QB227462                 582 bp    DNA     linear   PLN 31-OCT-2026
+DEFINITION  Pleurotus ostreatus isolate SQUOM-1 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene, complete sequence; and
+            internal transcribed spacer 2, partial sequence.
+ACCESSION   QB227462
+VERSION     QB227462.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 582)
+  AUTHORS   Al-Fareia,H., Al-Mahmooli,I.H.S., Al-Makhmari,F., Al-Sadi,A.M.S.
+            and Velazhahan,R.
+  TITLE     Isolation and characterization of endofungal bacteria from
+            Pleurotus sp.
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 582)
+  AUTHORS   Al-Fareia,H., Al-Mahmooli,I.H.S., Al-Makhmari,F., Al-Sadi,A.M.S.
+            and Velazhahan,R.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (26-OCT-2026) Department of Plant Sciences, Sultan Qaboos
+            University, Sultan Qaboos University, College of Agricultural and
+            Marine Sciences, Department of Plant Sciences, Muscat, Muscat 123
+            Alkoud BO box 34, Oman
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..582
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /isolate="SQUOM-1"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="Oman"
+                     /collection_date="19-Dec-2025"
+     misc_RNA        <1..>582
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 tcactatgga gttgttgctg gcctctaggg gcatgtgcac gcttcactag tctttcaacc
+       61 acctgtgaac ttttgataga tctgtgaagt cgtctctcaa gtcgtcagac ttggttgctg
+      121 ggatttaaac gtctcggtgt gactacgcag tctatttact tacacacccc aaatgtatgt
+      181 ctacgaatgt catttaatgg gccttgtgcc tttaaaccat aatacaactt tcaacaacgg
+      241 atctcttggc tctcgcatcg atgaagaacg cagcgaaatg cgataagtaa tgtgaattgc
+      301 agaattcagt gaatcatcga atctttgaac gcaccttgcg ccccttggta ttccgagggg
+      361 catgcctgtt tgagtgtcat taaattctca aactcacttt ggtttctttc caattgtgat
+      421 gtttggattg ttgggggctg ctggccttga caggtcggct cctcttaaat gcattagcag
+      481 gacttctcat tgcctctgcg catgatgtga taattatcac tcatcaatag cacgcatgaa
+      541 tagagtccag ctctctaatc gtccgcaagg acaatttgac aa
+//

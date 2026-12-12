@@ -1,0 +1,39 @@
+LOCUS       PX582983                 339 bp    DNA     linear   PLN 09-FEB-2026
+DEFINITION  Lentinula edodes isolate LE04 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene, complete sequence; and
+            internal transcribed spacer 2, partial sequence.
+ACCESSION   PX582983
+VERSION     PX582983.1
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 339)
+  AUTHORS   Gautam,S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (10-OCT-2025) plant pathology, dr ys parmar, solan,
+            Nauni, himachal pradesh 173230, India
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..339
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /isolate="LE04"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="India"
+                     /collection_date="03-May-2025"
+     misc_RNA        <1..>339
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 ggccttgggg tatgtgcaca tcctcctccg atttctattc atccacctgt gcacttttgg
+       61 taggagttct ttcatcgggt tttggaaggt gctcattatg agttactgga aaagactagt
+      121 ggacaagggg cttctatgtt cttataaacc attaaagtat gttatagaat gatcttgtta
+      181 ttgggacttt attgaccctt taaacttaat acaactttca gcaacggatc tctgggctaa
+      241 ttgcagaatt cagggaatca tcgaatcttg gaacccacct tgcgccctct ggtattccgg
+      301 aggccagccc tgttggaggg ccattaaatt ctcaacttt
+//

@@ -1,0 +1,55 @@
+LOCUS       PV107999                 698 bp    DNA     linear   PLN 19-MAR-2026
+DEFINITION  Lentinula edodes strain CIRM-BRFM 684 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   PV107999
+VERSION     PV107999.1
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 698)
+  AUTHORS   Navarro,D., Chaduli,D., Heilmann,C., Taussac,S., Albert,Q. and
+            Favel,A.
+  TITLE     ITS sequences from the Biological Resource Centre CIRM-CF
+            (www.cirm-fungi.fr) - From start to 2024
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 698)
+  AUTHORS   Navarro,D., Chaduli,D., Heilmann,C., Taussac,S., Albert,Q. and
+            Favel,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-FEB-2025) CIRM-CF, UMR 1163 BBF, INRAE, 163 av de
+            Luminy, Polytech Genie biologique, CP925, Marseille 13009, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..698
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /strain="CIRM-BRFM 684"
+                     /culture_collection="CIRM-CF:684"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="Japan"
+                     /collection_date="1999"
+     misc_RNA        <1..>698
+                     /product="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 attttttggt ggtggattgt tgctggcctt tgggtatgtg cacatcctcc tccgattttt
+       61 attcatccac ctgtgcactt tttgtaggag ttctttcatc gggtttttga aggtgctcat
+      121 tatgagttac ttgaaaagac tagttgacaa ggcttctatg ttcttataaa ccattgaagt
+      181 atgttataga atgatcttgt tattgggact ttattgaccc tttaaactta atacaacttt
+      241 cagcaacgga tctcttggct ctcccatcga tgaagaacgc agcgaaatgc gataagtaat
+      301 gtgaattgca gaattcagtg aatcatcgaa tctttgaacg caccttgcgc cctctggtat
+      361 tccggagggc atgcctgttt gagtgtcatt aaattctcaa ctttataagt ttttacttat
+      421 taaagcttgg atgttggagg cttgcaggcg tttgtcagct cctcttaaat ttattagtgg
+      481 gaaccctgtt ttgttagttc taaccttggt gtgataatta tctacatttt ggtggaacct
+      541 tacaataata aagctctatt ggtttgggtt gttgcattta gtttgctcaa tctgttctat
+      601 tcattggaga aaaagggaag ttccgctttc taactgtctt gattgactat atataactta
+      661 tttgcttgac ctcaaatcag gtaggattac ccgctgaa
+//

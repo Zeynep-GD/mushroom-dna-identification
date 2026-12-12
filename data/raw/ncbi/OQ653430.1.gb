@@ -1,0 +1,45 @@
+LOCUS       OQ653430                 505 bp    DNA     linear   PLN 24-MAR-2023
+DEFINITION  Amanita phalloides voucher iNAT-138895175 internal transcribed
+            spacer 1, partial sequence; 5.8S ribosomal RNA gene, complete
+            sequence; and internal transcribed spacer 2, partial sequence.
+ACCESSION   OQ653430
+VERSION     OQ653430.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 505)
+  AUTHORS   Squazzo,S., Miller,D., Rhoades,F. and Mechling,G.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (19-MAR-2023) Sequencing, Northwest Mushroomers
+            Association, 2 Lookout Mountain Lane, Bellingham, WA 98229, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..505
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="iNAT-138895175"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="USA: Washington, Bellingham"
+                     /lat_lon="48.732495 N 122.488287 W"
+                     /collection_date="15-Oct-2022"
+                     /collected_by="Gina Mechling"
+                     /note="PCR_primers=fwd_name: ITS1-F_KY02, rev_name: ITS4"
+     misc_RNA        <1..>505
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 gcatgtgcac gtctctggtc attaccaatt ccacctgtgc acacttgtag acacttggga
+       61 atgagagacc ttgaccagtc tcttgagaag ttgaaaatct gggtgtctat gccattttat
+      121 taaacactag ttgcatgttt atagaatgat gatttgatta aatataaagt acaactttca
+      181 acaacggatc tcttggctct cgcatcgatg aagaacgcag cgaaatgcga taagtaatgt
+      241 gaattgcaga attcagtgaa tcatcgaatc tttgaacgca ccttgcgctc cttggcattc
+      301 cgaggagcat gcctgtttga gtgtcattaa attctcaaga cctgtctgct tttttgatag
+      361 gtattggatt tttgggggtt gcaggctgtt tcaaataaaa atagccttgc tctctttgaa
+      421 tgtattantg gagaaaagcc attgaactcc attggtgtga caaaacctat caatgccagg
+      481 agcaatatca cttctctctg ctgtc
+//

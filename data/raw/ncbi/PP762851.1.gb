@@ -1,0 +1,55 @@
+LOCUS       PP762851                 669 bp    DNA     linear   PLN 06-MAY-2025
+DEFINITION  Amanita muscaria voucher MQ21-HL071a-QFB32888 small subunit
+            ribosomal RNA gene, partial sequence; internal transcribed spacer
+            1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2,
+            complete sequence; and large subunit ribosomal RNA gene, partial
+            sequence.
+ACCESSION   PP762851
+VERSION     PP762851.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 669)
+  AUTHORS   Landry,J., Lambert,H. and Lebeuf,R.
+  TITLE     Mycoquebec sequencing of Amanita
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 669)
+  AUTHORS   Landry,J., Lambert,H. and Lebeuf,R.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-MAY-2024) Research, Mycoquebec, 1313 rue
+            Louis-Francoeur, Quebec, QC G1Y1N7, Canada
+FEATURES             Location/Qualifiers
+     source          1..669
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="MQ21-HL071a-QFB32888"
+                     /db_xref="BOLD:MQDIV066-20.ITS"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="Canada: Quebec, Riv Ste-Marguerite, fosses
+                     11-23, chenaie"
+                     /lat_lon="48.336 N 70.043 W"
+                     /collection_date="27-Jul-2019"
+                     /collected_by="Herman Lambert"
+                     /PCR_primers="fwd_seq: cttggtcatttagaggaagtaa, rev_seq:
+                     tcctccgcttattgatatgc"
+     misc_RNA        <1..>669
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 aagtcgtaac aaggtttccg taggtgaacc tgcggaagga tcattattga aagaaacctc
+       61 aggcaggggg aggtggttgt agctggccct taggggcatg tgcacaccgt gtctctcttg
+      121 cttgtttctt cattctctcc acttgtgcac tgcttgtagg cagccctggc attgttcagg
+      181 ttgtctatga ttttctttac atacatgaac acttgttgta cagaatgtga taaaaaatag
+      241 taatacaact ttcaacaacg gatctcttgg ctctcgcatc gatgaagaac gcagcgaaat
+      301 gcgataagta atgtgaattg cagaattcag tgaatcatcg aatctttgaa cgcatcttgc
+      361 gctccttggt attccgagga gcatgcctgt ttgagtgtca ttaaattctc tcaaagcata
+      421 cacttgagtg tgtgttttgg attgtgggag tgtctgctgg cttyatgagc cagctctcct
+      481 gaaagacatt agctttgggg gggaggtgcc aagtcacttc tgcctttcca ttggtgtgat
+      541 agatgaatta acttatctac gccaggaaag caggctgcag gtgatgcact gtgatctctc
+      601 tctgctctct aattgacatt tgtctgataa cttgacctca aatcaggtag gactacccgc
+      661 tgaacttaa
+//

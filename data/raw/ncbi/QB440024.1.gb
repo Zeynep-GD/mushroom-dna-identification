@@ -1,0 +1,54 @@
+LOCUS       QB440024                 651 bp    DNA     linear   PLN 08-DEC-2026
+DEFINITION  Pleurotus ostreatus isolate HONBA-A03 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   QB440024
+VERSION     QB440024.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 651)
+  AUTHORS   Van,H.C., Pham,T.M.T., Khuc,T.A., Le,V.N., Pham,M.H., Mang,V.L.,
+            Nguyen,D.H., Nguyen,P.Q.N., Pham,L.K.H. and Nguyen,Q.C.
+  TITLE     Macrofungi in Hon Ba Nature Reserve, Khanh Hoa: Diversity, Resource
+            Value, and Molecular Identification
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 651)
+  AUTHORS   Van,H.C., Pham,T.M.T., Khuc,T.A., Le,V.N., Pham,M.H., Mang,V.L.,
+            Nguyen,D.H., Nguyen,P.Q.N., Pham,L.K.H. and Nguyen,Q.C.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (03-DEC-2026) Biotechnology, Nha Trang University, 2
+            Nguyen Dinh Chieu, Nha Trang, Khanh Hoa 650000, Viet Nam
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..651
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /isolate="HONBA-A03"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="Viet Nam: Hon Ba Nature Reserve, Khanh oa
+                     province"
+                     /collection_date="18-Oct-2024"
+     misc_RNA        <1..>651
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 tgcggaagga tcattaatga attcactatg gagttgttgc tggcctctag gggcatgtgc
+       61 acgcttcact agtctttcaa ccacctgtga acttttgata gatctgtgaa gtcgtctctc
+      121 aagtcgtcag acttggttgc tgggatttaa acgtctcggt gtgactacgc agtctattta
+      181 cttacacacc ccaaatgtat gtctacgaat gtcatttaat gggccttgtg cctttaaacc
+      241 ataatacaac tttcaacaac ggatctcttg gctctcgcat cgatgaagaa cgcagcgaaa
+      301 tgcgataagt aatgtgaatt gcagaattca gtgaatcatc gaatctttga acgcaccttg
+      361 cgccccttgg tattccgagg ggcatgcctg tttgagtgtc attaaattct caaactcact
+      421 ttggtttctt tccaattgtg atgtttggat tgttgggggc tgctggcctt gacaggtcgg
+      481 ctcctcttaa atgcattagc aggacttctc attgcctctg cgcatgatgt gataattatc
+      541 actcatcaat agcacgcatg aatagagtcc agctctctaa tcgtccgcaa ggacaatttg
+      601 acaatttgac ctcaaatcag gtaggactac ccgctgaact taagcatatc a
+//

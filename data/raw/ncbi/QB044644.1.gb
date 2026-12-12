@@ -1,0 +1,57 @@
+LOCUS       QB044644                 740 bp    DNA     linear   PLN 27-SEP-2026
+DEFINITION  Pleurotus ostreatus isolate BBC-PO1 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   QB044644
+VERSION     QB044644.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 740)
+  AUTHORS   Saravanan,R., Ragul,G., Anusha,S., Nisarga,T.V., Saravanan,J.,
+            Santhosh,S., Anil Kumar,B. and Mohamed Adil,A.
+  TITLE     Pleurotus ostreatus (BBC-PO1)
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 740)
+  AUTHORS   Saravanan,R., Ragul,G., Anusha,S., Nisarga,T.V., Saravanan,J.,
+            Santhosh,S., Anil Kumar,B. and Mohamed Adil,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-SEP-2026) Agriculture, Bangalore Bioinnovation
+            Centre, Bangalore Bioinnovation Centre, Heleix Biotech Park,
+            Bengaluru Urban, Karnataka 560100, India
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..740
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /isolate="BBC-PO1"
+                     /isolation_source="decayed wood"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="India: Bengaluru, Karnatka"
+                     /collection_date="26-Mar-2025"
+                     /collected_by="Saravanan Ravi"
+     misc_RNA        <1..>740
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 tttccgtagg tgaacctgcg gaaggatcat tatcgaactc gctcaacaaa gcgtggaggg
+       61 gggaagacga gcagacgaag tttgatgggg gttgtcgctg gcctttgggc atgtagcacg
+      121 cctctgtctt agtctctgtt ccctttcttt ttttgcgtgg actcgttctc tcaaacacct
+      181 gtgcacccgt tgtaggcttc ctcgcaaggg gagacctatg tcttttcata aactcgtatg
+      241 tatacagaat gtctacgttt caacgtcgtc cggattgggc gatggcgaat cgaaatcata
+      301 aacaactttc agcaacggat ctcttggctc tcgcatcgat gaagaacgca gcgaattgcg
+      361 ataagtaatg tgaattgcag attttcagtg aatcatcgaa tctttgaacg caccttgcgc
+      421 tcctttttat tccgaggagc atgcctgttt gagtgtcatt gaattctcaa ccatgtcttg
+      481 attgatttcg agcgcatggc ttggaagtgg gggctgctgg cggcacgagc tgtcggctct
+      541 cctgaaatgc attagcagag gtgagccttt cgtgcacggc ctttgacgtg ataatgatcg
+      601 tcgtggctgg agcgaggggc atgaatcgtc gctgctttta gtctgatcct tgcgatcgct
+      661 tttgaaactt gacctcaaat caggtaggac tacccgctga actttagcat atcaataagc
+      721 ggaggaaaag aaactaacaa
+//

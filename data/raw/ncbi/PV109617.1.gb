@@ -1,0 +1,55 @@
+LOCUS       PV109617                 658 bp    DNA     linear   PLN 19-MAR-2026
+DEFINITION  Agaricus bisporus strain CIRM-BRFM 3474 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   PV109617
+VERSION     PV109617.1
+KEYWORDS    .
+SOURCE      Agaricus bisporus (cultivated mushroom)
+  ORGANISM  Agaricus bisporus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 658)
+  AUTHORS   Navarro,D., Chaduli,D., Heilmann,C., Taussac,S., Albert,Q. and
+            Favel,A.
+  TITLE     ITS sequences from the Biological Resource Centre CIRM-CF
+            (www.cirm-fungi.fr) - From start to 2024
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 658)
+  AUTHORS   Navarro,D., Chaduli,D., Heilmann,C., Taussac,S., Albert,Q. and
+            Favel,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-FEB-2025) CIRM-CF, UMR 1163 BBF, INRAE, 163 av de
+            Luminy, Polytech Genie biologique, CP925, Marseille 13009, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..658
+                     /organism="Agaricus bisporus"
+                     /mol_type="genomic DNA"
+                     /strain="CIRM-BRFM 3474"
+                     /isolation_source="spread dung"
+                     /culture_collection="CIRM-CF:3474"
+                     /db_xref="taxon:5341"
+                     /geo_loc_name="France: Gironde, Bordeaux, Gradignan"
+                     /collection_date="2022"
+     misc_RNA        <1..>658
+                     /product="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 agtatgtgca cgcctgtctg gacttcattt tcatccacct gtgcaccttt tgtagtcttt
+       61 ttcaggtatt ggaggaagtg gtcagcctat cagctctttg ctggatgtaa ggacttgcag
+      121 tgtgaaaaca gtgctgtcct ttaccttggc catggaatct ttttcctgtt agagtctatg
+      181 ttattcatta tactcttaga atgtcattga atgtctttac atgggctatg cctatgaaaa
+      241 ttattataca actttcagca acggatctct tggctctcgc atcgatgaag aacgcagcga
+      301 aatgcgataa gtaatgtgaa ttgcagaatt cagtgaatca tcgaatcttt gaacgcatct
+      361 tgcgctcctt ggtattccga ggagcatgcc tgtttgagtg tcattatatt ctcaactctc
+      421 caatactttg ttgtaaagga gagcttggat tgtggaggtt tgctggctcc ttacttgggg
+      481 tcagctcctc tgaaatgcat tagcggaatc gtctgcgatc tgccacaagt gtgataactt
+      541 atctacactg gcgaggggat tgctttctga tgttcagctt ctaatcgtct aaggacaatt
+      601 tcttgaatgc ttgacctcaa atcaggtagg actacccgct gaacttaagc atatcaat
+//

@@ -1,0 +1,55 @@
+LOCUS       PX306931                 684 bp    DNA     linear   PLN 01-OCT-2026
+DEFINITION  Amanita phalloides strain MRF349_ITS small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PX306931
+VERSION     PX306931.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 684)
+  AUTHORS   Rivas-Ferreiro,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (07-SEP-2025) Biochemistry, Genetics and Immunology,
+            Universidade de Vigo, Campus As Lagoas-Marcosende, Vigo, Pontevedra
+            36310, Spain
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..684
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /strain="MRF349_ITS"
+                     /isolation_source="dried sporocarp"
+                     /host="Quercus robur"
+                     /specimen_voucher="MRF349"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="Spain"
+                     /lat_lon="42.19 N 7.76 W"
+                     /collection_date="2021-10-15"
+                     /collected_by="Mauro Rivas-Ferreiro"
+                     /identified_by="Mauro Rivas-Ferreiro"
+                     /note="PCR_primers=fwd_name: ITS1F, rev_name: ITS4B"
+     misc_RNA        <1..>684
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 agtaaaagtc gtaacaaggt ttccgtaggt gaacctgcgg aaggatcatt aatgaaatga
+       61 accttgaggc tgtcgctggc ccctctgggg catgtgcacg tctctggtca ttaccaattc
+      121 cacctgtgca cacttgtaga cacttgggaa tgagagacct tgaccagtct cttgagaagt
+      181 tgaaaatctg ggtgtctatg ccattttatt aaacactagt tgcatgttta tagaatgatg
+      241 atttgattaa atataaagta caactttcaa caacggatct cttggctctc gcatcgatga
+      301 agaacgcagc gaaatgcgat aagtaatgtg aattgcagaa ttcagtgaat catcgaatct
+      361 ttgaacgcac cttgcgctcc ttggcattcc gaggagcatg cctgtttgag tgtcattaaa
+      421 ttctcaagac ctgtctgctt ttttgatagg tattggattt ttgggggttg caggctgttt
+      481 caaataaaaa tagccttgct ctctttgaat gtattagtgg agaaaagcca ttgaactcca
+      541 ttggtgtgat aaaacctatc aatgccagga gcaatatcac ttctctctgc tgtctaactg
+      601 tgactgtctg tataaattta tatggatggg gacaacttga ccaacttgac ctcaaatcag
+      661 gtaggactac ccgctgaact taag
+//

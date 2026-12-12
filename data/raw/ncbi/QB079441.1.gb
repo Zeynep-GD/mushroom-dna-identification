@@ -1,0 +1,40 @@
+LOCUS       QB079441                 377 bp    DNA     linear   PLN 04-OCT-2026
+DEFINITION  Pleurotus ostreatus isolate PO34_ITS1_4 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene, complete sequence;
+            and internal transcribed spacer 2, partial sequence.
+ACCESSION   QB079441
+VERSION     QB079441.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 377)
+  AUTHORS   Yamac,M. and Soylu,M.K.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (29-SEP-2026) Biology Department, Eskisehir Osmangazi
+            University, Meselik, Eskisehir 26480, Turkey
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..377
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /isolate="PO34_ITS1_4"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="Turkey: Yalova,Delmece Plateau"
+                     /collection_date="07-Oct-2016"
+     misc_RNA        <1..>377
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 gtgcacgctt cactagtctt tcaaccacct gtgaactttt gatagatctg tgaagtcgtc
+       61 tttcaagtcg tcagacttgg tttgctggga tttaaacgtc tcggtgtgac aacacagtct
+      121 atttacttaa cacaccccaa atgtatgtct acgaatgtca tttaatgggc cttgtgccta
+      181 taaaccataa tacaactttc aacaacggat ctcttggctc tcgcatcgat gaagaacgca
+      241 gcgaaatgcg ataagtaatg tgaattgcag aattcagtga atcatcgaat ctttgaacgc
+      301 accttgcgcc ccttggtatt ccgaggggca tgcctgtttg agtgtcatta aattctcaaa
+      361 ctcactttgg ttttttt
+//

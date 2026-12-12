@@ -1,0 +1,56 @@
+LOCUS       PZ234000                 795 bp    DNA     linear   PLN 01-DEC-2026
+DEFINITION  Lentinula edodes isolate SWU-A070 small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and
+            large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PZ234000
+VERSION     PZ234000.1
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 795)
+  AUTHORS   Kumrisu,M., Parnmen,S., Binchai,S., Pringsulaka,O. and
+            Rangsiruji,A.
+  TITLE     Rapid detection of lethal hepatotoxic Amanita species using
+            recombinase polymerase amplification-lateral flow biosensor
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 795)
+  AUTHORS   Kumrisu,M., Parnmen,S., Binchai,S., Pringsulaka,O. and
+            Rangsiruji,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-APR-2026) Department of Biology, Faculty of science,
+            Srinakharinwirot University, Sukhumvit 23, Bangkok 10110, Thailand
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..795
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /isolate="SWU-A070"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="Thailand: Bangkok"
+                     /collection_date="Feb-2026"
+     misc_RNA        <1..>795
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 cttggtcatt tagaggaagt aaaagtcgta acaaggtttc cgtaggtgaa cctgcggaag
+       61 gatcattatt gaattttttg gtggtggatt gttgctggcc tttgggtatg tgcacatcct
+      121 cctccgattt ctattcatcc acctgtgcac tttttgtagg agttctttca tcgggttttt
+      181 gaaggtgctc attatgagtt acttgaaaag actagttgac atggcttcta tgttcttata
+      241 aaccattgaa gtatgttata gaatgatctt gttattggga ctttattgac cctttaaact
+      301 taatacaact ttcagcaacg gatctcttgg ctctcccatc gatgaagaac gcagcgaaat
+      361 gcgataagta atgtgaattg cagaattcag tgaatcatcg aatctttgaa cgcaccttgc
+      421 gccctctggt attccggagg gcatgcctgt ttgagtgtca ttaaattctc aactttataa
+      481 gtttttactt attaaagctt ggatgttgga ggcttgcagg catttgtcag ctcctcttaa
+      541 atttattagt gggaaccctg ttttgttagt tctaaccttg gtgtgataat tatctacatt
+      601 ttggtggaac cttacaataa taaagctcta ttggtttggg ttgttgcatt tagtttgctc
+      661 aatctgttct attcattgga gaaaaaggga agttctgctt tctaactgtc ttgattgact
+      721 atatataact tatttgcttg acctcaaatc aggtaggatt acccgctgaa cttaagcata
+      781 tcaataagcg gagga
+//

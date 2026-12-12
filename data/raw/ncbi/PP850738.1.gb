@@ -1,0 +1,67 @@
+LOCUS       PP850738                 680 bp    DNA     linear   PLN 22-JUL-2026
+DEFINITION  Amanita phalloides isolate OMDL iNat # 188467375 small subunit
+            ribosomal RNA gene, partial sequence; internal transcribed spacer
+            1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2,
+            complete sequence; and large subunit ribosomal RNA gene, partial
+            sequence.
+ACCESSION   PP850738
+VERSION     PP850738.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 680)
+  AUTHORS   Canan,K., Quark,M., Coulon,A., Geurin,Z., Ostuni,S., Williams,J.,
+            Rockefeller,A., Jakob,S., Borosch,L., Rozanoff,M., Culliton,S. and
+            Birkebak,J.
+  TITLE     Ohio Mushroom DNA Lab: Nanopore Strikes Back, One Year of
+            Achievements and Challenges
+  JOURNAL   McIlvainea 34 (2025)
+REFERENCE   2  (bases 1 to 680)
+  AUTHORS   Ostuni,S., Canan,K., Rockefeller,A., Williams,J., Birkebak,J.,
+            Jakob,S. and Guerin,Z.
+  TITLE     Ohio Mushroom DNA Lab (OMDL)
+  JOURNAL   Unpublished
+REFERENCE   3  (bases 1 to 680)
+  AUTHORS   Ostuni,S., Canan,K., Rockefeller,A., Williams,J., Birkebak,J.,
+            Borosch,L., Jakob,S. and Guerin,Z.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (25-MAY-2024) Mycology, Ohio Mushroom DNA Lab, 2855
+            Alternate State Route 49, Arcanum, OH 45304, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. 0.3.0
+            Sequencing Technology :: Oxford Nanopore Technologies MinION;
+                                     Flongle 10.4.1
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..680
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /isolate="OMDL iNat # 188467375"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="USA: Washington, Skagit County, Burlington"
+                     /collection_date="31-Dec-1969"
+                     /collected_by="Mushroom Wonderland"
+                     /note="Ohio Mushroom DNA Lab: OMDL10; iNaturalist.org
+                     #188467375;
+                     PCR_primers=fwd_name: ITS1F, rev_name: ITS4"
+     misc_RNA        <1..>680
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 aagtcgtaac aaggtttccg taggtgaacc tgcggaagga tcattaatga aatgaacctt
+       61 gaggctgtcg ctggcccctc tggggcatgt gcacgtctct ggtcattacc aattccacct
+      121 gtgcacactt gtagacactt gggaatgaga gaccttgacc agtctcttga gaagttgaaa
+      181 atctgggtgt ctatgccatt ttattaaaca ctagttgcat gtttatagaa tgatgatttg
+      241 attaaatata aagtacaact ttcaacaacg gatctcttgg ctctcgcatc gatgaagaac
+      301 gcagcgaaat gcgataagta atgtgaattg cagaattcag tgaatcatcg aatctttgaa
+      361 cgcaccttgc gctccttggc attccgagga gcatgcctgt ttgagtgtca ttaaattctc
+      421 aagacctgtc tgcttttttg ataggtattg gatttttggg ggttgcaggc tgtttcaaat
+      481 aaaaatagcc ttgctctctt tgaatgtatt agtggagaaa agccattgaa ctccattggt
+      541 gtgataaaac ctatcaatgc caggagcaat atcacttctc tctgctgtct aactgtgact
+      601 gtctgtataa atttatatgg atgggggaca acttgaccaa cttgacctca aatcaggtag
+      661 gactacccgc tgaacttaag
+//

@@ -1,0 +1,57 @@
+LOCUS       PZ267451                 629 bp    DNA     linear   PLN 14-APR-2026
+DEFINITION  Amanita muscaria isolate SAT-25-316-01 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1 and 5.8S
+            ribosomal RNA gene, complete sequence; and internal transcribed
+            spacer 2, partial sequence.
+ACCESSION   PZ267451
+VERSION     PZ267451.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 629)
+  AUTHORS   Trudell,S.A.
+  TITLE     Pacific Northwest Fungi
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 629)
+  AUTHORS   Trudell,S.A. and Gordon,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (30-MAR-2026) Burke Museum Herbarium, University of
+            Washington, Box 355325, Seattle, WA 98195-5325, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..629
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /isolate="SAT-25-316-01"
+                     /isolation_source="Scattered, along with a sporocarp of
+                     Chalciporus piperatus s.l., in sparse mossy lawn under
+                     planted eastern white pine."
+                     /specimen_voucher="WTU-F-078677"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="USA: 3300 Hunter Blvd S, Seattle, King Co.,
+                     WASHINGTON."
+                     /lat_lon="47.5736 N 122.2846 W"
+                     /collection_date="12-Nov-2025"
+                     /collected_by="S.A. Trudell"
+     misc_RNA        <1..>629
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, and internal
+                     transcribed spacer 2"
+ORIGIN      
+        1 aaaagtcgta acaaggtttc cgtaggtgaa cctgcggaag gatcattatt gaaagaaacc
+       61 tcaggcaggg ggagatggtt gtagctggcc tctaggggca tgtgcacact gtgtctctct
+      121 tgcttgtttc ttcattctct ccacttgtgc actgcttgta ggcagccctg gcattgttca
+      181 ggctgtctat gattttattt acatacatga acaattgttg tacagaatgt gataaaaaat
+      241 agtaatacaa ctttcaacaa cggatctctt ggctctcgca tcgatgaaga acgcagcgaa
+      301 atgcgataag taatgtgaat tgcagaattc agtgaatcat cgaatctttg aacgcatctt
+      361 gcgctccttg gtattccgag gagcatgcct gtttgagtgt cattaaattc tgtcaaaaca
+      421 tgcacttgag tgtgttttgg attgtgggag tgtctgctgg ctttatgagc cagctctcct
+      481 gaaatacatt agctttgggg gggaggtgcc aagtcacttc tgcctttcca ttggtgtgat
+      541 agatgaatta acttatctac gccaggaaag caggcttcag gtgatgcact gtgatctctc
+      601 tctgctctct aattgacatt tgtctgata
+//

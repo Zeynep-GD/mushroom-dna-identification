@@ -1,0 +1,61 @@
+LOCUS       MF908458                 596 bp    DNA     linear   PLN 28-AUG-2023
+DEFINITION  Amanita muscaria voucher UBC:F33057 18S ribosomal RNA gene, partial
+            sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene,
+            and internal transcribed spacer 2, complete sequence; and 28S
+            ribosomal RNA gene, partial sequence.
+ACCESSION   MF908458
+VERSION     MF908458.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 596)
+  AUTHORS   Berbee,M.L., McCotter,S., Le Renard,L. and Auxier,B.
+  TITLE     Fungi of Capilano River Regional Park, North Vanouver, BC, Canada
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 596)
+  AUTHORS   Berbee,M.L., McCotter,S., Le Renard,L. and Auxier,B.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-SEP-2017) Botany, University of British Columbia,
+            6270 University Blvd, Vancouver, BC V6T1Z4, Canada
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: sequencher v. 4.10.1
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..596
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /isolation_source="Soil, decaying leaves"
+                     /specimen_voucher="UBC:F33057"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="Canada: British Columbia, Vancouver, UBC,
+                     IK Barber Centre for Learning"
+                     /lat_lon="49.267 N 123.2523 W"
+                     /collection_date="21-Oct-2016"
+                     /collected_by="Sophie Vidal"
+                     /note="sequenced by Sophie Vidal"
+     rRNA            <1..5
+                     /product="18S ribosomal RNA"
+     misc_RNA        6..204
+                     /product="internal transcribed spacer 1"
+     rRNA            205..362
+                     /product="5.8S ribosomal RNA"
+     misc_RNA        363..588
+                     /product="internal transcribed spacer 2"
+     rRNA            589..>596
+                     /product="28S ribosomal RNA"
+ORIGIN      
+        1 cattattgaa agaaacctca ggcaggggga gatggttgta gctggcctct aggggcatgt
+       61 gcacactgtg tctctcttgc ttgtttcttc attctctcca cttgtgcact gcttgtaggc
+      121 agccctggca ttgttcaggc tgtctatgat tttatttaca tacatgaaca attgttgtac
+      181 agaatgtgat taaaaatagt aatacaactt tcaacaacgg atctcttggc tctcgcatcg
+      241 atgaagaacg cagcgaaatg cgataagtaa tgtgaattgc agaattcagt gaatcatcga
+      301 atctttgaac gcatcttgcg ctccttggta ttccgaggag catgcctgtt tgagtgtcat
+      361 taaattctgt caaaacatgc acttgagtgt gttttggatt gtgggagtgt ctgctggctt
+      421 tatgagccag ctctcctgaa atacattagc tttggggggg aggtgccaag tcacttctgc
+      481 ctttccattg gtgtgataga tgaattaact tatctacgcc aggaaagcag gcttcaggtg
+      541 atgcactgtg atctctctct gctctctaat tgacatttgt ctgataactt gacctc
+//

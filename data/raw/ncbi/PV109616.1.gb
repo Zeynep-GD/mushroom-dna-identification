@@ -1,0 +1,53 @@
+LOCUS       PV109616                 652 bp    DNA     linear   PLN 19-MAR-2026
+DEFINITION  Agaricus bisporus strain CIRM-BRFM 3472 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene, complete sequence;
+            and internal transcribed spacer 2, partial sequence.
+ACCESSION   PV109616
+VERSION     PV109616.1
+KEYWORDS    .
+SOURCE      Agaricus bisporus (cultivated mushroom)
+  ORGANISM  Agaricus bisporus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 652)
+  AUTHORS   Navarro,D., Chaduli,D., Heilmann,C., Taussac,S., Albert,Q. and
+            Favel,A.
+  TITLE     ITS sequences from the Biological Resource Centre CIRM-CF
+            (www.cirm-fungi.fr) - From start to 2024
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 652)
+  AUTHORS   Navarro,D., Chaduli,D., Heilmann,C., Taussac,S., Albert,Q. and
+            Favel,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-FEB-2025) CIRM-CF, UMR 1163 BBF, INRAE, 163 av de
+            Luminy, Polytech Genie biologique, CP925, Marseille 13009, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..652
+                     /organism="Agaricus bisporus"
+                     /mol_type="genomic DNA"
+                     /strain="CIRM-BRFM 3472"
+                     /culture_collection="CIRM-CF:3472"
+                     /db_xref="taxon:5341"
+                     /geo_loc_name="Greece: Thessaly, Velestino"
+                     /collection_date="2021-11-22"
+                     /collected_by="CALLAC Philippe (MycSA)"
+     misc_RNA        <1..>652
+                     /product="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 tgcggaagga tcattattga attatgtttt ctagatgggt tgtagctggc tcttcggagt
+       61 atgtgcacgc ctgtctggac ttcattttca tccacctgtg caccttttgt agtctttttc
+      121 aggtattgga ggaagtggtc agcctatcag ctctttgctg gatgtaagga cttgcagtgt
+      181 gaaaacagtg ctgtccttta ccttggccat ggaatctttt tcctgttaga gtctatgtta
+      241 ttcattatac tcttagaatg tcattgaatg tctttacatg ggctatgcct atgaaaatta
+      301 ttatacaact ttcagcaacg gatctcttgg ctctcgcatc gatgaagaac gcagcgaaat
+      361 gcgataagta atgtgaattg cagaattcag tgaatcatcg aatctttgaa cgcatcttgc
+      421 gctccttggt attccgagga gcatgcctgt ttgagtgtca ttatattctc aactctccaa
+      481 tactttgttg taaaggagag cttggattgt ggaggtttgc tggcccctta cttggggtca
+      541 gctcctctga aatgcattag cggaaccgtc tgcgatctgc cacaagtgtg ataacttatc
+      601 tacactggcg aggggattgc tttctgatgt tcagcttcta atcgtctaag ga
+//

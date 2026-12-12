@@ -1,0 +1,49 @@
+LOCUS       LC920512                 692 bp    DNA     linear   PLN 02-SEP-2026
+DEFINITION  Pleurotus ostreatus FT1249 genes for 18S rRNA, ITS1, 5.8S rRNA,
+            ITS2, 28S rRNA, partial and complete sequence.
+ACCESSION   LC920512
+VERSION     LC920512.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1
+  AUTHORS   Fujimori,F.
+  TITLE     Growth of Dorcus stag beetle using blue oyster mushroom FT1888
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 692)
+  AUTHORS   Fujimori,F. and Hara,T.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (02-MAR-2026) Contact:Fumihiro Fujimori Tokyo-kasei
+            Univ., Life Science Dept.; Kaga 1-18-1, Itabashi-ku, Tokyo
+            173-8602, Japan URL :https://www.tokyo-kasei.ac.jp/
+FEATURES             Location/Qualifiers
+     source          1..692
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /isolate="FT1249"
+                     /isolation_source="rotten wood"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="Japan: Gunma-ken, Hirosawa"
+                     /lat_lon="36.374728 N 139.34967 E"
+                     /collection_date="2019"
+     misc_RNA        <1..>692
+                     /note="contains 18S ribosomal RNA, internal transcribed
+                     spacer 1, 5.8S ribosomal RNA, internal transcribed spacer
+                     2, and 28S ribosomal RNA"
+ORIGIN      
+        1 tacgattcgt aggtgacctg cggaaggatc attaatgaat tcactatgga gttgttgctg
+       61 gcctctaggg gcatgtgcac gcttcactag tctttcaacc acctgtgaac ttttgataga
+      121 tctgtgaagt cgtctttcaa gtcgtcagac ttggtttgct gggatttaaa cgtctcggtg
+      181 tgacaacgca gtctatttac ttaacacacc ccaaatgtat gtctacgaat gtcatttaat
+      241 gggccttgtg cctataaacc ataatacaac tttcaacaac ggatctcttg gctctcgcat
+      301 cgatgaagaa cgcagcgaaa tgcgataagt aatgtgaatt gcagaattca gtgaatcatc
+      361 gaatctttga acgcaccttg cgccccttgg tattccgagg ggcatgcctg tttgagtgtc
+      421 attaaattct caaactcact ttggtttttt cccattggga aggttggaat ggtgggggct
+      481 ggtgggcctg aacgggccgc tccccctaaa tggattaaca agaactccca ttggctccgg
+      541 ccatgaaggg aatattaacc actctcaata acaagcatga attaaatcca acttccctat
+      601 cgtccggcaa gaccatttga aaattgaact tcaattcagg aagaataccc ggtgaaccta
+      661 acatataagg gggggaaaaa aaaaaaaatc tt
+//

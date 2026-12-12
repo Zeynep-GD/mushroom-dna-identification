@@ -1,0 +1,56 @@
+LOCUS       OM859367                 747 bp    DNA     linear   PLN 17-JUL-2022
+DEFINITION  Agaricus xanthodermus voucher DBG:F-022575 18S ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and 28S
+            ribosomal RNA gene, partial sequence.
+ACCESSION   OM859367
+VERSION     OM859367.1
+KEYWORDS    .
+SOURCE      Agaricus xanthodermus
+  ORGANISM  Agaricus xanthodermus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 747)
+  AUTHORS   Wilson,A.W., Loucks,J. and Levy,R.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (26-FEB-2022) Research and Conservation, Denver Bortanic
+            Gardens, 1085 York Street, Denver, CO 80206, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..747
+                     /organism="Agaricus xanthodermus"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="DBG:F-022575"
+                     /db_xref="taxon:83518"
+                     /geo_loc_name="USA"
+                     /lat_lon="39.659602 N 105.047746 W"
+                     /collection_date="15-Jun-2011"
+                     /collected_by="Linnea Gillman"
+     rRNA            <1..52
+                     /product="18S ribosomal RNA"
+     misc_RNA        53..341
+                     /product="internal transcribed spacer 1"
+     rRNA            342..504
+                     /product="5.8S ribosomal RNA"
+     misc_RNA        505..707
+                     /product="internal transcribed spacer 2"
+     rRNA            708..>747
+                     /product="28S ribosomal RNA"
+ORIGIN      
+        1 aagtaaaagt cgtaacaagg tttccgtagg tgaacctgcg gaaggatcat tattgaatta
+       61 tgttttctag atgggttgta gctggctcct aggagcatgt gcacgcctat ctggacttca
+      121 ttttcatcca cctgtgcacc ttttgtagtc tttgttgggt atggaggaag tggtcagcct
+      181 tatcagctct cgctggatat gaggacttgc agtgtgaaag cagtgctgtc cgctacttgg
+      241 ccatggaatc tgtttcccgt cagagtctat gttatttact ataccctata aactgttatt
+      301 gaatgttttt acatgggctt ctatgcctat gaaaattgta atacaacttt cagcaacgga
+      361 tctcttggct ctcgcatcga tgaagaacgc agcgaaatgc gataagtaat gtgaattgca
+      421 gaattcagtg aatcatcgaa tctttgaacg catcttgcgc tccttggtat tccgaggagc
+      481 atgcctgttt gagtgtcatt aaattctcaa ctctcctgta ctttgttgta aaggagggct
+      541 tggactgtgg aggcttgctg gccgcttgat gtggtcagct cctctgaaat gcattagcag
+      601 aactgtttgc gatctgccac aagtgtgata aattatctac actagcgagg ggattgctct
+      661 ctgtgttcag cttctaatcg tcttcagtga caatttcttg aatgcttgac ctcaaatcag
+      721 gtaggactac ccgctgaact taagcat
+//

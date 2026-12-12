@@ -1,0 +1,55 @@
+LOCUS       PV553916                 627 bp    DNA     linear   PLN 02-JUL-2025
+DEFINITION  Amanita phalloides voucher Ap11 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene, complete sequence; and
+            internal transcribed spacer 2, partial sequence.
+ACCESSION   PV553916
+VERSION     PV553916.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 627)
+  AUTHORS   Jagora,A., Chaibou,M., Bellanger,J.-M., Moreau,P.-A.,
+            Gallard,J.-F., Charpentier,T., Courio,P.-Y., Heriveau,P.,
+            Moussa,I., Ikhiri,K., van der Rest,G., Beniddir,M.A. and Le
+            Pogam,P.
+  TITLE     Computational Mass Spectrometry-Based Metabolomics of Amanita
+            Species from Section Phalloideae Cyclopeptidome Reveals an Awaited
+            Phallotoxin Precursor to Viroidin-Type Virotoxins and Seco
+            Proline-Containing Virotoxins
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 627)
+  AUTHORS   Bellanger,J.-M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-APR-2025) CEFE, CNRS, 1919 route de Mende,
+            Montpellier 34293, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..627
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="Ap11"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="France: Morbihan, Larmor-plage"
+                     /collection_date="Nov-2022"
+                     /collected_by="Pierre Le Pogam"
+     misc_RNA        <1..>627
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 ctgcggaagg atcattaatg aaatgaacct tgaggctgtc gctggcccct ctggggcatg
+       61 tgcacgtctc tggtcattac caattccacc tgtgcacact tgtagacact tgggaatgag
+      121 agaccttgac cagtctcttg agaagttgaa aatctgggtg tctatgccat tttattaaac
+      181 actagttgca tgtttataga atgatgattt gattaaatat aaagtacaac tttcaacaac
+      241 ggatctcttg gctctcgcat cgatgaagaa cgcagcgaaa tgcgataagt aatgtgaatt
+      301 gcaraattca gtgaatcatc gaatctttga acgcaccttg cgctccttgg cattccgagg
+      361 agcatgcctg tttgagtgtc attaaattct caagacctgt ctgctttttt gataggtatt
+      421 ggatttttgg gggttgcagg ctgtttcaaa taaaaatagc cttgctctct ttgaatgtat
+      481 tagtggagaa aagccattga actccattgg tgtgataaaa cctatcaatg ccaggagcaa
+      541 tatcacttct ctctgctgtc taactgtgac tgtctgtata aatttatatg gatgggggac
+      601 aacttgacca acttgacctc aaatcag
+//

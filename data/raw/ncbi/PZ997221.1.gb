@@ -1,0 +1,61 @@
+LOCUS       PZ997221                 634 bp    DNA     linear   PLN 16-SEP-2026
+DEFINITION  Amanita muscaria isolate MJ24-171 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene and internal transcribed
+            spacer 2, complete sequence; and large subunit ribosomal RNA gene,
+            partial sequence.
+ACCESSION   PZ997221
+VERSION     PZ997221.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 634)
+  AUTHORS   Jerusalem,M., Mietton,L., Carteret,X., Maurice,S., Buyck,B.,
+            Invernon,V. and Selosse,M.-A.
+  TITLE     Funif-Col project
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 634)
+  AUTHORS   Jerusalem,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-SEP-2026) DGDC, Museum national histoire naturelle,
+            Rue cuvier 57, Paris 75005, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..634
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /isolate="MJ24-171"
+                     /isolation_source="Au pied d'un Abies alba"
+                     /specimen_voucher="MNHN-PC-PC0715321"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="France: Savoie, Val-Cenis-Termignon,
+                     Parcours Accrobranche du Suffet"
+                     /lat_lon="45.297 N 6.821 E"
+                     /altitude="1500 m"
+                     /collection_date="06-Sep-2024"
+                     /collected_by="Matthieu Jerusalem & Xavier carteret"
+                     /PCR_primers="fwd_name: ITS1, fwd_seq:
+                     tccgtaggtgaacctgcgg, rev_name: ITS4, rev_seq:
+                     tcctccgcttattgatatgc"
+                     /note="collector number: MJ24-171"
+     misc_RNA        <1..>634
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 atcattattg aaagaaacct caggcagggg gagatggttg tagctggcct ctaggggcat
+       61 gtgcacactg tgtctctctt gcttgtttct tcattctctc cacttgtgca ctgcttgtag
+      121 gcagccctgg cattgttcag gctgtctatg attttattta catacatgaa caattgttgt
+      181 acagaatgtg atwaaaaata gtaatacaac tttcaacaac ggatctcttg gctctcgcat
+      241 cgatgaagaa cgcagcgaaa tgcgataagt aatgtgaatt gcagaattca gtgaatcatc
+      301 gaatctttga acgcatcttg cgctccttgg tattccgagg agcatgcctg tttgagtgtc
+      361 attaaattct gtcaaaacat gcacttgagt gtgttttgga ttgtgggagt gtctgctggc
+      421 tttatgagcc agctctcctg aaatacatta gctttggggg ggaggtgcca agtcacttct
+      481 gcctttccat tggtgtgata gatgaattaa cttatctacg ccaggaaagc aggcttcagg
+      541 tgatgcactg tgatctctct ctgctctcta attgacattt gtctgataac ttgacctcaa
+      601 atcaggtagg actacccgct gaacttaagc atat
+//

@@ -1,0 +1,64 @@
+LOCUS       PZ454499                 728 bp    DNA     linear   PLN 31-MAY-2026
+DEFINITION  Agaricus xanthodermus isolate F-7265 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PZ454499
+VERSION     PZ454499.1
+KEYWORDS    .
+SOURCE      Agaricus xanthodermus
+  ORGANISM  Agaricus xanthodermus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 728)
+  AUTHORS   Fritzson,P. and Bravander,B.
+  TITLE     Citizen science fungal diversity survey in Sweden
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 728)
+  AUTHORS   Fritzson,P. and Bravander,B.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (21-MAY-2026) Fritzson, P. and Bravander, B., Uppsala
+            Svampklubb/Department of Ecology and Genetics, Uppsala University,
+            Kaabovaegen 4, Uppsala SE-752 36, Sweden
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. APRIL-2024
+            Sequencing Technology :: Oxford Nanopore MinION Flowcell R10.4.1
+                                     Native Barcoding Kit 24 V14
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..728
+                     /organism="Agaricus xanthodermus"
+                     /mol_type="genomic DNA"
+                     /isolate="F-7265"
+                     /db_xref="taxon:83518"
+                     /geo_loc_name="Sweden: Uppland province, Skokloster
+                     parish, locality Skokloster"
+                     /lat_lon="59.7021621 N 17.6214424 E"
+                     /collection_date="24-Sep-2025"
+                     /collected_by="Patrick Fritzson"
+                     /PCR_primers="fwd_name: ITS1FToju, fwd_seq:
+                     tagaggaagtaaaagtcgtaa, rev_name: ITS4Mix1, rev_seq:
+                     tcctccgcttattgatatgc"
+                     /note="Detailed specimen information including pictures is
+                     available in the Swedish Species Observation System
+                     https://www.artportalen.se/Sighting/130238591"
+     misc_RNA        <1..>728
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 caaggtttcc gtaggtgaac ctgcggaagg atcattattg aattatgttt tctagatggg
+       61 ttgtagctgg ctcctaggag catgtgcacg cctgtctgga cttcattttc atccacctgt
+      121 gcaccttttg tagtctttgt tgggtatgga ggaagtggtc agccttatca gctcttgctg
+      181 gatatgagga cttgcagtgt gaaagcagtg ctgtccgcta cttggccatg gaatctgttt
+      241 cccgtcagag tctatgttat tcactatacc ctataaactg ttattgaatg tttttacatg
+      301 ggcttctatg cctatgaaaa ttgtaataca actttcagca acggatctct tggctctcgc
+      361 atcgatgaag aacgcagcga aatgcgataa gtaatgtgaa ttgcagaatt cagtgaatca
+      421 tcgaatcttt gaacgcatct tgcgctcctt ggtattccga ggagcatgcc tgtttgagtg
+      481 tcattaaatt ctcaactctc ctatactttg ttgtaaagga gggcttggac tgtggaggct
+      541 tgctggccgc ttgatgtggt cagctcctct gaaatgcatt agcagaactg tttgcgatct
+      601 gccacaagtg tgataaatta tctacactag cgaggggatt gctctctgtg ttcagcttct
+      661 aatcgtcttc agtgacaatt ttttgaatgc ttgacctcaa atcaggtagg actacccgct
+      721 gaacttaa
+//

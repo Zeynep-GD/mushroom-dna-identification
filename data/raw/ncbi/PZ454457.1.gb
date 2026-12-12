@@ -1,0 +1,63 @@
+LOCUS       PZ454457                 669 bp    DNA     linear   PLN 31-MAY-2026
+DEFINITION  Amanita phalloides isolate F-475 small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and
+            large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PZ454457
+VERSION     PZ454457.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 669)
+  AUTHORS   Fritzson,P. and Bravander,B.
+  TITLE     Citizen science fungal diversity survey in Sweden
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 669)
+  AUTHORS   Fritzson,P. and Bravander,B.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (21-MAY-2026) Fritzson, P. and Bravander, B., Uppsala
+            Svampklubb/Department of Ecology and Genetics, Uppsala University,
+            Kaabovaegen 4, Uppsala SE-752 36, Sweden
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. APRIL-2024
+            Sequencing Technology :: Oxford Nanopore MinION Flowcell R10.4.1
+                                     Native Barcoding Kit 24 V14
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..669
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /isolate="F-475"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="Sweden: Uppland province, Alsike parish,
+                     locality Morga Hage NR"
+                     /lat_lon="59.7583067 N 17.6392021 E"
+                     /collection_date="29-Sep-2021"
+                     /collected_by="Patrick Fritzson"
+                     /PCR_primers="fwd_name: ITS1FToju, fwd_seq:
+                     tagaggaagtaaaagtcgtaa, rev_name: ITS4Mix1, rev_seq:
+                     tcctccgcttattgatatgc"
+                     /note="Detailed specimen information including pictures is
+                     available in the Swedish Species Observation System
+                     https://www.artportalen.se/Sighting/132820525"
+     misc_RNA        <1..>669
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 caaggtttcc gtaggtgaac ctgcggaagg atcattaatg aaatgaacct tgaggctgtt
+       61 gctggcccct ctggggcatg tgcacgtctc tggtcattac caattccacc tgtgcacact
+      121 tgtagacact tgggaatgag agaccttgac cagtctcttg agaagttgaa aatctgggtg
+      181 tctatgccat tttattaaac actagttgca tgtttataga atgatgattt gattaaatat
+      241 aaagtacaac tttcaacaac ggatctcttg gctctcgcat cgatgaagaa cgcagcgaaa
+      301 tgcgataagt aatgtgaatt gcagaattca gtgaatcatc aaatctttga acgcaccttg
+      361 cgctccttgg cattccgagg agcatgcctg tttgagtgtc attaaattct caagacctgt
+      421 ctgctttttt gataggtatt ggatttttgg gggttgcagg ctgtttcaaa taaaaatagc
+      481 cttgctctct ttgaatgtat tagtggagaa aagccattga actccattgg tgtgataaaa
+      541 cctatcaatg ccaggagcaa tatcacttct ctctgctgtc taactgtgac tgtctgtata
+      601 aatttatatg gatggggaca acttgaccaa cttgacctca aatcaggtag gactacccgc
+      661 tgaacttaa
+//

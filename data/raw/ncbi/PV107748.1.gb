@@ -1,0 +1,56 @@
+LOCUS       PV107748                 704 bp    DNA     linear   PLN 19-MAR-2026
+DEFINITION  Lentinula edodes strain CIRM-BRFM 88 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene and internal transcribed
+            spacer 2, complete sequence; and large subunit ribosomal RNA gene,
+            partial sequence.
+ACCESSION   PV107748
+VERSION     PV107748.1
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 704)
+  AUTHORS   Navarro,D., Chaduli,D., Heilmann,C., Taussac,S., Albert,Q. and
+            Favel,A.
+  TITLE     ITS sequences from the Biological Resource Centre CIRM-CF
+            (www.cirm-fungi.fr) - From start to 2024
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 704)
+  AUTHORS   Navarro,D., Chaduli,D., Heilmann,C., Taussac,S., Albert,Q. and
+            Favel,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-FEB-2025) CIRM-CF, UMR 1163 BBF, INRAE, 163 av de
+            Luminy, Polytech Genie biologique, CP925, Marseille 13009, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..704
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /strain="CIRM-BRFM 88"
+                     /isolation_source="Cultivated mushrooms"
+                     /culture_collection="CIRM-CF:88"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="Belgium: Merelbeke, Mycoblank"
+                     /collection_date="1998"
+     misc_RNA        <1..>704
+                     /product="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 gtggtggatt gttgctggcc tttgggtatg tgcacatcct cctccgattt ctattcatcc
+       61 acctgtgcac tttttgtagg agttctttca tcgggttttt gaaggtgctc attatgagtt
+      121 acttgaaaag actagttgac aaggcttcta tgttcttata aaccattgaa gtatgttata
+      181 gaatgatctt gttattggga ctttattgac cctttaaact taatacaact ttcagcaacg
+      241 gatctcttgg ctctcccatc gatgaagaac gcagcgaaat gcgataagta atgtgaattg
+      301 cagaattcag tgaatcatcg aatctttgaa cgcaccttgc gccctctggt attccggagg
+      361 gcatgcctgt ttgagtgtca ttaaattctc aactttataa gtttttactt attaaagctt
+      421 ggatgttgga ggcttgcagg cgtttgtcag ctcctcttaa atttattagt gggaaccctg
+      481 ttttgttagt tctaaccttg gtgtgataat tatctacatt ttggtggaac cttacaataa
+      541 taaagctcta ttggtttggg ttgttgcatt tagtttgctc aatctgttct attcattgga
+      601 gaaaaaggga agttccgctt tctaactgtc ttgattgact atatataact tatttgcttg
+      661 acctcaaatc aggtaggatt acccgctgaa cttaagcata tcaa
+//

@@ -1,0 +1,54 @@
+LOCUS       QB247117                 610 bp    DNA     linear   PLN 03-NOV-2026
+DEFINITION  Pleurotus ostreatus strain PATML2409 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene, complete sequence; and
+            internal transcribed spacer 2, partial sequence.
+ACCESSION   QB247117
+VERSION     QB247117.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 610)
+  AUTHORS   Jyrimaa,K., Vester,M., Adamson,K., Drenkhan,R., Kytt,K. and
+            Drenkhan-Maaten,T.
+  TITLE     Growth and Fruiting Performance of Wild Strains of Pleurotus
+            pulmonarius and Pleurotus ostreatus under Controlled and Forest
+            Conditions
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 610)
+  AUTHORS   Jyrimaa,K., Vester,M., Adamson,K., Drenkhan,R., Kytt,K. and
+            Drenkhan-Maaten,T.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (29-OCT-2026) Institute of Forestry and Rural
+            Engineering, Estonian University of Life Scienses, Kreutzwaldi 5,
+            Tartu, Tartumaa 51006, Estonia
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..610
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /strain="PATML2409"
+                     /specimen_voucher="TFC 102054"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="Estonia"
+                     /collection_date="2008"
+     misc_RNA        <1..>610
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 cattaatgaa ttcactatgg agttgttgct ggcctctagg ggcatgtgca cgcttcacta
+       61 gtctttcaac cacctgtgaa cttttgatag atctgtgaag tcgtctctca agtcgtcaga
+      121 cttggttgct gggatttaaa cgtctcggtg tgactacgca gtctatttac ttacacaccc
+      181 caaatgtatg tctacgaatg tcatttaatg ggccttgtgc ctttaaacca taatacaact
+      241 ttcaacaacg gatctcttgg ctctcgcatc gatgaagaac gcagcgaaat gcgataagta
+      301 atgtgaattg cagaattcag tgaatcatcg aatctttgaa cgcaccttgc gccccttggt
+      361 attccgaggg gcatgcctgt ttgagtgtca ttaaattctc aaactcactt tggtttcttt
+      421 ccaattgtga tgtttggatt gttgggggct gctggccttg acaggtcggc tcctcttaaa
+      481 tgcattagca ggacttctca ttgcctctgc gcatgatgtg ataattatca ctcatcaata
+      541 gcacgcatga atagagtcca gctctctaat cgtccgcaag gacaatttga caatttgacc
+      601 tcaaatcagg
+//

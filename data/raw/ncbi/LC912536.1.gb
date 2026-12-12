@@ -1,0 +1,48 @@
+LOCUS       LC912536                 644 bp    DNA     linear   PLN 31-MAR-2026
+DEFINITION  Amanita muscaria HYNK25593 genes for 18S rRNA, ITS1, 5.8S rRNA,
+            ITS2 and 28S rRNA, partial and complete sequence.
+ACCESSION   LC912536
+VERSION     LC912536.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1
+  AUTHORS   Imai,H., Higuma,Y., Miura,K., Shimizu,M., Yamada,A. and Masumoto,H.
+  TITLE     Macrofungi Collected in the Nishikoma Experimental Forest of
+            Shinshu University and the Ridgeline of Mt. Kisokomagatake in 2025
+  JOURNAL   Bull. Shinshu Univ. AFC 24, 31-68 (2026)
+REFERENCE   2  (bases 1 to 644)
+  AUTHORS   Masumoto,H. and Imai,H.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-JAN-2026) Contact:Hiroshi Masumoto Shinshu
+            University, Department of Agriculture; 8304, Minami-minowa, Nagano
+            399-4598, Japan
+FEATURES             Location/Qualifiers
+     source          1..644
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /isolate="HYNK25593"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="Japan:Nagano, Ina, Nishikoma Station
+                     Shinshu University Forest"
+                     /collection_date="2025-10-09"
+                     /collected_by="Hina Imai"
+     misc_RNA        <1..>644
+                     /note="contains 18S rRNA, ITS1, 5.8S rRNA, ITS2 and 28S
+                     rRNA"
+ORIGIN      
+        1 aggtttccgt aggtgaacct gcggaaggat cattattgaa agaaacctca ggcaggggga
+       61 gatggttgta gctggcctct aggggcatgt gcacactgtg tctctcttgc ttgtttcttc
+      121 attctctcca cttgtgcact gcttgtaggc agccctggca ttgttcaggc tgtctatgat
+      181 tttatttaca tacatgaaca attgttgtac agaatgtgat aaaaaatagt aatacaactt
+      241 tcaacaacgg atctcttggc tctcgcatcg atgaagaacg cagcgaaatg cgataagtaa
+      301 tgtgaattgc agaattcagt gaatcatcga atctttgaac gcatcttgcg ctccttggta
+      361 ttccgaggag catgcctgtt tgagtgtcat taaattctgt caaaacatgc acttgagtgt
+      421 gttttggatt gtgggagtgt ctgctggctt tatgagccag ctctcctgaa atacattagc
+      481 tttggggggg aggtgccaag tcacttctgc ctttccattg gtgtgataga tgaattaact
+      541 tatctacgcc aggaaagcag gcttcaggtg atgcactgtg atctctctct gctctctaat
+      601 tgacatttgt ctgataactt gacctcaaat caggtaggac tacc
+//

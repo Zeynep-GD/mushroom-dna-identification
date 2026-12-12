@@ -1,0 +1,62 @@
+LOCUS       PZ997601                 704 bp    DNA     linear   PLN 16-SEP-2026
+DEFINITION  Agaricus xanthodermus isolate MJ24-714 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   PZ997601
+VERSION     PZ997601.1
+KEYWORDS    .
+SOURCE      Agaricus xanthodermus
+  ORGANISM  Agaricus xanthodermus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 704)
+  AUTHORS   Jerusalem,M., Mietton,L., Carteret,X., Maurice,S., Buyck,B.,
+            Invernon,V. and Selosse,M.-A.
+  TITLE     Funif-Col project
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 704)
+  AUTHORS   Jerusalem,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-SEP-2026) DGDC, Museum national histoire naturelle,
+            Rue cuvier 57, Paris 75005, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..704
+                     /organism="Agaricus xanthodermus"
+                     /mol_type="genomic DNA"
+                     /isolate="MJ24-714"
+                     /isolation_source="Pins, chenes verts et cypres"
+                     /specimen_voucher="MNHN-PC-PC0855014"
+                     /db_xref="taxon:83518"
+                     /geo_loc_name="France: Loire-Atlantique, La Turbale, Foret
+                     de Pen Bron"
+                     /lat_lon="47.314 N 2.503 W"
+                     /altitude="2 m"
+                     /collection_date="08-Nov-2024"
+                     /collected_by="Matthieu Jerusalem & Xavier Carteret"
+                     /PCR_primers="fwd_name: ITS1, fwd_seq:
+                     tccgtaggtgaacctgcgg, rev_name: ITS4, rev_seq:
+                     tcctccgcttattgatatgc"
+                     /note="collector number: MJ24-714"
+     misc_RNA        <1..>704
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 atcattattg aattatgttt tctagatggg ttgtagctgg ctcctaggag catgtgcacg
+       61 cctgtctgga cttcattttc atccacctgt gcaccttttg tagtctttgt tgggtatgga
+      121 ggaagtggtc agccttatca gctcttgctg gatatgagga cttgcagtgt gaaagcagtg
+      181 ctgtccgcta cttggccatg gaatctgttt cccgtcagag tctatgttat tcactatacc
+      241 ctataaactg ttattgaatg tttttacatg ggcttctatg cctatgaaaa ttgtaataca
+      301 actttcagca acggatctct tggctctcgc atcgatgaag aacgcagcga aatgcgataa
+      361 gtaatgtgaa ttgcagaatt cagtgaatca tcgaatcttt gaacgcatct tgcgctcctt
+      421 ggtattccga ggagcatgcc tgtttgagtg tcattaaatt ctcaactctc ctatactttg
+      481 ttgtaaagga gggcttggac tgtggaggct tgctggccgc ttgatgtggt cagctcctct
+      541 gaaatgcatt agcagaactg tttgcgatct gccacaagtg tgataaatta tctacactag
+      601 cgaggggatt gctctctgtg ttcagcttct aatcgtcttc agtgacaatt ttttgaatgc
+      661 ttgacctcaa atcaggtagg actacccgct gaacttaagc atat
+//

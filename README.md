@@ -43,6 +43,50 @@ In VS Code, use **Python: Select Interpreter** and choose `.venv\Scripts\python.
 
 The P01 foundation includes the shared configuration and models, import and layout smoke tests, and a Streamlit welcome page that runs without data. P01 awaits both students’ setup confirmation. Each student should run the commands above and record the resolved versions with `python -m pip list`. Confirm the versions together before pinning them, and review and integrate P01 into `main` before starting independent development on `zeynep` and `duhan`.
 
-The [P02 species feasibility report](docs/species_research.md) records the candidate list, database searches, and decisions pending team review. Dataset collection and preparation, alignment and identification, analysis, evaluation, and the full dashboard are future stages. The planned `scripts.prepare_data`, `scripts.run_analysis`, and experiment commands become available in their assigned tasks.
+The [P02 species feasibility report](docs/species_research.md) records the species evidence and alternatives. Both students approved the six species in [the collection catalog](data/species.csv). P03 is complete with 300 verified GenBank records, 50 per species. Final QC and dataset splitting belong to P04.
+
+## Shared dataset and Duhan’s setup
+
+The shared P03 dataset is the 300 original GenBank files in `data/raw/ncbi/` (881,623 bytes, about 861 KiB). Include the raw files, manifest, saved accession selections, and collection evidence in the same reviewed data revision. Track the team's approved processed datasets and split metadata under `data/processed/` when P04 produces them. Git preserves the GenBank bytes for the manifest SHA-256 checks.
+
+NCBI places no restrictions of its own on GenBank redistribution and says it declines submissions that request reuse restrictions. Submitters may still hold intellectual property rights. Keep the accession versions and original source citations with the archive. [GenBank data usage](https://www.ncbi.nlm.nih.gov/genbank/about/) · [NCBI data policies](https://www.ncbi.nlm.nih.gov/home/about/policies/)
+
+Once the data revision is shared, Duhan can use **Fetch origin** and **Pull origin** in GitHub Desktop on the agreed branch. Follow the Windows setup above and run this check from the repository root. A matching checkout is ready for offline use without NCBI credentials.
+
+```powershell
+$records = Import-Csv data/raw/manifest.csv
+if ($records.Count -ne 300 -or (Get-ChildItem data/raw/ncbi -File -Filter '*.gb').Count -ne 300) {
+    throw 'Expected 300 manifest entries and 300 GenBank files.'
+}
+foreach ($record in $records) {
+    if (!(Test-Path -LiteralPath $record.raw_file -PathType Leaf) -or
+        (Get-FileHash -LiteralPath $record.raw_file -Algorithm SHA256).Hash -ne $record.file_sha256) {
+        throw "Missing or changed file: $($record.raw_file)"
+    }
+}
+```
+
+## P03 candidate collection and recovery
+
+From the repository root in an activated PowerShell environment, provide a real NCBI contact address when prompted. Enter an API key only if you already have one.
+
+```powershell
+$env:NCBI_EMAIL = Read-Host 'NCBI contact email'
+# Optional API key for this PowerShell session
+# $env:NCBI_API_KEY = Read-Host 'NCBI API key' -MaskInput
+python -m scripts.prepare_data --pilot
+python -m scripts.prepare_data --pilot --resume
+python -m scripts.prepare_data --species "Amanita phalloides" --max-per-species 8 --extended
+```
+
+Use the same options with `--resume` to replay that accession selection. A new limit or `--extended` creates a separate selection. Raw GenBank files are written to `data/raw/ncbi/`, the accession manifest to `data/raw/manifest.csv`, and the run summary to `results/tables/data_collection_summary.csv`. P03 leaves final ITS trimming, QC and splitting to P04.
+
+If the archive needs to be restored, resume the saved expanded selection from the repository root in the PowerShell session that has `NCBI_EMAIL` set.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.prepare_data --approved --max-per-species 50 --resume
+```
+
+The collector validates and reuses archived records, including the saved replacements. If Windows repeatedly denies a manifest replacement, close programs viewing the manifest before resuming. [Collection protocol](docs/data_collection.md)
 
 See the [project plan](PROJECT_PLAN.md) for the shared contracts and task assignments and the [decision log](docs/decisions.md) for the rationale behind the foundation.

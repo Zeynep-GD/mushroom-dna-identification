@@ -1,0 +1,66 @@
+LOCUS       QB249146                1767 bp    DNA     linear   PLN 03-NOV-2026
+DEFINITION  Lentinula edodes strain Le(Bin) 0899 ss11 small subunit ribosomal
+            RNA gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   QB249146
+VERSION     QB249146.1
+KEYWORDS    .
+SOURCE      Lentinula edodes (shiitake mushroom)
+  ORGANISM  Lentinula edodes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 1767)
+  AUTHORS   Steindorff,A., LaButti,K., Ng,V., Barry,K. and Grigoriev,I.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (26-OCT-2026) JGI, DOE Joint Genome Institute, 1
+            Cyclotron Road, Berkeley, CA 94720, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Flye v. 2.9.6-b1802
+            Sequencing Technology :: PacBio
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1767
+                     /organism="Lentinula edodes"
+                     /mol_type="genomic DNA"
+                     /strain="Le(Bin) 0899 ss11"
+                     /db_xref="taxon:5353"
+                     /geo_loc_name="not collected"
+                     /collection_date="not collected"
+     misc_RNA        <1..>1767
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 aacggcactc tgtcgctgag aagctgatca aacttggtca tttagaggaa gtaaaagtcg
+       61 taacaaggtt tccgtaggtg aacctgcgga aggatcatta ttgaattttt tggtggttga
+      121 ttgttgctgg cctttgggta tgtgcacatc ctcctccgat ttctattcat ccacctgtgc
+      181 actttttgta ggagttcttt catcgggttt ttgaaggtgc tcattatgag ttacttgaaa
+      241 agactagttg acaaggcttc tatgttctta taaaccattg aagtatgtta tagaatgatc
+      301 ttgttattgg gactttattg accctttaaa cttaatacaa ctttcagcaa cggatctctt
+      361 ggctctccca tcgatgaaga acgcagcgaa atgcgataag taatgtgaat tgcagaattc
+      421 agtgaatcat cgaatctttg aacgcacctt gcgccctctg gtattccgga gggcatgcct
+      481 gtttgagtgt cattaaattc tcaactttat aagtttttac ttattaaagc ttggatgttg
+      541 gaggcttgca ggcgtttgtc agctcctctt aaatttatta gtgggaaccc tgttttgtta
+      601 gttctaacct tggtgtgata attatctaca ttttggtgga accttacaat aataaagctc
+      661 tattggtttg ggttgttgca tttagtttgc tcaatctgtt ttattcattg gagaaaaagg
+      721 gaagttctgc tttctaactg tcttgattga ctatatataa cttatttgct tgacctcaaa
+      781 tcaggtagga ttacccgctg aacttaagca tatcaataag cggaggaaaa gaaactaaca
+      841 aggattcccc tagtaactgc gagtgaagag ggaaaagctc aaatttaaaa tctggcagtc
+      901 tctgattgtc cgagttgtaa tttagagaag tgttacccgt gttggaccgt gtacaagtct
+      961 cctggaatgg agcgtcatag agggtgagaa tcccgtcttt gatacggatc ccaatacatt
+     1021 gtggtacact ctcgaagagt cgagttgttt gggaatgcag ctctaaatgg gtggtaaatt
+     1081 ccatctaaag ctaaatattg gggagagacc gatagcgaac aagtaccgtg agggaaagat
+     1141 gaaaagaact ttggaaagag agttaaacag tacgtgaaat tgctgaaagg gaaacgcttg
+     1201 aagtcagtcg cgttggtcgg ggatcagcct tccttatggt tggtgcattt cctgatcaac
+     1261 gggtcaacat cagttttgat caatggataa aagtttgagg gatgtggcat cttcgggtgt
+     1321 gttataacct cttgctatat acattgattg ggactgagga actcagcacg ccgcaaggcc
+     1381 gggtttttaa ccacgttcgt gcttaggatg ttggcataat ggctttaatc gacccgtctt
+     1441 gaaacacgga ccaaggagtc taacatgcct gcgagtgttt gggtggaaaa cccgagcgcg
+     1501 caatgaaagt gaaagttagg atctctgtcg tggagagcac tgacgcccgg cccagacctt
+     1561 ttgtgacggt gccgcggttg agcatgtatg ttgggacccg aaagatggtg aactatgcct
+     1621 gaatagggtg aagccagagg aaactctggt ggaggctcgt agcgattctg acgtgcaaat
+     1681 cgatcgtcga atttgggtat aggggcgaaa gactaatcga accatctagt agctggttcc
+     1741 tgccgaagtt tccctcagga tagcaga
+//
