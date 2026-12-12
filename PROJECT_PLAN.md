@@ -2,15 +2,15 @@
 
 **Ders:** CENG461 Bioinformatics | **Grup:** 23 | **Ekip:** Zeynep Gerçekdoğan, Duhan Demir  
 **Teslim hedefi:** 25 Aralık 2026 (ekip tarafından belirtilen tarih) | **İç bitirme hedefi:** 23 Aralık 2026  
-**Durum:** v1.15 — 12 Aralık 2026. **P04-FINAL TAMAMLANDI.** 300 tarihsel P03 + 30 tamamlayıcı *Chlorophyllum molybdites* kaydı (toplam **330 ham GenBank dosyası**, 0 SHA-256 uyuşmazlığı) ve arşivlenen 330 kayıtlık ITSx 1.1.3 çıktısı (`results/itsx/p04r4.*`) ile nihai **beş türlük aktif veri seti** yayımlandı (3 yenilebilir: *A. bisporus*, *P. ostreatus*, *L. edodes*; 2 zehirli: *A. xanthodermus*, *A. phalloides*; *A. muscaria* ve *C. molybdites* yalnızca 1'er doğrulanmış örnek sağladığı için `historical_inactive` olarak arşivde korunup aktif kapsam dışına alındı). Desteklenen *L. edodes* CBS (`MH856832.1`, `MH859349.1`) ve *A. xanthodermus* `LAPAG387` (`PP998784.1` + 7 doğrulanmış voucher) taksonomi kararlarıyla nihai veri seti **71 doğrulanmış bağımsız biyolojik örnek** (74 kabul kaydı) ve **32 benzersiz tam ITS haplotipi** içerir; tüm beş türde **71/71 LOSO** ve **71/71 LOHO** uygundur. `data/processed/reference.fasta`, `metadata.csv`, `loso_folds.csv`, `loho_folds.csv` ve `qc_log.csv` deterministik biçimde üretildi (**59/59 pytest testi geçti**). Zeynep'in sıradaki geliştirme görevi **P09**'dur.
+**Durum:** v1.16 — 12 Aralık 2026. **P04-FINAL ve P05 TAMAMLANDI.** P04-FINAL Zeynep tarafından yerelde 59/59 testle bağımsız doğrulanıp `zeynep` dalında commit edildi (`49dc6ac`). Onaylı görev paylaşımı revizyonuyla **P05 (FASTA Reader)** Duhan'dan Zeynep'e, **P12 (Evaluation Metrics)** Zeynep'ten Duhan'a devredildi; diğer tüm sorumluluklar korundu. Zeynep `src/data/fasta_reader.py` ve `tests/test_fasta_reader.py` modüllerini uygulayarak 71 doğrulanmış `ReferenceRecord` yüklemesini (5 aktif tür, 35 yenilebilir + 36 zehirli, 587–672 bp, 0 veri değişikliği) doğruladı (**76/76 pytest testi geçti**). Zeynep'in sıradaki görevi **P09**'dur; gerçek P09 entegrasyonu için Duhan'ın **P06 (NW)** ve **P08 (scoring/Biopython adaptörü)** teslimleri önkoşul olmaya devam eder.
 **Repository:** `mushroom-dna-identification` | **Git aracı:** GitHub Desktop. “Mushroom DNA Identification” açıklayıcı kısa başlıktır; yeni bir ürün adı kullanılmaz.
 
 > Bu dosya projenin tek ortak teknik referansıdır. Her ajan, herhangi bir görevde kod yazmadan önce bu dosyayı ve ilgili mevcut kodu okumalıdır. Ortak sözleşmeler ancak iki ekip üyesinin onayıyla değiştirilir.
 
 ## 0. Güncel durum ve hızlı başlangıç (12 Aralık 2026)
 
-- **Zeynep:** **P04 (P04-FINAL) tamamlandı.** Nihai 5 türlük veri seti (`data/processed/reference.fasta`, `metadata.csv`, `loso_folds.csv`, `loho_folds.csv`, `qc_log.csv` — **71 doğrulanmış örnek, 32 haplotip, 71/71 LOSO ve LOHO**, 59/59 pytest testi) yayımlandı ve 330 ham GenBank dosyası + `results/itsx/p04r4.*` çevrimdışı tekrar üretim için arşivlendi. **Sıradaki geliştirme görevi: P09** (global benzerlik/uzaklık matrisleri ve tür içi/türler arası analiz).
-- **Duhan:** P01 kurulum doğrulamasının ardından P05–P08 ve P11/P13 adımlarında artık yayımlanan nihai `data/processed/reference.fasta` + `metadata.csv` (71 doğrulanmış örnek) ve `loso_folds.csv` / `loho_folds.csv` fold manifestlerini doğrudan çevrimdışı kullanabilir (ayrıntılar Bölüm 18.2'de).
+- **Zeynep:** **P04 (P04-FINAL, 59/59 yerel test doğrulandı, commit `49dc6ac`) ve P05 (FASTA Reader & Reference Loading, 76/76 test) tamamlandı.** `src/data/fasta_reader.py` hem ortak `read_fasta(path)` sözleşmesini hem de metadata/katalog doğrulamalı `load_reference_records()` yükleyicisini sağlar (71 `ReferenceRecord`, 5 tür, 35 edible / 36 poisonous). **Sıradaki geliştirme görevi: P09** (global benzerlik ve genetik uzaklık matrisleri); ancak gerçek P09 entegrasyonu Duhan'ın **P06 (NW)** ve **P08 (scoring/Biopython adaptörü)** modüllerini bekler.
+- **Duhan:** Onaylı görev takasıyla **P05 → Zeynep**, **P12 → Duhan** olarak güncellendi. Duhan'ın önerilen öncelik sırası: P01 kurulum doğrulaması → **P06 (Needleman–Wunsch)** → **P07 (Smith–Waterman)** → **P08 (Scoring & Biopython Validation — Zeynep'in P09 entegrasyonunu açar)** → **P11 (Species Identification)** → **P12 (Evaluation Metrics)** → **P13 / P14**. P11 ve P13'te doğrudan `from src.data.fasta_reader import load_reference_records` ve `loso_folds.csv` / `loho_folds.csv` kullanılabilir (ayrıntılar Bölüm 18.2 ve 18.3'te).
 - **İki ekip üyesi:** 11 Aralık incelemesinde yerel `main` ve `zeynep` ile yerel `origin/main` ve `origin/zeynep` referansları, P01/P02'yi içeren `aff623e` commit'indeydi. Duhan kendi çalışma dalını ve yerel kurulumunu doğrular.
 - P02'de 42 kayıtta 23, P02-R'de 90 kayıtta 24, P02-R2'de 78 yeni kayıtta 21 ön eleme geçişi kaydedildi. Nihai QC ve bağımsız örnek sayıları P04'te belirlenecek.
 - Önceki kanıtlar Bölüm 12, 14 ve 15'te, Duhan'ın başlangıç rehberi Bölüm 13'te, doğrulanmış P03 ve P04 sonuçları Bölüm 16 ve 17'de bulunur.
@@ -208,22 +208,30 @@ class IdentificationResult:
 ```
 
 ```python
-# Duhan
+# Zeynep (P05, P09, P10)
 read_fasta(path: Path) -> dict[str, str]
+parse_fasta_text(text: str, *, allow_ambiguous: bool = False, source_name: str = "FASTA input") -> dict[str, str]
+read_query_fasta(path: Path, *, allow_ambiguous: bool = False) -> dict[str, str]
+normalize_dna_sequence(sequence: str, *, allow_ambiguous: bool = False, label: str = "sequence") -> str
+load_reference_metadata(metadata_path: Path = config.PROCESSED_DATA_DIR / "metadata.csv") -> list[dict[str, str]]
+load_reference_records(fasta_path: Path = config.PROCESSED_DATA_DIR / "reference.fasta",
+                       metadata_path: Path = config.PROCESSED_DATA_DIR / "metadata.csv",
+                       species_path: Path = config.DATA_DIR / "species.csv",
+                       *, expected_region: str = "ITS_full", expected_split: str = "reference") -> list[ReferenceRecord]
+build_similarity_matrix(records: list[ReferenceRecord], scoring: ScoringConfig) -> pd.DataFrame
+build_distance_matrix(similarity: pd.DataFrame) -> pd.DataFrame
+build_nj_tree(distances: pd.DataFrame) -> Tree
+
+# Duhan (P06, P07, P08, P11, P12)
 needleman_wunsch(query: str, reference: str, scoring: ScoringConfig) -> AlignmentResult
 smith_waterman(query: str, reference: str, scoring: ScoringConfig) -> AlignmentResult
 identify_species(query: str, references: list[ReferenceRecord], algorithm: str,
                  scoring: ScoringConfig, min_identity_pct: float,
                  min_query_coverage_pct: float, min_margin: float) -> IdentificationResult
-
-# Zeynep
-build_similarity_matrix(records: list[ReferenceRecord], scoring: ScoringConfig) -> pd.DataFrame
-build_distance_matrix(similarity: pd.DataFrame) -> pd.DataFrame
-build_nj_tree(distances: pd.DataFrame) -> Tree
 calculate_metrics(y_true: list[str], y_pred: list[str]) -> dict
 ```
 
-- Duhan `fasta_reader.py` içinde ortak FASTA okuma fonksiyonunu sağlar; Zeynep preprocessing ve split modüllerinde aynı fonksiyonu kullanır. Zeynep `species.csv`, metadata ve split sözleşmesini sağlar. Birbirini beklemeden küçük sentetik test fixture'ları ile geliştirme yapılabilir; fixture'lar açıkça test amaçlıdır.
+- Zeynep `src/data/fasta_reader.py` içinde ortak `read_fasta()` ve `load_reference_records()` fonksiyonlarını sağlar (P05 tamamlandı); ayrıca `species.csv`, metadata ve LOSO/LOHO fold sözleşmesini sağlar. Duhan P06–P08, P11, P12 ve P13 modüllerinde bu yükleyiciyi doğrudan kullanır; P06/P07 testleri için küçük sentetik test fixture'ları kullanılabilir.
 - Girdi DNA'sı uppercase A/C/G/T, boş değil. NW ve SW doğrusal gap cezası kullanır; başlangıç parametreleri +2/-1/-2. Eşit DP puanında traceback önceliği diagonal > up > left; SW maksimum hücre eşitliğinde ilk row-major hücre. SW sıfır hizalamada boş hizalama, score=0, identity/coverage=0 döndürür. Boş/geçersiz girdi `ValueError` üretir.
 - Identity = matches / alignment column count * 100; gap ve mismatch kolonları paydaya dahildir. Coverage = hizalanan sorgu/referans span'ı (end-start) / özgün dizi uzunluğu * 100. Global hizalamada span coverage %100'dür; bu, her bazın eşleştiği anlamına gelmez. NW/SW ham skorları farklı dizi uzunlukları arasında tek başına karşılaştırılmaz.
 - Tanımlama: her referansı hizala; `rank_score = identity_pct * query_coverage_pct / 100`. Tür başına en yüksek rank_score'lu kayıt tutulur. Eşitlikte score, sonra sequence_id ile deterministik sıralama; farklı türlerin eşit ya da çok yakın skoru varsa ambiguous. En iyi hit kimlik/coverage eşiğini karşılamıyorsa unknown. İki tür arasındaki rank_score farkı `min_margin` altında/eşitse ambiguous. Eşikler validation setiyle belirlenir, test öncesi dondurulur; hazır evrensel ITS eşiği varsayılmaz. Kısmi diziler ayrı deney olarak değerlendirilir. Bu kural önceden seçilen başlangıç yaklaşımıdır, validation kanıtıyla değiştirilebilir.
@@ -245,15 +253,15 @@ Durumlar: `[ ]` başlamadı, `[~]` uygulama/araştırma yapıldı; inceleme veya
 | [x] | P04 | Zeynep | **P04-FINAL tamamlandı:** 5 türlük nihai `reference.fasta`, `metadata.csv`, `loso_folds.csv`, `loho_folds.csv`, `qc_log.csv` (71 doğrulanmış örnek, 32 haplotip, 71/71 LOSO & LOHO, 59/59 test) yayımlandı | Karşılandı | 4–6 s |
 | [x] | P04-R3 | Zeynep (ortak onaylı) | Çevrimdışı 300 kayıt denetimi tamamlandı (62 örnek, 31 haplotip). 8–12 örnek hedefi, LOSO/LOHO ve *A. muscaria* değişim kararı ortaklaşa onaylandı | P04-R2 kanıtları | — |
 | [x] | P04-R4 | Zeynep | 30 *C. molybdites* kaydı indirildi ve ITSx 1.1.3 (`results/itsx/p04r4.*`) ile denetlendi; yalnızca 1 doğrulanmış örnek (`PZ466444.1`) çıktığı için değişim reddedildi ve 5 türlük P04-FINAL kapsamına geçildi | Tamamlandı | — |
-| [ ] | P05 | Duhan | FASTA okuma, geçersiz giriş kontrolü; pytest fixture/test | P01 | 2–3 s |
-| [ ] | P06 | Duhan | NW skor matrisi + traceback; elle hesaplanmış örneklerle test | P01 | 4–5 s |
+| [x] | P05 | Zeynep | **P05 tamamlandı (Duhan'dan devralındı):** `src/data/fasta_reader.py` (`read_fasta`, `load_reference_records`, kullanıcı sorgu doğrulaması) ve `tests/test_fasta_reader.py` (17 yeni test; toplam 76/76 pytest geçti, 71 `ReferenceRecord` doğrulandı) | Karşılandı | 2–3 s |
+| [ ] | P06 | Duhan | **Duhan'ın öncelikli görevi:** NW skor matrisi + traceback; elle hesaplanmış örneklerle test | P01 | 4–5 s |
 | [ ] | P07 | Duhan | SW skor matrisi + traceback; sıfır/kısmi eşleşme testleri | P01 | 4–5 s |
-| [ ] | P08 | Duhan | scoring.py, Biopython adapter, NW/SW score doğrulama ve süre ölçümü | P06,P07 | 3–4 s |
-| [ ] | P09 | Zeynep | **Zeynep'in sıradaki görevi:** Global similarity, within/between tür analizi ve distance CSV/heatmap (`data/processed/reference.fasta` + `metadata.csv`) | P04 (hazır), P08 | 3–4 s |
+| [ ] | P08 | Duhan | scoring.py, Biopython adapter, NW/SW score doğrulama ve süre ölçümü (gerçek P09 entegrasyonu için önkoşul) | P06,P07 | 3–4 s |
+| [ ] | P09 | Zeynep | **Zeynep'in sıradaki görevi:** Global similarity, within/between tür analizi ve distance CSV/heatmap (`load_reference_records()`) | P04 (hazır), P05 (hazır), P06 & P08 (gerçek entegrasyon için gerekli) | 3–4 s |
 | [ ] | P10 | Zeynep | Öneri: MAFFT adaptörü, korunmuş/değişken sütunlar, MSA uzaklık matrisi, Biopython NJ, Newick ve görsel | P09, MAFFT ortam doğrulaması | 4–6 s |
-| [ ] | P11 | Duhan | Reference ranking, top türler, unknown/ambiguous, tanımlama testleri | P05, P08; gerçek veri entegrasyonu P04 onaylı veri seti | 4–5 s |
-| [ ] | P12 | Zeynep | Accuracy/macro precision/recall/F1 ve confusion matrix; benchmark sonuçlarını doğrula | P04 onaylı veri seti ve değerlendirme tasarımı, P11 | 3–4 s |
-| [ ] | P13 | Duhan; Zeynep metrik denetimi | Öneri: NW/SW/yerel BLAST+ için ortak benchmark, bağımsız parametre seçimi, tam/kısmi test tahminleri ve süre CSV | P04 onaylı veri seti ve değerlendirme tasarımı, P11, P12 (metrik arayüzü), P14 yerel adaptör | 4–6 s |
+| [ ] | P11 | Duhan | Reference ranking, top türler, unknown/ambiguous, tanımlama testleri | P05 (hazır), P08; gerçek veri entegrasyonu P04 onaylı veri seti (hazır) | 4–5 s |
+| [ ] | P12 | Duhan | **Zeynep'ten Duhan'a devredildi:** Accuracy/macro precision/recall/F1 ve confusion matrix; benchmark sonuçlarını doğrula | P04 onaylı veri seti ve değerlendirme tasarımı (hazır), P11 | 3–4 s |
+| [ ] | P13 | Duhan | Öneri: NW/SW/yerel BLAST+ için ortak benchmark, bağımsız parametre seçimi, tam/kısmi test tahminleri ve süre CSV | P04 onaylı veri seti ve değerlendirme tasarımı (hazır), P11, P12, P14 yerel adaptör | 4–6 s |
 | [ ] | P14 | Ortak | Öneri: Duhan `blastn`/`makeblastdb` adaptörü ve testleri; Zeynep referans kimliği/manifest denetimi ve ayrı uzak BLAST değerlendirmesi | Yerel teslim P04,P05,P11; uzak karşılaştırma P13 test sonuçları sonrası | 2–3 s/kişi |
 | [ ] | P15 | Ortak | Streamlit: Zeynep analysis_views; Duhan identification_views; app.py tek giriş | P09–P13 | 3–4 s/kişi |
 | [ ] | P16 | Ortak | Entegrasyon, temiz kurulum, gerçek örnek + hatalı input + belirsiz tür testleri | P14,P15 | 2–3 s/kişi |
@@ -621,7 +629,32 @@ Tam ITS ve onaylı altı tür korunarak ilk tamamlayıcı taramada tür başına
   - Uygulama ve analiz modülleri `data/processed/reference.fasta` + `data/processed/metadata.csv` çiftini mevcut `ReferenceRecord` şemasıyla doğrudan okur (71 kayıt, 5 aktif tür).
   - P13 değerlendirmesinde (NW, SW `+2/-1/-2` ve yerel BLAST+; aynı tam/kısmi sorgularla) hiçbir sorgu filtrelenmemiş tüm `reference.fasta` üzerinde değerlendirilmez; her fold için `loso_folds.csv` (birincil) ve `loho_folds.csv` (ikincil) içindeki `reference_sequence_ids` (`|` ayrılmış) referans alt kümesi dinamik olarak kullanılır. Eşik/parametre seçimi test sorgularından bağımsız tutulur.
 
+### 18.3 P05 — FASTA Reader ve Referans Dizi Yükleme (12 Aralık 2026)
+
+- **Onaylı görev paylaşımı revizyonu:** P05 (FASTA Reader) Duhan'dan Zeynep'e, P12 (Evaluation Metrics) Zeynep'ten Duhan'a devredildi. P06, P07, P08, P09, P10, P11, P13 ve P14 sorumlulukları değiştirilmedi.
+- **Oluşturulan dosyalar:** `src/data/fasta_reader.py` ve `tests/test_fasta_reader.py`.
+- **Genel API ve doğrulama sözleşmesi (`src/data/fasta_reader.py`):**
+  - `read_fasta(path: Path) -> dict[str, str]`: Biopython `SeqIO.parse` ile tekli/çoklu/çok satırlı FASTA dosyalarını okur; dosya varlığı, boş dosya, başlık öncesi metin, boş/bozuk başlık, boş dizi, tekrar eden `sequence_id` ve katı uppercase `A/C/G/T` DNA alfabesini (baz silmeden/değiştirmeden) denetler; deterministik dosya sırasıyla `{sequence_id: sequence}` döndürür.
+  - `parse_fasta_text(...)`, `read_query_fasta(...)` ve `normalize_dna_sequence(...)`: kullanıcı sorgusu doğrulamasını (isteğe bağlı IUPAC DNA kontrolüyle) nihai referans kütüphanesinin katı `A/C/G/T` sözleşmesinden ayrı tutar.
+  - `load_reference_metadata(metadata_path)` ve `load_reference_records(fasta_path, metadata_path, species_path, *, expected_region="ITS_full", expected_split="reference") -> list[ReferenceRecord]`: `data/processed/reference.fasta` ve `metadata.csv` kayıtlarını `sequence_id` üzerinden birebir eşleştirir; uzunluk (`length_bp`), aktif tür kataloğu (`data/species.csv` üzerinden dinamik; sabit kodlu 5 tür/71 kayıt yok), kategori, `region` ve `split` alanlarını doğrular; özdeş ITS haplotipi paylaşan bağımsız örnekleri silmeden korur ve `src/models.py` içindeki `ReferenceRecord` nesnelerini döndürür.
+- **Nihai veri seti yükleme ve test sonuçları:**
+  - `load_reference_records()` gerçek veri setinde **71 `ReferenceRecord`** (5 aktif tür: *A. bisporus* 12, *P. ostreatus* 14, *L. edodes* 9, *A. xanthodermus* 12, *A. phalloides* 24; **35 edible / 36 poisonous**; uzunluk aralığı **587–672 bp**) yükledi; *A. muscaria* ve *C. molybdites* dışarıda tutuldu; tüm nihai veri dosyalarının SHA-256 özetleri değişmedi.
+  - Tüm test paketi: **76 passed in 0.88s** (59 mevcut + 17 yeni P05 sentetik ve gerçek veri entegrasyon testi).
+- **Ortak kullanım örneği (Zeynep P09/P10 ve Duhan P11/P13/P14/P15):**
+  ```python
+  from pathlib import Path
+  from src.data.fasta_reader import load_reference_records, read_fasta
+
+  references = load_reference_records()  # 71 ReferenceRecord (uygulama, P09, P10 için)
+  raw_seqs = read_fasta(Path("data/processed/reference.fasta"))
+  ```
+  *Not: P13 değerlendirmesi (LOSO/LOHO) hiçbir sorguyu filtrelenmemiş 71 kaydın tamamına karşı çalıştırmamalı, `loso_folds.csv` / `loho_folds.csv` içindeki `reference_sequence_ids` listesiyle `references` listesini dinamik filtrelemelidir.*
+- **P09 önkoşulları ve Duhan'ın öncelikleri:**
+  - P09'un (`build_similarity_matrix`, `build_distance_matrix`) gerçek veri üzerinde tam entegrasyonu için P04 ve P05 artık hazırdır; ancak global hizalama kimliği (`identity_pct`) için Duhan'ın **P06 (Needleman–Wunsch)** ve **P08 (`scoring.py` / Biopython adaptörü)** modülleri gerçek bağımlılık olmaya devam eder.
+  - Duhan için önerilen uygulama sırası: **P06 → P07 → P08 → P11 → P12 → P13 / P14**.
+
 ## 19. Google Antigravity handover
 
-- **P04-FINAL complete (12 December 2026).** Archived the 330-record ITSx 1.1.3 run under `results/itsx/p04r4.*`, finalized the approved five-species active catalog (`data/species.csv`), applied verified taxonomy resolutions (`MH856832.1`, `MH859349.1`, `PP998784.1` + 7 verified *A. xanthodermus* peers; retained `OM859367.1` and `OR676996.1`), published `data/processed/reference.fasta`, `metadata.csv`, `loso_folds.csv`, `loho_folds.csv`, `qc_log.csv`, summary tables, and `results/figures/p04_final_dataset_composition.png`, and verified bit-for-bit deterministic reproduction, **330/330 raw GenBank SHA-256 checksums**, Git tracking eligibility, and **59/59 passing pytest tests**.
-- **Next implementation task for Zeynep:** **P09** (global pairwise similarity and genetic distance matrices on the published 71-specimen reference library). Do not collect additional data or revisit species scope.
+- **P05 complete (12 December 2026).** Confirmed P04-FINAL baseline (`49dc6ac`, 59 local tests passed by Zeynep), recorded the approved ownership swap (**P05 → Zeynep**, **P12 → Duhan**), implemented `src/data/fasta_reader.py` and `tests/test_fasta_reader.py`, verified loading all 71 finalized `ReferenceRecord` objects (5 active species, 35 edible / 36 poisonous, 587–672 bp) with zero dataset hash changes, and passed **76/76 pytest tests**.
+- **Next step for Zeynep:** **P09** (similarity matrix and genetic distance), noting that real integration depends on Duhan's **P06 (NW)** and **P08 (scoring/Biopython validation)** modules.
+- **Recommended priorities for Duhan:** **P06 (NW) → P07 (SW) → P08 (scoring & validation) → P11 (species identification) → P12 (evaluation metrics) → P13 / P14**.
