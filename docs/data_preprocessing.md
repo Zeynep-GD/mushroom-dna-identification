@@ -1,0 +1,210 @@
+# P04 through P04-R2 · ITS preprocessing and dataset feasibility
+
+## P04-R2 · Review recovery and marker comparison
+
+The **frozen 300-record archive** now yields **47 accepted full-ITS records in 31 independent groups**. ITS2 yields **86 accepted records in 27 independent groups**. ITS2 recovered 36 accepted records from accessions marked partial for full ITS, but several barcodes and QC-reference matches coalesced when only ITS2 was used. No alternative marker or smaller benchmark was approved.
+
+| Species | Full ITS intervals / accepted / groups | ITS2 intervals / accepted / groups | Groups needed for 15, full / ITS2 |
+| --- | ---: | ---: | ---: |
+| *Agaricus bisporus* | 16 / 12 / 6 | 38 / 32 / 5 | 9 / 10 |
+| *Pleurotus ostreatus* | 19 / 14 / 10 | 24 / 19 / 4 | 5 / 11 |
+| *Lentinula edodes* | 25 / 10 / 6 | 39 / 21 / 10 | 9 / 5 |
+| *Agaricus xanthodermus* | 13 / 4 / 4 | 42 / 3 / 3 | 11 / 12 |
+| *Amanita phalloides* | 7 / 6 / 4 | 14 / 11 / 5 | 11 / 10 |
+| *Amanita muscaria* | 12 / 1 / 1 | 16 / 0 / 0 | 14 / 15 |
+| **Total** | **92 / 47 / 31** | **173 / 86 / 27** | **59 / 63** |
+
+Full ITS had 186 rejections and 67 review holds. Of 45 distinct accepted-or-held normalized full ITS sequences, 32 were represented among accepted records, which had 44 potentially distinct specimen groups. ITS2 had 94 rejections and 120 review holds. It had 47 distinct normalized sequences across all clean bounded intervals and 28 among accepted records, which had 83 potentially distinct specimen groups. Both marker audits retained 53 accession-level taxonomic holds. The ITS2 external-reference ledger linked 46 records to QC-only controls, compared with nine for full ITS. No exact cross-species marker conflicts were observed. The transitive grouping and cross-species quarantine still apply. The detailed [marker comparison](../results/tables/marker_feasibility_comparison.csv) and [group shortfalls](../results/tables/dataset_recovery_summary.csv) use one representative per leakage group.
+
+### Review pool and endpoint decisions
+
+All 68 P04-R review records have separate [review decisions](../results/tables/p04r2_review_decisions.csv) for full ITS and ITS2. The original audit is preserved under [P04-R baseline](../results/tables/p04r_baseline/).
+
+- **One documented specimen recovered.** The original South African study links MH458939.1 to specimen WDG4. Its previously validated full ITS interval now passes specimen QC. It also passes ITS2 QC. Both audits use a shared harvest key for WDG4 and WDG1 if the latter enters a later supplement. The paper establishes specimen identity and collection context. It does not establish different genets from the same harvest. Generic or unresolved provisional labels remain on review. [Original specimen study](https://www.scielo.org.za/scielo.php?pid=S0038-23612019000100014&script=sci_arttext)
+- **All 20 full-ITS endpoint disagreements remain held.** The 19 *A. phalloides* calls use the same ITS1 start but profile and inherited KT003193.1 LSU boundaries differ by two bases. The independent JX998031.1 voucher has consecutive GenBank features, a different local junction pattern, and no complete profile call. It cannot adjudicate the shared barcode's two alternatives. The four-base difference for OM859367.1 also remains held with its UNITE conflict. P04-R2 keeps the competing coordinates and both sequence hashes for grouping. In ITS2, the inherited full-ITS LSU evidence is checked against the chosen ITS2 end, so switching markers cannot automatically release the same disagreement. [KT003193.1](https://www.ncbi.nlm.nih.gov/nuccore/KT003193.1) · [Independent death-cap voucher](https://www.ncbi.nlm.nih.gov/nuccore/JX998031.1)
+- **Taxonomy stays marker-independent.** *A. muscaria* OR058506.1 is still eligible for full ITS. Its shorter ITS2 equals the authenticated QC-only voucher MH508439.1, so it is excluded from the ITS2 feasibility pool along with its connected group. *A. xanthodermus* PP998784.1 and OM859367.1 keep their source names and review findings. New database titles, countries, and counts do not resolve a narrow lineage. [Amanita voucher study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10539691/) · [ITS2 QC controls](../data/its2_qc_references.csv)
+
+### Marker implementation and recovery strategy
+
+The shared importer uses the saved **ITSx 1.1.3 / HMMER 3.3.2** run. Complete ITS2 requires a reported ITS2 FASTA, adjacent positioned 5.8S and LSU profile calls, and matching 5.8S and ITS2 FASTA bases on one unambiguous raw strand. Exact stand-alone GenBank ITS2 annotation can also support the interval. A partial ITS1 or full cassette makes no automatic decision about ITS2. Explicit ITS2 partial evidence takes precedence. The same base-quality rules, voucher requirements, source label checks and group algorithm then apply to the selected marker. The short marker is hashed independently, including reverse-complement normalization, and cannot be mixed with full ITS in the split implementation. We retained the 119 reported ITS1 results as a comparison of availability, without a third pipeline. [ITSx official documentation](https://microbiology.se/software/itsx/) · [Fungal ITS barcoding](https://pmc.ncbi.nlm.nih.gov/articles/PMC3341068/)
+
+| Strategy | Current six-species capacity | Decision and effort |
+| --- | --- | --- |
+| A · Full ITS | 31 groups total, one per species balanced (6 total before partitioning) | Preferred recovery path. All six classes retain at least one group, and the shared biological and alignment scope is preserved. Screen one bounded, targeted batch with priority on authenticated *A. muscaria*, novel *A. phalloides* groups and vetted *A. xanthodermus*. |
+| B · ITS2 | 27 groups total, zero per species balanced | More accepted accessions but fewer independent groups overall. ITS2 helps *L. edodes* and *A. phalloides* here, but loses the only benchmark-eligible *A. muscaria* group to overlap and collapses several other barcodes. Badotti et al. report genus-dependent barcode performance and lower differentiation for ITS2 in *Amanita* under their analysis. Keep ITS2 as a separate feasibility result, with no test-performance tuning. |
+| C · Ten-group exploratory scope | Neither marker has ten groups per species. Full ITS reaches ten for only *P. ostreatus*, and ITS2 for only *L. edodes*. | At ten groups, the current split provides 6 reference, 2 validation and 2 test groups per species. One error changes a species' test recall by 50 percentage points. Group-aware inner folds could help validation only after holding out independent final test groups. One group in a class cannot support that design. |
+
+The approved 90-group target is short by 59 groups with full ITS and 63 with ITS2. The 120 and 180 stretch targets remain out of reach. Keep the six species, full marker and current split as the recommendation. If the first targeted batch yields few qualified groups, bring a reduced scope to team review early enough to protect the 25 December deadline. Removing *A. muscaria* alone would still leave the weakest full-ITS class at four groups. There is no archive-only reduced design with ten groups for both academic categories. The previously investigated *A. pantherina* is a possible replacement to screen only after team approval, with regional-lineage and independent-group evidence still required. [Badotti et al. on ITS subregions](https://doi.org/10.1186/s12866-017-0958-x) · [Previously screened reserve species](species_research.md)
+
+### Bounded supplementary run
+
+The live command reached the credential check and stopped because `NCBI_EMAIL` was unavailable. **Zero supplementary records were downloaded.** The saved [query definitions](../data/p04r2_collection_queries.csv) prioritize published studies, voucher or culture leads, and different geographic pools. They combine exact NCBI species matching with a marker-specific title screen. RefSeq Targeted Loci and UNITE are used to check taxonomy and aliases against original GenBank deposits. RefSeq copies are excluded from the fetch batch. The collector excludes original accession stems, known aliases, QC controls, previously saved selections and project masters before fetching. It interleaves study and diversity search results and caps the first batch at 20 per species. All outputs are archived separately under `data/raw/supplementary/`. Source labels and collection location are leads for vetting, not guarantees of distinct sequences or narrow lineages. [NCBI Fungal ITS RefSeq](https://www.ncbi.nlm.nih.gov/refseq/targetedloci/ITS_process/) · [Targeted Loci BioProject](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA177353) · [UNITE](https://unite.ut.ee/)
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.prepare_data --compare-markers
+$env:NCBI_EMAIL = Read-Host 'NCBI contact email'
+.\.venv\Scripts\python.exe -m scripts.prepare_data --supplement --marker full --max-per-species 20
+```
+
+The collector automatically resumes saved selections. Add `--species "Amanita muscaria"` to run only the highest-priority class. Review new accepted groups after that first batch. Expand toward 50 only for a species with demonstrated yield, and stop once a species reaches the target or qualifies too few new groups to justify expansion. Before any supplementary record enters QC, export the combined archive using `--export-itsx .venv/itsx-combined.fasta --include-supplement`, run ITSx with the same setup below, and import using `--compare-markers --include-supplement --itsx-prefix .venv/itsx-combined`. Review voucher and narrow-lineage evidence per accession. The split command remains a feasibility check until the team approves the marker, scope, and evaluation design.
+
+## P04-R results
+
+P04-R audited the same 300 GenBank accessions and ran official ITSx 1.1.3 profile extraction on all of them. The revised audit has **92 selected complete intervals, 46 accepted records and 30 independent analysis groups**. It rejected 186 records and held 68 for review. The six-species balanced benchmark is still blocked. The [method comparison](../results/tables/its_extraction_comparison.csv) reports species-level results and the [P04 baseline CSVs](../results/tables/p04_baseline/) preserve the original audit before ITSx.
+
+| Species | Full intervals, P04 → P04-R | Accepted, P04 → P04-R | Rejected / review, P04 → P04-R | Distinct bounded ITS, P04 → P04-R | Independent units, P04 → P04-R |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| *Agaricus bisporus* | 0 → 16 | 0 → 12 | 31 / 19 → 34 / 4 | 0 → 7 | 0 → 6 |
+| *Pleurotus ostreatus* | 0 → 19 | 0 → 14 | 29 / 21 → 34 / 2 | 0 → 10 | 0 → 10 |
+| *Lentinula edodes* | 0 → 25 | 0 → 10 | 22 / 28 → 26 / 14 | 0 → 10 | 0 → 6 |
+| *Agaricus xanthodermus* | 1 → 13 | 0 → 4 | 33 / 17 → 33 / 13 | 1 → 5 | 0 → 4 |
+| *Amanita phalloides* | 20 → 7 | 19 → 5 | 20 / 11 → 21 / 24 | 1 → 4 | 1 → 3 |
+| *Amanita muscaria* | 3 → 12 | 0 → 1 | 36 / 14 → 38 / 11 | 2 → 9 | 0 → 1 |
+| **Total** | **24 → 92** | **19 → 46** | **171 / 110 → 186 / 68** | **4 → 45** | **1 → 30** |
+
+Specimen links across raw records stay at 236 potential groups. Accepted records now represent 43 specimen groups and 31 distinct ITS sequences within species. Transitive specimen and exact-marker links reduce these to 30 analysis groups in total. There are 22 repeated full raw sequence groups, 12 repeated selected ITS groups and one repeated specimen group. The [QC log](../data/processed/qc_log.csv), [taxonomy report](../results/tables/taxonomy_review.csv), and [duplicate report](../results/tables/duplicate_groups.csv) show the accession-level decisions.
+
+### Why P04 recovered so few intervals
+
+All 92 P03 likely-complete accessions missed by P04 have a combined GenBank feature that includes SSU and LSU flanks and lacks individually supported ITS boundaries. The count by species is 17 *A. bisporus*, 19 *P. ostreatus*, 27 *L. edodes*, 14 *A. xanthodermus*, seven *A. phalloides* and eight *A. muscaria*. No archived ITS features were annotated on the reverse strand. Six representative records illustrate why using the aggregate feature or entire record as a full-ITS slice would include unwanted flanks.
+
+| Species | Representative accession | Raw aggregate feature | Outcome in P04-R |
+| --- | --- | --- | --- |
+| *A. bisporus* | MH856148.1 | `<1..>755`, SSU through LSU | Profile recovered the ITS interval |
+| *P. ostreatus* | MH395968.1 | `<1..>705`, SSU through LSU | Profile recovered the ITS interval |
+| *L. edodes* | MH856831.1 | `<1..>756`, SSU through LSU | Profile recovered the ITS interval |
+| *A. xanthodermus* | OR676996.1 | `<1..>747`, SSU through LSU | Profile recovered the interval and QC-reference overlap is held |
+| *A. phalloides* | MH458939.1 | `<1..>806`, SSU through LSU | Profile recovered the ITS interval |
+| *A. muscaria* | OR058506.1 | `<1..>685`, SSU through LSU | Profile recovered the ITS interval; published voucher supports the label |
+
+Revised GenBank parsing recognizes additional spacer spellings and a single exact, explicitly complete ITS cassette feature with no named flanks. It yielded the same 24 archive calls. ITSx detected fungal ITS evidence in 297 records and returned 108 complete calls validated against raw sequence and component positions. It resolved **87 of the 92** formerly unbounded likely-complete records. The other five remain without a complete call, which distinguishes unresolved boundary evidence from confirmed partial sequence. The caller also recovered P03-uncertain *A. muscaria* LC912536.1, which remains on review. All 171 explicitly partial records stayed excluded.
+
+P04-R selected 88 ITSx-only intervals and four annotation-only intervals. Both methods supplied a full interval for 20 records, but their LSU boundaries differ by two bases for 19 *A. phalloides* records and four for OM859367.1. The offsets change the exact ITS hashes on which leakage checks depend. Those calls remain under review, with both coordinates and the alternative hashes retained for grouping. Of 19 prior acceptances, KT003193.1 stayed accepted and 18 moved to boundary review. Forty-five formerly held records passed QC and 15 newly resolved records failed the unchanged zero-ambiguity rule. P04-R uses existing taxonomic, specimen and sequence quality checks after extraction.
+
+### ITSx workflow and reproducibility
+
+ITSx is a Perl program for Unix-like systems with HMMER 3 and supplied profile databases. It takes nucleotide FASTA, supports fungal profiles (`-t F`), searches both orientations with `--complement T`, and emits a position table and FASTAs for full or individual regions. The full output requires supported SSU, ITS1, 5.8S, ITS2 and LSU ordering under the chosen conservative profile settings. Partial-region presence in a position row or a spacer FASTA alone does not establish full ITS. The importer requires one exact mapping of the three adjacent components and the required inward SSU/LSU edges, and checks the FASTAs against the raw accession. The ITSx 1.1.3 full FASTA included the first LSU base in all 108 full calls. The importer verifies that base separately and uses the three components' coordinate span. Other inconsistencies and ambiguity about strand remain review items. [ITSx release and manual](https://microbiology.se/software/itsx/) · [Bengtsson-Palme et al.](https://doi.org/10.1111/2041-210X.12073)
+
+The verified Windows run used Git for Windows Bash and Perl with a workspace-local Cygwin HMMER 3.3.2 `hmmsearch`. The published Windows bundle provides only `hmmsearch`. The disposable copy of ITSx changed the `which hmmscan` and `which hmmpress` preflight probes to `which hmmsearch`, the executable used by the default search path. It ran with the packaged F profile and without the optional profile-index reset. The HMM searches, model thresholds and result parsing were unchanged. The [run evidence](../results/itsx/README.md) records hashes and command details. No Ubuntu distro or Docker setup was needed for the verified run. WSL with Ubuntu and the full HMMER package is the recommended route for generating a fresh run with the unmodified upstream script. [Windows HMMER bundle provenance](https://raven-docs.readthedocs.io/en/latest/installation/updating-binaries.html) · [Microsoft WSL setup](https://learn.microsoft.com/en-us/windows/wsl/install)
+
+To use the checked-in evidence and reproduce the QC tables on Windows:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.prepare_data --preprocess
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+To generate a fresh profile run, export a new input path from the repository root. If needed, install Ubuntu with `wsl --install -d Ubuntu` from administrator PowerShell, complete first-time setup, and open Ubuntu at the repository root with `wsl -d Ubuntu`.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.prepare_data --export-itsx .venv/itsx-input.fasta
+```
+
+```bash
+sudo apt update
+sudo apt install -y perl hmmer curl
+mkdir -p "$HOME/itsx-tools"
+curl --fail --location https://microbiology.se/sw/ITSx_1.1.3.tar.gz -o "$HOME/itsx-tools/ITSx_1.1.3.tar.gz"
+tar -xzf "$HOME/itsx-tools/ITSx_1.1.3.tar.gz" -C "$HOME/itsx-tools"
+perl "$HOME/itsx-tools/ITSx_1.1.3/ITSx" -p "$HOME/itsx-tools/ITSx_1.1.3/ITSx_db/HMMs" \
+  -i .venv/itsx-input.fasta -o .venv/itsx-new -t F --complement T --save_regions ITS1,5.8S,ITS2 \
+  --only_full T --preserve T --positions T --cpu 2
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.prepare_data --preprocess --itsx-prefix .venv/itsx-new
+```
+
+These WSL instructions are the supported setup route. The actual verified execution in this task used the Windows setup described above. The importer reconciles profile coordinates and accession IDs with the verified GenBank archive, then applies the same biological and grouping rules used by the annotation path.
+
+### Taxonomy controls and overlap
+
+NCBI PRJNA177353 links fungal ITS RefSeq records to type or independently verified material and underlying INSDC submissions. The bounded exact-name searches for the approved species and *A. karstomyces* yielded no suitable RefSeq record under the queried filters. Published, accession-specific vouchers and one curated near-neighbor supplied a small QC panel. The [panel](../data/its_qc_references.csv) records all six accessions, specimen names, source IDs and sequence hashes. *Amanita persicina* RefSeq NR_154668.1 is based on EU071892 and is a paratype of the historical *A. muscaria* variety name. The source and RefSeq are one underlying specimen. No external panel member enters the benchmark. Exact normalized or raw matches and linked leakage groups receive a hold. Nine *A. xanthodermus* archive records overlap KM657923.1 and remain held. OR058506.1 was already in the 300-record archive. Its publication and voucher support taxonomic assessment of that record, with no additional sample counted. [NCBI Fungal ITS RefSeq](https://www.ncbi.nlm.nih.gov/refseq/targetedloci/ITS_process/) · [Targeted Loci BioProject](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA177353) · [NR_154668.1](https://www.ncbi.nlm.nih.gov/nuccore/NR_154668.1)
+
+- *A. xanthodermus.* PP998784.1 exactly matches the 651 bp profile-defined interval of published *A. xanthodermus* voucher LAPAG387 (KM657923.1) and differs at eight same-position bases from *A. karstomyces* type ZRL2011048 (KM657899.1). OM859367.1 differs from those controls at five and twelve bases, respectively. This comparison supports the submitted name for PP998784.1 and leaves the UNITE conflict and QC overlap visible. OM859367.1 also has a separate endpoint disagreement. No names were reassigned. [Published sectional comparison](https://www.nature.com/articles/s41598-021-92261-5) · [*A. karstomyces* type record](https://www.ncbi.nlm.nih.gov/nuccore/KM657899.1) · [*A. xanthodermus* control](https://www.ncbi.nlm.nih.gov/nuccore/KM657923.1)
+- *A. muscaria.* OR058506.1 is the only eligible group, supported by voucher BJTC L491 and morphology plus a published multilocus comparison. Other entries retain narrow-lineage holds. RefSeq NR_154668.1 is a useful conflicting-name control, with an incomplete ITS1 boundary. The recent *A. muscaria* typification also cautions that the lectotype alone cannot fix a phylogenetic entity within the complex. SH membership remains corroborative. [Voucher study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10539691/) · [Typification study](https://doi.org/10.1002/tax.70062)
+- *A. phalloides.* Five accepted records now represent three independent groups instead of one. The 19 two-base disagreements on the former shared group stay on review. The specimen-verified JX998031.1 control has precise GenBank boundaries but lacks a complete ITSx call. This illustrates why an independent annotation can carry evidence when a profile lacks one flank. [Voucher record](https://www.ncbi.nlm.nih.gov/nuccore/JX998031.1)
+
+### Dataset recovery options
+
+The shortfalls for the 15-per-species gate are **9** *A. bisporus*, **5** *P. ostreatus*, **9** *L. edodes*, **11** *A. xanthodermus*, **12** *A. phalloides* and **14** *A. muscaria* groups. The 90, 120 and 180 targets are currently short by 60, 90 and 150 groups, respectively. All six classes are still below 15 groups. The [project plan](../PROJECT_PLAN.md) sets 23 December for internal completion and 25 December for submission.
+
+| Option | Evidence and implications | Effort and schedule |
+| --- | --- | --- |
+| **A. Targeted full-ITS collection** | Keeps the approved six taxa and comparable global-alignment input. Prioritize published narrow-lineage *A. muscaria*, different *A. phalloides* profiles, and sectional vouchers for *A. xanthodermus*. Require unambiguous full ITS, traceable specimen and duplicate screening before counting new groups. | Reuse the P03 collector with small, reviewed searches. Check the limiting taxa early to protect the schedule. |
+| **B. Smaller dataset and revised evaluation** | With one *A. muscaria* group, a smaller six-class three-way split still cannot represent that class in every partition. A simpler exploratory evaluation would require a different scope, and estimates would remain fragile. | Low collection effort if scope changes, but approval, methods rewrite and clearer limitations are needed. |
+| **C. Replace a limiting species** | P02-R2 investigated reserves including *A. pantherina* and *Galerina marginata*. Their own taxonomic holds and independent-group counts would need to be checked. Replacing one taxon does not fill the gaps in the other five. | Highest scope-change cost. Consider only after comparing verified reserve groups and obtaining approval. |
+| **D. A separate ITS1-only or ITS2-only dataset** | ITSx reported 119 ITS1 and 204 ITS2 component FASTA entries. Species-level counts are in the comparison CSV. These are region detections, not independent, taxonomically cleared benchmark units. ITS2 offers more archive coverage, while discriminatory performance can differ by taxon and reference set. A shorter marker is a new experiment and needs its own QC, groups and validation. | Faster to screen than new collection, but redesign and approval are needed. Keep marker intervals consistent across the primary global-alignment benchmark. [Blaalid et al.](https://doi.org/10.1111/1755-0998.12065) · [Yang et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6201957/) |
+
+**Recommendation.** Start with option A after team review and set an early decision point against the current schedule. If voucher-backed recovery remains short, evaluate ITS2 as a separate, group-audited proposal before changing the primary benchmark. The approved species, complete-ITS marker definition, minimum counts and 60/20/20 plan remain in effect. The split command stops before publication with the current archive.
+
+## Original P04 baseline
+
+The sections below record the annotation-only baseline. The preceding P04-R results supersede its feasibility figures.
+
+### Outcome
+
+The offline audit verified 300 selected GenBank records, 50 per approved species. All records matched the saved P03 selection, manifest accession and version, original length, SHA-256 checksums, and submitted organism. It reproduced the P03 counts of 116 likely complete, 171 partial, 13 uncertain and 76 manually flagged records. The 15 UNITE cross-references supplied taxonomic context. All sequences audited here came from GenBank.
+
+P04 found 24 defensibly bounded extracts. Nineteen passed all primary QC checks, representing one independent analysis group. The other accessions yielded 171 hard exclusions for explicit partial ITS and 110 review holds. No real benchmark partitions were produced. The software and QC evidence are ready for team review, and P04 finalization awaits adequate independent groups.
+
+| Species | Raw | Extracted | Accepted | Rejected | Review | Unique extracted ITS | Potential specimen groups¹ | Independent units |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| *Agaricus bisporus* | 50 | 0 | 0 | 31 | 19 | 0 | 46 | 0 |
+| *Pleurotus ostreatus* | 50 | 0 | 0 | 29 | 21 | 0 | 37 | 0 |
+| *Lentinula edodes* | 50 | 0 | 0 | 22 | 28 | 0 | 23 | 0 |
+| *Agaricus xanthodermus* | 50 | 1 | 0 | 33 | 17 | 1 | 43 | 0 |
+| *Amanita phalloides* | 50 | 20 | 19 | 20 | 11 | 1 | 45 | 1 |
+| *Amanita muscaria* | 50 | 3 | 0 | 36 | 14 | 2 | 42 | 0 |
+| **Total** | **300** | **24** | **19** | **171** | **110** | **4** | **236** | **1** |
+
+¹ Groups with interpretable specimen identifiers across the whole 50-record set. This includes partial and held records. Identifiers provide provisional specimen evidence. ITS identity can still reduce several distinct voucher-backed accessions to one analysis unit.
+
+### Extraction, normalization and QC
+
+1. **Read and verify.** P04 reuses P03's GenBank parser, manifest reader, species catalog loader and sequence hashing. A missing or unexpected file, version mismatch, checksum difference, or unexpected catalog label stops processing before report publication. The source paths, accession versions and checksums remain available for offline verification.
+2. **Find a contiguous nuclear ITS1–5.8S–ITS2 interval.** Biopython supplies feature and location objects. The project code recognizes common ITS names in feature qualifiers and checks three individually bounded, adjacent features in biological order with one explicit strand. Exact inward SSU and LSU boundaries can also frame the interval if a complete aggregate feature and an internal 5.8S feature support it. Fuzzy outside edges on those flanks are compatible with exact inward edges. Overlaps, gaps, incompatible strands, duplicate coordinates for a marker, or inconsistent component features trigger review. Explicit partial ITS triggers exclusion. Comparable ITS limits let both alignment methods compare the same homologous marker rather than measuring variable amounts of flanking rDNA. [Schoch et al. on fungal ITS barcoding](https://pmc.ncbi.nlm.nih.gov/articles/PMC3341068/) · [Bengtsson-Palme et al. on identifying ITS boundaries](https://doi.org/10.1111/2041-210X.12073)
+3. **Transfer exact boundaries conservatively.** In a P03 likely-complete aggregate record, a unique, exact full match to an already bounded sequence from the same submitted species supports the same endpoints. The aggregate feature must cover the match on the matching strand. This procedure finds exact duplicates with different flanks. It cannot assign the ends of divergent barcodes or independently validate labels, so aggregate-only records without a qualifying match stay under review. Four extracts used individual annotation and 20 used exact anchors. The flank-edge rule is covered by synthetic tests and was unused in this archive.
+4. **Normalize and measure.** The QC log records zero-based inclusive starts and exclusive ends on the original stored sequence, its strand, the extraction method and the evidence. Biopython reverse-complements the slice on strand −1. Case and formatting whitespace are normalized. The project code distinguishes ambiguous IUPAC DNA symbols from invalid characters, measures ambiguity over the full extracted length, and rejects either invalid characters or any ambiguity in the primary interval under the project's A/C/G/T FASTA contract. It preserves ambiguous bases in the original data. A non-ACGT symbol outside the extracted interval produces a warning. Raw lengths spanned 237–1,857 bp and 26 files contained IUPAC ambiguity. The 24 extracts spanned 582–655 bp and all were A/C/G/T. Boundaries and provenance drive acceptance. The archive has too few independently bounded lineages to fit or justify a global length cutoff.
+5. **Flag provenance separately.** Missing usable specimen information, unresolved orientation or interval limits, conflicting study labels and unresolved taxonomy remain review items. Primary results count each accession once. The reason column lists all applicable reasons, including taxonomy holds on technical exclusions. The main reasons were 171 explicit partials, 105 unresolved boundaries, 61 unconfirmed specimen identifiers, and 53 taxonomy holds. A clean ITS sequence cannot by itself rule out contamination or identify a mislabelled specimen. Exact interspecies sequence conflicts would be quarantined. None were observed among the bounded extracts or exact full raw sequence groups.
+
+### Taxonomy decisions
+
+Curated exceptional decisions live in [the input evidence table](../data/its_taxonomy_evidence.csv). The generated [review report](../results/tables/taxonomy_review.csv) combines them with submitted voucher, isolate, locality and publication details, linked UNITE SH evidence, and the separate QC disposition.
+
+- **A. muscaria.** Of 50 original label holds, 49 remain taxonomic holds. *OR058506.1* has stronger evidence than its submission alone. Zhou et al. pair accession OR058506 with voucher BJTC L491 in their sequence table and distinguish the specimen from *A. persicina* in their morphology and multilocus analysis. P04 marks the submitted label supported and retains the independent boundary hold. DQ658859.1 is linked to Swedish isolate UP500, and MW589123.1 to French voucher ACNV19H. Both are useful leads. UP500's physiology paper supplies no narrow clade placement. ACNV19H shares a 583 bp interval with Canadian voucher MF908458.1 and a matching SH. That evidence does not resolve the Canadian lineage or replace a voucher-linked clade analysis. The broader literature documents regional lineages and introduced European populations, so geography is supporting context. The three bounded extracts remain held, with two distinct ITS sequences. [Zhou et al. voucher study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10539691/) · [UP500 study](https://doi.org/10.1111/j.1469-8137.2008.02618.x) · [French voucher study](https://academic.oup.com/mmy/article/59/9/890/6248078) · [Geml et al. phylogeography](https://pubmed.ncbi.nlm.nih.gov/18547823/) · [Introduced European clade study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13062730/)
+- **A. xanthodermus.** PP998784.1 and OM859367.1 have California survey voucher HAY-F-007314 and voucher DBG:F-022575, respectively. Both submissions keep their *A. xanthodermus* label while the UNITE SH is named *A. karstomyces*. OM859367.1 has a 655 bp bounded interval. PP998784.1 retains a boundary hold. Both retain the taxonomy hold pending a comparison with authenticated vouchers of both species. Sectional phylogeny supports treating *A. karstomyces* as a distinct taxon, while the SH cluster alone cannot settle either voucher. [Sectional phylogeny](https://www.nature.com/articles/s41598-021-92261-5) · [UNITE record for PP998784](https://unite.ut.ee/bl_forw.php?id=17619465)
+- **L. edodes.** MH856832.1 and MH859349.1 list CBS 226.51 and CBS 454.69. Their SH is labelled only Agaricomycetes, so it offers no species-level corroboration and does not name a competing species. Both retain holds for identity confirmation and precise boundaries. Four other accessions, PX626617.1 through PX626620.1, share the MP15 isolate within one study. [CBS barcode study](https://pubmed.ncbi.nlm.nih.gov/29955203/)
+
+### Duplicate and specimen grouping
+
+Exact accession versions must be unique in the manifest. The duplicate table reports full raw sequence repeats, normalized ITS repeats, specimen connections, and connected leakage groups separately. Hashing the lexicographically smaller of the sequence and its reverse complement catches opposite-orientation copies. Twenty-two repeated full raw sequence groups and two repeated ITS groups were found. Only the bounded ITS hash represents the homologous marker. No accession stems were repeated in the current archive.
+
+Specimen links use institutional identifiers, iNaturalist observation identifiers, and accession metadata corroborated within a study. Short voucher codes require collection date and place in addition to a named study. Missing identifiers, labels such as `isolate 1`, and an institution code alone do not create a specimen link. Cross-field aliases such as a CBS culture accession also listed under strain map to the same key. The confirmed repeated primary specimen group is the four MP15 isolates. Further aliases may remain undocumented. For *A. phalloides*, the three P03 `AD` records carry different `tle` identifiers and dates under the same study, so `AD` alone was treated as an institution-level label. They stay together for evaluation via the exact ITS match.
+
+In *A. phalloides*, 50 accessions include 45 potential specimen groups over the raw set. Twenty extract to the same 594 bp KT003193.1 interval. Nineteen accepted records have 19 distinct specimen groups and contribute **one** independent analysis unit. Its 20th bounded record, PX306931.1, remains on provenance review. Samples collected separately can genuinely share an ITS barcode. Allowing that barcode to occur across training roles would still give the identification benchmark the answer sequence in advance.
+
+Leakage grouping connects specimen identifiers, versions of an accession stem and exact normalized ITS. Links are transitive, so a record sharing a specimen with a second record joins any sequence match made by the second record. All records contribute linkage evidence. Quarantined records stay out of the accepted pool. The benchmark uses one representative per accepted group, preferring direct boundary evidence, then a voucher and stable accession order.
+
+### Feasibility and P04 continuation
+
+The independent counts are **0, 0, 0, 0, 1, 0** in catalog order. To reach the 15/20/30 targets, the five species with zero groups each need 15/20/30 verified groups. *A. phalloides* needs 14/19/29 additional groups. The six-species balanced benchmark currently has zero complete sets. No actual reference, validation, or test counts or real cross-split leakage metrics exist. Synthetic tests verify deterministic allocation, species representation, metadata/FASTA consistency and rejection of cross-partition accession, exact ITS and specimen leaks.
+
+Keep the six approved species and the 15-per-species minimum for review. First seek independently supported ITS endpoints for the aggregate-only records already present. A separately reviewed marker caller or the source study's boundary annotations can provide evidence for another audit. The current P04 code uses local annotations and exact transfer. It adds no external boundary-calling dependency.
+
+For any team-approved targeted supplementation, use the P03 exact-species search and its both-spacer title query. Require nonpartial ITS1, 5.8S and ITS2 with reproducible endpoints or a documented validated extraction, plus voucher or culture identifiers and study links. For *A. muscaria*, require a voucher tied to a published narrow-lineage assignment against close relatives such as *A. persicina* and *A. regalis*. For *A. phalloides*, prioritize published vouchers yielding a bounded ITS sequence different from the KT003193.1 group. For *A. xanthodermus*, prioritize vouchers with explicit sectional comparisons that resolve the *A. karstomyces* question. For the three edible species, prioritize multiple distinct voucher or culture series, with cultivar and repeated isolate aliases checked. The available archive cannot show that 15 different death-cap barcodes can be obtained. Reassess that question with the team before changing the target or scope.
+
+### Running and explaining the pipeline
+
+From the repository root in PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.prepare_data --preprocess
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+For a team-reviewed, biologically feasible archive, `.\.venv\Scripts\python.exe -m scripts.prepare_data --split` reruns the audit and checks the same group minimum before writing final files. It currently exits with status 2 and lists each species shortfall. If raw records are missing on Duhan's checkout, restore the shared Git revision first. For an NCBI recovery, verify the exact saved expanded selection and pilot summaries are present, then run `.\.venv\Scripts\python.exe -m scripts.prepare_data --approved --max-per-species 50 --resume` in a shell with `NCBI_EMAIL`. A fixed accession version preserves sequence identity, while flat-file annotations can be revised independently. P03 reports a checksum difference so it can be compared against the shared original file.
+
+The project code in [preprocessing.py](../src/data/preprocessing.py) decides which features support a contiguous interval, checks QC policy and records one row per original accession. Biopython handles format parsing, location types and reverse complementation. [dataset_split.py](../src/data/dataset_split.py) orders the independent representatives, shuffles each class with seed 42, and uses the weakest class's available count capped at 30. It allocates whole groups with 3:1:1 weights and largest-remainder rounding. The reference library holds the barcodes Duhan's identification modules compare against. Validation selects alignment and rejection parameters. Test records stay reserved for the final evaluation. FASTA headers contain only sequence IDs, and the shared metadata schema supplies species and category for `ReferenceRecord`. No changes to Duhan's FASTA reader or identification interfaces are needed.
+
+The [QC log](../data/processed/qc_log.csv), [species summary](../results/tables/preprocessing_summary.csv), [taxonomy report](../results/tables/taxonomy_review.csv) and [duplicate report](../results/tables/duplicate_groups.csv) are reproducible audit outputs. The figures show [raw versus accepted records](../results/figures/p04_raw_vs_accepted.png), [bounded ITS lengths](../results/figures/p04_extracted_its_lengths.png), and [QC reasons](../results/figures/p04_qc_reasons.png). Any future processed FASTA and metadata should retain accession and source attribution. NCBI imposes no GenBank redistribution restrictions of its own, while original submitter rights can apply. [NCBI GenBank data policy](https://www.ncbi.nlm.nih.gov/genbank/about/)

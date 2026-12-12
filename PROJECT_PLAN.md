@@ -2,14 +2,14 @@
 
 **Ders:** CENG461 Bioinformatics | **Grup:** 23 | **Ekip:** Zeynep Gerçekdoğan, Duhan Demir  
 **Teslim hedefi:** 25 Aralık 2026 (ekip tarafından belirtilen tarih) | **İç bitirme hedefi:** 23 Aralık 2026  
-**Durum:** v1.7 — 12 Aralık 2026. P03 tamamlandı. Onaylı altı türün her biri için 50, toplam 300 GenBank dosyası manifest ile doğrulandı. P01 için Duhan'ın yerel testi ve ortak sürüm sabitleme teyidi bekliyor.
+**Durum:** v1.10 — 12 Aralık 2026. P03 tamamlandı ve 300 GenBank dosyası doğrulandı. P04-R2'de tam ITS 31, ITS2 27 bağımsız grup verdi. Tür başına 15 grup koşulu karşılanmadığı için nihai split bekliyor. P01 için Duhan'ın yerel testi ve ortak sürüm sabitleme teyidi bekliyor.
 **Repository:** `mushroom-dna-identification` | **Git aracı:** GitHub Desktop. “Mushroom DNA Identification” açıklayıcı kısa başlıktır; yeni bir ürün adı kullanılmaz.
 
 > Bu dosya projenin tek ortak teknik referansıdır. Her ajan, herhangi bir görevde kod yazmadan önce bu dosyayı ve ilgili mevcut kodu okumalıdır. Ortak sözleşmeler ancak iki ekip üyesinin onayıyla değiştirilir.
 
 ## 0. Güncel durum ve hızlı başlangıç (12 Aralık 2026)
 
-- **Zeynep:** P04'te Bölüm 16'daki tür, ITS sınırı ve tekrar incelemeleriyle başla. 15/tür asgari planlama hedefi, 20/tür tercih edilen hedef ve 30/tür üst hedeftir.
+- **Zeynep:** P04-R2 karşılaştırmasını ekipçe incele. Bölüm 17'deki tam ITS açıkları için ilk hedefli toplama grubunu değerlendir. 15/tür asgari planlama hedefi, 20 ve 30/tür ek hedeflerdir.
 - **Duhan:** Önce Bölüm 13'teki kurulum ve P01 ortak temel doğrulamasını tamamla. Ardından P05 FASTA Reader ile başla; gerçek veri setini bekleme.
 - **İki ekip üyesi:** 11 Aralık incelemesinde yerel `main` ve `zeynep` ile yerel `origin/main` ve `origin/zeynep` referansları, P01/P02'yi içeren `aff623e` commit'indeydi. Duhan kendi çalışma dalını ve yerel kurulumunu doğrular.
 - P02'de 42 kayıtta 23, P02-R'de 90 kayıtta 24, P02-R2'de 78 yeni kayıtta 21 ön eleme geçişi kaydedildi. Nihai QC ve bağımsız örnek sayıları P04'te belirlenecek.
@@ -242,7 +242,7 @@ Durumlar: `[ ]` başlamadı, `[~]` uygulama/araştırma yapıldı; inceleme veya
 | [~] | P02-R | Zeynep (karar ortak) | 90 yeni GenBank kaydı incelendi, 24 ön eleme geçişi; *L. edodes* ve koşullu 15/tür (90) önerisi ekip onayında | P02 | 1–2 s (ek araştırma) |
 | [~] | P02-R2 | Zeynep (karar ortak) | Beş alternatif, 78 yeni kayıt, 21 ön eleme; önerilen 6 tür, hedef ve yöntem planı ekip incelemesinde | P02-R | Ek araştırma |
 | [x] | P03 | Zeynep | Altı onaylı türün her birinde 50 GenBank kaydı, tutarlı manifest ve 15 UNITE bağlantısı doğrulandı | Karşılandı | 4–6 s |
-| [ ] | P04 | Zeynep | QC, orientation/duplicate kontrolü, split, metadata; veri testleri ve sayım tablosu | P03,P05 | 4–6 s |
+| [~] | P04 | Zeynep | P04-R2 tam ITS için 47 kabul ve 31 bağımsız grup, ITS2 için 86 kabul ve 27 grup verdi. Nihai veri seti bekliyor. | P03, P05, tür başına yeterli bağımsız grup ve ekip onayı | 4–6 s |
 | [ ] | P05 | Duhan | FASTA okuma, geçersiz giriş kontrolü; pytest fixture/test | P01 | 2–3 s |
 | [ ] | P06 | Duhan | NW skor matrisi + traceback; elle hesaplanmış örneklerle test | P01 | 4–5 s |
 | [ ] | P07 | Duhan | SW skor matrisi + traceback; sıfır/kısmi eşleşme testleri | P01 | 4–5 s |
@@ -531,3 +531,21 @@ Ham manifest `sequence_id,accession,source,requested_species,reported_species,ca
 Genişletilmiş çalışmada 253 yeni indirme ve 36 pilot dosyası olmak üzere 289 GenBank dosyası alındı. Telafi çalışması sekiz *A. muscaria* erişimini ve üç TLS proje ana kaydının yerine seçilen adayları indirdi. Son seçimde altı türün her birinde 50, toplam 300 kayıt doğrulandı. *L. edodes* adımındaki `WinError 5` sonrasında ham dosyalar ve manifest tutarlı bulundu. Eski hata durumundaki özet satırı çevrimdışı doğrulamayla düzeltildi. [İlk hata kaydı](data/raw/ncbi/initial_expanded_failures.csv) · [Toplama özeti](results/tables/data_collection_summary.csv)
 
 116 kayıt muhtemelen tam ITS ve bunların 84'ünde manuel inceleme bayrağı yok. P04'te *A. muscaria* dar tür atamaları, *A. phalloides* özdeş ITS grupları ve *A. xanthodermus* SH uyuşmazlıkları incelenir. ITS sınırları, yön, belirsiz bazlar ve tekrar eden örnekler kontrol edildikten sonra 90/120/180 bağımsız dizi hedefleri ve bölme uygunluğu değerlendirilir. [Tür bazında sonuçlar](docs/data_collection.md)
+
+## 17. P04 — ITS ön işleme ve veri uygunluğu
+
+300 ham kayıt yerelde doğrulandı. 24 kayıtta ITS1–5.8S–ITS2 sınırları desteklendi. 19 kayıt kabul edildi, 171 kısmi kayıt reddedildi ve 110 kayıt incelemeye alındı. Kabul edilen *A. phalloides* kayıtları bir 594 bp ITS dizisini paylaşıyor ve tek bağımsız analiz grubu oluşturuyor. Diğer beş türde kabul edilmiş bağımsız grup bulunmuyor. Üç türün arşivinde tam bölgeyi tek bir özellik olarak bildiren kayıtlar için ayrı sınır kanıtı gerekli. *A. muscaria* OR058506.1 etiketi voucher ve çok lokuslu çalışmayla destekleniyor, ITS sınır incelemesi sürüyor. İki *A. xanthodermus* SH uyuşmazlığı korunuyor. [P04 raporu](docs/data_preprocessing.md) · [Tür sayımları](results/tables/preprocessing_summary.csv)
+
+`python -m scripts.prepare_data --preprocess` QC tablolarını çevrimdışı üretir. `--split` seçeneği seed=42 ve %60/%20/%20 kuralını uygular ve her türde 15 bağımsız grup olmadan FASTA veya metadata yazmaz. Şimdiki arşivde *A. phalloides* için en az 14, öteki türlerin her biri için 15 ek doğrulanmış grup gerekli. 90/120/180 hedefleri değişmedi. P05 ve sentetik fixture'larla algoritma çalışmaları devam edebilir. Gerçek referans tabanlı P09–P14 deneyleri onaylı veri setini bekler. [QC günlüğü](data/processed/qc_log.csv)
+
+### P04-R — ITSx ile çıkarım ve uygunluk değerlendirmesi
+
+Yukarıdaki sayılar P04'ün GenBank anotasyonu tabanlı ilk çalışmasına aittir. ITSx 1.1.3 aynı 300 kayıtta 108 doğrulanmış tam profil çağrısı üretti. GenBank ile 20 sınır uyuşmazlığı incelemede tutuldu. Birleştirilmiş QC 92 tam aralık, 46 kabul, 186 ret ve 68 inceleme verdi. İlk QC tabloları `results/tables/p04_baseline/` altında saklandı. [Yöntem karşılaştırması](results/tables/its_extraction_comparison.csv)
+
+Bağımsız gruplar *A. bisporus* 6, *P. ostreatus* 10, *L. edodes* 6, *A. xanthodermus* 4, *A. phalloides* 3 ve *A. muscaria* 1. Öncelik tam ITS ve doğrulanmış voucher ile bu türlerin açıklarını hedeflemek. ITS2 ayrı bir değerlendirme seçeneği olarak incelenebilir. Ekip onayı olmadan tür listesi, tam ITS tanımı, 15 grup sınırı veya değerlendirme yöntemi değiştirilmez. Nihai split üretilmedi. [P04-R kanıt ve kurulum](docs/data_preprocessing.md#p04-r-results)
+
+### P04-R2 — Hedefli veri kurtarma ve ITS2 karşılaştırması
+
+P04-R'deki 68 inceleme kaydı yeniden değerlendirildi. WDG4 örnek kimliği yayınla doğrulandı ve *A. phalloides* tam ITS grubuna bir bağımsız birim eklendi. GenBank ve ITSx arasındaki 20 sınır uyuşmazlığı incelemede kaldı. Tam ITS'te 92 aralık, 47 kabul ve 31 bağımsız grup var. ITS2'de 173 aralık, 86 kabul ve 27 grup var. *A. muscaria* ITS2 grubunun QC referansıyla örtüşmesi nedeniyle ITS2 bu tür için uygun grup sağlamadı. [Marker karşılaştırması](results/tables/marker_feasibility_comparison.csv)
+
+Tam ITS ve onaylı altı tür korunarak ilk tamamlayıcı taramada tür başına en fazla 20 aday önerilir. Öncelik *A. muscaria*, *A. phalloides* ve *A. xanthodermus*. Canlı komut `NCBI_EMAIL` eksikliği nedeniyle başlamadı ve ek kayıt indirilmedi. Tam ITS için 90 hedefinde 59 bağımsız grup eksik. 10 grup/tür seçeneği de mevcut altı türle uygulanamıyor. Marker, tür kapsamı, veri boyutu ve değerlendirme tasarımı ekipçe onaylanana kadar nihai FASTA ve metadata üretilmez. [Tür bazında eksikler](results/tables/dataset_recovery_summary.csv) · [Yerel komutlar](docs/data_preprocessing.md#bounded-supplementary-run)

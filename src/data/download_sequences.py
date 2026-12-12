@@ -401,7 +401,7 @@ def annotate_unite(records: list[dict[str, str]], verification: list[dict[str, s
             row["notes"] = f'{row["notes"]} {note}'.strip()
 
 
-def load_manifest(path: Path) -> dict[str, dict[str, str]]:
+def load_manifest(path: Path, raw_path: str = "data/raw/ncbi") -> dict[str, dict[str, str]]:
     catalog = {}
     if not path.exists():
         return catalog
@@ -409,7 +409,7 @@ def load_manifest(path: Path) -> dict[str, dict[str, str]]:
         accession = row["accession"]
         if (not ACCESSION.fullmatch(accession) or accession in catalog or row["source"] != "ncbi"
                 or row["sequence_id"] != f"ncbi_{accession}"
-                or row["raw_file"] != f"data/raw/ncbi/{accession}.gb"
+                or row["raw_file"] != f"{raw_path}/{accession}.gb"
                 or not re.fullmatch(r"[0-9a-f]{64}", row["file_sha256"])):
             raise CollectionError("Manifest has an invalid path, checksum or repeated accession.")
         try:
@@ -501,7 +501,8 @@ def add_replacements(plan: dict, species: Species, limit: int, already_archived:
 
 
 def collect_species(species: Species, accessions: list[str], raw_dir: Path,
-                    manifest_path: Path, manifest: dict[str, dict[str, str]]) -> tuple[list[dict[str, str]], Counter]:
+                    manifest_path: Path, manifest: dict[str, dict[str, str]], *,
+                    raw_path: str = "data/raw/ncbi") -> tuple[list[dict[str, str]], Counter]:
     if len(accessions) != len(set(accessions)) or any(not ACCESSION.fullmatch(acc) for acc in accessions):
         raise CollectionError("Selection contains a repeated or invalid accession version.")
     records = []
@@ -530,6 +531,7 @@ def collect_species(species: Species, accessions: list[str], raw_dir: Path,
                 continue
             if prior and prior["preliminary_status"] == "manual_review":
                 row["preliminary_status"], row["notes"] = prior["preliminary_status"], prior["notes"]
+            row["raw_file"] = f"{raw_path}/{accession}.gb"
             manifest[accession] = row
             records.append(row)
             counts["cached"] += 1
@@ -553,6 +555,7 @@ def collect_species(species: Species, accessions: list[str], raw_dir: Path,
                 continue
             raw, record = fetched[accession]
             row = inspect_record(record, raw, species, date.today().isoformat())
+            row["raw_file"] = f"{raw_path}/{accession}.gb"
             if accession in manifest and row["file_sha256"] != manifest[accession]["file_sha256"]:
                 print(f"{accession}: redownload differs from the archived checksum; review the earlier manifest entry.")
                 counts["failed"] += 1

@@ -43,7 +43,7 @@ In VS Code, use **Python: Select Interpreter** and choose `.venv\Scripts\python.
 
 The P01 foundation includes the shared configuration and models, import and layout smoke tests, and a Streamlit welcome page that runs without data. P01 awaits both students’ setup confirmation. Each student should run the commands above and record the resolved versions with `python -m pip list`. Confirm the versions together before pinning them, and review and integrate P01 into `main` before starting independent development on `zeynep` and `duhan`.
 
-The [P02 species feasibility report](docs/species_research.md) records the species evidence and alternatives. Both students approved the six species in [the collection catalog](data/species.csv). P03 is complete with 300 verified GenBank records, 50 per species. Final QC and dataset splitting belong to P04.
+The [P02 species feasibility report](docs/species_research.md) records the species evidence and alternatives. Both students approved the six species in [the collection catalog](data/species.csv). P03 is complete with 300 verified GenBank records, 50 per species. P04-R2 found 31 independent full-ITS groups and 27 ITS2 groups. Both markers fall short of the 15-groups-per-species minimum.
 
 ## Shared dataset and Duhan’s setup
 
@@ -88,5 +88,24 @@ If the archive needs to be restored, resume the saved expanded selection from th
 ```
 
 The collector validates and reuses archived records, including the saved replacements. If Windows repeatedly denies a manifest replacement, close programs viewing the manifest before resuming. [Collection protocol](docs/data_collection.md)
+
+## P04 offline ITS quality control
+
+Run the audit from the repository root in PowerShell. It verifies the saved archive, imports the saved ITSx evidence, and writes the QC log, taxonomy and duplicate evidence, method comparison, species summary, and figures. The saved evidence keeps this audit offline and requires no ITSx installation on a second computer.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.prepare_data --compare-markers
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+`--preprocess --marker its2` runs only the ITS2 audit. `--split` checks the group minimum while publication awaits scope and evaluation approval. For a fresh profile run, use `--export-itsx` to write an input FASTA and `--itsx-prefix` to import completed output. [P04-R2 comparison and setup](docs/data_preprocessing.md#p04-r2--review-recovery-and-marker-comparison)
+
+For the first targeted full-ITS supplementary batch, run this from a PowerShell session with `NCBI_EMAIL` set.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.prepare_data --supplement --marker full --max-per-species 20
+```
+
+The batch resumes saved selections in `data/raw/supplementary/`. To prioritize one species, add `--species "Amanita muscaria"`. [Supplementary workflow](docs/data_preprocessing.md#bounded-supplementary-run)
 
 See the [project plan](PROJECT_PLAN.md) for the shared contracts and task assignments and the [decision log](docs/decisions.md) for the rationale behind the foundation.

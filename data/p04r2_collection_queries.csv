@@ -1,0 +1,7 @@
+species,study_filter,diversity_filter,evidence_url
+Agaricus bisporus,"cultivar[Title] OR CBS[All Fields] OR ATCC[All Fields]","voucher[Title] OR wild[All Fields] OR herbarium[All Fields]",https://www.ncbi.nlm.nih.gov/taxonomy/5341
+Pleurotus ostreatus,"CBS[All Fields] OR ATCC[All Fields] OR TENN[All Fields]","voucher[Title] OR strain[Title] OR herbarium[All Fields]",https://www.ncbi.nlm.nih.gov/taxonomy/5322
+Lentinula edodes,"CBS[All Fields] OR ATCC[All Fields] OR IFO[All Fields]","voucher[Title] OR wild[All Fields] OR strain[Title]",https://pubmed.ncbi.nlm.nih.gov/35490968/
+Agaricus xanthodermus,"Zhao[Author] OR Callac[Author] OR Kerrigan[Author]","voucher[Title] AND (Europe[All Fields] OR France[All Fields] OR Pakistan[All Fields] OR Sweden[All Fields])",https://www.nature.com/articles/s41598-021-92261-5
+Amanita phalloides,"Pringle[Author] OR Vellinga[Author] OR HKAS[All Fields]","voucher[Title] AND (France[All Fields] OR Italy[All Fields] OR Spain[All Fields] OR Sweden[All Fields])",https://pringlelab.botany.wisc.edu/pubs/Pringle_MolEcol_2009.pdf
+Amanita muscaria,"(Geml[Author] OR Zhou[Author]) AND (Europe[All Fields] OR Sweden[All Fields] OR Finland[All Fields] OR Russia[All Fields] OR BJTC[All Fields])","voucher[Title] AND (Finland[All Fields] OR Sweden[All Fields] OR France[All Fields] OR Germany[All Fields] OR BJTC[All Fields])",https://pubmed.ncbi.nlm.nih.gov/18547823/

@@ -1,0 +1,307 @@
+"""Write the P04 audit tables and a few compact quality-control figures."""
+
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from src.data.dataset_split import PARTITIONS, analysis_units
+from src.data.download_sequences import CollectionError, read_table, write_table
+from src.data.preprocessing import IUPAC_DNA, Candidate, Interval
+
+QC_FIELDS = (
+    "sequence_id", "status", "reason", "accession", "species", "raw_length_bp",
+    "extracted_length_bp", "its_start_0based", "its_end_exclusive", "original_strand",
+    "extraction_method", "annotation_evidence", "ambiguous_base_fraction", "invalid_characters",
+    "taxonomy_status", "specimen_group", "normalized_its_sha256", "leakage_group", "warnings", "source_url",
+    "annotation_method", "annotation_coordinates", "itsx_coordinates", "itsx_status", "itsx_components",
+    "method_comparison", "external_qc_reference_accessions",
+    "specimen_evidence_url", "specimen_evidence_reason",
+)
+SUMMARY_FIELDS = (
+    "species", "raw_records", "p03_likely_complete", "p03_partial", "p03_uncertain", "p03_manual_review",
+    "extracted_complete_its", "accepted", "rejected", "manual_review",
+    "extracted_its_min_bp", "extracted_its_max_bp", "unique_normalized_its",
+    "unique_accepted_its", "potential_specimen_groups", "accepted_specimen_groups",
+    "leakage_groups_with_extracts", "independent_analysis_units",
+)
+DUPLICATE_FIELDS = ("group_type", "group_id", "size", "species", "accessions", "accepted_members", "evidence")
+COMPARED_FIELDS = ("extracted_complete_its", "accepted", "rejected", "manual_review",
+                   "unique_normalized_its", "potential_specimen_groups", "accepted_specimen_groups",
+                   "independent_analysis_units")
+
+
+def coordinates(interval: Interval | None) -> str:
+    return f"[{interval.start}:{interval.end}) strand {interval.strand:+d}" if interval else ""
+
+
+def write_comparison(candidates: list[Candidate], summary: list[dict], tables: Path) -> None:
+    baseline_dir = tables / "p04_baseline"
+    baseline = {row["species"]: row for row in
+                read_table(baseline_dir / "preprocessing_summary.csv", SUMMARY_FIELDS)}
+    before = {row["accession"]: row for row in
+              read_table(baseline_dir / "qc_log.csv", QC_FIELDS[:QC_FIELDS.index("annotation_method")])}
+    if baseline.keys() != {row["species"] for row in summary}:
+        raise CollectionError("P04 baseline species do not match the current audit.")
+    if before.keys() != {item.accession for item in candidates}:
+        raise CollectionError("P04 baseline and revised archive accessions do not match.")
+    result = []
+    for row in summary:
+        species = row["species"]
+        items = [item for item in candidates if item.species == species]
+        original_methods = Counter(before[item.accession]["extraction_method"] for item in items)
+        previously_unbounded = [item for item in items if item.row["region"] == "likely_complete"
+                                and not before[item.accession]["extraction_method"]]
+        methods = Counter(item.annotation_interval.method for item in items if item.annotation_interval)
+        agreements = Counter(item.method_comparison for item in items)
+        ran = any(item.itsx_status != "not_run" for item in items)
+        result.append(dict(
+            species=species, raw_records=len(items),
+            p04_likely_complete_without_interval=len(previously_unbounded),
+            **{"previous_" + key: baseline[species][key] for key in COMPARED_FIELDS},
+            previous_annotated_components=original_methods["annotated_components"],
+            previous_annotated_flank_edges=original_methods["annotated_flank_edges"],
+            previous_exact_anchor=original_methods["exact_annotated_anchor"],
+            revised_annotated_components=methods["annotated_components"],
+            revised_annotated_flank_edges=methods["annotated_flank_edges"],
+            revised_explicit_cassette=methods["explicit_its_cassette"],
+            revised_exact_anchor=methods["exact_annotated_anchor"],
+            itsx_run="completed" if ran else "not_run",
+            itsx_validated_complete=sum(item.itsx_interval is not None for item in items) if ran else "",
+            itsx_resolved_previously_unbounded=sum(item.itsx_interval is not None
+                                                  for item in previously_unbounded) if ran else "",
+            itsx_its1_reported=sum("ITS1" in item.itsx_components for item in items) if ran else "",
+            itsx_its2_reported=sum("ITS2" in item.itsx_components for item in items) if ran else "",
+            itsx_only_selected=agreements["itsx_only"] if ran else "",
+            both_methods_agree=agreements["agreement"] if ran else "",
+            boundary_or_strand_disagreements=agreements["boundary_or_strand_disagreement"] if ran else "",
+            profile_conflicts_with_partial_or_features=(agreements["profile_conflicts_with_partial_annotation"]
+                + agreements["profile_conflicts_with_features"]) if ran else "",
+            **{"revised_" + key: row[key] for key in COMPARED_FIELDS},
+        ))
+    write_table(tables / "its_extraction_comparison.csv", tuple(result[0]), result)
+
+
+def summarize(candidates: list[Candidate]) -> list[dict]:
+    groups = analysis_units(candidates)
+    result = []
+    for species, units in groups.items():
+        entries = [item for item in candidates if item.species == species]
+        extracted = [item for item in entries if item.interval]
+        accepted = [item for item in entries if item.status == "accepted"]
+        lengths = [len(item.sequence) for item in extracted]
+        p03 = Counter(item.row["region"] for item in entries)
+        status = Counter(item.status for item in entries)
+        result.append(dict(
+            species=species, raw_records=len(entries), p03_likely_complete=p03["likely_complete"],
+            p03_partial=p03["partial"], p03_uncertain=p03["uncertain"],
+            p03_manual_review=sum(item.row["preliminary_status"] == "manual_review" for item in entries),
+            extracted_complete_its=len(extracted), accepted=len(accepted), rejected=status["rejected"],
+            manual_review=status["review"], extracted_its_min_bp=min(lengths, default=""),
+            extracted_its_max_bp=max(lengths, default=""),
+            unique_normalized_its=len({item.its_hash for item in extracted if item.its_hash}),
+            unique_accepted_its=len({item.its_hash for item in accepted}),
+            potential_specimen_groups=len({item.specimen_group for item in entries if item.specimen_group}),
+            accepted_specimen_groups=len({item.specimen_group for item in accepted if item.specimen_group}),
+            leakage_groups_with_extracts=len({item.leakage_group for item in extracted}),
+            independent_analysis_units=len(units),
+        ))
+    return result
+
+
+def qc_rows(candidates: list[Candidate]) -> list[dict]:
+    rows = []
+    for item in candidates:
+        interval = item.interval
+        rows.append(dict(
+            sequence_id=item.row["sequence_id"], status=item.status, reason="; ".join(item.reasons) or "passed",
+            accession=item.accession, species=item.species, raw_length_bp=item.row["length_bp"],
+            extracted_length_bp=len(item.sequence) if interval else "",
+            its_start_0based=interval.start if interval else "", its_end_exclusive=interval.end if interval else "",
+            original_strand=interval.strand if interval else "", extraction_method=interval.method if interval else "",
+            annotation_evidence=interval.evidence if interval else item.row["its_features"],
+            ambiguous_base_fraction=f"{item.ambiguous_fraction:.8f}" if item.ambiguous_fraction is not None else "",
+            invalid_characters="".join(sorted(set(item.sequence) - IUPAC_DNA)), taxonomy_status=item.taxonomy["decision"],
+            specimen_group=item.specimen_group, normalized_its_sha256=item.its_hash, leakage_group=item.leakage_group,
+            warnings="; ".join(item.warnings), source_url=item.row["source_url"],
+            annotation_method=item.annotation_interval.method if item.annotation_interval else "",
+            annotation_coordinates=coordinates(item.annotation_interval),
+            itsx_coordinates=coordinates(item.itsx_interval), itsx_status=item.itsx_status,
+            itsx_components="; ".join(item.itsx_components), method_comparison=item.method_comparison,
+            external_qc_reference_accessions="; ".join(item.qc_reference_accessions),
+            specimen_evidence_url=item.specimen_evidence_url, specimen_evidence_reason=item.specimen_evidence_reason,
+        ))
+    return rows
+
+
+def duplicate_rows(candidates: list[Candidate]) -> list[dict]:
+    groups = defaultdict(list)
+    for item in candidates:
+        for kind, key in (
+            ("accession_stem", item.accession.split(".")[0]), ("raw_sequence", item.row["raw_sequence_sha256"]),
+            ("normalized_its", item.its_hash), ("specimen", item.specimen_group), ("leakage", item.leakage_group),
+        ):
+            if key:
+                groups[(kind, key)].append(item)
+    result = []
+    for (kind, key), items in sorted(groups.items()):
+        if len(items) < 2:
+            continue
+        evidence = {
+            "accession_stem": "Multiple versions of the same accession stem.",
+            "raw_sequence": "Identical full raw sequences in either orientation.",
+            "normalized_its": "Identical complete ITS intervals in either orientation.",
+            "specimen": "Connected via institutional, observation or study-scoped identifiers.",
+            "leakage": "Connected via normalized ITS, accession versions or specimen evidence.",
+        }[kind]
+        if kind in {"specimen", "leakage"}:
+            keys = Counter(key for item in items for key in item.specimen_keys)
+            shared = [key for key, count in sorted(keys.items()) if count > 1]
+            if shared:
+                evidence += " Shared identifiers: " + " | ".join(shared)
+        result.append(dict(group_type=kind, group_id=key, size=len(items), evidence=evidence,
+                           species=" | ".join(sorted({item.species for item in items})),
+                           accessions=" | ".join(sorted(item.accession for item in items)),
+                           accepted_members=sum(item.status == "accepted" for item in items)))
+    return result
+
+
+def write_reports(candidates: list[Candidate], processed: Path, tables: Path, figures: Path, *,
+                  marker: str = "full", supplementary: bool = False) -> list[dict]:
+    summary = summarize(candidates)
+    label_conflicts = {"exact_match_to_taxonomy_hold", "conflicting_labels_in_leakage_group",
+                       "identical_raw_with_conflicting_labels"}
+    taxonomy = [dict(item.taxonomy, qc_status=item.status, qc_reasons="; ".join(item.reasons) or "passed",
+                     external_qc_reference_accessions="; ".join(item.qc_reference_accessions),
+                     specimen_evidence_url=item.specimen_evidence_url)
+                for item in candidates if item.taxonomy["decision"] != "submitted_label"
+                or item.row["preliminary_status"] == "manual_review" or label_conflicts.intersection(item.reasons)
+                or item.qc_reference_accessions or item.specimen_evidence_url]
+    taxonomy_fields = (*candidates[0].taxonomy, "qc_status", "qc_reasons",
+                       "external_qc_reference_accessions", "specimen_evidence_url")
+    suffix = ("" if marker == "full" else "_its2") + ("_with_supplement" if supplementary else "")
+    write_table(processed / f"qc_log{suffix}.csv", QC_FIELDS, qc_rows(candidates))
+    write_table(tables / f"preprocessing_summary{suffix}.csv", SUMMARY_FIELDS, summary)
+    write_table(tables / f"taxonomy_review{suffix}.csv", taxonomy_fields, taxonomy)
+    write_table(tables / f"duplicate_groups{suffix}.csv", DUPLICATE_FIELDS, duplicate_rows(candidates))
+    if not suffix:
+        write_comparison(candidates, summary, tables)
+        plot_qc(candidates, summary, figures)
+    return summary
+
+
+def write_recovery_reports(audits: dict[str, list[Candidate]], tables: Path) -> None:
+    before = {row["accession"]: row for row in read_table(
+        tables / "p04r_baseline" / "qc_log.csv", QC_FIELDS[:QC_FIELDS.index("specimen_evidence_url")])}
+    old_counts = {row["species"]: row for row in read_table(
+        tables / "p04r_baseline" / "preprocessing_summary.csv", SUMMARY_FIELDS)}
+    comparison, recovery, decisions = [], [], []
+    for marker, candidates in audits.items():
+        summary = summarize(candidates)
+        balanced = min(int(row["independent_analysis_units"]) for row in summary)
+        for row in summary:
+            species = row["species"]
+            items = [item for item in candidates if item.species == species]
+            groups = row["independent_analysis_units"]
+            original = [item for item in items if item.accession in before]
+            supplementary = [item for item in items if item.accession not in before]
+            accepted = [item for item in items if item.status == "accepted"]
+            original_groups = {item.leakage_group for item in accepted if item.accession in before}
+            new_groups = {item.leakage_group for item in supplementary if item.status == "accepted"}
+            comparison.append(dict(
+                marker=marker, species=species, raw_records=row["raw_records"],
+                extracted_marker_intervals=row["extracted_complete_its"],
+                **{key: value for key, value in row.items()
+                   if key not in {"species", "raw_records", "extracted_complete_its"}},
+                taxonomy_holds=sum(item.taxonomy["decision"] == "hold" for item in items),
+                cross_species_holds=sum("conflicting_labels_in_leakage_group" in item.reasons for item in items),
+                qc_reference_overlap=sum(bool(item.qc_reference_accessions) for item in items),
+                balanced_groups_per_species=balanced, balanced_total=balanced * len(summary),
+            ))
+            recovery.append(dict(
+                marker=marker, species=species, p04r_full_its_groups=old_counts[species]["independent_analysis_units"],
+                p04r_full_its_accepted=old_counts[species]["accepted"],
+                previous_review_pool=sum(before[item.accession]["status"] == "review" for item in original),
+                previous_review_now_accepted=sum(item.status == "accepted" and before[item.accession]["status"] == "review"
+                                                for item in original),
+                full_partial_now_accepted=sum(item.status == "accepted" and item.row["region"] == "partial"
+                                              for item in original),
+                supplementary_downloaded=len(supplementary),
+                supplementary_accepted=sum(item.status == "accepted" for item in supplementary),
+                additional_groups_from_supplement=len(new_groups - original_groups),
+                usable_groups=groups, shortfall_10=max(0, 10 - groups), shortfall_15=max(0, 15 - groups),
+                shortfall_20=max(0, 20 - groups), shortfall_30=max(0, 30 - groups),
+            ))
+        for item in candidates:
+            if item.accession not in before or before[item.accession]["status"] != "review":
+                continue
+            prior = before[item.accession]
+            decisions.append(dict(
+                accession=item.accession, species=item.species, marker=marker, previous_full_status=prior["status"],
+                previous_reason=prior["reason"], previous_annotation=prior["annotation_coordinates"],
+                previous_profile=prior["itsx_coordinates"], current_status=item.status,
+                current_reason="; ".join(item.reasons) or "passed",
+                endpoint_decision=("Independent evidence did not resolve the competing LSU boundary conventions."
+                                   if "boundary_or_strand_disagreement" == item.method_comparison else ""),
+                specimen_evidence=item.specimen_evidence_reason, evidence_url=item.specimen_evidence_url,
+            ))
+    for filename, rows in (("marker_feasibility_comparison.csv", comparison),
+                           ("dataset_recovery_summary.csv", recovery),
+                           ("p04r2_review_decisions.csv", decisions)):
+        write_table(tables / filename, tuple(rows[0]), rows)
+
+
+def plot_qc(candidates: list[Candidate], summary: list[dict], figures: Path) -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    figures.mkdir(parents=True, exist_ok=True)
+    names = [row["species"] for row in summary]
+    short = [f"{name[0]}. {name.split()[1]}" for name in names]
+    ids = list(range(len(names)))
+    fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+    ax.barh(ids, [row["raw_records"] for row in summary], color="#d5e3e8", label="Raw records")
+    ax.barh(ids, [row["accepted"] for row in summary], color="#147d78", label="Accepted")
+    ax.set(yticks=ids, yticklabels=short, xlabel="GenBank records", title="Raw and accepted candidates")
+    ax.invert_yaxis()
+    ax.legend(loc="lower right")
+    fig.savefig(figures / "p04_raw_vs_accepted.png", dpi=160)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+    for index, name in enumerate(names):
+        counts = Counter(len(item.sequence) for item in candidates if item.species == name and item.interval)
+        ax.scatter(list(counts), [index] * len(counts), s=[18 + 12 * n for n in counts.values()], color="#147d78")
+    ax.set(yticks=ids, yticklabels=short, xlabel="Extracted ITS length (bp)",
+           title="Bounded ITS intervals by species · marker area scales with count")
+    ax.invert_yaxis()
+    ax.grid(axis="x", alpha=.25)
+    fig.savefig(figures / "p04_extracted_its_lengths.png", dpi=160)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+    reasons = Counter(reason for item in candidates if item.status != "accepted" for reason in item.reasons)
+    entries = reasons.most_common(7)
+    ax.barh([name.replace("_", " ") for name, _ in entries], [count for _, count in entries], color="#546c84")
+    ax.invert_yaxis()
+    ax.set(xlabel="Records (one record can have several reasons)", title="Most frequent QC exclusions and holds")
+    fig.savefig(figures / "p04_qc_reasons.png", dpi=160)
+    plt.close(fig)
+
+
+def plot_partitions(summary: list[dict], figures: Path) -> None:
+    import matplotlib.pyplot as plt
+
+    species = sorted({row["species"] for row in summary})
+    short = [f"{name[0]}. {name.split()[1]}" for name in species]
+    counts = {(row["species"], row["split"]): row["records"] for row in summary}
+    fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+    left = [0] * len(species)
+    for split, color in zip(PARTITIONS, ("#147d78", "#de9f54", "#546c84")):
+        sizes = [counts[name, split] for name in species]
+        ax.barh(short, sizes, left=left, label=split.capitalize(), color=color)
+        left = [before + size for before, size in zip(left, sizes)]
+    ax.set(xlabel="Independent analysis units", title="Benchmark partition sizes")
+    ax.legend()
+    fig.savefig(figures / "p04_partition_counts.png", dpi=160)
+    plt.close(fig)

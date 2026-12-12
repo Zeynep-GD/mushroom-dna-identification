@@ -1,5 +1,7 @@
 # P03 · Automated ITS candidate collection
 
+P04-R2 adds a bounded, separately archived supplementary mode to this collector. The P03 manifest, saved selection and 300 GenBank files remain the frozen baseline. See the [supplementary workflow](data_preprocessing.md#bounded-supplementary-run) for query evidence, the exact PowerShell command, and the credential check result.
+
 ## Scope and current results
 
 Zeynep and Duhan approved *Agaricus bisporus*, *Pleurotus ostreatus*, *Lentinula edodes*, *Agaricus xanthodermus*, *Amanita phalloides* and *Amanita muscaria*. Both collection modes use the [approved species catalog](../data/species.csv). The temporary pilot catalog was retired after verifying that its names and categories match the approved selection. The pilot query and accession snapshot and all prior research evidence were retained. The academic labels describe named taxa for this project. Never use the project to decide whether a mushroom is safe to eat.

@@ -1,4 +1,4 @@
-"""Run P03 candidate collection from the repository root."""
+"""Run candidate collection or local ITS quality control from the repository root."""
 
 import argparse
 import json
@@ -19,6 +19,14 @@ def arguments() -> argparse.ArgumentParser:
     modes.add_argument("--pilot", action="store_true", help="Run a bounded pilot from the species catalog (default).")
     modes.add_argument("--approved", action="store_true",
                        help="Confirm both students approved the updated main catalog and reviewed the pilot.")
+    modes.add_argument("--preprocess", action="store_true", help="Audit the verified P03 archive offline.")
+    modes.add_argument("--split", action="store_true", help="Check group counts before team approval of publication.")
+    modes.add_argument("--compare-markers", action="store_true", help="Audit full ITS and ITS2 separately.")
+    modes.add_argument("--supplement", action="store_true", help="Collect a targeted, separately archived batch.")
+    modes.add_argument("--export-itsx", type=Path, metavar="FASTA", help="Export the checked raw archive for ITSx.")
+    parser.add_argument("--itsx-prefix", type=Path, help="Import a completed ITSx run in preprocessing or splitting.")
+    parser.add_argument("--marker", choices=("full", "its2"), help="Marker for audit or supplementary collection.")
+    parser.add_argument("--include-supplement", action="store_true", help="Audit or export verified supplementary records too.")
     parser.add_argument("--species", metavar="BINOMIAL", help="Collect only the named catalog species.")
     parser.add_argument("--max-per-species", type=int, metavar="N",
                         help="Maximum candidate accessions per species (pilot 6, approved 50).")
@@ -58,6 +66,69 @@ def load_plans(path: Path) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = arguments()
     args = parser.parse_args(argv)
+    audit_mode = args.preprocess or args.split or args.compare_markers
+    if args.itsx_prefix and not audit_mode:
+        parser.error("--itsx-prefix requires an offline audit.")
+    if args.include_supplement and not (audit_mode or args.export_itsx):
+        parser.error("--include-supplement requires an offline audit or ITSx export.")
+    if args.marker and (args.compare_markers or not (audit_mode or args.supplement)):
+        parser.error("--marker applies to a single-marker audit or supplementary collection.")
+    marker = args.marker or "full"
+    if args.supplement:
+        from src.data.supplementary_collection import collect_supplement
+
+        if args.extended:
+            parser.error("Supplementary collection uses its saved targeted queries.")
+        try:
+            rows = collect_supplement(DATA_DIR, marker, args.species,
+                                      20 if args.max_per_species is None else args.max_per_species)
+        except (CollectionError, OSError, ValueError) as error:
+            parser.exit(2, f"Supplementary collection: {error}\n")
+        for row in rows:
+            print(f"{row['species']}: {row['selected']} selected, {row['retrieved']} new, "
+                  f"{row['cached']} cached, {row['failed']} failed.")
+        return int(any(row["failed"] for row in rows))
+    if audit_mode or args.export_itsx:
+        if args.species or args.extended or args.resume or args.max_per_species is not None:
+            parser.error("Collection options do not apply to offline preprocessing or splitting.")
+        from config import FIGURES_DIR, PROCESSED_DATA_DIR
+        from src.data.dataset_split import split_dataset
+        from src.data.itsx import export_fasta
+        from src.data.preprocessing import APPROVED_CATEGORIES, audit_archive, read_archive, read_supplement
+        from src.data.preprocessing_report import write_recovery_reports, write_reports
+
+        try:
+            plans = load_plans(NCBI_RAW_DIR / "collection_plan.json")
+            records = read_archive(DATA_DIR, plans)
+            if args.include_supplement:
+                records.extend(read_supplement(DATA_DIR, records))
+            if args.export_itsx:
+                if args.export_itsx.suffix.lower() not in {".fa", ".fasta"} or args.export_itsx.exists():
+                    raise CollectionError("Choose a new .fa or .fasta file for the ITSx export.")
+                export_fasta(records, args.export_itsx)
+                return 0
+            if args.include_supplement and not args.itsx_prefix:
+                raise CollectionError("Specify --itsx-prefix for a new ITSx run over the combined archive.")
+            saved = TABLES_DIR.parent / "itsx" / "p04r"
+            prefix = args.itsx_prefix or (saved if saved.with_suffix(".summary.txt").exists() else None)
+            audits = {}
+            for selected_marker in (("full", "its2") if args.compare_markers else (marker,)):
+                candidates = audit_archive(DATA_DIR, plans, prefix, selected_marker, records)
+                audits[selected_marker] = candidates
+                summary = write_reports(candidates, PROCESSED_DATA_DIR, TABLES_DIR, FIGURES_DIR,
+                                        marker=selected_marker, supplementary=args.include_supplement)
+                for row in summary:
+                    print(f"{selected_marker} | {row['species']}: {row['accepted']} accepted, "
+                          f"{row['independent_analysis_units']} independent groups.")
+            if args.compare_markers:
+                write_recovery_reports(audits, TABLES_DIR)
+            if args.split:
+                expected = set(APPROVED_CATEGORIES)
+                split_dataset(candidates, expected)
+                raise CollectionError("Counts meet the minimum. Dataset publication awaits team approval of marker, scope and evaluation.")
+        except (CollectionError, OSError, ValueError) as error:
+            parser.exit(2, f"Preprocessing: {error}\n")
+        return 0
     limit = args.max_per_species if args.max_per_species is not None else (50 if args.approved else 6)
     if limit < 1 or (not args.approved and limit > 10):
         parser.error("Use a positive candidate limit, at most 10 per species in the pilot.")

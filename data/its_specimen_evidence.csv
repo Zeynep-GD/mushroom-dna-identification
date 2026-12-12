@@ -1,0 +1,3 @@
+accession,specimen_group,evidence_url,reason
+MH458939.1,study:sajs-2019-wdg-harvest,https://www.scielo.org.za/scielo.php?pid=S0038-23612019000100014&script=sci_arttext,"The case report matches MH458939 to field specimen WDG4. WDG1 and WDG4 came from the same follow-up harvest. Use a conservative shared harvest key rather than asserting separate genets."
+MH458938.1,study:sajs-2019-wdg-harvest,https://www.scielo.org.za/scielo.php?pid=S0038-23612019000100014&script=sci_arttext,"Potential supplementary accession from field specimen WDG1 in the same follow-up harvest as WDG4."

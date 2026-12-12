@@ -21,10 +21,13 @@ TREES_DIR = RESULTS_DIR / "trees"
 RANDOM_SEED = 42
 DEFAULT_SCORING = ScoringConfig()
 
-# P04 will establish quality-control limits.
+# The observed ITS intervals are species-dependent and unevenly annotated.
+# Use boundary evidence for completeness. Leave global length cutoffs unset.
 MIN_SEQUENCE_LENGTH_BP: int | None = None
 MAX_SEQUENCE_LENGTH_BP: int | None = None
-MAX_AMBIGUOUS_BASE_FRACTION: float | None = None
+MAX_AMBIGUOUS_BASE_FRACTION: float = 0.0
+MIN_GROUPS_PER_SPECIES = 15
+MAX_GROUPS_PER_SPECIES = 30
 
 # P13 will use validation data to select identification thresholds.
 MIN_IDENTITY_PCT: float | None = None
