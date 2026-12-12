@@ -2,18 +2,18 @@
 
 **Ders:** CENG461 Bioinformatics | **Grup:** 23 | **Ekip:** Zeynep Gerçekdoğan, Duhan Demir  
 **Teslim hedefi:** 25 Aralık 2026 (ekip tarafından belirtilen tarih) | **İç bitirme hedefi:** 23 Aralık 2026  
-**Durum:** v1.2 — 11 Aralık 2026. P02-R araştırması ve önerisi ekip incelemesine hazır. **Sıradaki adım: Zeynep ve Duhan'ın tür listesi ile veri hedefini onaylaması.** P01 için Duhan'ın yerel testi ve ortak sürüm sabitleme teyidi bekliyor.
+**Durum:** v1.3 — 12 Aralık 2026. P02-R2 araştırması, tür listesi ve yöntem önerisi ekip incelemesine hazır. **Sıradaki adım: Zeynep ve Duhan'ın kapsamı onaylaması.** P01 için Duhan'ın yerel testi ve ortak sürüm sabitleme teyidi bekliyor.
 **Repository:** `mushroom-dna-identification` | **Git aracı:** GitHub Desktop. “Mushroom DNA Identification” açıklayıcı kısa başlıktır; yeni bir ürün adı kullanılmaz.
 
 > Bu dosya projenin tek ortak teknik referansıdır. Her ajan, herhangi bir görevde kod yazmadan önce bu dosyayı ve ilgili mevcut kodu okumalıdır. Ortak sözleşmeler ancak iki ekip üyesinin onayıyla değiştirilir.
 
-## 0. Güncel durum ve hızlı başlangıç (11 Aralık 2026)
+## 0. Güncel durum ve hızlı başlangıç (12 Aralık 2026)
 
-- **Zeynep:** P02-R kanıtlarını Duhan ile incele. Öneri, *Amanita caesarea* yerine *Lentinula edodes* ile altı türü korumak ve tür başına 15 kayıt hedeflemek. Ekip kararı P03'ün önkoşuludur.
+- **Zeynep:** P02-R2 kanıtlarını Duhan ile incele. Önerilen altılı, önceki seçenekteki *O. olearius* yerine *A. muscaria* içerir. Koşullu hedef 15/tür, tercih edilen aralık yeterli bağımsız örnek bulunduğunda 20–30/tür. Ekip kararı P03'ün önkoşuludur (Bölüm 15).
 - **Duhan:** Önce Bölüm 13'teki kurulum ve P01 ortak temel doğrulamasını tamamla. Ardından P05 FASTA Reader ile başla; gerçek veri setini bekleme.
 - **İki ekip üyesi:** 11 Aralık incelemesinde yerel `main` ve `zeynep` ile yerel `origin/main` ve `origin/zeynep` referansları, P01/P02'yi içeren `aff623e` commit'indeydi. Duhan kendi çalışma dalını ve yerel kurulumunu doğrular.
-- P02'de 42 GenBank kaydının 23'ü, P02-R'de 90 yeni kaydın 24'ü ön elemeden geçti. Bu araştırma örneklerinin sayıları nihai QC veya bağımsız örnek sayısı olarak kullanılmaz.
-- Gün sonu kanıt ve kararları Bölüm 12'de; Duhan için başlangıç ve ajan yönlendirmesi Bölüm 13'te; P02-R kapsamı Bölüm 14'te bulunur.
+- P02'de 42 kayıtta 23, P02-R'de 90 kayıtta 24, P02-R2'de 78 yeni kayıtta 21 ön eleme geçişi kaydedildi. Nihai QC ve bağımsız örnek sayıları P04'te belirlenecek.
+- Önceki kanıtlar Bölüm 12 ve 14'te, Duhan'ın başlangıç rehberi Bölüm 13'te, güncel P02-R2 önerisi Bölüm 15'te bulunur.
 
 ## 1. Amaç ve kapsam
 
@@ -34,6 +34,7 @@ Mantarların ITS DNA dizilerini toplamak, Needleman–Wunsch (NW) ve Smith–Wat
 | Dil ve ortam | Python 3.12, VS Code, Windows, `.venv` |
 | Biyoinformatik | Biopython (FASTA, Entrez, doğrulama, Bio.Phylo) |
 | Algoritmalar | Python + NumPy ile kendi dinamik programlama ve traceback kodumuz |
+| Önerilen dış araçlar (ekip onayı bekliyor) | NCBI BLAST+ ile yerel heuristik arama, MAFFT ile çoklu hizalama, Biopython ile MSA uzaklıklarından Neighbor Joining |
 | Veri | Pandas, FASTA, CSV |
 | Grafikler | Matplotlib, Seaborn |
 | Metrikler | scikit-learn |
@@ -44,11 +45,13 @@ Mantarların ITS DNA dizilerini toplamak, Needleman–Wunsch (NW) ve Smith–Wat
 
 `requirements.txt` ortak bağımlılık listesidir: biopython, numpy, pandas, matplotlib, seaborn, scikit-learn, streamlit, pytest. Sürümler henüz sabitlenmedi. P01’de Zeynep tarafında kurulum başarılı; Duhan aynı ortamı doğruladıktan sonra ortak onayla sabitlenir (Bölüm 12–13). Yeni bağımlılık ortak onay gerektirir. Biopython hızlandırılmış hizalaması kullanılacaksa deneylerde uygulama türü açıkça belirtilir; kendi algoritmalarımızın testleri ve demosu korunur.
 
+**Önerilen Windows araç kurulumu.** BLAST+ için NCBI'nin Windows x64 kurucusu `blastn.exe` ve `makeblastdb.exe` sağlar. MAFFT'in resmî Windows arşivi kendi klasöründe açılır ve belgelenen `mafft.bat` başlatıcısı ile çalışır. Başlatıcı ve dosya yollarının boşluk içeren bir Windows çalışma alanında da çalışması entegrasyon sırasında doğrulanır. Bunlar ayrı yürütülebilir araçlardır. `requirements.txt` Python paketleri içindir. Kurulum belgeleri incelendi. Yerel kurulum ve sürüm/çalıştırma kontrolleri P10, P14 ve P16'ya bırakıldı. [NCBI Windows BLAST+](https://www.ncbi.nlm.nih.gov/books/NBK52637/) · [MAFFT Windows kılavuzu](https://mafft.ddbj.nig.ac.jp/alignment/software/windows_without_cygwin.html)
+
 ## 3. Veri planı
 
 - Ana kaynak: NCBI GenBank ([Nucleotide](https://www.ncbi.nlm.nih.gov/nuccore/)); öncelik güvenilir/voucher bilgili tam ITS kayıtları. Destekleyici kaynak: [UNITE](https://unite.ut.ee/). İki kaynak, tek bir ortak veri koleksiyonuna birleştirilir. UNITE'dan alınan kayıtlar ve/veya doğrulamalar ayrı izlenir; aynı kayıt iki kere sayılmaz.
 - Geçici katalogdaki 6 tür: *Agaricus bisporus*, *Pleurotus ostreatus*, *Amanita caesarea*, *Amanita phalloides*, *Agaricus xanthodermus*, *Omphalotus olearius*. İlk üçü ve son üçü araştırma kapsamında literatür etiketi adaylarıdır. P02-R, *A. caesarea* yerine *Lentinula edodes* önerisini iki ekip üyesinin incelemesine sunar (Bölüm 14).
-- Başlangıç hedefi tür başına 30 uygun kayıt, toplam 180 idi. P02-R koşullu toplama hedefi olarak tür başına 15, toplam 90 önerir. 180 yalnızca bağımsız ve uygun kayıtlar bulunduğunda değerlendirilecek üst hedeftir. Nihai kapsam ve hedef ortak onayla belirlenir.
+- Başlangıç hedefi tür başına 30 uygun kayıt, toplam 180 idi. Güncel P02-R2 önerisi en az 15 bağımsız ve kullanılabilir kayıt/tür (90 toplam), mümkünse 20–30/tür (120–180 toplam) hedefidir. Tür listesi ve hedef ortak onayla belirlenir. Örnek sayısı yetersiz kalırsa tasarım ekipçe tekrar değerlendirilir.
 - Aynı bölge: mümkün olduğunca tam ITS1–5.8S–ITS2; flanking bölgeleri, yönü (reverse complement gerekirse), uzunluk ve belirsiz baz oranı kontrol edilir. Kesin kalite eşikleri P04'te gerekçelendirilip `config.py` ve veri hazırlama kaydında tutulur. Başlangıç hedefi A/C/G/T karakterlerinden oluşan temiz diziler; belirsiz karakterli kayıtlar raporlanarak elenir. Yapay diziler gerçek veri olarak kullanılmaz.
 - Ham dosyalar değişmez. Kaynak, erişim tarihi, accession sürümü, voucher/örnek bilgisi, eleme gerekçesi saklanır. NCBI/UNITE verisinin kullanım ve atıf koşulları kontrol edilir. API e-posta/anahtarları ortam değişkeni ile alınır, repoya yazılmaz.
 - Tekrarlanan kayıtlar, aynı biyolojik örnek ve birebir aynı diziler split'ler arasında paylaşılmaz. Aynı dizinin farklı tür etiketiyle kaydedilmesi durumunda otomatik etiket seçilmez; kayıtlar ayrı incelemeye alınır. Veri sızıntısı kontrolü yapılır.
@@ -108,8 +111,10 @@ mushroom-dna-identification/
 │   │   ├── scoring.py            # Ortak alignment ölçüleri
 │   │   └── biopython_adapter.py  # Aynı skorlarla referans doğrulaması
 │   ├── identification/
-│   │   └── species_identifier.py # Referans karşılaştırma, ranking, ret
+│   │   ├── species_identifier.py # Referans karşılaştırma, ranking, ret
+│   │   └── blast_adapter.py      # Öneri: makeblastdb ve blastn çağrıları (P14)
 │   ├── analysis/
+│   │   ├── mafft_adapter.py      # Öneri: MAFFT çağrısı ve MSA okuma (P10)
 │   │   ├── similarity_matrix.py  # Pairwise identity matrisi
 │   │   ├── genetic_distance.py    # Uzaklık matrisi
 │   │   └── phylogenetic_tree.py   # NJ ağacı ve Newick çıktısı
@@ -126,7 +131,7 @@ mushroom-dna-identification/
 │   ├── alignment_comparison.py   # NW/SW ve Biopython doğruluk/süre testi
 │   ├── identification_benchmark.py # Validation + bağımsız test deneyleri
 │   ├── partial_sequence_test.py  # %100/75/50/25 dizi deneyi
-│   └── blast_comparison.py       # BLAST sonuçlarının karşılaştırma tablosu
+│   └── blast_comparison.py       # Öneri: yerel BLAST sonuçları ve ayrı uzak sorgu kaydı
 ├── tests/
 │   ├── test_initialization.py   # P01 ortak temel smoke testleri
 │   ├── test_fasta_reader.py
@@ -222,7 +227,7 @@ calculate_metrics(y_true: list[str], y_pred: list[str]) -> dict
 - Girdi DNA'sı uppercase A/C/G/T, boş değil. NW ve SW doğrusal gap cezası kullanır; başlangıç parametreleri +2/-1/-2. Eşit DP puanında traceback önceliği diagonal > up > left; SW maksimum hücre eşitliğinde ilk row-major hücre. SW sıfır hizalamada boş hizalama, score=0, identity/coverage=0 döndürür. Boş/geçersiz girdi `ValueError` üretir.
 - Identity = matches / alignment column count * 100; gap ve mismatch kolonları paydaya dahildir. Coverage = hizalanan sorgu/referans span'ı (end-start) / özgün dizi uzunluğu * 100. Global hizalamada span coverage %100'dür; bu, her bazın eşleştiği anlamına gelmez. NW/SW ham skorları farklı dizi uzunlukları arasında tek başına karşılaştırılmaz.
 - Tanımlama: her referansı hizala; `rank_score = identity_pct * query_coverage_pct / 100`. Tür başına en yüksek rank_score'lu kayıt tutulur. Eşitlikte score, sonra sequence_id ile deterministik sıralama; farklı türlerin eşit ya da çok yakın skoru varsa ambiguous. En iyi hit kimlik/coverage eşiğini karşılamıyorsa unknown. İki tür arasındaki rank_score farkı `min_margin` altında/eşitse ambiguous. Eşikler validation setiyle belirlenir, test öncesi dondurulur; hazır evrensel ITS eşiği varsayılmaz. Kısmi diziler ayrı deney olarak değerlendirilir. Bu kural önceden seçilen başlangıç yaklaşımıdır, validation kanıtıyla değiştirilebilir.
-- Uzaklık = 1 - global identity_pct / 100. Matris simetrik, köşegen identity 100 / distance 0. Temsilci diziler reference setten deterministik seçilir (örn. her türün kendi içindeki ortalama global identity'si en yüksek kayıt; eşitlik sequence_id). Uzaklık tabanlı NJ ağacı keşifsel ITS ilişkisi olarak yorumlanır, kesin tür filogenisi değildir. Zaman ve kurulum uygunsa çoklu dizi hizalaması (MSA) ile ek ağaç üretilir ve yöntem ayrı açıklanır. NJ için Biopython kullanılabilir.
+- P09 ikili benzerlik ve uzaklık temelini korur. Uzaklık = 1 - global identity_pct / 100. Matris simetrik, köşegen identity 100 / distance 0. P10 için önerilen ana ağaç girdisi, reference dizilerinin MAFFT hizalamasından elde edilen ayrı MSA uzaklık matrisidir. Varsa tür temsilcileri reference setten deterministik seçilir ve aynı MSA uzaklık matrisinden alınır. MSA politikası ve yöntem ayrımı Bölüm 7'de belgelenir.
 - Metrics: sınıf bazında ve macro precision/recall/F1, accuracy, confusion matrix, süre; unknown/ambiguous tahminleri bilinen test türlerinde hata olarak sayılır ve ayrı raporlanır. Macro metrikler hedef türler üzerinde hesaplanır. Tüm sonuçlar 0..1, UI yüzdelik gösterim uygulayabilir.
 - Sonuç CSV sözleşmesi: `predictions.csv`: sequence_id,true_species,predicted_species,status,algorithm,identity_pct,query_coverage_pct,rank_score,runtime_ms. Unknown/ambiguous için predicted_species alanı ilgili durum etiketi olur. `benchmark_metrics.csv`: algorithm,scenario,n_samples,accuracy,macro_precision,macro_recall,macro_f1,mean_runtime_ms. Farklı deney çıktıları birbirinin üzerine yazılmaz; senaryo/algoritma bilgisi korunur.
 
@@ -235,18 +240,19 @@ Durumlar: `[ ]` başlamadı, `[~]` uygulama/araştırma yapıldı; inceleme veya
 | [~] | P01 | Ortak | İskelet ve modeller hazır; Zeynep 3/3 test; Duhan kurulumu, sürüm sabitleme ve main entegrasyonu bekliyor | — | 2–3 s/kişi |
 | [~] | P02 | Zeynep | Araştırma hazır: 42 kayıt incelendi, 23 ön eleme; CSV takibi ve nihai karar P02-R’de | P01 | 2–3 s |
 | [~] | P02-R | Zeynep (karar ortak) | 90 yeni GenBank kaydı incelendi, 24 ön eleme geçişi; *L. edodes* ve koşullu 15/tür (90) önerisi ekip onayında | P02 | 1–2 s (ek araştırma) |
-| [ ] | P03 | Zeynep | NCBI indirme, UNITE araştırma/veri veya doğrulama, ham manifest | P02-R (nihai kapsam onayı) | 4–6 s |
+| [~] | P02-R2 | Zeynep (karar ortak) | Beş alternatif, 78 yeni kayıt, 21 ön eleme; önerilen 6 tür, hedef ve yöntem planı ekip incelemesinde | P02-R | Ek araştırma |
+| [ ] | P03 | Zeynep | NCBI indirme, UNITE araştırma/veri veya doğrulama, ham manifest | P02-R2 (nihai tür listesi ve hedef onayı) | 4–6 s |
 | [ ] | P04 | Zeynep | QC, orientation/duplicate kontrolü, split, metadata; veri testleri ve sayım tablosu | P03,P05 | 4–6 s |
 | [ ] | P05 | Duhan | FASTA okuma, geçersiz giriş kontrolü; pytest fixture/test | P01 | 2–3 s |
 | [ ] | P06 | Duhan | NW skor matrisi + traceback; elle hesaplanmış örneklerle test | P01 | 4–5 s |
 | [ ] | P07 | Duhan | SW skor matrisi + traceback; sıfır/kısmi eşleşme testleri | P01 | 4–5 s |
 | [ ] | P08 | Duhan | scoring.py, Biopython adapter, NW/SW score doğrulama ve süre ölçümü | P06,P07 | 3–4 s |
 | [ ] | P09 | Zeynep | Global similarity, within/between tür analizi ve distance CSV/heatmap | P04,P08 | 3–4 s |
-| [ ] | P10 | Zeynep | NJ ağaç, temsilci seçim kuralı, Newick ve görsel; sınırlama notları | P09 | 3–4 s |
+| [ ] | P10 | Zeynep | Öneri: MAFFT adaptörü, korunmuş/değişken sütunlar, MSA uzaklık matrisi, Biopython NJ, Newick ve görsel | P09, MAFFT ortam doğrulaması | 4–6 s |
 | [ ] | P11 | Duhan | Reference ranking, top türler, unknown/ambiguous, tanımlama testleri | P05,P08; gerçek veri P04 | 4–5 s |
 | [ ] | P12 | Zeynep | Accuracy/macro precision/recall/F1 ve confusion matrix; benchmark sonuçlarını doğrula | P04,P11 | 3–4 s |
-| [ ] | P13 | Duhan | NW/SW karşılaştırma scriptleri, validation eşikleri, tam/kısmi test tahminleri, süre CSV | P04,P11,P12 (metrik arayüzü) | 4–5 s |
-| [ ] | P14 | Ortak | Seçilmiş test dizilerinde BLAST karşılaştırması, database/tarih/hit kayıtları; bağımsız doğrulama olmadığını belirt | P04,P11 | 1–2 s/kişi |
+| [ ] | P13 | Duhan; Zeynep metrik denetimi | Öneri: NW/SW/yerel BLAST+ için ortak benchmark, validation ayarı, tam/kısmi test tahminleri ve süre CSV | P04,P11,P12 (metrik arayüzü), P14 yerel adaptör | 4–6 s |
+| [ ] | P14 | Ortak | Öneri: Duhan `blastn`/`makeblastdb` adaptörü ve testleri; Zeynep referans kimliği/manifest denetimi ve ayrı uzak BLAST değerlendirmesi | Yerel teslim P04,P05,P11; uzak karşılaştırma P13 test sonuçları sonrası | 2–3 s/kişi |
 | [ ] | P15 | Ortak | Streamlit: Zeynep analysis_views; Duhan identification_views; app.py tek giriş | P09–P13 | 3–4 s/kişi |
 | [ ] | P16 | Ortak | Entegrasyon, temiz kurulum, gerçek örnek + hatalı input + belirsiz tür testleri | P14,P15 | 2–3 s/kişi |
 | [ ] | P17 | Ortak | ≥12 sayfa rapor, README, atıflar ve bireysel katkı; Zeynep veri/ağaç/metrik, Duhan algoritmalar/tanımlama/deney yöntemleri | P01–P16 (paralel taslak) | 4–5 s/kişi |
@@ -257,12 +263,13 @@ Bireysel efor tahmini: Zeynep 19–27 saat; Duhan 21–27 saat. Başlangıçta i
 ## 7. Deney ve teslim kabul kriterleri
 
 1. NW/SW: küçük elle hesaplanan örnekler, özdeş dizi, mismatch, gap, farklı uzunluk, SW sıfır, geçersiz girdi ve Biopython optimum skor karşılaştırması. Skorlar aynı scoring parametreleriyle kontrol edilir. Birden fazla optimal hizalama olabileceği açıklanır.
-2. Sınıflandırma: validation ile eşikler seçilir; test seti en son bir kez nihai karşılaştırma için kullanılır. Her iki algoritma aynı split ve parametrelerle değerlendirilir. Accuracy, macro precision, recall, F1, confusion matrix ve süre gerçek sonuçlarla üretilir.
-3. Kısmi dizi: sabit seed ile test dizilerinin %100, %75, %50, %25'lik parçaları seçilir; yöntem ve kesim konumu kaydedilir. Aynı parçalar her iki algoritmaya verilir. Sonuçlar senaryo bazında raporlanır.
-4. BLAST: az sayıda test örneğinin karşılaştırması; kendi accession'ının veya aynı örneğin BLAST veri tabanında bulunabileceği açıkça belirtilir. BLAST farklı referans havuzu kullandığı için adil hız/accuracy benchmark'ı sayılmaz.
+2. **Önerilen sınıflandırma deneyi.** Ekibin Python/NumPy ile yazdığı NW (global) ve SW (local) ile NCBI'nin heuristik `blastn` araması aynı gruplu reference, validation ve test bölümlerini kullanır. `makeblastdb` yerel nükleotit veritabanını yalnız `reference.fasta` üzerinden oluşturur. BLAST adaptörü resmî yürütülebilirleri çağırır; referans kimliği metadata ile eşleşir. NW/SW mevcut rank_score kuralını kullanır. Önerilen BLAST başlangıcı, kimlik ve sorgu kapsama eşiğini geçen tek en iyi HSP'yi referans başına seçmek, tür başına en iyi bit skorunu tutmak ve eşitlikte E-değeri, kapsama ve sequence_id ile kararlı sıralamaktır. HSP kimliği ve sorgu/referans kapsaması ayrı kaydedilir. Eşikler, yakın skor farkı ve arama ayarları validation'da seçilir ve test öncesi dondurulur. Hit bulunmadığında veya eşik altında unknown, yakın tür adaylarında ambiguous raporlanır. Farklı puanlama sistemlerinin ham skorları doğrudan karşılaştırılmaz.
+3. **Önerilen tam/kısmi deneyi.** Sabit seed ile her test dizisine %100, %75, %50, %25 senaryoları oluşturulur. Aynı parçalar ve kesim konumları üç yönteme verilir. Validation gerekiyorsa aynı kuralla yalnız validation dizilerinden parçalar oluşturulur. Senaryo bazında kimlik, kapsama, tahmin, süre, Accuracy, precision/recall, Macro F1 ve confusion matrix kaydedilir. Makine, iş parçacığı, araç sürümü, ayarlar ve batch büyüklüğü kaydedilir. Veritabanı hazırlama süresi ayrı raporlanır; sorgu sürelerinde süreç başlatma maliyeti belirtilir. Ortak sonuç CSV sözleşmesi kullanılır. BLAST'a özgü alanlar ayrı deney kanıtı olarak saklanır.
+4. **Uzak NCBI BLAST karşılaştırması.** Seçilmiş örneklerde veri tabanı, tarih ve hit'ler ayrı raporlanır. Aynı accession veya aynı örnek uzak veri tabanında bulunabilir. Bu arama yerel üç yöntemli değerlendirme ölçümlerine katılmaz.
 5. İsteğe bağlı: referansta olmayan türlerle unknown değerlendirmesi. Eşiklerin gerçek unknown performansını ölçmek için ayrı doğrulama ve test outgroup örnekleri gerekir. Bu yapı yoksa open-set başarısı iddia edilmez.
 6. UI: FASTA veya düz DNA girişi, algoritma seçimi, top matches, alignment/identity/coverage, veri görünümü, matrix/tree ve evaluation ekranı. Uygulama gerçek veriyle çevrimdışı demo yapabilmeli. Tür adı önerisi güvenli tüketim kararı değildir uyarısı görünür.
 7. Test çıktıları, grafikler ve tablolar yalnız çalıştırılmış gerçek deneylerden üretilir. Başarısızlıklar ve sınırlamalar saklanır; başarı hedefi uydurulmaz. Rapor ve arayüz sayıları aynı CSV çıktılarından alınır.
+8. **Önerilen MSA ve ağaç.** MAFFT yalnız reference FASTA üzerinde çoklu hizalama üretir. Korunmuş ve değişken sütunları karşılaştır. Önerilen p-uzaklığı, iki dizide de A/C/G/T olan karşılaştırılabilir sütunlardaki farklı baz oranıdır. Gap ve belirsiz bazlı çift sütunları hesaba katılmaz; politika ve kalite gerekçeleri kaydedilir. Gerekirse kötü hizalanmış sütunlar için tek bir belgelenmiş maske, yalnız referans hizalamasına bakılarak önceden belirlenir. Her çift için karşılaştırılabilir baz sayısı saklanır ve karşılaştırılabilir sütun yoksa uzaklık üretimi durdurulur. Ayrı MSA uzaklık matrisinden Biopython Neighbor Joining (Bio.Phylo) ile Newick ve görsel üretilir. MAFFT bu projede sınıflandırıcı olarak değerlendirilmez. ITS tabanlı ağaç tek marker üzerinden çıkarılan ilişkileri gösterir ve zehirlilik ya da kesin tür filogenisi hakkında hüküm vermez. [MAFFT](https://mafft.ddbj.nig.ac.jp/alignment/software/) · [Biopython Bio.Phylo](https://biopython.org/docs/latest/Tutorial/chapter_phylo.html)
 
 ## 8. Çalışma takvimi
 
@@ -280,6 +287,8 @@ Bireysel efor tahmini: Zeynep 19–27 saat; Duhan 21–27 saat. Başlangıçta i
 | 25 Aralık | Teslim | Teslim | Son teslim paketi |
 
 Bu tarihler hedef niteliğindedir, tamamlanma kanıtı değildir. P02-R kararı gecikirse P03 ve P04 buna göre kaydırılır; Duhan algoritma işlerini bağımsız sürdürebilir. Rapor taslağı 12 Aralık'tan itibaren paralel yazılır. Sunum sırası/saati doğrulanınca plan gerektiğinde öne çekilir.
+
+P02-R2 önerisi onaylanırsa P14 yerel adaptörü P13 benchmark'tan önce teslim edilir. Uzak BLAST notu P13'ten sonra hazırlanır. Ek araç işleri P10 (Zeynep, MAFFT), P14 (Duhan, yerel BLAST+) ve mevcut ortak doğrulama görevlerine dağıtılır. Gerekirse takvim ekipçe güncellenir.
 
 ## 9. Git ve ajan çalışma kuralları
 
@@ -502,3 +511,11 @@ to explain every major implementation decision and algorithm at the presentation
 **Kabul kriteri:** altı türün (veya ortak onaylı revize kapsamın) kaynaklı listesi, gerçek kayıt örnekleri, dengeli veri hedefi, bağımsız örnek/split riskleri ve P03 için uygulanabilir seçim kriterleri belgelenmiş olmalı; ekip kararını onaylamadan P03 başlamaz. Nihai uygun kayıt sayısı ancak P03/P04 sonrası bilinir.
 
 **Devam sırası:** Zeynep P02-R → kapsam onayı → P03 → P04 (P05 bağımlılığı); Duhan P01 doğrulama → P05 → P06 → P07 → P08. Sonraki görevler Bölüm 6'daki bağımlılıklarla yürütülür.
+
+## 15. P02-R2 — Son tür seçimi ve yöntem önerisi
+
+**12 Aralık 2026. Ekip incelemesinde.** Beş alternatif için NCBI ve UNITE sorgulandı. 77 aday kaydı ile bir takson çapraz kontrolü incelendi ve 21 kayıt ön elemeyi geçti. Sorgu adetleri ve ön geçişler bağımsız örnek olarak sayılmaz. [Araştırma ve kanıtlar](docs/species_research.md)
+
+**Önerilen altılı (C).** Akademik edible etiketi *Agaricus bisporus*, *Pleurotus ostreatus*, *Lentinula edodes*. Akademik poisonous etiketi *Agaricus xanthodermus*, *Amanita phalloides*, *Amanita muscaria*. *Agaricus* cins içi farklı kategori karşılaştırması korunur. *Amanita* çifti aynı kategori içinde yorumlanır. *A. muscaria* için dar tür kapsamı ve kaynak voucher teyidi, *A. phalloides* için birbirinden ayrılabilir ITS grupları önceliklidir.
+
+**Onay ve devir.** Her iki öğrenci tür listesini ve koşullu hedefi onayladıktan sonra `data/species.csv` mevcut şemayla güncellenir ve P03 başlar. P03, önce sınırlayıcı türlerde voucher, izolat ve accession ilişkilerini denetler. P04 aynı örnek ve özdeş ITS gruplarını ayırmadan split yapar. Araç ve görev kapsamı ortak onaya tabidir. P02-R kayıtları geçmiş araştırma kanıtı olarak tutulur. [Tür seçenekleri](results/tables/species_selection_options.csv) · [Karar günlüğü](docs/decisions.md)
