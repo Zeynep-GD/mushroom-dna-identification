@@ -1,2 +1,3 @@
 # Preserve the original GenBank bytes used by manifest SHA-256 checks.
 /data/raw/ncbi/*.gb -text
+/data/raw/supplementary/*.gb -text
