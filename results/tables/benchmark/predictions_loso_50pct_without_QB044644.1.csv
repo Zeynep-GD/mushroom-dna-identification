@@ -1,0 +1,211 @@
+sequence_id,true_species,predicted_species,status,algorithm,identity_pct,query_coverage_pct,rank_score,runtime_ms
+ncbi_MH856148.1,Agaricus bisporus,Agaricus bisporus,identified,nw,49.923,100.0,49.923,358.012
+ncbi_MH856840.1,Agaricus bisporus,Agaricus bisporus,identified,nw,49.923,100.0,49.923,362.643
+ncbi_MH858885.1,Agaricus bisporus,Pleurotus ostreatus,identified,nw,50.0852,100.0,50.0852,381.199
+ncbi_MH860762.1,Agaricus bisporus,ambiguous,ambiguous,nw,50.5085,100.0,50.5085,371.873
+ncbi_MH863182.1,Agaricus bisporus,Agaricus bisporus,identified,nw,49.923,100.0,49.923,360.562
+ncbi_PP850282.1,Agaricus bisporus,ambiguous,ambiguous,nw,51.9591,100.0,51.9591,373.792
+ncbi_PV109338.1,Agaricus bisporus,Agaricus bisporus,identified,nw,49.923,100.0,49.923,366.407
+ncbi_PV109339.1,Agaricus bisporus,ambiguous,ambiguous,nw,51.3605,100.0,51.3605,358.058
+ncbi_PV501041.1,Agaricus bisporus,Agaricus bisporus,identified,nw,49.923,100.0,49.923,362.465
+ncbi_PX626627.1,Agaricus bisporus,ambiguous,ambiguous,nw,50.339,100.0,50.339,363.558
+ncbi_PZ233994.1,Agaricus bisporus,ambiguous,ambiguous,nw,51.9591,100.0,51.9591,429.449
+ncbi_QB135990.1,Agaricus bisporus,ambiguous,ambiguous,nw,51.7888,100.0,51.7888,370.96
+ncbi_PP463017.1,Agaricus xanthodermus,ambiguous,ambiguous,nw,51.6074,100.0,51.6074,371.216
+ncbi_PP998784.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,nw,50.0768,100.0,50.0768,379.895
+ncbi_PQ210881.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,nw,49.7696,100.0,49.7696,373.345
+ncbi_PV661634.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,nw,50.0768,100.0,50.0768,373.039
+ncbi_PZ179932.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,nw,50.0768,100.0,50.0768,447.561
+ncbi_PZ179936.1,Agaricus xanthodermus,ambiguous,ambiguous,nw,50.0768,100.0,50.0768,436.987
+ncbi_PZ239150.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,nw,50.0768,100.0,50.0768,405.319
+ncbi_PZ239151.1,Agaricus xanthodermus,ambiguous,ambiguous,nw,50.6757,100.0,50.6757,374.482
+ncbi_PZ239152.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,nw,50.0768,100.0,50.0768,358.859
+ncbi_PZ239153.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,nw,50.0768,100.0,50.0768,371.693
+ncbi_PZ454499.1,Agaricus xanthodermus,ambiguous,ambiguous,nw,51.1905,100.0,51.1905,355.241
+ncbi_PZ454679.1,Agaricus xanthodermus,ambiguous,ambiguous,nw,50.0768,100.0,50.0768,352.718
+ncbi_KT003193.1,Amanita phalloides,Amanita phalloides,identified,nw,50.1689,100.0,50.1689,333.36
+ncbi_MH458939.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,335.699
+ncbi_OQ200155.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,552.906
+ncbi_OQ200156.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,372.447
+ncbi_OQ200157.1,Amanita phalloides,ambiguous,ambiguous,nw,50.0,100.0,50.0,359.549
+ncbi_OQ200158.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,360.331
+ncbi_OQ200159.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,361.234
+ncbi_PP156287.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,373.084
+ncbi_PP850738.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,362.344
+ncbi_PV529713.1,Amanita phalloides,ambiguous,ambiguous,nw,50.0,100.0,50.0,338.283
+ncbi_PV544749.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,342.573
+ncbi_PV544750.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,359.035
+ncbi_PV544753.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,370.925
+ncbi_PV544755.1,Amanita phalloides,ambiguous,ambiguous,nw,50.0,100.0,50.0,343.318
+ncbi_PV544756.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,351.015
+ncbi_PV544757.1,Amanita phalloides,ambiguous,ambiguous,nw,50.0,100.0,50.0,356.919
+ncbi_PV544758.1,Amanita phalloides,ambiguous,ambiguous,nw,50.0,100.0,50.0,377.218
+ncbi_PV659656.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,397.764
+ncbi_PV804301.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,363.894
+ncbi_PX663121.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,355.141
+ncbi_PZ271462.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,378.312
+ncbi_PZ382592.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,507.003
+ncbi_PZ454457.1,Amanita phalloides,Amanita phalloides,identified,nw,50.0,100.0,50.0,373.357
+ncbi_PZ466496.1,Amanita phalloides,ambiguous,ambiguous,nw,50.0,100.0,50.0,399.521
+ncbi_MH856831.1,Lentinula edodes,ambiguous,ambiguous,nw,50.3356,100.0,50.3356,394.679
+ncbi_MH856832.1,Lentinula edodes,ambiguous,ambiguous,nw,52.6405,100.0,52.6405,676.518
+ncbi_MH859349.1,Lentinula edodes,Lentinula edodes,identified,nw,49.925,100.0,49.925,404.671
+ncbi_PP923909.1,Lentinula edodes,Lentinula edodes,identified,nw,50.075,100.0,50.075,448.549
+ncbi_PV501006.1,Lentinula edodes,Lentinula edodes,identified,nw,50.075,100.0,50.075,400.351
+ncbi_PV501061.1,Lentinula edodes,Lentinula edodes,identified,nw,50.075,100.0,50.075,476.645
+ncbi_PX626617.1,Lentinula edodes,Lentinula edodes,identified,nw,50.075,100.0,50.075,456.988
+ncbi_PZ234000.1,Lentinula edodes,ambiguous,ambiguous,nw,53.7037,100.0,53.7037,501.806
+ncbi_PZ404871.1,Lentinula edodes,Lentinula edodes,identified,nw,49.7006,100.0,49.7006,485.825
+ncbi_MH395968.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,nw,50.0852,100.0,50.0852,862.682
+ncbi_MH395969.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,nw,50.0852,100.0,50.0852,530.122
+ncbi_MH395978.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,nw,50.0852,100.0,50.0852,479.812
+ncbi_PV501046.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,nw,50.0852,100.0,50.0852,632.011
+ncbi_PV501056.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,nw,50.0852,100.0,50.0852,581.343
+ncbi_PV501058.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,nw,49.9148,100.0,49.9148,739.083
+ncbi_PX064108.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,nw,50.0852,100.0,50.0852,1135.37
+ncbi_PZ234003.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,nw,49.9148,100.0,49.9148,1052.174
+ncbi_PZ234004.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,nw,50.0852,100.0,50.0852,723.84
+ncbi_QB181443.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,nw,50.0852,100.0,50.0852,814.187
+ncbi_QB228936.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,nw,50.0852,100.0,50.0852,737.844
+ncbi_QB228992.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,nw,50.0852,100.0,50.0852,353.443
+ncbi_QB382405.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,nw,50.0852,100.0,50.0852,360.088
+ncbi_MH856148.1,Agaricus bisporus,Agaricus bisporus,identified,sw,100.0,100.0,100.0,394.36
+ncbi_MH856840.1,Agaricus bisporus,Agaricus bisporus,identified,sw,100.0,100.0,100.0,399.805
+ncbi_MH858885.1,Agaricus bisporus,unknown,unknown,sw,93.1548,100.0,93.1548,400.151
+ncbi_MH860762.1,Agaricus bisporus,Agaricus bisporus,identified,sw,100.0,100.0,100.0,369.278
+ncbi_MH863182.1,Agaricus bisporus,Agaricus bisporus,identified,sw,100.0,100.0,100.0,367.296
+ncbi_PP850282.1,Agaricus bisporus,Agaricus bisporus,identified,sw,100.0,100.0,100.0,364.751
+ncbi_PV109338.1,Agaricus bisporus,Agaricus bisporus,identified,sw,100.0,100.0,100.0,371.069
+ncbi_PV109339.1,Agaricus bisporus,Agaricus bisporus,identified,sw,100.0,100.0,100.0,372.993
+ncbi_PV501041.1,Agaricus bisporus,Agaricus bisporus,identified,sw,100.0,100.0,100.0,355.87
+ncbi_PX626627.1,Agaricus bisporus,Agaricus bisporus,identified,sw,100.0,100.0,100.0,358.275
+ncbi_PZ233994.1,Agaricus bisporus,Agaricus bisporus,identified,sw,100.0,100.0,100.0,363.913
+ncbi_QB135990.1,Agaricus bisporus,Agaricus bisporus,identified,sw,99.6914,100.0,99.6914,361.618
+ncbi_PP463017.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,sw,99.6933,100.0,99.6933,371.676
+ncbi_PP998784.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,sw,100.0,100.0,100.0,374.506
+ncbi_PQ210881.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,sw,99.0798,100.0,99.0798,366.046
+ncbi_PV661634.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,sw,99.6933,100.0,99.6933,357.403
+ncbi_PZ179932.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,sw,100.0,100.0,100.0,359.945
+ncbi_PZ179936.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,sw,100.0,100.0,100.0,356.84
+ncbi_PZ239150.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,sw,100.0,100.0,100.0,374.41
+ncbi_PZ239151.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,sw,100.0,100.0,100.0,367.419
+ncbi_PZ239152.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,sw,100.0,100.0,100.0,374.919
+ncbi_PZ239153.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,sw,100.0,100.0,100.0,377.271
+ncbi_PZ454499.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,sw,100.0,100.0,100.0,391.158
+ncbi_PZ454679.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,sw,100.0,100.0,100.0,393.735
+ncbi_KT003193.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,352.084
+ncbi_MH458939.1,Amanita phalloides,Amanita phalloides,identified,sw,97.351,100.0,97.351,348.823
+ncbi_OQ200155.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,358.845
+ncbi_OQ200156.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,341.706
+ncbi_OQ200157.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,349.659
+ncbi_OQ200158.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,346.944
+ncbi_OQ200159.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,334.807
+ncbi_PP156287.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,333.986
+ncbi_PP850738.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,329.51
+ncbi_PV529713.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,329.664
+ncbi_PV544749.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,326.983
+ncbi_PV544750.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,338.491
+ncbi_PV544753.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,342.47
+ncbi_PV544755.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,344.973
+ncbi_PV544756.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,337.918
+ncbi_PV544757.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,338.078
+ncbi_PV544758.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,328.669
+ncbi_PV659656.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,337.553
+ncbi_PV804301.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,326.635
+ncbi_PX663121.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,360.553
+ncbi_PZ271462.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,342.609
+ncbi_PZ382592.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,326.431
+ncbi_PZ454457.1,Amanita phalloides,Amanita phalloides,identified,sw,99.6622,100.0,99.6622,326.712
+ncbi_PZ466496.1,Amanita phalloides,Amanita phalloides,identified,sw,100.0,100.0,100.0,327.645
+ncbi_MH856831.1,Lentinula edodes,Lentinula edodes,identified,sw,100.0,100.0,100.0,370.196
+ncbi_MH856832.1,Lentinula edodes,Lentinula edodes,identified,sw,100.0,100.0,100.0,391.085
+ncbi_MH859349.1,Lentinula edodes,Lentinula edodes,identified,sw,99.7006,100.0,99.7006,374.448
+ncbi_PP923909.1,Lentinula edodes,Lentinula edodes,identified,sw,100.0,100.0,100.0,362.614
+ncbi_PV501006.1,Lentinula edodes,Lentinula edodes,identified,sw,100.0,100.0,100.0,364.84
+ncbi_PV501061.1,Lentinula edodes,Lentinula edodes,identified,sw,100.0,100.0,100.0,363.178
+ncbi_PX626617.1,Lentinula edodes,Lentinula edodes,identified,sw,100.0,100.0,100.0,365.308
+ncbi_PZ234000.1,Lentinula edodes,Lentinula edodes,identified,sw,99.4012,100.0,99.4012,364.611
+ncbi_PZ404871.1,Lentinula edodes,Lentinula edodes,identified,sw,99.4012,100.0,99.4012,370.394
+ncbi_MH395968.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,sw,100.0,100.0,100.0,323.6
+ncbi_MH395969.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,sw,100.0,100.0,100.0,351.043
+ncbi_MH395978.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,sw,100.0,100.0,100.0,326.615
+ncbi_PV501046.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,sw,100.0,100.0,100.0,326.267
+ncbi_PV501056.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,sw,99.3243,100.0,99.3243,327.738
+ncbi_PV501058.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,sw,99.6599,100.0,99.6599,324.207
+ncbi_PX064108.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,sw,100.0,100.0,100.0,325.472
+ncbi_PZ234003.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,sw,99.3197,100.0,99.3197,323.832
+ncbi_PZ234004.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,sw,99.661,100.0,99.661,319.643
+ncbi_QB181443.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,sw,100.0,100.0,100.0,328.502
+ncbi_QB228936.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,sw,99.6599,100.0,99.6599,372.692
+ncbi_QB228992.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,sw,99.661,100.0,99.661,328.197
+ncbi_QB382405.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,sw,100.0,100.0,100.0,338.284
+ncbi_MH856148.1,Agaricus bisporus,Agaricus bisporus,identified,blastn,100.0,100.0,100.0,36.852
+ncbi_MH856840.1,Agaricus bisporus,Agaricus bisporus,identified,blastn,100.0,100.0,100.0,38.442
+ncbi_MH858885.1,Agaricus bisporus,unknown,unknown,blastn,93.1548,100.0,93.1548,36.626
+ncbi_MH860762.1,Agaricus bisporus,Agaricus bisporus,identified,blastn,100.0,100.0,100.0,34.915
+ncbi_MH863182.1,Agaricus bisporus,Agaricus bisporus,identified,blastn,100.0,100.0,100.0,36.996
+ncbi_PP850282.1,Agaricus bisporus,Agaricus bisporus,identified,blastn,100.0,100.0,100.0,36.591
+ncbi_PV109338.1,Agaricus bisporus,Agaricus bisporus,identified,blastn,100.0,100.0,100.0,37.744
+ncbi_PV109339.1,Agaricus bisporus,Agaricus bisporus,identified,blastn,100.0,100.0,100.0,35.37
+ncbi_PV501041.1,Agaricus bisporus,Agaricus bisporus,identified,blastn,100.0,100.0,100.0,35.702
+ncbi_PX626627.1,Agaricus bisporus,Agaricus bisporus,identified,blastn,100.0,100.0,100.0,35.959
+ncbi_PZ233994.1,Agaricus bisporus,Agaricus bisporus,identified,blastn,100.0,100.0,100.0,35.968
+ncbi_QB135990.1,Agaricus bisporus,Agaricus bisporus,identified,blastn,99.6914,100.0,99.6914,36.125
+ncbi_PP463017.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,blastn,99.6933,100.0,99.6933,35.936
+ncbi_PP998784.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,blastn,100.0,100.0,100.0,35.804
+ncbi_PQ210881.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,blastn,99.0798,100.0,99.0798,36.237
+ncbi_PV661634.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,blastn,100.0,99.3865,99.3865,36.484
+ncbi_PZ179932.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,blastn,100.0,100.0,100.0,35.534
+ncbi_PZ179936.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,blastn,100.0,100.0,100.0,36.872
+ncbi_PZ239150.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,blastn,100.0,100.0,100.0,35.335
+ncbi_PZ239151.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,blastn,100.0,100.0,100.0,35.899
+ncbi_PZ239152.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,blastn,100.0,100.0,100.0,40.026
+ncbi_PZ239153.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,blastn,100.0,100.0,100.0,40.879
+ncbi_PZ454499.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,blastn,100.0,100.0,100.0,35.192
+ncbi_PZ454679.1,Agaricus xanthodermus,Agaricus xanthodermus,identified,blastn,100.0,100.0,100.0,36.814
+ncbi_KT003193.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,37.799
+ncbi_MH458939.1,Amanita phalloides,unknown,unknown,blastn,97.351,100.0,97.351,36.301
+ncbi_OQ200155.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,41.121
+ncbi_OQ200156.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,40.79
+ncbi_OQ200157.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,36.943
+ncbi_OQ200158.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,36.673
+ncbi_OQ200159.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,38.192
+ncbi_PP156287.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,35.837
+ncbi_PP850738.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,39.337
+ncbi_PV529713.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,36.954
+ncbi_PV544749.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,36.498
+ncbi_PV544750.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,35.345
+ncbi_PV544753.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,35.807
+ncbi_PV544755.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,36.433
+ncbi_PV544756.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,37.689
+ncbi_PV544757.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,35.681
+ncbi_PV544758.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,36.182
+ncbi_PV659656.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,34.872
+ncbi_PV804301.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,36.072
+ncbi_PX663121.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,37.192
+ncbi_PZ271462.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,36.112
+ncbi_PZ382592.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,35.521
+ncbi_PZ454457.1,Amanita phalloides,Amanita phalloides,identified,blastn,99.6622,100.0,99.6622,36.52
+ncbi_PZ466496.1,Amanita phalloides,Amanita phalloides,identified,blastn,100.0,100.0,100.0,36.986
+ncbi_MH856831.1,Lentinula edodes,Lentinula edodes,identified,blastn,100.0,100.0,100.0,40.923
+ncbi_MH856832.1,Lentinula edodes,Lentinula edodes,identified,blastn,100.0,100.0,100.0,39.873
+ncbi_MH859349.1,Lentinula edodes,Lentinula edodes,identified,blastn,99.7006,100.0,99.7006,39.922
+ncbi_PP923909.1,Lentinula edodes,Lentinula edodes,identified,blastn,100.0,100.0,100.0,39.364
+ncbi_PV501006.1,Lentinula edodes,Lentinula edodes,identified,blastn,100.0,100.0,100.0,43.869
+ncbi_PV501061.1,Lentinula edodes,Lentinula edodes,identified,blastn,100.0,100.0,100.0,42.936
+ncbi_PX626617.1,Lentinula edodes,Lentinula edodes,identified,blastn,100.0,100.0,100.0,47.471
+ncbi_PZ234000.1,Lentinula edodes,Lentinula edodes,identified,blastn,99.4012,100.0,99.4012,38.516
+ncbi_PZ404871.1,Lentinula edodes,Lentinula edodes,identified,blastn,99.4012,100.0,99.4012,43.985
+ncbi_MH395968.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,blastn,100.0,100.0,100.0,34.91
+ncbi_MH395969.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,blastn,100.0,100.0,100.0,35.014
+ncbi_MH395978.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,blastn,100.0,100.0,100.0,35.135
+ncbi_PV501046.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,blastn,100.0,100.0,100.0,35.441
+ncbi_PV501056.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,blastn,99.3197,100.0,99.3197,35.456
+ncbi_PV501058.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,blastn,99.6599,100.0,99.6599,35.541
+ncbi_PX064108.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,blastn,100.0,100.0,100.0,34.517
+ncbi_PZ234003.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,blastn,99.3197,100.0,99.3197,36.465
+ncbi_PZ234004.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,blastn,99.661,100.0,99.661,35.01
+ncbi_QB181443.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,blastn,100.0,100.0,100.0,33.724
+ncbi_QB228936.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,blastn,99.6599,100.0,99.6599,34.957
+ncbi_QB228992.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,blastn,99.661,100.0,99.661,36.273
+ncbi_QB382405.1,Pleurotus ostreatus,Pleurotus ostreatus,identified,blastn,100.0,100.0,100.0,39.053
