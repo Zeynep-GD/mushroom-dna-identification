@@ -162,6 +162,10 @@ def validation_evidence(
     records outside the haplotype and specimen group of ``q``. Returns
     (true species, evidence) pairs for the known and the removed-species round.
     """
+    missing = reference_ids - allowed_ids.keys()
+    if missing:
+        raise ValueError(f"No leave-one-haplotype-out fold for: {', '.join(sorted(missing))}")
+
     known, removed = [], []
     for query_id in sorted(reference_ids):
         species = species_of[query_id]
