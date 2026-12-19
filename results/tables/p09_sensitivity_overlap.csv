@@ -1,0 +1,3 @@
+scenario,within_pair_count,within_mean,within_min,within_max,between_pair_count,between_mean,between_min,between_max,overlap_width_pct_points,within_at_or_below_between_max,between_at_or_above_within_min
+A_full,535,98.75783987096277,66.3109756097561,100.0,1950,69.42171942546749,59.014084507042256,92.6829268292683,26.371951219512198,13,1311
+B_without_QB044644.1,522,99.55802950201482,96.13095238095238,100.0,1893,69.59822251615138,63.865546218487395,92.6829268292683,0.0,0,0

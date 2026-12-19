@@ -112,3 +112,13 @@ Implemented on the local `duhan` branch. **Every point marked "Proposal" needs a
 - **Proposal: outdated plan text.** Section 4 (folder tree) and Section 7, item 2, of `PROJECT_PLAN.md` still mention `validation.fasta`, `test.fasta` and a grouped reference/validation/test split. P04-FINAL replaced these with LOSO/LOHO, and the benchmark follows P04-FINAL. The old text was not edited.
 - **Remote BLAST.** `experiments/blast_comparison.py` was not created. It is reserved for Zeynep's separate remote comparison (P14).
 - **Use of AI tools.** Claude Code planned and wrote the code, tests, experiments and documents of this entry under Duhan's direction. Codex wrote independent NW/SW tests from the specification and reviewed the benchmark for data leakage. Google Antigravity (AGY) reviewed the BLAST adapter, the metrics and identification code, and the scientific claims. Codex and AGY worked on copies outside the repository. Both team members still need to review and understand this work before submission.
+
+## P09 — Global ITS comparison (19 December 2026)
+
+- P09 uses the integrated NW implementation and shared scoring. Each unordered specimen pair
+  uses the smaller sequence ID as the query to make tied tracebacks reproducible. The
+  global-alignment dissimilarity is `1 - identity_pct / 100`. P10 uses a separate MSA p-distance.
+- The main analysis retains all 71 specimens. The 70-specimen sensitivity analysis isolates
+  the effect of QB044644.1 and removes the observed overlap in identity ranges. Its taxonomic
+  status, the application thresholds, and the BLAST ranking/filtering order remain open
+  for joint review. [P09 results](genetic_similarity.md)
