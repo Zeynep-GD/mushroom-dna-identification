@@ -122,3 +122,16 @@ Implemented on the local `duhan` branch. **Every point marked "Proposal" needs a
   the effect of QB044644.1 and removes the observed overlap in identity ranges. Its taxonomic
   status, the application thresholds, and the BLAST ranking/filtering order remain open
   for joint review. [P09 results](genetic_similarity.md)
+
+## P10 — ITS phylogeny (19 December 2026)
+
+- MAFFT `--auto` independently aligned the full and sensitivity libraries with L-INS-i.
+  MSA p-distance uses only paired A/C/G/T sites and reports the comparable-position
+  counts. Biopython builds unrooted NJ trees and preserves negative branch lengths.
+- The main tree retains all 71 specimens. QB044644.1 sits outside the other
+  *P. ostreatus* tips. The sensitivity tree retains the 70 other specimens after
+  realignment. The 33 strings in 32 assigned groups are explained by the 592/594 bp
+  boundary alternatives in `hap_80baf9c48aae`. Dataset and fold assignments are unchanged.
+- QB044644.1 taxonomy and final inclusion, identification thresholds, BLAST
+  ranking/filtering, local BLAST+ availability, remaining P14 work, and shared
+  P15–P18 work remain open. [P10 method and results](phylogenetic_analysis.md)

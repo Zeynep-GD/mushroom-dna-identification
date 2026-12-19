@@ -96,4 +96,17 @@ Run the final offline publication pipeline from the repository root in PowerShel
 
 Historical P04 / P04-R / P04-R2 audit modes (`--preprocess`, `--compare-markers`, `--marker its2`) and baselines (`results/tables/p04_baseline/`, `p04r_baseline/`, `p04r2_baseline/`) remain preserved for full reproducibility. See the [P04-FINAL preprocessing report](docs/data_preprocessing.md#p04-final--five-species-dataset-finalization-and-evaluation-contract) for per-species counts, taxonomy decisions, and evaluation contracts.
 
+## P10 offline ITS phylogeny
+
+Install the official Windows MAFFT package and set `MAFFT_EXE` to its `mafft.bat`,
+or pass the launcher with `--mafft`. From the repository root run:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.run_phylogeny
+```
+
+The command independently aligns the full and sensitivity libraries and exports
+the aligned FASTAs, MSA p-distance matrices and unrooted NJ trees. The main
+analysis retains QB044644.1. [MAFFT setup, figures and findings](docs/phylogenetic_analysis.md)
+
 See the [project plan](PROJECT_PLAN.md) for the shared contracts and task assignments and the [decision log](docs/decisions.md) for the rationale behind the foundation.

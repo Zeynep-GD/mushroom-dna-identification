@@ -2,14 +2,14 @@
 
 **Ders:** CENG461 Bioinformatics | **Grup:** 23 | **Ekip:** Zeynep Gerçekdoğan, Duhan Demir  
 **Teslim hedefi:** 25 Aralık 2026 (ekip tarafından belirtilen tarih) | **İç bitirme hedefi:** 23 Aralık 2026  
-**Durum:** v1.17 — 19 Aralık 2026. **P09 uygulandı ve doğrulandı, ekip incelemesi bekliyor.** P04-FINAL ve P05 tamamlandı. P06–P08, P11–P13 ve P14'ün yerel BLAST+ bileşeni `zeynep` dalında mevcut. Sıradaki görev P10. Uygulama eşikleri ve BLAST karar sırası ortak incelemede.
+**Durum:** v1.18 — 19 Aralık 2026. **P10 tamamlandı ve gerçek veriyle doğrulandı.** P09 ve P10 çıktıları ekip incelemesinde. P04-FINAL ve P05 tamamlandı. P06–P08, P11–P13 ve P14'ün yerel BLAST+ bileşeni `zeynep` dalında mevcut. Uygulama eşikleri ve BLAST karar sırası ortak incelemede.
 **Repository:** `mushroom-dna-identification` | **Git aracı:** GitHub Desktop. “Mushroom DNA Identification” açıklayıcı kısa başlıktır; yeni bir ürün adı kullanılmaz.
 
 > Bu dosya projenin tek ortak teknik referansıdır. Her ajan, herhangi bir görevde kod yazmadan önce bu dosyayı ve ilgili mevcut kodu okumalıdır. Ortak sözleşmeler ancak iki ekip üyesinin onayıyla değiştirilir.
 
 ## 0. Güncel durum ve hızlı başlangıç (19 Aralık 2026)
 
-- **Zeynep:** P04-FINAL (`49dc6ac`, 59 test) ve P05 (76 test) tamamlandı. P09, ortak yükleyiciyle 5 türden 71 örneği (35 yenilebilir, 36 zehirli) analiz etti. Bölüm 20 sonuçları ve P10 önkoşullarını içerir.
+- **Zeynep:** P04-FINAL (`49dc6ac`, 59 test) ve P05 (76 test) tamamlandı. P09 ve P10, ortak yükleyiciyle 5 türden 71 örneği (35 yenilebilir, 36 zehirli) analiz etti. Sonuçlar Bölüm 20 ve 21'de bulunur.
 - **Duhan:** P06–P08, P11–P13 ve yerel BLAST+ adaptörü `zeynep` dalının `262f8b6` tabanında doğrulandı. Onaylanan görev takası geçerli (P05 Zeynep, P12 Duhan). Benchmark sonuçları ve ortak karar bekleyen öneriler [entegrasyon rehberinde](docs/integration_guide.md).
 - P02, P02-R ve P02-R2 ön elemelerinde sırasıyla 42 kayıttan 23, 90 kayıttan 24 ve 78 yeni kayıttan 21 geçiş kaydedildi. Nihai kalite kontrolü ve bağımsız örnek sayıları Bölüm 18.2'de bulunur.
 - Önceki kanıtlar Bölüm 12, 14 ve 15'te, Duhan'ın başlangıç rehberi Bölüm 13'te, doğrulanmış P03 ve P04 sonuçları Bölüm 16 ve 17'de bulunur.
@@ -116,7 +116,8 @@ mushroom-dna-identification/
 │   │   ├── mafft_adapter.py      # Öneri: MAFFT çağrısı ve MSA okuma (P10)
 │   │   ├── similarity_matrix.py  # Pairwise identity matrisi
 │   │   ├── genetic_distance.py    # Uzaklık matrisi
-│   │   └── phylogenetic_tree.py   # NJ ağacı ve Newick çıktısı
+│   │   ├── msa_distance.py       # MSA p-uzaklığı ve karşılaştırılan baz sayısı (P10)
+│   │   └── phylogenetic_tree.py   # NJ ağacı (P10)
 │   ├── evaluation/
 │   │   ├── metrics.py            # Sınıflandırma metrikleri
 │   │   └── visualization.py      # Confusion matrix ve sonuç grafikleri
@@ -125,7 +126,8 @@ mushroom-dna-identification/
 │       └── identification_views.py # Alignment ve identification ekranları
 ├── scripts/
 │   ├── prepare_data.py           # Veri hazırlama komut giriş noktası
-│   └── run_analysis.py           # Matris/ağaç üretme giriş noktası
+│   ├── run_analysis.py           # P09 ikili benzerlik ve uzaklık matrisleri
+│   └── run_phylogeny.py          # P10 MAFFT, p-uzaklığı ve ağaçlar
 ├── experiments/
 │   ├── alignment_comparison.py   # NW/SW ve Biopython doğruluk/süre testi
 │   ├── identification_benchmark.py # Validation + bağımsız test deneyleri
@@ -257,7 +259,7 @@ Durumlar: `[ ]` başlamadı, `[~]` uygulama/araştırma yapıldı; inceleme veya
 | [~] | P07 | Duhan | **Uygulandı, ekip incelemesi bekliyor (15 Aralık).** SW skor matrisi + traceback; sıfır/kısmi eşleşme testleri | P01 | 4–5 s |
 | [~] | P08 | Duhan | **Uygulandı, ekip incelemesi bekliyor (15 Aralık):** Biopython ile 1.122/1.122 skor eşit. scoring.py, Biopython adapter, NW/SW score doğrulama ve süre ölçümü (gerçek P09 entegrasyonu için önkoşul) | P06,P07 | 3–4 s |
 | [~] | P09 | Zeynep | **Uygulandı ve doğrulandı (19 Aralık), ekip incelemesi bekliyor.** Global NW benzerliği, uzaklık, tür özeti, ısı haritaları ve QB044644.1 duyarlılık analizi | P04, P05, P06, P08 (karşılandı) | 3–4 s |
-| [ ] | P10 | Zeynep | MAFFT adaptörü, korunmuş/değişken sütunlar, ayrı MSA p-uzaklığı, Biopython NJ, Newick ve görsel | P09 ekip incelemesi, MAFFT ortam doğrulaması ve MSA boşluk politikası | 4–6 s |
+| [x] | P10 | Zeynep | **Tamamlandı ve doğrulandı (19 Aralık).** MAFFT v7.526, bağımsız 71/70 örnek hizalamaları, MSA p-uzaklığı, NJ/Newick ve şekiller | P04/P05/P09 ve yerel MAFFT doğrulandı | 4–6 s |
 | [~] | P11 | Duhan | **Uygulandı, ekip incelemesi bekliyor (15 Aralık);** uygulama eşikleri ortak karar bekliyor. Reference ranking, top türler, unknown/ambiguous, tanımlama testleri | P05 (hazır), P08; gerçek veri entegrasyonu P04 onaylı veri seti (hazır) | 4–5 s |
 | [~] | P12 | Duhan | **Uygulandı, ekip incelemesi bekliyor (15 Aralık).** **Zeynep'ten Duhan'a devredildi:** Accuracy/macro precision/recall/F1 ve confusion matrix; benchmark sonuçlarını doğrula | P04 onaylı veri seti ve değerlendirme tasarımı (hazır), P11 | 3–4 s |
 | [~] | P13 | Duhan | **Uygulandı, ekip incelemesi bekliyor (15 Aralık);** sonuçlar ve sınırlılıklar: `docs/integration_guide.md`. Öneri: NW/SW/yerel BLAST+ için ortak benchmark, bağımsız parametre seçimi, tam/kısmi test tahminleri ve süre CSV | P04 onaylı veri seti ve değerlendirme tasarımı (hazır), P11, P12, P14 yerel adaptör | 4–6 s |
@@ -664,3 +666,10 @@ Tam ITS ve onaylı altı tür korunarak ilk tamamlayıcı taramada tür başına
 - **Sonuç.** A (71 × 71, 2.485 çift) senaryosunda tür içi ortalama %98,76, türler arası ortalama %69,42. İki *Agaricus* türü arasındaki 144 çiftin ortalaması %91,76 (aralık %88,81–92,68). QB044644.1 çıkarıldığında B (70 × 70, 2.415 çift) senaryosunda *P. ostreatus* tür içi ortalaması %94,69'dan %99,37'ye çıktı. A'daki gözlenen aralık örtüşmesi B'de kalktı ve %92,68 ile %96,13 arasında 3,45 yüzde puanlık ayrım oluştu. Bu bulgular mevcut örnekleri betimler. QB044644.1 veri setinde ve ana analizde korunur.
 - **Doğrulama.** `python -m scripts.run_analysis` çevrimdışı çalıştı (23,93 sn hizalama, 28,11 sn toplam). Başlangıçta 131 test, sonrasında 142 test geçti. Yerel BLAST+ yürütücüleri bulunmadığından mevcut 3 test her iki çalışmada otomatik atlandı. Veriler ve Duhan'ın deney çıktıları değişmedi. 300 özgün dosyanın SHA-256 özeti manifestle eşleşti. 30 ek dosyanın Git kopyası manifestle eşleşti ve Windows çalışma kopyalarında yalnızca CRLF satır sonu farkı bulundu. [Yöntem, tablolar ve şekiller](docs/genetic_similarity.md)
 - **Açık ortak kararlar.** QB044644.1 taksonomisi, uygulamanın identity/coverage/margin eşikleri ve BLAST için sıralama ile filtreleme önceliği ortak incelemede. P09'daki aralıklar uygulama eşiği seçmek için kullanılmaz. P10 öncesinde MAFFT yürütücüsü, girdi ve çıktı yolları ile MSA boşluk politikası doğrulanmalı. P10 p-uzaklığı ayrı MSA'dan hesaplanır. P09 uzaklığı bu ağacın girdisi değildir.
+
+## 21. P10 — Çoklu dizi hizalaması ve filogenetik analiz (19 Aralık 2026)
+
+- **Yöntem.** `python -m scripts.run_phylogeny` resmî Windows MAFFT v7.526 başlatıcısıyla çalıştı. `--auto --nuc --thread 1 --inputorder` iki senaryoda da L-INS-i seçti. `build_msa_distance_matrices(aligned: dict[str, str]) -> tuple[pd.DataFrame, pd.DataFrame]` iki dizide de A/C/G/T bulunan sütunlarda farklı baz oranını ve karşılaştırılan baz sayısını döndürür. `build_nj_tree(distances: pd.DataFrame) -> Tree` ile Biopython köksüz NJ ağacı üretti. Negatif dallar korunur.
+- **Sonuç.** A'da 71 örnek, 847 sütun, %26,63 boşluk ve 71 yaprak. QB044644.1 çıkarılıp tekrar hizalanan B'de 70 örnek, 802 sütun, %22,53 boşluk ve 70 yaprak. İki *Agaricus* türü her iki ağaçta ortak bir grup içinde ayrı kümelendi (türler arası ortalama p-uzaklığı 0,07791). QB044644.1, diğer 13 *P. ostreatus* örneğinin dışında uzun bir daldadır. Çıkarılınca tür içi ortalama 0,05391'den 0,00363'e düştü. 33 dizi ve 32 haplotip farkı `hap_80baf9c48aae` grubundaki 592/594 bp ITS sınırından kaynaklanır. Veri ve fold atamaları değişmedi.
+- **Doğrulama ve teslim.** Yayımlanan çalıştırma 45,82 sn sürdü. Başlangıçta 142, sonrasında 157 test geçti. Yerel BLAST+ eksikliği nedeniyle mevcut üç test atlandı. Hizalanmış FASTA ve Newick dosyaları `results/trees/`, matrisler ve özetler `results/tables/`, PNG ve SVG şekilleri `results/figures/` altında `p10_` önekiyle yer alır. [P10 kurulum ve sonuçları](docs/phylogenetic_analysis.md)
+- **Ortak inceleme.** QB044644.1 taksonomisi ve nihai veri seti üyeliği, tanımlama eşikleri, BLAST sıralama/filtreleme, yerel BLAST+ kurulumu, kalan P14 işleri ve P15–P18 ortak görevleri açıktır. Ağaç tek ITS markerına dayanır ve bu kütüphanedeki ilişkileri betimler.

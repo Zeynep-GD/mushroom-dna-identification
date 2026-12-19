@@ -158,3 +158,12 @@ Sensitivity analysis, LOHO without `QB044644.1` (70 queries):
   near the cutoff of 10.
 - All queries must have the same orientation as the references. Reverse complements are not searched.
 - The result is not advice on whether a mushroom can be eaten.
+
+## 8. Offline P10 phylogeny
+
+Run `python -m scripts.run_phylogeny` after installing MAFFT and setting
+`MAFFT_EXE` or passing `--mafft`. The main tree uses all 71 references.
+The 70-tip sensitivity tree is built from an independent MAFFT alignment.
+The output p-distances use pairwise deletion of gaps and ambiguous bases.
+P13 continues to use the published LOSO and LOHO manifests independently of
+these trees. [Setup, output paths and results](phylogenetic_analysis.md)
