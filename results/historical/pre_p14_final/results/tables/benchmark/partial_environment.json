@@ -1,0 +1,20 @@
+{
+  "python": "3.12.10",
+  "operating_system": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "logical_cpus": 16,
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  },
+  "blast": "blastn: 2.17.0+",
+  "blastn_options": "-task blastn -strand plus -dust no -evalue 10 -max_target_seqs 5000 -num_threads 1",
+  "scoring_nw_sw": {
+    "match": 2,
+    "mismatch": -1,
+    "gap": -2
+  },
+  "random_seed": 42,
+  "runtime_note": "One thread. NW/SW: sum of the alignments of one query with the references of its fold. blastn: one process per query, start-up included, database build excluded."
+}

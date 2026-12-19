@@ -135,3 +135,15 @@ Implemented on the local `duhan` branch. **Every point marked "Proposal" needs a
 - QB044644.1 taxonomy and final inclusion, identification thresholds, BLAST
   ranking/filtering, local BLAST+ availability, remaining P14 work, and shared
   P15–P18 work remain open. [P10 method and results](phylogenetic_analysis.md)
+
+## P14-FINAL — Approved dataset and application policy (19 December 2026)
+
+- Both students approved excluding QB044644.1 from the active published library while
+  retaining its raw file, submitted label and historical evidence. Its taxonomy is unresolved.
+  Publication now produces 70 specimens and preserves boundary-equivalent haplotypes.
+- The provisional full-ITS application defaults are 95% identity, 80% coverage and a
+  method-specific margin of 1. BLAST remains rank-first. Signed NJ branch lengths are preserved.
+  The nested and fixed-policy benchmark tracks are separate.
+- Local BLAST+ 2.17.0+ and the six-query external NCBI check were verified. The remote
+  results are accession/provenance evidence separate from local performance.
+  [Finalization report](final_dataset_and_blast_validation.md)

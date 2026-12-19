@@ -1,0 +1,7 @@
+accession,role,submitted_organism,length_bp,sequence_sha256,specimen
+MH856148.1,active_representative,Agaricus bisporus,649,68743e731f86847a5eea0f11b81c0f408c412067752c655277f2c5df02d82ed4,CBS:151.46 | CBS 151.46
+PP998784.1,active_representative,Agaricus xanthodermus,651,7f9dd4e4935a833f40031ecd2f687f1e54a57151902b703f4aab0cb72719e407,HAY-F-007314
+KT003193.1,active_representative,Amanita phalloides,594,f1d35ce9f625c29ffc12c81a430bb537551eca1b31c836296dd69e714b5ae20f,GDGM 41101
+MH856832.1,active_representative,Lentinula edodes,667,6786bcc361e60640962ef54e35e886fe1a89d5fc8cc1f89fb87add2968b4404d,CBS:226.51 | CBS 226.51
+PV501046.1,active_representative,Pleurotus ostreatus,587,c479de0304ce9efd33632077d510cd02845a2c7c170948bb5cb9e32ac251e191,OMDL / VSVC
+QB044644.1,diagnostic_excluded,Pleurotus ostreatus,634,38ff273a04627e5190e82a2ec1b9acd701bad480d1c1c071fd69d0c758ac6f1b,BBC-PO1

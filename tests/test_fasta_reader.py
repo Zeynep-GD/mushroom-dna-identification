@@ -277,8 +277,9 @@ def test_finalized_reference_dataset_integration() -> None:
     raw_sequences = read_fasta(config.PROCESSED_DATA_DIR / "reference.fasta")
     records = load_reference_records()
 
-    assert len(raw_sequences) == 71
-    assert len(records) == 71
+    assert len(raw_sequences) == 70
+    assert len(records) == 70
+    assert "ncbi_QB044644.1" not in raw_sequences
     assert all(isinstance(record, ReferenceRecord) for record in records)
     assert [record.sequence_id for record in records] == list(raw_sequences.keys())
     assert all(record.sequence and set(record.sequence) <= DNA_ALPHABET for record in records)
@@ -288,11 +289,11 @@ def test_finalized_reference_dataset_integration() -> None:
 
     assert species_counts == {
         "Agaricus bisporus": 12,
-        "Pleurotus ostreatus": 14,
+        "Pleurotus ostreatus": 13,
         "Lentinula edodes": 9,
         "Agaricus xanthodermus": 12,
         "Amanita phalloides": 24,
     }
-    assert category_counts == {"edible": 35, "poisonous": 36}
+    assert category_counts == {"edible": 34, "poisonous": 36}
     assert "Amanita muscaria" not in species_counts
     assert "Chlorophyllum molybdites" not in species_counts

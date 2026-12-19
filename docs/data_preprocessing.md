@@ -1,5 +1,7 @@
 # P04 through P04-FINAL · ITS preprocessing and final dataset publication
 
+**Active P14-FINAL revision.** `scripts.prepare_data --publish-final` applies the accession-version QC ledger after extraction and haplotype grouping. It publishes 70 references, 32 literal strings, 31 haplotype groups and 70 eligible folds in each scheme. QB044644.1 stays in the raw archive and in the QC log as rejected. The original 71-specimen publication evidence is archived. [Finalization report](final_dataset_and_blast_validation.md)
+
 ## P04-FINAL · Five-species dataset finalization and evaluation contract
 
 **Status (12 December 2026): P04 COMPLETE.** All **330** archived GenBank files (300 frozen P03 records + 30 supplementary *Chlorophyllum molybdites* records; 0 SHA-256 mismatches) were audited offline using the archived 330-record ITSx 1.1.3 evidence (`results/itsx/p04r4.*`, 327 fungal ITS detections, 0 chimeras).

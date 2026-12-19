@@ -28,9 +28,11 @@ def load_length_table(scheme: str) -> pd.DataFrame:
 
 
 def main() -> None:
+    table = load_length_table("loho")
+    count = int(table["n_samples"].iloc[0])
     plot_accuracy_by_length(
-        load_length_table("loho"),
-        "Unseen haplotypes (LOHO, 71 queries): accuracy by query length",
+        table,
+        f"Active library · Unseen haplotypes (LOHO, {count} queries)",
         config.FIGURES_DIR / "benchmark_accuracy_by_length_loho.png",
     )
     for length in (100, 25):
@@ -43,7 +45,7 @@ def main() -> None:
         }
         plot_confusion_matrices(
             metrics,
-            f"Unseen haplotypes (LOHO, 71 queries), {length} % of the query sequence",
+            f"Active library · LOHO, {count} queries at {length}% length",
             config.FIGURES_DIR / f"benchmark_confusion_loho_{length}pct.png",
         )
 

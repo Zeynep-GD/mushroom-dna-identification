@@ -9,7 +9,7 @@ from matplotlib.lines import Line2D
 
 def plot_nj_tree(
     tree: Tree, species_by_id: dict[str, str], title: str,
-    output: Path, flagged_id: str,
+    output: Path, flagged_id: str | None = None,
 ) -> None:
     """Export an unrooted NJ tree displayed in a rectangular layout."""
     names = sorted(set(species_by_id.values()))

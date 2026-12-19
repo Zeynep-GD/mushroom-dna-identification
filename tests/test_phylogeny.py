@@ -8,12 +8,12 @@ import pandas as pd
 import pytest
 from Bio import Phylo
 
-from scripts.run_phylogeny import exclude_accession
+from scripts.run_phylogeny import archived_alignment
 from src.analysis import mafft_adapter
 from src.analysis.mafft_adapter import mafft_version, resolve_mafft, run_mafft, validate_alignment
 from src.analysis.msa_distance import build_msa_distance_matrices
 from src.analysis.phylogenetic_tree import build_nj_tree, unrooted_splits
-from src.models import ReferenceRecord
+from src.data.fasta_reader import load_reference_records
 
 
 def test_validate_alignment_preserves_gaps_ids_and_sequences():
@@ -78,13 +78,13 @@ def test_nj_rejects_inconsistent_labels():
         build_nj_tree(matrix)
 
 
-def test_exclude_accession_uses_metadata_and_preserves_remaining_records():
-    records = [ReferenceRecord(tag, "Species A", "edible", "ACGT") for tag in ("a", "b", "c")]
-    metadata = [{"sequence_id": "b", "accession": "QB044644.1"}]
-    filtered, flagged = exclude_accession(records, metadata, "QB044644.1")
-    assert flagged == "b"
-    assert filtered == [records[0], records[2]]
-    assert len(records) == 3
+def test_p10_archived_alignment_matches_active_library():
+    expected = {record.sequence_id: record.sequence for record in load_reference_records()}
+    fasta, _, _, strategy = archived_alignment("v7.526 (2024/Apr/26)", expected)
+    aligned = validate_alignment(fasta, expected)
+    assert len(aligned) == 70 and "ncbi_QB044644.1" not in aligned
+    assert strategy == "L-INS-i"
+    assert len({len(sequence) for sequence in aligned.values()}) == 1
 
 
 def test_resolve_mafft_missing(tmp_path):

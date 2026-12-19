@@ -37,6 +37,7 @@ QC_REFERENCE_ROLES = frozenset({
     "qc_only", "archive_provenance", "parameter_tuning", "identification_library", "evaluation_query",
 })
 SPECIMEN_EVIDENCE_FIELDS = ("accession", "specimen_group", "evidence_url", "reason")
+REFERENCE_EXCLUSION_FIELDS = ("accession", "species", "reason")
 MUSCARIA_STUDY = "https://pubmed.ncbi.nlm.nih.gov/18547823/"
 MAX_FLANK_JUNCTION_SHIFT_BP = 10
 
@@ -113,6 +114,22 @@ def active_species_catalog(data: Path, replacements: dict[str, str] | None = Non
         active[replacement] = (REPLACEMENT_SPECIES_CATALOG[replacement]["category"]
                                if replacement in REPLACEMENT_SPECIES_CATALOG else active[replacement])
     return active
+
+
+def apply_reference_exclusions(candidates: list[Candidate], ledger: Path) -> None:
+    """Apply approved accession-version exclusions after extraction and grouping."""
+    by_accession = {item.accession: item for item in candidates}
+    seen = set()
+    for row in read_table(ledger, REFERENCE_EXCLUSION_FIELDS):
+        accession = row["accession"]
+        item = by_accession.get(accession)
+        if (
+            item is None or accession in seen or item.species != row["species"]
+            or not row["reason"].strip()
+        ):
+            raise CollectionError(f"Invalid or repeated reference exclusion for {accession}.")
+        seen.add(accession)
+        item.flag("rejected", row["reason"])
 
 
 def read_archive(data: Path, plans: dict) -> list[tuple[dict[str, str], SeqRecord]]:

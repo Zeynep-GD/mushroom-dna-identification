@@ -1,0 +1,22 @@
+{
+  "rid": "JD8T0GUF014",
+  "search_date": "2026-12-19",
+  "service": "NCBI Nucleotide BLAST web",
+  "results_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Get&RID=JD8T0GUF014",
+  "program": "blastn",
+  "version": "BLASTN 2.18.0+",
+  "database": "core_nt",
+  "word_size": 11,
+  "max_target_sequences": 10,
+  "short_query_adjustment": true,
+  "organism_limit": null,
+  "parameters": {
+    "expect": 0.05,
+    "sc_match": 2,
+    "sc_mismatch": -3,
+    "gap_open": 5,
+    "gap_extend": 2,
+    "filter": "L;m;"
+  },
+  "raw_json_sha256": "5b18bb64b05d305191d2864190b90047d2b234844f5b79c8c0b7a9959894848c"
+}

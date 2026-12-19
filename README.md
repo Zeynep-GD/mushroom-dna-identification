@@ -41,9 +41,12 @@ In VS Code, use **Python: Select Interpreter** and choose `.venv\Scripts\python.
 
 ## Status and next stages
 
-The P01 foundation includes the shared configuration and models, import and layout smoke tests, and a Streamlit welcome page that runs without data. P01 awaits both students’ setup confirmation. Each student should run the commands above and record the resolved versions with `python -m pip list`. Confirm the versions together before pinning them, and review and integrate P01 into `main` before starting independent development on `zeynep` and `duhan`.
-
-The [P02 species feasibility report](docs/species_research.md) records the species evidence and alternatives. P03 collected 300 verified GenBank records (50 per original species), and P04-R4 added 30 supplementary *Chlorophyllum molybdites* records (**330 total archived GenBank files**, 0 SHA-256 mismatches). After live QC confirmed only 1 verified specimen each for *Amanita muscaria* and *Chlorophyllum molybdites*, the team finalized a **five-species active catalog** (`data/species.csv`: 3 edible — *Agaricus bisporus*, *Pleurotus ostreatus*, *Lentinula edodes*; 2 poisonous — *Agaricus xanthodermus*, *Amanita phalloides*) while preserving all 330 raw records on disk. **P04 (P04-FINAL) and P05 (FASTA Reader & Reference Loading, transferred to Zeynep while P12 transferred to Duhan) are complete:** `src/data/fasta_reader.py` loads all **71 verified independent biological specimens** (`35` edible / `36` poisonous, **32 unique full-ITS haplotypes**, 587–672 bp, **71/71 LOSO** and **71/71 LOHO** eligible) into shared `ReferenceRecord` objects (**76 passing pytest tests**). Duhan's P06-P08, P11-P13 and local BLAST+ implementation are integrated. P09 is tested on the shared library and awaits team review. Run `python -m scripts.run_analysis` from the repository root to regenerate the offline tables and figures. [P09 method and results](docs/genetic_similarity.md)
+P14-FINAL publishes **70 specimens across five species**, with 34 edible and 36 poisonous
+catalog labels, 32 literal strings, 31 assigned haplotype groups, and 70 eligible folds in
+each evaluation scheme. QB044644.1 is excluded from the active reference set and preserved
+in the original archive. The approved provisional full-ITS policy is 95% identity, 80% query
+coverage, and a method-specific margin of 1. P15 UI development remains unstarted.
+[Finalization and reproduction](docs/final_dataset_and_blast_validation.md)
 
 ## Shared dataset and Duhan’s setup
 
@@ -59,8 +62,8 @@ Once the data revision is shared, Duhan can use **Fetch origin** and **Pull orig
 ```
 
 **Downstream integration contract for Duhan (P06–P08, P11–P14):**
-- **Fixed application / analysis library (`src/data/fasta_reader.py`):** Call `load_reference_records()` to read `data/processed/reference.fasta` and `data/processed/metadata.csv` (validated against `data/species.csv`) directly into shared `ReferenceRecord` objects (71 verified specimens across 5 active species), or `read_fasta(path)` for a strict uppercase `A/C/G/T` `{sequence_id: sequence}` mapping.
-- **Dynamic evaluation (LOSO primary, LOHO secondary):** Never evaluate a query against the unfiltered `reference.fasta`. For each fold row in `data/processed/loso_folds.csv` (71 folds) or `data/processed/loho_folds.csv` (71 folds), filter the loaded `ReferenceRecord` list to `reference_sequence_ids` (pipe-delimited `|`) and run `query_sequence_id` strictly against that fold's reference subset, using identical query/reference subsets across NW, SW (`+2/-1/-2`), and local BLAST+. Static `validation.fasta` and `test.fasta` files are intentionally omitted so a static 60/20/20 split is never confused with LOSO/LOHO.
+- **Fixed application / analysis library (`src/data/fasta_reader.py`):** Call `load_reference_records()` to read `data/processed/reference.fasta` and `data/processed/metadata.csv` (validated against `data/species.csv`) directly into shared `ReferenceRecord` objects (70 verified specimens across 5 active species), or `read_fasta(path)` for a strict uppercase `A/C/G/T` `{sequence_id: sequence}` mapping.
+- **Dynamic evaluation (LOSO primary, LOHO secondary):** Never evaluate a query against the unfiltered `reference.fasta`. For each fold row in `data/processed/loso_folds.csv` (70 folds) or `data/processed/loho_folds.csv` (70 folds), filter the loaded `ReferenceRecord` list to `reference_sequence_ids` (pipe-delimited `|`) and run `query_sequence_id` strictly against that fold's reference subset, using identical query/reference subsets across NW, SW (`+2/-1/-2`), and local BLAST+. Static `validation.fasta` and `test.fasta` files are intentionally omitted so a static 60/20/20 split is never confused with LOSO/LOHO.
 
 ## P03 candidate collection and recovery
 
@@ -96,17 +99,17 @@ Run the final offline publication pipeline from the repository root in PowerShel
 
 Historical P04 / P04-R / P04-R2 audit modes (`--preprocess`, `--compare-markers`, `--marker its2`) and baselines (`results/tables/p04_baseline/`, `p04r_baseline/`, `p04r2_baseline/`) remain preserved for full reproducibility. See the [P04-FINAL preprocessing report](docs/data_preprocessing.md#p04-final--five-species-dataset-finalization-and-evaluation-contract) for per-species counts, taxonomy decisions, and evaluation contracts.
 
-## P10 offline ITS phylogeny
+## Offline P09/P10 analyses
 
 Install the official Windows MAFFT package and set `MAFFT_EXE` to its `mafft.bat`,
 or pass the launcher with `--mafft`. From the repository root run:
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.run_phylogeny
+.\.venv\Scripts\python.exe -m scripts.run_analysis --reuse-historical
+.\.venv\Scripts\python.exe -m scripts.run_phylogeny --reuse-historical
 ```
 
-The command independently aligns the full and sensitivity libraries and exports
-the aligned FASTAs, MSA p-distance matrices and unrooted NJ trees. The main
-analysis retains QB044644.1. [MAFFT setup, figures and findings](docs/phylogenetic_analysis.md)
+The commands regenerate the active matrices and tree figures from verified archived evidence.
+Omit `--reuse-historical` to calculate the pair scores and alignment from the active FASTA. [MAFFT setup, figures and findings](docs/phylogenetic_analysis.md)
 
 See the [project plan](PROJECT_PLAN.md) for the shared contracts and task assignments and the [decision log](docs/decisions.md) for the rationale behind the foundation.

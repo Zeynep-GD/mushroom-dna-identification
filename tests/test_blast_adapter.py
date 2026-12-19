@@ -7,6 +7,7 @@ import random
 
 import pytest
 
+import config
 from src.identification import blast_adapter as blast
 from src.models import ReferenceRecord
 
@@ -52,6 +53,18 @@ def test_decision_rules():
     assert blast.identify_from_hits(close, 90, 90, 5).status == "ambiguous"
     assert blast.identify_from_hits(close, 99.5, 90, 4).status == "unknown"
     assert blast.identify_from_hits([], 0, 0, 0).status == "unknown"
+
+
+def test_approved_policy_keeps_rank_first_and_relative_margin():
+    policy = (config.MIN_IDENTITY_PCT, config.MIN_QUERY_COVERAGE_PCT, config.MIN_MARGIN)
+    stronger_but_weak = make_hit("A", 220, "a1", identity=94, coverage=95)
+    lower_passing = make_hit("B", 200, "b", identity=98, coverage=90)
+    assert blast.identify_from_hits([stronger_but_weak, lower_passing], *policy).status == "unknown"
+    best = make_hit("A", 200, "a1", identity=95, coverage=80)
+    same_species = make_hit("A", 199.5, "a2")
+    assert blast.identify_from_hits([best, same_species, lower_passing], *policy).status == "ambiguous"
+    assert blast.identify_from_hits([best, same_species, make_hit("B", 198)], *policy).status == "ambiguous"
+    assert blast.identify_from_hits([best, same_species, make_hit("B", 197)], *policy).predicted_species == "A"
 
 
 @needs_blast

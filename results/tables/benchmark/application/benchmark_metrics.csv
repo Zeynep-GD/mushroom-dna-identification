@@ -1,0 +1,7 @@
+algorithm,scenario,n_samples,accuracy,macro_precision,macro_recall,macro_f1,mean_runtime_ms
+nw,loso_100pct,70,1.0,1.0,1.0,1.0,692.895
+sw,loso_100pct,70,1.0,1.0,1.0,1.0,739.723
+blastn,loso_100pct,70,1.0,1.0,1.0,1.0,48.82
+nw,loho_100pct,70,1.0,1.0,1.0,1.0,630.065
+sw,loho_100pct,70,1.0,1.0,1.0,1.0,672.408
+blastn,loho_100pct,70,1.0,1.0,1.0,1.0,45.638

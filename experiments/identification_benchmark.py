@@ -6,8 +6,8 @@ docs/integration_guide.md).
     python -m experiments.identification_benchmark            # full sequences
     python -m experiments.partial_sequence_test               # 75, 50 and 25 %
 
-Every experiment is repeated without ``SUSPECT_RECORD`` as a sensitivity
-analysis. The record itself stays in the dataset.
+Both policies use the same active folds and match evidence. The original
+71-specimen run and its sensitivity results are archived separately.
 """
 
 import json
@@ -31,9 +31,9 @@ from src.evaluation.benchmark import (
     summarise_scenario,
 )
 from src.identification.blast_adapter import BLASTN_OPTIONS, blast_version
+from src.evaluation.metrics import calculate_metrics
 
 SCHEMES = ("loso", "loho")
-SUSPECT_RECORD = "ncbi_QB044644.1"
 OUTPUT_DIR = config.TABLES_DIR / "benchmark"
 
 
@@ -64,10 +64,23 @@ def save_table(rows: list[dict], path) -> pd.DataFrame:
 
 def run_experiment(name: str, lengths: tuple[int, ...]) -> None:
     """Run all methods for the given query lengths and save the tables."""
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    start_environment = describe_environment()
+    directories = {"nested": OUTPUT_DIR, "application": OUTPUT_DIR / "application"}
+    for directory in directories.values():
+        directory.mkdir(parents=True, exist_ok=True)
     records = load_reference_records()
     species_of = {record.sequence_id: record.species for record in records}
-    metric_rows, detail_rows, fold_rows, fragment_rows = [], [], [], []
+    saved = {track: {"metrics": [], "details": [], "fold_evidence": [], "confusion": []}
+             for track in directories}
+    fragment_rows = []
+    folds_by_scheme = {scheme: load_folds(scheme) for scheme in SCHEMES}
+    allowed = {fold.query_id: fold.reference_ids for fold in folds_by_scheme["loho"]}
+    for folds in folds_by_scheme.values():
+        if {fold.query_id for fold in folds} != species_of.keys() or any(
+            fold.species != species_of[fold.query_id] or not fold.reference_ids <= species_of.keys()
+            for fold in folds
+        ):
+            raise ValueError("Benchmark folds must match the active reference library.")
 
     for length in lengths:
         queries = {}
@@ -87,45 +100,61 @@ def run_experiment(name: str, lengths: tuple[int, ...]) -> None:
             for method in ALIGNMENT_METHODS
         }
 
-        for excluded in (frozenset(), frozenset({SUSPECT_RECORD})):
-            used = [record for record in records if record.sequence_id not in excluded]
-            # LOHO references are the records outside the query's own group.
-            allowed = {fold.query_id: fold.reference_ids for fold in load_folds("loho", excluded)}
-            for scheme in SCHEMES:
-                scenario = f"{scheme}_{length}pct"
-                if excluded:
-                    scenario += "_without_QB044644.1"
-                folds = load_folds(scheme, excluded)
-                results = {
-                    method: run_alignment_method(
-                        method, folds, allowed, *alignments[method], species_of
-                    )
-                    for method in ALIGNMENT_METHODS
-                }
-                results[BLAST_METHOD] = run_blast_method(folds, allowed, queries, used)
-
+        blast_validation = {}
+        for scheme, folds in folds_by_scheme.items():
+            scenario = f"{scheme}_{length}pct"
+            application = {method: [] for method in (*ALIGNMENT_METHODS, BLAST_METHOD)}
+            nested = {
+                method: run_alignment_method(
+                    method, folds, allowed, *alignments[method], species_of, application[method]
+                )
+                for method in ALIGNMENT_METHODS
+            }
+            nested[BLAST_METHOD] = run_blast_method(
+                folds, allowed, queries, records, application[BLAST_METHOD], blast_validation
+            )
+            for track, results in (("nested", nested), ("application", application)):
                 predictions = [row for rows in results.values() for row in rows]
                 pd.DataFrame(predictions)[PREDICTION_COLUMNS].to_csv(
-                    OUTPUT_DIR / f"predictions_{scenario}.csv", index=False, lineterminator="\n"
+                    directories[track] / f"predictions_{scenario}.csv",
+                    index=False, lineterminator="\n",
                 )
-                fold_rows += [{"scenario": scenario, **row} for row in predictions]
+                saved[track]["fold_evidence"].extend(
+                    {"scenario": scenario, **row} for row in predictions
+                )
                 for method, rows in results.items():
                     main, details = summarise_scenario(scenario, method, rows)
-                    metric_rows.append(main)
-                    detail_rows.append(details)
+                    saved[track]["metrics"].append(main)
+                    saved[track]["details"].append(details)
+                    counts = calculate_metrics(
+                        [row["true_species"] for row in rows],
+                        [row["predicted_species"] for row in rows],
+                    )
+                    for species, count_row in zip(counts["species"], counts["confusion_matrix"]):
+                        saved[track]["confusion"].extend(
+                            dict(scenario=scenario, algorithm=method, true_species=species,
+                                 predicted_label=label, count=count)
+                            for label, count in zip(counts["prediction_labels"], count_row)
+                        )
                     print(
-                        f"  {scenario:34} {method:7} accuracy {main['accuracy']:.3f}"
+                        f"  {track:11} {scenario:12} {method:7} accuracy {main['accuracy']:.3f}"
                         f"  macro F1 {main['macro_f1']:.3f}",
                         flush=True,
                     )
 
-    save_table(metric_rows, OUTPUT_DIR / f"{name}_metrics.csv")
-    save_table(detail_rows, OUTPUT_DIR / f"{name}_details.csv")
-    save_table(fold_rows, OUTPUT_DIR / f"{name}_fold_evidence.csv")
+    for track, directory in directories.items():
+        for table, rows in saved[track].items():
+            save_table(rows, directory / f"{name}_{table}.csv")
+        environment = {**start_environment, "reference_count": len(records), "policy": track}
+        if track == "application":
+            environment["thresholds"] = {
+                "identity_pct": config.MIN_IDENTITY_PCT, "query_coverage_pct": config.MIN_QUERY_COVERAGE_PCT,
+                "method_specific_margin": config.MIN_MARGIN,
+            }
+        (directory / f"{name}_environment.json").write_text(
+            json.dumps(environment, indent=2) + "\n", encoding="utf-8"
+        )
     save_table(fragment_rows, OUTPUT_DIR / f"{name}_fragments.csv")
-    (OUTPUT_DIR / f"{name}_environment.json").write_text(
-        json.dumps(describe_environment(), indent=2) + "\n", encoding="utf-8"
-    )
     print(f"Saved tables in {OUTPUT_DIR.relative_to(config.PROJECT_ROOT)}")
 
 

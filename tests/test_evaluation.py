@@ -54,7 +54,8 @@ def test_invalid_labels_are_rejected(y_true, y_pred):
 @pytest.mark.parametrize("scheme", ["loso", "loho"])
 def test_folds_never_offer_the_query_as_reference(scheme):
     folds = load_folds(scheme)
-    assert len(folds) == 71
+    assert len(folds) == 70
+    assert all("ncbi_QB044644.1" not in fold.reference_ids | {fold.query_id} for fold in folds)
     assert all(fold.query_id not in fold.reference_ids for fold in folds)
 
 
@@ -65,9 +66,10 @@ def test_loho_references_never_repeat_the_query_sequence():
 
 
 def test_excluded_record_leaves_queries_and_references():
-    folds = load_folds("loso", frozenset({"ncbi_QB044644.1"}))
-    assert len(folds) == 70
-    assert all("ncbi_QB044644.1" not in fold.reference_ids | {fold.query_id} for fold in folds)
+    selected = load_reference_records()[0].sequence_id
+    folds = load_folds("loso", frozenset({selected}))
+    assert len(folds) == 69
+    assert all(selected not in fold.reference_ids | {fold.query_id} for fold in folds)
 
 
 def test_fragments_are_reproducible_and_have_the_requested_length():

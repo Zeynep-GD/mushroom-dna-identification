@@ -286,7 +286,8 @@ def test_published_five_species_dataset_contract_and_leakage_invariants():
         assert tuple(reader.fieldnames) == split.METADATA_FIELDS
         meta_rows = list(reader)
 
-    assert len(meta_rows) == len(fasta) == 71
+    assert len(meta_rows) == len(fasta) == 70
+    assert "ncbi_QB044644.1" not in fasta
     meta_by_id = {row["sequence_id"]: row for row in meta_rows}
     assert meta_by_id.keys() == fasta.keys()
     assert {row["species"] for row in meta_rows} == expected_active
@@ -310,11 +311,20 @@ def test_published_five_species_dataset_contract_and_leakage_invariants():
     # Verify specimen/haplotype lookup and zero leakage across all LOSO and LOHO folds.
     with (config.TABLES_DIR / "p04_final_specimen_haplotype_map.csv").open(encoding="utf-8", newline="") as handle:
         map_by_id = {row["sequence_id"]: row for row in csv.DictReader(handle)}
+    assert len({map_by_id[identifier]["haplotype_group"] for identifier in fasta}) == 31
+    assert len(set(fasta.values())) == 32
+    assert map_by_id["ncbi_QB044644.1"]["status"] == "rejected"
+    assert map_by_id["ncbi_QB044644.1"]["reason"] == "p14_unresolved_taxonomy_or_provenance"
+    boundary_group = {
+        identifier for identifier in fasta
+        if map_by_id[identifier]["haplotype_group"] == "hap_80baf9c48aae"
+    }
+    assert len(boundary_group) == 19 and "ncbi_KT003193.1" in boundary_group
 
     for scenario, filename in (("loso", "loso_folds.csv"), ("loho", "loho_folds.csv")):
         with (processed / filename).open(encoding="utf-8", newline="") as handle:
             folds = list(csv.DictReader(handle))
-        assert len(folds) == 71
+        assert len(folds) == 70
         assert all(row["eligible"] == "true" and row["species"] in expected_active for row in folds)
         for row in folds:
             qid = row["query_sequence_id"]
@@ -324,9 +334,12 @@ def test_published_five_species_dataset_contract_and_leakage_invariants():
             q_spec = map_by_id[qid]["specimen_group"]
             q_hap = map_by_id[qid]["haplotype_group"]
             assert all(map_by_id[rid]["specimen_group"] != q_spec for rid in ref_ids)
+            excluded = {rid for rid in fasta if map_by_id[rid]["specimen_group"] == q_spec}
             if scenario == "loho":
                 assert all(map_by_id[rid]["haplotype_group"] != q_hap for rid in ref_ids)
                 assert all(fasta[rid] != fasta[qid] for rid in ref_ids)
+                excluded.update(rid for rid in fasta if map_by_id[rid]["haplotype_group"] == q_hap)
+            assert set(ref_ids) == fasta.keys() - excluded
             same_species = sum(meta_by_id[rid]["species"] == row["species"] for rid in ref_ids)
             assert same_species >= 1 and same_species == int(row["same_species_reference_count"])
 

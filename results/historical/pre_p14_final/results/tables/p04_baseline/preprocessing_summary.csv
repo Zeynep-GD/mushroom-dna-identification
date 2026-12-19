@@ -1,0 +1,7 @@
+species,raw_records,p03_likely_complete,p03_partial,p03_uncertain,p03_manual_review,extracted_complete_its,accepted,rejected,manual_review,extracted_its_min_bp,extracted_its_max_bp,unique_normalized_its,unique_accepted_its,potential_specimen_groups,accepted_specimen_groups,leakage_groups_with_extracts,independent_analysis_units
+Agaricus bisporus,50,17,31,2,4,0,0,31,19,,,0,0,46,0,0,0
+Agaricus xanthodermus,50,15,33,2,2,1,0,33,17,655,655,1,0,43,0,1,0
+Amanita muscaria,50,11,36,3,50,3,0,36,14,582,583,2,0,42,0,2,0
+Amanita phalloides,50,27,20,3,7,20,19,20,11,594,594,1,1,45,19,1,1
+Lentinula edodes,50,27,22,1,7,0,0,22,28,,,0,0,23,0,0,0
+Pleurotus ostreatus,50,19,29,2,6,0,0,29,21,,,0,0,37,0,0,0

@@ -4,6 +4,20 @@ For Zeynep (P09, P10, remote BLAST, P15) and for the joint tasks. Written by Duh
 Run everything from the repository root. The shared dataclasses and signatures of `PROJECT_PLAN.md`
 Section 5 are unchanged.
 
+## Active release after P14-FINAL
+
+The active reference library has **70 specimens**. `load_reference_records()` uses the revised FASTA
+and metadata. P15 should pass `config.MIN_IDENTITY_PCT`, `config.MIN_QUERY_COVERAGE_PCT` and
+`config.MIN_MARGIN` to identification. The team approved 95/80/1 for the provisional full-ITS
+application. BLAST still ranks first. On this Windows checkout all BLAST+ 2.17.0 executable
+tests passed after setting `BLAST_BIN` to its ignored `.venv/blast-tool/.../bin` folder.
+
+Run the P13 scripts for the two active tracks. The fold-calibrated outputs use
+`results/tables/benchmark/`; the fixed app-policy outputs use its `application/` subdirectory.
+Both use the 70 active LOSO/LOHO folds. P09 and P10 active outputs use the revised reference library.
+The 71-specimen and 70 sensitivity comparisons below are historical.
+[Release, commands and active results](final_dataset_and_blast_validation.md)
+
 ## 1. What is available
 
 | Module | Use it for |
@@ -55,7 +69,7 @@ for match in result.matches:  # best hit of every species, best first
 
 A search against all 71 references takes about 0.7 seconds.
 
-**Proposed thresholds (joint decision).** `config.py` still holds `None`. For full ITS queries I propose
+**Historical proposal before P14-FINAL.** `config.py` still holds `None`. For full ITS queries I propose
 identity 95, coverage 80 and margin 1. The benchmark selected only the identity value. It chose 0 for
 coverage and margin because neither changed a full-length result: every correct answer had at least
 99.6 % coverage and a margin above 6. The values 80 and 1 are a precaution against short local matches.
@@ -111,7 +125,7 @@ sensitivity analysis (see [data quality notes](data_quality_notes.md)).
 
 ## 6. Results
 
-Accuracy with all 71 queries. Thresholds were selected separately in each fold.
+Historical accuracy with all 71 queries. Thresholds were selected separately in each fold.
 
 | Query length | Folds | NW | SW | blastn |
 | --- | --- | --- | --- | --- |
@@ -162,8 +176,8 @@ Sensitivity analysis, LOHO without `QB044644.1` (70 queries):
 ## 8. Offline P10 phylogeny
 
 Run `python -m scripts.run_phylogeny` after installing MAFFT and setting
-`MAFFT_EXE` or passing `--mafft`. The main tree uses all 71 references.
-The 70-tip sensitivity tree is built from an independent MAFFT alignment.
+`MAFFT_EXE` or passing `--mafft`. The active tree uses the revised 70 references.
+The historical 70-tip sensitivity tree was built from an independent MAFFT alignment and supplies the verified active alignment.
 The output p-distances use pairwise deletion of gaps and ambiguous bases.
 P13 continues to use the published LOSO and LOHO manifests independently of
 these trees. [Setup, output paths and results](phylogenetic_analysis.md)

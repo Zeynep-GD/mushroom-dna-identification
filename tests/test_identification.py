@@ -80,6 +80,17 @@ def test_bad_arguments_are_rejected():
         identify("ACGT", references=[])
     with pytest.raises(ValueError):
         identify("ACGN")
+    with pytest.raises(ValueError):
+        identify("")
+
+
+def test_approved_full_its_policy_boundaries():
+    thresholds = (config.MIN_IDENTITY_PCT, config.MIN_QUERY_COVERAGE_PCT, config.MIN_MARGIN)
+    assert thresholds == (95, 80, 1)
+    assert decide_status(95, 80, 1.01, *thresholds) == "identified"
+    assert decide_status(95, 80, 1, *thresholds) == "ambiguous"
+    assert decide_status(94.99, 100, 10, *thresholds) == "unknown"
+    assert decide_status(100, 79.99, 10, *thresholds) == "unknown"
 
 
 @pytest.mark.parametrize("algorithm", ["nw", "sw"])

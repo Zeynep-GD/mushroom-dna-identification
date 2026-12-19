@@ -1,6 +1,23 @@
 # P09 — Global ITS similarity and distance
 
-## Reproduce
+## Active release after P14-FINAL
+
+The active library has 70 specimens. Run `python -m scripts.run_analysis` for the active library
+or append `--reuse-historical` to reuse the verified historical 70-specimen pair values. Both
+matrices are 70 × 70 with 2,415 pairs. Mean identity is 99.56% within species and 69.60% between.
+
+[Active similarity CSV](../results/tables/p09_active_similarity_matrix.csv) ·
+[Active distance CSV](../results/tables/p09_active_distance_matrix.csv) ·
+[Species similarity](../results/tables/p09_active_similarity_species_summary.csv) ·
+[Species distance](../results/tables/p09_active_distance_species_summary.csv) ·
+[Active specimen heatmap](../results/figures/p09_sequence_similarity.png) ·
+[Release and QC rationale](final_dataset_and_blast_validation.md)
+
+## Historical P09 reproduction (pre-P14-FINAL)
+
+The following results and commands describe the previous release at `88f643d`. The historical
+70 sensitivity output was numerically reused for the active release after verification.
+
 
 From the repository root with the project environment activated:
 
@@ -85,23 +102,23 @@ remains in the shared library and the main analysis pending joint review. [Prior
 
 | Tables | Scenario A | Scenario B |
 | --- | --- | --- |
-| Sequence identity | [CSV](../results/tables/p09_A_full_similarity_matrix.csv) | [CSV](../results/tables/p09_B_without_QB044644.1_similarity_matrix.csv) |
-| Sequence distance | [CSV](../results/tables/p09_A_full_distance_matrix.csv) | [CSV](../results/tables/p09_B_without_QB044644.1_distance_matrix.csv) |
-| Species identity statistics | [CSV](../results/tables/p09_A_full_similarity_species_summary.csv) | [CSV](../results/tables/p09_B_without_QB044644.1_similarity_species_summary.csv) |
-| Species distance statistics | [CSV](../results/tables/p09_A_full_distance_species_summary.csv) | [CSV](../results/tables/p09_B_without_QB044644.1_distance_species_summary.csv) |
+| Sequence identity | [CSV](../results/historical/pre_p14_final/results/tables/p09_A_full_similarity_matrix.csv) | [CSV](../results/historical/pre_p14_final/results/tables/p09_B_without_QB044644.1_similarity_matrix.csv) |
+| Sequence distance | [CSV](../results/historical/pre_p14_final/results/tables/p09_A_full_distance_matrix.csv) | [CSV](../results/historical/pre_p14_final/results/tables/p09_B_without_QB044644.1_distance_matrix.csv) |
+| Species identity statistics | [CSV](../results/historical/pre_p14_final/results/tables/p09_A_full_similarity_species_summary.csv) | [CSV](../results/historical/pre_p14_final/results/tables/p09_B_without_QB044644.1_similarity_species_summary.csv) |
+| Species distance statistics | [CSV](../results/historical/pre_p14_final/results/tables/p09_A_full_distance_species_summary.csv) | [CSV](../results/historical/pre_p14_final/results/tables/p09_B_without_QB044644.1_distance_species_summary.csv) |
 
-The [stratum comparison](../results/tables/p09_sensitivity_species_comparison.csv) reports
-both scenarios and changes in stratum means. The [range overlap table](../results/tables/p09_sensitivity_overlap.csv)
-reports pooled counts, means, ranges and boundary counts. The [accession relationships table](../results/tables/p09_QB044644.1_relationships.csv)
+The [stratum comparison](../results/historical/pre_p14_final/results/tables/p09_sensitivity_species_comparison.csv) reports
+both scenarios and changes in stratum means. The [range overlap table](../results/historical/pre_p14_final/results/tables/p09_sensitivity_overlap.csv)
+reports pooled counts, means, ranges and boundary counts. The [accession relationships table](../results/historical/pre_p14_final/results/tables/p09_QB044644.1_relationships.csv)
 ranks all 70 library neighbors of QB044644.1 by global identity.
 
 - Specimen heatmaps show the full library grouped by species with all sequence IDs displayed.
-  [Identity](../results/figures/p09_sequence_similarity.png) · [Distance](../results/figures/p09_sequence_distance.png)
+  [Identity](../results/historical/pre_p14_final/results/figures/p09_sequence_similarity.png) · [Distance](../results/historical/pre_p14_final/results/figures/p09_sequence_distance.png)
 - Species heatmaps show each stratum mean. Diagonal cells use distinct within-species pairs.
   Both heatmap levels use corresponding color limits of 55–100% identity and 0–0.45 distance.
-  [Identity](../results/figures/p09_species_similarity.png) · [Distance](../results/figures/p09_species_distance.png)
+  [Identity](../results/historical/pre_p14_final/results/figures/p09_species_similarity.png) · [Distance](../results/historical/pre_p14_final/results/figures/p09_species_distance.png)
 - The flagged accession plot shows each reference comparison and the median within each label.
-  [QB044644.1 relationships](../results/figures/p09_QB044644.1_relationships.png)
+  [QB044644.1 relationships](../results/historical/pre_p14_final/results/figures/p09_QB044644.1_relationships.png)
 
 P10 requires local MAFFT verification, a documented policy for gap columns in MSA p-distance,
 and the planned Biopython Neighbor Joining workflow. Application thresholds and whether BLAST

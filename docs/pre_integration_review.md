@@ -2,6 +2,10 @@
 
 19 December 2026 · `zeynep` · Clean starting commit `1709b43`
 
+This review records the **pre-revision** evidence and recommendations. P14-FINAL records
+the team's later decisions, rebuilt data and external BLAST results.
+[Finalization report](final_dataset_and_blast_validation.md)
+
 ## Verified baseline
 
 The reference loader returned 71 specimens from five species. The counts were 12 *Agaricus bisporus*,
@@ -11,7 +15,7 @@ groups. Both fold manifests have 71 eligible queries. Their reference IDs match 
 and haplotype groups exactly. The P09/P10 artifacts and P13 benchmark evidence are present. The
 installed MAFFT launcher reported v7.526. Historical P13 evidence records BLAST+ 2.17.0 on Duhan's
 machine. Zeynep's adapter could locate none of `blastn`, `makeblastdb`, or `blastdbcmd`.
-[Benchmark environment](../results/tables/benchmark/benchmark_environment.json) · [P10 run evidence](../results/tables/p10_alignment_quality.csv)
+[Benchmark environment](../results/historical/pre_p14_final/results/tables/benchmark/benchmark_environment.json) · [P10 run evidence](../results/historical/pre_p14_final/results/tables/p10_alignment_quality.csv)
 
 ## QB044644.1
 
@@ -23,7 +27,7 @@ machine. Zeynep's adapter could locate none of `blastn`, `makeblastdb`, or `blas
 | Local P13, full-length LOHO | All three methods abstained. NW and SW ranked *P. ostreatus* first (67.02% and 70.59% identity). Local BLAST ranked an *A. xanthodermus* HSP first at 86.03% identity and 42.11% query coverage. The short local match has limited diagnostic value. |
 | External evidence | Duhan's dated diagnostic note reports approximately 97–99% remote `core_nt` identity to several *Chalciporus rubinellus* records (EU685111 at 99.05%) and one 100% hit, OM779115, labeled *P. ostreatus*. The repository has the note but no raw hit export, RID, coverage, or full settings to reproduce those percentages. Published literature lists EU685111 as *C. rubinellus*, voucher 191/81. The culture catalogue lists OM779115 as NCT117 under *P. ostreatus* but has inconsistent higher taxonomy fields. These sources document hit provenance and competing labels. None identifies BBC-PO1's voucher. Public NCBI accession pages could not be opened in this review. |
 
-[GenBank archive](../data/raw/ncbi/QB044644.1.gb) · [ITSx coordinates](../results/itsx/p04r4.positions.txt) · [QC log](../data/processed/qc_log.csv) · [UNITE evidence](../data/raw/unite/verification.csv) · [Duhan's diagnostic notes](data_quality_notes.md) · [Published voucher table](https://pmc.ncbi.nlm.nih.gov/articles/PMC6968548/) · [NCT117 culture catalogue](https://nct.ac.in/ncccc/pleurotus-ostreatus/)
+[GenBank archive](../data/raw/ncbi/QB044644.1.gb) · [ITSx coordinates](../results/itsx/p04r4.positions.txt) · [QC log](../results/historical/pre_p14_final/data/processed/qc_log.csv) · [UNITE evidence](../data/raw/unite/verification.csv) · [Duhan's diagnostic notes](data_quality_notes.md) · [Published voucher table](https://pmc.ncbi.nlm.nih.gov/articles/PMC6968548/) · [NCT117 culture catalogue](https://nct.ac.in/ncccc/pleurotus-ostreatus/)
 
 Incorrect labeling and contamination are plausible. The concordant ITS components and clean
 consensus make a wrong marker, gross boundary error, or widespread ambiguous bases less likely
@@ -53,7 +57,7 @@ alternatives. The P10 report lists all 18 shorter specimens. PX306931.1 is a fur
 candidate in the map and was excluded from the library on specimen provenance. The grouping code
 links selected and documented alternative sequence hashes transitively. This evidence strongly
 supports a boundary-normalization explanation for the two strings.
-[Archived accession](../data/raw/ncbi/KT003193.1.gb) · [Boundary evidence](../results/tables/p04r3_boundary_decisions.csv) · [Specimen map](../results/tables/p04_final_specimen_haplotype_map.csv) · [P10 member list](phylogenetic_analysis.md#cross-check-against-p09-and-the-specimen-map)
+[Archived accession](../data/raw/ncbi/KT003193.1.gb) · [Boundary evidence](../results/tables/p04r3_boundary_decisions.csv) · [Specimen map](../results/historical/pre_p14_final/results/tables/p04_final_specimen_haplotype_map.csv) · [P10 member list](phylogenetic_analysis.md#cross-check-against-p09-and-the-specimen-map)
 
 For those 19 queries, LOSO holds out one biological specimen and leaves 23 same-species references,
 including 18 boundary-equivalent group members. It correctly counts these folds as known-barcode.
@@ -63,7 +67,7 @@ to leak into each other's LOHO reference sets. Grouping could conservatively rem
 haplotypes if an endpoint equivalence were wrong. The exact prefix and independently verified flank
 offsets make that risk low for this group. **Recommend retaining the grouping and folds.** A future
 jointly approved boundary-normalized release could trim and revalidate the anchor while retaining the
-group. A literal-string split has poorer support. [LOSO](../data/processed/loso_folds.csv) · [LOHO](../data/processed/loho_folds.csv)
+group. A literal-string split has poorer support. [LOSO](../results/historical/pre_p14_final/data/processed/loso_folds.csv) · [LOHO](../results/historical/pre_p14_final/data/processed/loho_folds.csv)
 
 ## Thresholds and benchmark evidence
 
@@ -81,7 +85,7 @@ correct names with withheld names. Every saved full-length fold selected **95 / 
 presets vary. For example, 25% LOHO uses identity 65 for NW, 98 for SW, and 98–99 for BLAST. BLAST
 selects coverage 80 there. This is internal nested selection. LOSO can intentionally retain another
 specimen with the same barcode, and the removed-species round is a proxy without independent
-unknown-species queries. [Implementation](../src/evaluation/benchmark.py) · [Full evidence](../results/tables/benchmark/benchmark_fold_evidence.csv) · [Partial evidence](../results/tables/benchmark/partial_fold_evidence.csv)
+unknown-species queries. [Implementation](../src/evaluation/benchmark.py) · [Full evidence](../results/historical/pre_p14_final/results/tables/benchmark/benchmark_fold_evidence.csv) · [Partial evidence](../results/historical/pre_p14_final/results/tables/benchmark/partial_fold_evidence.csv)
 
 Each cell gives accuracy (%) in NW / SW / BLAST order. Full scenarios have 71 queries and
 reduced scenarios 70. All methods receive the same seeded fragment for each query and length.
@@ -98,7 +102,7 @@ Reduced LOSO returned 48/48 and 22/22. LOHO is entirely unseen-barcode by design
 full LOSO library, known/unseen accuracies were 70.83%/65.22% (NW), 100%/91.30% (SW), and
 100%/86.96% (BLAST). At 25% NW withheld all names. One seeded fragment per length, repeated
 barcodes, and closely related folds limit generalization. The 70-query scores describe sensitivity,
-and the full-length ceiling does not distinguish the methods. [Benchmark metrics](../results/tables/benchmark/benchmark_metrics.csv) · [Partial metrics](../results/tables/benchmark/partial_metrics.csv) · [Barcode strata](../results/tables/benchmark/partial_details.csv)
+and the full-length ceiling does not distinguish the methods. [Benchmark metrics](../results/historical/pre_p14_final/results/tables/benchmark/benchmark_metrics.csv) · [Partial metrics](../results/historical/pre_p14_final/results/tables/benchmark/partial_metrics.csv) · [Barcode strata](../results/historical/pre_p14_final/results/tables/benchmark/partial_details.csv)
 
 **Recommend a joint freeze of 95% identity, 80% query coverage, and margin 1 for the full-ITS
 demo only.** The 95% value is an internal starting point. The separate coverage gate handles short

@@ -17,6 +17,7 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 TABLES_DIR = RESULTS_DIR / "tables"
 FIGURES_DIR = RESULTS_DIR / "figures"
 TREES_DIR = RESULTS_DIR / "trees"
+PRE_P14_ARCHIVE = RESULTS_DIR / "historical" / "pre_p14_final"
 
 RANDOM_SEED = 42
 DEFAULT_SCORING = ScoringConfig()
@@ -33,7 +34,8 @@ TARGET_SPECIMENS_PER_SPECIES_MAX = 12
 MIN_GROUPS_PER_SPECIES = 15
 MAX_GROUPS_PER_SPECIES = 30
 
-# P13 will use validation data to select identification thresholds.
-MIN_IDENTITY_PCT: float | None = None
-MIN_QUERY_COVERAGE_PCT: float | None = None
-MIN_MARGIN: float | None = None
+# Provisional full-ITS application policy. P13 still calibrates within its folds.
+MIN_IDENTITY_PCT = 95.0
+MIN_QUERY_COVERAGE_PCT = 80.0
+# NW/SW use normalized rank-score points. BLAST uses a relative bit-score lead (%).
+MIN_MARGIN = 1.0

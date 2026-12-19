@@ -1,3 +1,5 @@
 # Preserve the original GenBank bytes used by manifest SHA-256 checks.
 /data/raw/ncbi/*.gb -text
 /data/raw/supplementary/*.gb -text
+# Preserve the downloaded NCBI JSON bytes recorded in the P14 evidence manifest.
+/results/tables/p14_external/JD8T0GUF014-Alignment.json -text

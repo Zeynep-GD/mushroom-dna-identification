@@ -1,0 +1,631 @@
+scenario,algorithm,true_species,predicted_label,count
+loso_75pct,nw,Agaricus bisporus,Agaricus bisporus,11
+loso_75pct,nw,Agaricus bisporus,Agaricus xanthodermus,0
+loso_75pct,nw,Agaricus bisporus,Amanita phalloides,0
+loso_75pct,nw,Agaricus bisporus,Lentinula edodes,0
+loso_75pct,nw,Agaricus bisporus,Pleurotus ostreatus,0
+loso_75pct,nw,Agaricus bisporus,unknown,1
+loso_75pct,nw,Agaricus bisporus,ambiguous,0
+loso_75pct,nw,Agaricus xanthodermus,Agaricus bisporus,0
+loso_75pct,nw,Agaricus xanthodermus,Agaricus xanthodermus,12
+loso_75pct,nw,Agaricus xanthodermus,Amanita phalloides,0
+loso_75pct,nw,Agaricus xanthodermus,Lentinula edodes,0
+loso_75pct,nw,Agaricus xanthodermus,Pleurotus ostreatus,0
+loso_75pct,nw,Agaricus xanthodermus,unknown,0
+loso_75pct,nw,Agaricus xanthodermus,ambiguous,0
+loso_75pct,nw,Amanita phalloides,Agaricus bisporus,0
+loso_75pct,nw,Amanita phalloides,Agaricus xanthodermus,0
+loso_75pct,nw,Amanita phalloides,Amanita phalloides,24
+loso_75pct,nw,Amanita phalloides,Lentinula edodes,0
+loso_75pct,nw,Amanita phalloides,Pleurotus ostreatus,0
+loso_75pct,nw,Amanita phalloides,unknown,0
+loso_75pct,nw,Amanita phalloides,ambiguous,0
+loso_75pct,nw,Lentinula edodes,Agaricus bisporus,0
+loso_75pct,nw,Lentinula edodes,Agaricus xanthodermus,0
+loso_75pct,nw,Lentinula edodes,Amanita phalloides,0
+loso_75pct,nw,Lentinula edodes,Lentinula edodes,9
+loso_75pct,nw,Lentinula edodes,Pleurotus ostreatus,0
+loso_75pct,nw,Lentinula edodes,unknown,0
+loso_75pct,nw,Lentinula edodes,ambiguous,0
+loso_75pct,nw,Pleurotus ostreatus,Agaricus bisporus,0
+loso_75pct,nw,Pleurotus ostreatus,Agaricus xanthodermus,0
+loso_75pct,nw,Pleurotus ostreatus,Amanita phalloides,0
+loso_75pct,nw,Pleurotus ostreatus,Lentinula edodes,0
+loso_75pct,nw,Pleurotus ostreatus,Pleurotus ostreatus,13
+loso_75pct,nw,Pleurotus ostreatus,unknown,0
+loso_75pct,nw,Pleurotus ostreatus,ambiguous,0
+loso_75pct,sw,Agaricus bisporus,Agaricus bisporus,11
+loso_75pct,sw,Agaricus bisporus,Agaricus xanthodermus,0
+loso_75pct,sw,Agaricus bisporus,Amanita phalloides,0
+loso_75pct,sw,Agaricus bisporus,Lentinula edodes,0
+loso_75pct,sw,Agaricus bisporus,Pleurotus ostreatus,0
+loso_75pct,sw,Agaricus bisporus,unknown,1
+loso_75pct,sw,Agaricus bisporus,ambiguous,0
+loso_75pct,sw,Agaricus xanthodermus,Agaricus bisporus,0
+loso_75pct,sw,Agaricus xanthodermus,Agaricus xanthodermus,12
+loso_75pct,sw,Agaricus xanthodermus,Amanita phalloides,0
+loso_75pct,sw,Agaricus xanthodermus,Lentinula edodes,0
+loso_75pct,sw,Agaricus xanthodermus,Pleurotus ostreatus,0
+loso_75pct,sw,Agaricus xanthodermus,unknown,0
+loso_75pct,sw,Agaricus xanthodermus,ambiguous,0
+loso_75pct,sw,Amanita phalloides,Agaricus bisporus,0
+loso_75pct,sw,Amanita phalloides,Agaricus xanthodermus,0
+loso_75pct,sw,Amanita phalloides,Amanita phalloides,24
+loso_75pct,sw,Amanita phalloides,Lentinula edodes,0
+loso_75pct,sw,Amanita phalloides,Pleurotus ostreatus,0
+loso_75pct,sw,Amanita phalloides,unknown,0
+loso_75pct,sw,Amanita phalloides,ambiguous,0
+loso_75pct,sw,Lentinula edodes,Agaricus bisporus,0
+loso_75pct,sw,Lentinula edodes,Agaricus xanthodermus,0
+loso_75pct,sw,Lentinula edodes,Amanita phalloides,0
+loso_75pct,sw,Lentinula edodes,Lentinula edodes,9
+loso_75pct,sw,Lentinula edodes,Pleurotus ostreatus,0
+loso_75pct,sw,Lentinula edodes,unknown,0
+loso_75pct,sw,Lentinula edodes,ambiguous,0
+loso_75pct,sw,Pleurotus ostreatus,Agaricus bisporus,0
+loso_75pct,sw,Pleurotus ostreatus,Agaricus xanthodermus,0
+loso_75pct,sw,Pleurotus ostreatus,Amanita phalloides,0
+loso_75pct,sw,Pleurotus ostreatus,Lentinula edodes,0
+loso_75pct,sw,Pleurotus ostreatus,Pleurotus ostreatus,13
+loso_75pct,sw,Pleurotus ostreatus,unknown,0
+loso_75pct,sw,Pleurotus ostreatus,ambiguous,0
+loso_75pct,blastn,Agaricus bisporus,Agaricus bisporus,11
+loso_75pct,blastn,Agaricus bisporus,Agaricus xanthodermus,0
+loso_75pct,blastn,Agaricus bisporus,Amanita phalloides,0
+loso_75pct,blastn,Agaricus bisporus,Lentinula edodes,0
+loso_75pct,blastn,Agaricus bisporus,Pleurotus ostreatus,0
+loso_75pct,blastn,Agaricus bisporus,unknown,1
+loso_75pct,blastn,Agaricus bisporus,ambiguous,0
+loso_75pct,blastn,Agaricus xanthodermus,Agaricus bisporus,0
+loso_75pct,blastn,Agaricus xanthodermus,Agaricus xanthodermus,12
+loso_75pct,blastn,Agaricus xanthodermus,Amanita phalloides,0
+loso_75pct,blastn,Agaricus xanthodermus,Lentinula edodes,0
+loso_75pct,blastn,Agaricus xanthodermus,Pleurotus ostreatus,0
+loso_75pct,blastn,Agaricus xanthodermus,unknown,0
+loso_75pct,blastn,Agaricus xanthodermus,ambiguous,0
+loso_75pct,blastn,Amanita phalloides,Agaricus bisporus,0
+loso_75pct,blastn,Amanita phalloides,Agaricus xanthodermus,0
+loso_75pct,blastn,Amanita phalloides,Amanita phalloides,24
+loso_75pct,blastn,Amanita phalloides,Lentinula edodes,0
+loso_75pct,blastn,Amanita phalloides,Pleurotus ostreatus,0
+loso_75pct,blastn,Amanita phalloides,unknown,0
+loso_75pct,blastn,Amanita phalloides,ambiguous,0
+loso_75pct,blastn,Lentinula edodes,Agaricus bisporus,0
+loso_75pct,blastn,Lentinula edodes,Agaricus xanthodermus,0
+loso_75pct,blastn,Lentinula edodes,Amanita phalloides,0
+loso_75pct,blastn,Lentinula edodes,Lentinula edodes,9
+loso_75pct,blastn,Lentinula edodes,Pleurotus ostreatus,0
+loso_75pct,blastn,Lentinula edodes,unknown,0
+loso_75pct,blastn,Lentinula edodes,ambiguous,0
+loso_75pct,blastn,Pleurotus ostreatus,Agaricus bisporus,0
+loso_75pct,blastn,Pleurotus ostreatus,Agaricus xanthodermus,0
+loso_75pct,blastn,Pleurotus ostreatus,Amanita phalloides,0
+loso_75pct,blastn,Pleurotus ostreatus,Lentinula edodes,0
+loso_75pct,blastn,Pleurotus ostreatus,Pleurotus ostreatus,13
+loso_75pct,blastn,Pleurotus ostreatus,unknown,0
+loso_75pct,blastn,Pleurotus ostreatus,ambiguous,0
+loho_75pct,nw,Agaricus bisporus,Agaricus bisporus,11
+loho_75pct,nw,Agaricus bisporus,Agaricus xanthodermus,0
+loho_75pct,nw,Agaricus bisporus,Amanita phalloides,0
+loho_75pct,nw,Agaricus bisporus,Lentinula edodes,0
+loho_75pct,nw,Agaricus bisporus,Pleurotus ostreatus,0
+loho_75pct,nw,Agaricus bisporus,unknown,1
+loho_75pct,nw,Agaricus bisporus,ambiguous,0
+loho_75pct,nw,Agaricus xanthodermus,Agaricus bisporus,0
+loho_75pct,nw,Agaricus xanthodermus,Agaricus xanthodermus,12
+loho_75pct,nw,Agaricus xanthodermus,Amanita phalloides,0
+loho_75pct,nw,Agaricus xanthodermus,Lentinula edodes,0
+loho_75pct,nw,Agaricus xanthodermus,Pleurotus ostreatus,0
+loho_75pct,nw,Agaricus xanthodermus,unknown,0
+loho_75pct,nw,Agaricus xanthodermus,ambiguous,0
+loho_75pct,nw,Amanita phalloides,Agaricus bisporus,0
+loho_75pct,nw,Amanita phalloides,Agaricus xanthodermus,0
+loho_75pct,nw,Amanita phalloides,Amanita phalloides,24
+loho_75pct,nw,Amanita phalloides,Lentinula edodes,0
+loho_75pct,nw,Amanita phalloides,Pleurotus ostreatus,0
+loho_75pct,nw,Amanita phalloides,unknown,0
+loho_75pct,nw,Amanita phalloides,ambiguous,0
+loho_75pct,nw,Lentinula edodes,Agaricus bisporus,0
+loho_75pct,nw,Lentinula edodes,Agaricus xanthodermus,0
+loho_75pct,nw,Lentinula edodes,Amanita phalloides,0
+loho_75pct,nw,Lentinula edodes,Lentinula edodes,9
+loho_75pct,nw,Lentinula edodes,Pleurotus ostreatus,0
+loho_75pct,nw,Lentinula edodes,unknown,0
+loho_75pct,nw,Lentinula edodes,ambiguous,0
+loho_75pct,nw,Pleurotus ostreatus,Agaricus bisporus,0
+loho_75pct,nw,Pleurotus ostreatus,Agaricus xanthodermus,0
+loho_75pct,nw,Pleurotus ostreatus,Amanita phalloides,0
+loho_75pct,nw,Pleurotus ostreatus,Lentinula edodes,0
+loho_75pct,nw,Pleurotus ostreatus,Pleurotus ostreatus,13
+loho_75pct,nw,Pleurotus ostreatus,unknown,0
+loho_75pct,nw,Pleurotus ostreatus,ambiguous,0
+loho_75pct,sw,Agaricus bisporus,Agaricus bisporus,11
+loho_75pct,sw,Agaricus bisporus,Agaricus xanthodermus,0
+loho_75pct,sw,Agaricus bisporus,Amanita phalloides,0
+loho_75pct,sw,Agaricus bisporus,Lentinula edodes,0
+loho_75pct,sw,Agaricus bisporus,Pleurotus ostreatus,0
+loho_75pct,sw,Agaricus bisporus,unknown,1
+loho_75pct,sw,Agaricus bisporus,ambiguous,0
+loho_75pct,sw,Agaricus xanthodermus,Agaricus bisporus,0
+loho_75pct,sw,Agaricus xanthodermus,Agaricus xanthodermus,12
+loho_75pct,sw,Agaricus xanthodermus,Amanita phalloides,0
+loho_75pct,sw,Agaricus xanthodermus,Lentinula edodes,0
+loho_75pct,sw,Agaricus xanthodermus,Pleurotus ostreatus,0
+loho_75pct,sw,Agaricus xanthodermus,unknown,0
+loho_75pct,sw,Agaricus xanthodermus,ambiguous,0
+loho_75pct,sw,Amanita phalloides,Agaricus bisporus,0
+loho_75pct,sw,Amanita phalloides,Agaricus xanthodermus,0
+loho_75pct,sw,Amanita phalloides,Amanita phalloides,24
+loho_75pct,sw,Amanita phalloides,Lentinula edodes,0
+loho_75pct,sw,Amanita phalloides,Pleurotus ostreatus,0
+loho_75pct,sw,Amanita phalloides,unknown,0
+loho_75pct,sw,Amanita phalloides,ambiguous,0
+loho_75pct,sw,Lentinula edodes,Agaricus bisporus,0
+loho_75pct,sw,Lentinula edodes,Agaricus xanthodermus,0
+loho_75pct,sw,Lentinula edodes,Amanita phalloides,0
+loho_75pct,sw,Lentinula edodes,Lentinula edodes,9
+loho_75pct,sw,Lentinula edodes,Pleurotus ostreatus,0
+loho_75pct,sw,Lentinula edodes,unknown,0
+loho_75pct,sw,Lentinula edodes,ambiguous,0
+loho_75pct,sw,Pleurotus ostreatus,Agaricus bisporus,0
+loho_75pct,sw,Pleurotus ostreatus,Agaricus xanthodermus,0
+loho_75pct,sw,Pleurotus ostreatus,Amanita phalloides,0
+loho_75pct,sw,Pleurotus ostreatus,Lentinula edodes,0
+loho_75pct,sw,Pleurotus ostreatus,Pleurotus ostreatus,13
+loho_75pct,sw,Pleurotus ostreatus,unknown,0
+loho_75pct,sw,Pleurotus ostreatus,ambiguous,0
+loho_75pct,blastn,Agaricus bisporus,Agaricus bisporus,11
+loho_75pct,blastn,Agaricus bisporus,Agaricus xanthodermus,0
+loho_75pct,blastn,Agaricus bisporus,Amanita phalloides,0
+loho_75pct,blastn,Agaricus bisporus,Lentinula edodes,0
+loho_75pct,blastn,Agaricus bisporus,Pleurotus ostreatus,0
+loho_75pct,blastn,Agaricus bisporus,unknown,1
+loho_75pct,blastn,Agaricus bisporus,ambiguous,0
+loho_75pct,blastn,Agaricus xanthodermus,Agaricus bisporus,0
+loho_75pct,blastn,Agaricus xanthodermus,Agaricus xanthodermus,12
+loho_75pct,blastn,Agaricus xanthodermus,Amanita phalloides,0
+loho_75pct,blastn,Agaricus xanthodermus,Lentinula edodes,0
+loho_75pct,blastn,Agaricus xanthodermus,Pleurotus ostreatus,0
+loho_75pct,blastn,Agaricus xanthodermus,unknown,0
+loho_75pct,blastn,Agaricus xanthodermus,ambiguous,0
+loho_75pct,blastn,Amanita phalloides,Agaricus bisporus,0
+loho_75pct,blastn,Amanita phalloides,Agaricus xanthodermus,0
+loho_75pct,blastn,Amanita phalloides,Amanita phalloides,24
+loho_75pct,blastn,Amanita phalloides,Lentinula edodes,0
+loho_75pct,blastn,Amanita phalloides,Pleurotus ostreatus,0
+loho_75pct,blastn,Amanita phalloides,unknown,0
+loho_75pct,blastn,Amanita phalloides,ambiguous,0
+loho_75pct,blastn,Lentinula edodes,Agaricus bisporus,0
+loho_75pct,blastn,Lentinula edodes,Agaricus xanthodermus,0
+loho_75pct,blastn,Lentinula edodes,Amanita phalloides,0
+loho_75pct,blastn,Lentinula edodes,Lentinula edodes,9
+loho_75pct,blastn,Lentinula edodes,Pleurotus ostreatus,0
+loho_75pct,blastn,Lentinula edodes,unknown,0
+loho_75pct,blastn,Lentinula edodes,ambiguous,0
+loho_75pct,blastn,Pleurotus ostreatus,Agaricus bisporus,0
+loho_75pct,blastn,Pleurotus ostreatus,Agaricus xanthodermus,0
+loho_75pct,blastn,Pleurotus ostreatus,Amanita phalloides,0
+loho_75pct,blastn,Pleurotus ostreatus,Lentinula edodes,0
+loho_75pct,blastn,Pleurotus ostreatus,Pleurotus ostreatus,13
+loho_75pct,blastn,Pleurotus ostreatus,unknown,0
+loho_75pct,blastn,Pleurotus ostreatus,ambiguous,0
+loso_50pct,nw,Agaricus bisporus,Agaricus bisporus,5
+loso_50pct,nw,Agaricus bisporus,Agaricus xanthodermus,0
+loso_50pct,nw,Agaricus bisporus,Amanita phalloides,0
+loso_50pct,nw,Agaricus bisporus,Lentinula edodes,0
+loso_50pct,nw,Agaricus bisporus,Pleurotus ostreatus,1
+loso_50pct,nw,Agaricus bisporus,unknown,0
+loso_50pct,nw,Agaricus bisporus,ambiguous,6
+loso_50pct,nw,Agaricus xanthodermus,Agaricus bisporus,0
+loso_50pct,nw,Agaricus xanthodermus,Agaricus xanthodermus,7
+loso_50pct,nw,Agaricus xanthodermus,Amanita phalloides,0
+loso_50pct,nw,Agaricus xanthodermus,Lentinula edodes,0
+loso_50pct,nw,Agaricus xanthodermus,Pleurotus ostreatus,0
+loso_50pct,nw,Agaricus xanthodermus,unknown,0
+loso_50pct,nw,Agaricus xanthodermus,ambiguous,5
+loso_50pct,nw,Amanita phalloides,Agaricus bisporus,0
+loso_50pct,nw,Amanita phalloides,Agaricus xanthodermus,0
+loso_50pct,nw,Amanita phalloides,Amanita phalloides,18
+loso_50pct,nw,Amanita phalloides,Lentinula edodes,0
+loso_50pct,nw,Amanita phalloides,Pleurotus ostreatus,0
+loso_50pct,nw,Amanita phalloides,unknown,0
+loso_50pct,nw,Amanita phalloides,ambiguous,6
+loso_50pct,nw,Lentinula edodes,Agaricus bisporus,0
+loso_50pct,nw,Lentinula edodes,Agaricus xanthodermus,0
+loso_50pct,nw,Lentinula edodes,Amanita phalloides,0
+loso_50pct,nw,Lentinula edodes,Lentinula edodes,6
+loso_50pct,nw,Lentinula edodes,Pleurotus ostreatus,0
+loso_50pct,nw,Lentinula edodes,unknown,0
+loso_50pct,nw,Lentinula edodes,ambiguous,3
+loso_50pct,nw,Pleurotus ostreatus,Agaricus bisporus,0
+loso_50pct,nw,Pleurotus ostreatus,Agaricus xanthodermus,0
+loso_50pct,nw,Pleurotus ostreatus,Amanita phalloides,0
+loso_50pct,nw,Pleurotus ostreatus,Lentinula edodes,0
+loso_50pct,nw,Pleurotus ostreatus,Pleurotus ostreatus,13
+loso_50pct,nw,Pleurotus ostreatus,unknown,0
+loso_50pct,nw,Pleurotus ostreatus,ambiguous,0
+loso_50pct,sw,Agaricus bisporus,Agaricus bisporus,11
+loso_50pct,sw,Agaricus bisporus,Agaricus xanthodermus,0
+loso_50pct,sw,Agaricus bisporus,Amanita phalloides,0
+loso_50pct,sw,Agaricus bisporus,Lentinula edodes,0
+loso_50pct,sw,Agaricus bisporus,Pleurotus ostreatus,0
+loso_50pct,sw,Agaricus bisporus,unknown,1
+loso_50pct,sw,Agaricus bisporus,ambiguous,0
+loso_50pct,sw,Agaricus xanthodermus,Agaricus bisporus,0
+loso_50pct,sw,Agaricus xanthodermus,Agaricus xanthodermus,12
+loso_50pct,sw,Agaricus xanthodermus,Amanita phalloides,0
+loso_50pct,sw,Agaricus xanthodermus,Lentinula edodes,0
+loso_50pct,sw,Agaricus xanthodermus,Pleurotus ostreatus,0
+loso_50pct,sw,Agaricus xanthodermus,unknown,0
+loso_50pct,sw,Agaricus xanthodermus,ambiguous,0
+loso_50pct,sw,Amanita phalloides,Agaricus bisporus,0
+loso_50pct,sw,Amanita phalloides,Agaricus xanthodermus,0
+loso_50pct,sw,Amanita phalloides,Amanita phalloides,24
+loso_50pct,sw,Amanita phalloides,Lentinula edodes,0
+loso_50pct,sw,Amanita phalloides,Pleurotus ostreatus,0
+loso_50pct,sw,Amanita phalloides,unknown,0
+loso_50pct,sw,Amanita phalloides,ambiguous,0
+loso_50pct,sw,Lentinula edodes,Agaricus bisporus,0
+loso_50pct,sw,Lentinula edodes,Agaricus xanthodermus,0
+loso_50pct,sw,Lentinula edodes,Amanita phalloides,0
+loso_50pct,sw,Lentinula edodes,Lentinula edodes,9
+loso_50pct,sw,Lentinula edodes,Pleurotus ostreatus,0
+loso_50pct,sw,Lentinula edodes,unknown,0
+loso_50pct,sw,Lentinula edodes,ambiguous,0
+loso_50pct,sw,Pleurotus ostreatus,Agaricus bisporus,0
+loso_50pct,sw,Pleurotus ostreatus,Agaricus xanthodermus,0
+loso_50pct,sw,Pleurotus ostreatus,Amanita phalloides,0
+loso_50pct,sw,Pleurotus ostreatus,Lentinula edodes,0
+loso_50pct,sw,Pleurotus ostreatus,Pleurotus ostreatus,13
+loso_50pct,sw,Pleurotus ostreatus,unknown,0
+loso_50pct,sw,Pleurotus ostreatus,ambiguous,0
+loso_50pct,blastn,Agaricus bisporus,Agaricus bisporus,11
+loso_50pct,blastn,Agaricus bisporus,Agaricus xanthodermus,0
+loso_50pct,blastn,Agaricus bisporus,Amanita phalloides,0
+loso_50pct,blastn,Agaricus bisporus,Lentinula edodes,0
+loso_50pct,blastn,Agaricus bisporus,Pleurotus ostreatus,0
+loso_50pct,blastn,Agaricus bisporus,unknown,1
+loso_50pct,blastn,Agaricus bisporus,ambiguous,0
+loso_50pct,blastn,Agaricus xanthodermus,Agaricus bisporus,0
+loso_50pct,blastn,Agaricus xanthodermus,Agaricus xanthodermus,12
+loso_50pct,blastn,Agaricus xanthodermus,Amanita phalloides,0
+loso_50pct,blastn,Agaricus xanthodermus,Lentinula edodes,0
+loso_50pct,blastn,Agaricus xanthodermus,Pleurotus ostreatus,0
+loso_50pct,blastn,Agaricus xanthodermus,unknown,0
+loso_50pct,blastn,Agaricus xanthodermus,ambiguous,0
+loso_50pct,blastn,Amanita phalloides,Agaricus bisporus,0
+loso_50pct,blastn,Amanita phalloides,Agaricus xanthodermus,0
+loso_50pct,blastn,Amanita phalloides,Amanita phalloides,23
+loso_50pct,blastn,Amanita phalloides,Lentinula edodes,0
+loso_50pct,blastn,Amanita phalloides,Pleurotus ostreatus,0
+loso_50pct,blastn,Amanita phalloides,unknown,1
+loso_50pct,blastn,Amanita phalloides,ambiguous,0
+loso_50pct,blastn,Lentinula edodes,Agaricus bisporus,0
+loso_50pct,blastn,Lentinula edodes,Agaricus xanthodermus,0
+loso_50pct,blastn,Lentinula edodes,Amanita phalloides,0
+loso_50pct,blastn,Lentinula edodes,Lentinula edodes,9
+loso_50pct,blastn,Lentinula edodes,Pleurotus ostreatus,0
+loso_50pct,blastn,Lentinula edodes,unknown,0
+loso_50pct,blastn,Lentinula edodes,ambiguous,0
+loso_50pct,blastn,Pleurotus ostreatus,Agaricus bisporus,0
+loso_50pct,blastn,Pleurotus ostreatus,Agaricus xanthodermus,0
+loso_50pct,blastn,Pleurotus ostreatus,Amanita phalloides,0
+loso_50pct,blastn,Pleurotus ostreatus,Lentinula edodes,0
+loso_50pct,blastn,Pleurotus ostreatus,Pleurotus ostreatus,13
+loso_50pct,blastn,Pleurotus ostreatus,unknown,0
+loso_50pct,blastn,Pleurotus ostreatus,ambiguous,0
+loho_50pct,nw,Agaricus bisporus,Agaricus bisporus,5
+loho_50pct,nw,Agaricus bisporus,Agaricus xanthodermus,0
+loho_50pct,nw,Agaricus bisporus,Amanita phalloides,0
+loho_50pct,nw,Agaricus bisporus,Lentinula edodes,0
+loho_50pct,nw,Agaricus bisporus,Pleurotus ostreatus,1
+loho_50pct,nw,Agaricus bisporus,unknown,0
+loho_50pct,nw,Agaricus bisporus,ambiguous,6
+loho_50pct,nw,Agaricus xanthodermus,Agaricus bisporus,0
+loho_50pct,nw,Agaricus xanthodermus,Agaricus xanthodermus,7
+loho_50pct,nw,Agaricus xanthodermus,Amanita phalloides,0
+loho_50pct,nw,Agaricus xanthodermus,Lentinula edodes,0
+loho_50pct,nw,Agaricus xanthodermus,Pleurotus ostreatus,0
+loho_50pct,nw,Agaricus xanthodermus,unknown,0
+loho_50pct,nw,Agaricus xanthodermus,ambiguous,5
+loho_50pct,nw,Amanita phalloides,Agaricus bisporus,0
+loho_50pct,nw,Amanita phalloides,Agaricus xanthodermus,0
+loho_50pct,nw,Amanita phalloides,Amanita phalloides,19
+loho_50pct,nw,Amanita phalloides,Lentinula edodes,0
+loho_50pct,nw,Amanita phalloides,Pleurotus ostreatus,0
+loho_50pct,nw,Amanita phalloides,unknown,0
+loho_50pct,nw,Amanita phalloides,ambiguous,5
+loho_50pct,nw,Lentinula edodes,Agaricus bisporus,0
+loho_50pct,nw,Lentinula edodes,Agaricus xanthodermus,0
+loho_50pct,nw,Lentinula edodes,Amanita phalloides,0
+loho_50pct,nw,Lentinula edodes,Lentinula edodes,6
+loho_50pct,nw,Lentinula edodes,Pleurotus ostreatus,0
+loho_50pct,nw,Lentinula edodes,unknown,0
+loho_50pct,nw,Lentinula edodes,ambiguous,3
+loho_50pct,nw,Pleurotus ostreatus,Agaricus bisporus,0
+loho_50pct,nw,Pleurotus ostreatus,Agaricus xanthodermus,0
+loho_50pct,nw,Pleurotus ostreatus,Amanita phalloides,0
+loho_50pct,nw,Pleurotus ostreatus,Lentinula edodes,0
+loho_50pct,nw,Pleurotus ostreatus,Pleurotus ostreatus,13
+loho_50pct,nw,Pleurotus ostreatus,unknown,0
+loho_50pct,nw,Pleurotus ostreatus,ambiguous,0
+loho_50pct,sw,Agaricus bisporus,Agaricus bisporus,11
+loho_50pct,sw,Agaricus bisporus,Agaricus xanthodermus,0
+loho_50pct,sw,Agaricus bisporus,Amanita phalloides,0
+loho_50pct,sw,Agaricus bisporus,Lentinula edodes,0
+loho_50pct,sw,Agaricus bisporus,Pleurotus ostreatus,0
+loho_50pct,sw,Agaricus bisporus,unknown,1
+loho_50pct,sw,Agaricus bisporus,ambiguous,0
+loho_50pct,sw,Agaricus xanthodermus,Agaricus bisporus,0
+loho_50pct,sw,Agaricus xanthodermus,Agaricus xanthodermus,12
+loho_50pct,sw,Agaricus xanthodermus,Amanita phalloides,0
+loho_50pct,sw,Agaricus xanthodermus,Lentinula edodes,0
+loho_50pct,sw,Agaricus xanthodermus,Pleurotus ostreatus,0
+loho_50pct,sw,Agaricus xanthodermus,unknown,0
+loho_50pct,sw,Agaricus xanthodermus,ambiguous,0
+loho_50pct,sw,Amanita phalloides,Agaricus bisporus,0
+loho_50pct,sw,Amanita phalloides,Agaricus xanthodermus,0
+loho_50pct,sw,Amanita phalloides,Amanita phalloides,24
+loho_50pct,sw,Amanita phalloides,Lentinula edodes,0
+loho_50pct,sw,Amanita phalloides,Pleurotus ostreatus,0
+loho_50pct,sw,Amanita phalloides,unknown,0
+loho_50pct,sw,Amanita phalloides,ambiguous,0
+loho_50pct,sw,Lentinula edodes,Agaricus bisporus,0
+loho_50pct,sw,Lentinula edodes,Agaricus xanthodermus,0
+loho_50pct,sw,Lentinula edodes,Amanita phalloides,0
+loho_50pct,sw,Lentinula edodes,Lentinula edodes,9
+loho_50pct,sw,Lentinula edodes,Pleurotus ostreatus,0
+loho_50pct,sw,Lentinula edodes,unknown,0
+loho_50pct,sw,Lentinula edodes,ambiguous,0
+loho_50pct,sw,Pleurotus ostreatus,Agaricus bisporus,0
+loho_50pct,sw,Pleurotus ostreatus,Agaricus xanthodermus,0
+loho_50pct,sw,Pleurotus ostreatus,Amanita phalloides,0
+loho_50pct,sw,Pleurotus ostreatus,Lentinula edodes,0
+loho_50pct,sw,Pleurotus ostreatus,Pleurotus ostreatus,13
+loho_50pct,sw,Pleurotus ostreatus,unknown,0
+loho_50pct,sw,Pleurotus ostreatus,ambiguous,0
+loho_50pct,blastn,Agaricus bisporus,Agaricus bisporus,11
+loho_50pct,blastn,Agaricus bisporus,Agaricus xanthodermus,0
+loho_50pct,blastn,Agaricus bisporus,Amanita phalloides,0
+loho_50pct,blastn,Agaricus bisporus,Lentinula edodes,0
+loho_50pct,blastn,Agaricus bisporus,Pleurotus ostreatus,0
+loho_50pct,blastn,Agaricus bisporus,unknown,1
+loho_50pct,blastn,Agaricus bisporus,ambiguous,0
+loho_50pct,blastn,Agaricus xanthodermus,Agaricus bisporus,0
+loho_50pct,blastn,Agaricus xanthodermus,Agaricus xanthodermus,12
+loho_50pct,blastn,Agaricus xanthodermus,Amanita phalloides,0
+loho_50pct,blastn,Agaricus xanthodermus,Lentinula edodes,0
+loho_50pct,blastn,Agaricus xanthodermus,Pleurotus ostreatus,0
+loho_50pct,blastn,Agaricus xanthodermus,unknown,0
+loho_50pct,blastn,Agaricus xanthodermus,ambiguous,0
+loho_50pct,blastn,Amanita phalloides,Agaricus bisporus,0
+loho_50pct,blastn,Amanita phalloides,Agaricus xanthodermus,0
+loho_50pct,blastn,Amanita phalloides,Amanita phalloides,23
+loho_50pct,blastn,Amanita phalloides,Lentinula edodes,0
+loho_50pct,blastn,Amanita phalloides,Pleurotus ostreatus,0
+loho_50pct,blastn,Amanita phalloides,unknown,1
+loho_50pct,blastn,Amanita phalloides,ambiguous,0
+loho_50pct,blastn,Lentinula edodes,Agaricus bisporus,0
+loho_50pct,blastn,Lentinula edodes,Agaricus xanthodermus,0
+loho_50pct,blastn,Lentinula edodes,Amanita phalloides,0
+loho_50pct,blastn,Lentinula edodes,Lentinula edodes,9
+loho_50pct,blastn,Lentinula edodes,Pleurotus ostreatus,0
+loho_50pct,blastn,Lentinula edodes,unknown,0
+loho_50pct,blastn,Lentinula edodes,ambiguous,0
+loho_50pct,blastn,Pleurotus ostreatus,Agaricus bisporus,0
+loho_50pct,blastn,Pleurotus ostreatus,Agaricus xanthodermus,0
+loho_50pct,blastn,Pleurotus ostreatus,Amanita phalloides,0
+loho_50pct,blastn,Pleurotus ostreatus,Lentinula edodes,0
+loho_50pct,blastn,Pleurotus ostreatus,Pleurotus ostreatus,13
+loho_50pct,blastn,Pleurotus ostreatus,unknown,0
+loho_50pct,blastn,Pleurotus ostreatus,ambiguous,0
+loso_25pct,nw,Agaricus bisporus,Agaricus bisporus,0
+loso_25pct,nw,Agaricus bisporus,Agaricus xanthodermus,0
+loso_25pct,nw,Agaricus bisporus,Amanita phalloides,0
+loso_25pct,nw,Agaricus bisporus,Lentinula edodes,0
+loso_25pct,nw,Agaricus bisporus,Pleurotus ostreatus,0
+loso_25pct,nw,Agaricus bisporus,unknown,12
+loso_25pct,nw,Agaricus bisporus,ambiguous,0
+loso_25pct,nw,Agaricus xanthodermus,Agaricus bisporus,0
+loso_25pct,nw,Agaricus xanthodermus,Agaricus xanthodermus,0
+loso_25pct,nw,Agaricus xanthodermus,Amanita phalloides,0
+loso_25pct,nw,Agaricus xanthodermus,Lentinula edodes,0
+loso_25pct,nw,Agaricus xanthodermus,Pleurotus ostreatus,0
+loso_25pct,nw,Agaricus xanthodermus,unknown,12
+loso_25pct,nw,Agaricus xanthodermus,ambiguous,0
+loso_25pct,nw,Amanita phalloides,Agaricus bisporus,0
+loso_25pct,nw,Amanita phalloides,Agaricus xanthodermus,0
+loso_25pct,nw,Amanita phalloides,Amanita phalloides,0
+loso_25pct,nw,Amanita phalloides,Lentinula edodes,0
+loso_25pct,nw,Amanita phalloides,Pleurotus ostreatus,0
+loso_25pct,nw,Amanita phalloides,unknown,24
+loso_25pct,nw,Amanita phalloides,ambiguous,0
+loso_25pct,nw,Lentinula edodes,Agaricus bisporus,0
+loso_25pct,nw,Lentinula edodes,Agaricus xanthodermus,0
+loso_25pct,nw,Lentinula edodes,Amanita phalloides,0
+loso_25pct,nw,Lentinula edodes,Lentinula edodes,0
+loso_25pct,nw,Lentinula edodes,Pleurotus ostreatus,0
+loso_25pct,nw,Lentinula edodes,unknown,9
+loso_25pct,nw,Lentinula edodes,ambiguous,0
+loso_25pct,nw,Pleurotus ostreatus,Agaricus bisporus,0
+loso_25pct,nw,Pleurotus ostreatus,Agaricus xanthodermus,0
+loso_25pct,nw,Pleurotus ostreatus,Amanita phalloides,0
+loso_25pct,nw,Pleurotus ostreatus,Lentinula edodes,0
+loso_25pct,nw,Pleurotus ostreatus,Pleurotus ostreatus,0
+loso_25pct,nw,Pleurotus ostreatus,unknown,13
+loso_25pct,nw,Pleurotus ostreatus,ambiguous,0
+loso_25pct,sw,Agaricus bisporus,Agaricus bisporus,12
+loso_25pct,sw,Agaricus bisporus,Agaricus xanthodermus,0
+loso_25pct,sw,Agaricus bisporus,Amanita phalloides,0
+loso_25pct,sw,Agaricus bisporus,Lentinula edodes,0
+loso_25pct,sw,Agaricus bisporus,Pleurotus ostreatus,0
+loso_25pct,sw,Agaricus bisporus,unknown,0
+loso_25pct,sw,Agaricus bisporus,ambiguous,0
+loso_25pct,sw,Agaricus xanthodermus,Agaricus bisporus,0
+loso_25pct,sw,Agaricus xanthodermus,Agaricus xanthodermus,11
+loso_25pct,sw,Agaricus xanthodermus,Amanita phalloides,0
+loso_25pct,sw,Agaricus xanthodermus,Lentinula edodes,0
+loso_25pct,sw,Agaricus xanthodermus,Pleurotus ostreatus,0
+loso_25pct,sw,Agaricus xanthodermus,unknown,0
+loso_25pct,sw,Agaricus xanthodermus,ambiguous,1
+loso_25pct,sw,Amanita phalloides,Agaricus bisporus,0
+loso_25pct,sw,Amanita phalloides,Agaricus xanthodermus,0
+loso_25pct,sw,Amanita phalloides,Amanita phalloides,24
+loso_25pct,sw,Amanita phalloides,Lentinula edodes,0
+loso_25pct,sw,Amanita phalloides,Pleurotus ostreatus,0
+loso_25pct,sw,Amanita phalloides,unknown,0
+loso_25pct,sw,Amanita phalloides,ambiguous,0
+loso_25pct,sw,Lentinula edodes,Agaricus bisporus,0
+loso_25pct,sw,Lentinula edodes,Agaricus xanthodermus,0
+loso_25pct,sw,Lentinula edodes,Amanita phalloides,0
+loso_25pct,sw,Lentinula edodes,Lentinula edodes,9
+loso_25pct,sw,Lentinula edodes,Pleurotus ostreatus,0
+loso_25pct,sw,Lentinula edodes,unknown,0
+loso_25pct,sw,Lentinula edodes,ambiguous,0
+loso_25pct,sw,Pleurotus ostreatus,Agaricus bisporus,0
+loso_25pct,sw,Pleurotus ostreatus,Agaricus xanthodermus,0
+loso_25pct,sw,Pleurotus ostreatus,Amanita phalloides,0
+loso_25pct,sw,Pleurotus ostreatus,Lentinula edodes,0
+loso_25pct,sw,Pleurotus ostreatus,Pleurotus ostreatus,13
+loso_25pct,sw,Pleurotus ostreatus,unknown,0
+loso_25pct,sw,Pleurotus ostreatus,ambiguous,0
+loso_25pct,blastn,Agaricus bisporus,Agaricus bisporus,12
+loso_25pct,blastn,Agaricus bisporus,Agaricus xanthodermus,0
+loso_25pct,blastn,Agaricus bisporus,Amanita phalloides,0
+loso_25pct,blastn,Agaricus bisporus,Lentinula edodes,0
+loso_25pct,blastn,Agaricus bisporus,Pleurotus ostreatus,0
+loso_25pct,blastn,Agaricus bisporus,unknown,0
+loso_25pct,blastn,Agaricus bisporus,ambiguous,0
+loso_25pct,blastn,Agaricus xanthodermus,Agaricus bisporus,0
+loso_25pct,blastn,Agaricus xanthodermus,Agaricus xanthodermus,11
+loso_25pct,blastn,Agaricus xanthodermus,Amanita phalloides,0
+loso_25pct,blastn,Agaricus xanthodermus,Lentinula edodes,0
+loso_25pct,blastn,Agaricus xanthodermus,Pleurotus ostreatus,0
+loso_25pct,blastn,Agaricus xanthodermus,unknown,0
+loso_25pct,blastn,Agaricus xanthodermus,ambiguous,1
+loso_25pct,blastn,Amanita phalloides,Agaricus bisporus,0
+loso_25pct,blastn,Amanita phalloides,Agaricus xanthodermus,0
+loso_25pct,blastn,Amanita phalloides,Amanita phalloides,24
+loso_25pct,blastn,Amanita phalloides,Lentinula edodes,0
+loso_25pct,blastn,Amanita phalloides,Pleurotus ostreatus,0
+loso_25pct,blastn,Amanita phalloides,unknown,0
+loso_25pct,blastn,Amanita phalloides,ambiguous,0
+loso_25pct,blastn,Lentinula edodes,Agaricus bisporus,0
+loso_25pct,blastn,Lentinula edodes,Agaricus xanthodermus,0
+loso_25pct,blastn,Lentinula edodes,Amanita phalloides,0
+loso_25pct,blastn,Lentinula edodes,Lentinula edodes,8
+loso_25pct,blastn,Lentinula edodes,Pleurotus ostreatus,0
+loso_25pct,blastn,Lentinula edodes,unknown,1
+loso_25pct,blastn,Lentinula edodes,ambiguous,0
+loso_25pct,blastn,Pleurotus ostreatus,Agaricus bisporus,0
+loso_25pct,blastn,Pleurotus ostreatus,Agaricus xanthodermus,0
+loso_25pct,blastn,Pleurotus ostreatus,Amanita phalloides,0
+loso_25pct,blastn,Pleurotus ostreatus,Lentinula edodes,0
+loso_25pct,blastn,Pleurotus ostreatus,Pleurotus ostreatus,13
+loso_25pct,blastn,Pleurotus ostreatus,unknown,0
+loso_25pct,blastn,Pleurotus ostreatus,ambiguous,0
+loho_25pct,nw,Agaricus bisporus,Agaricus bisporus,0
+loho_25pct,nw,Agaricus bisporus,Agaricus xanthodermus,0
+loho_25pct,nw,Agaricus bisporus,Amanita phalloides,0
+loho_25pct,nw,Agaricus bisporus,Lentinula edodes,0
+loho_25pct,nw,Agaricus bisporus,Pleurotus ostreatus,0
+loho_25pct,nw,Agaricus bisporus,unknown,12
+loho_25pct,nw,Agaricus bisporus,ambiguous,0
+loho_25pct,nw,Agaricus xanthodermus,Agaricus bisporus,0
+loho_25pct,nw,Agaricus xanthodermus,Agaricus xanthodermus,0
+loho_25pct,nw,Agaricus xanthodermus,Amanita phalloides,0
+loho_25pct,nw,Agaricus xanthodermus,Lentinula edodes,0
+loho_25pct,nw,Agaricus xanthodermus,Pleurotus ostreatus,0
+loho_25pct,nw,Agaricus xanthodermus,unknown,12
+loho_25pct,nw,Agaricus xanthodermus,ambiguous,0
+loho_25pct,nw,Amanita phalloides,Agaricus bisporus,0
+loho_25pct,nw,Amanita phalloides,Agaricus xanthodermus,0
+loho_25pct,nw,Amanita phalloides,Amanita phalloides,0
+loho_25pct,nw,Amanita phalloides,Lentinula edodes,0
+loho_25pct,nw,Amanita phalloides,Pleurotus ostreatus,0
+loho_25pct,nw,Amanita phalloides,unknown,24
+loho_25pct,nw,Amanita phalloides,ambiguous,0
+loho_25pct,nw,Lentinula edodes,Agaricus bisporus,0
+loho_25pct,nw,Lentinula edodes,Agaricus xanthodermus,0
+loho_25pct,nw,Lentinula edodes,Amanita phalloides,0
+loho_25pct,nw,Lentinula edodes,Lentinula edodes,0
+loho_25pct,nw,Lentinula edodes,Pleurotus ostreatus,0
+loho_25pct,nw,Lentinula edodes,unknown,9
+loho_25pct,nw,Lentinula edodes,ambiguous,0
+loho_25pct,nw,Pleurotus ostreatus,Agaricus bisporus,0
+loho_25pct,nw,Pleurotus ostreatus,Agaricus xanthodermus,0
+loho_25pct,nw,Pleurotus ostreatus,Amanita phalloides,0
+loho_25pct,nw,Pleurotus ostreatus,Lentinula edodes,0
+loho_25pct,nw,Pleurotus ostreatus,Pleurotus ostreatus,0
+loho_25pct,nw,Pleurotus ostreatus,unknown,13
+loho_25pct,nw,Pleurotus ostreatus,ambiguous,0
+loho_25pct,sw,Agaricus bisporus,Agaricus bisporus,12
+loho_25pct,sw,Agaricus bisporus,Agaricus xanthodermus,0
+loho_25pct,sw,Agaricus bisporus,Amanita phalloides,0
+loho_25pct,sw,Agaricus bisporus,Lentinula edodes,0
+loho_25pct,sw,Agaricus bisporus,Pleurotus ostreatus,0
+loho_25pct,sw,Agaricus bisporus,unknown,0
+loho_25pct,sw,Agaricus bisporus,ambiguous,0
+loho_25pct,sw,Agaricus xanthodermus,Agaricus bisporus,0
+loho_25pct,sw,Agaricus xanthodermus,Agaricus xanthodermus,11
+loho_25pct,sw,Agaricus xanthodermus,Amanita phalloides,0
+loho_25pct,sw,Agaricus xanthodermus,Lentinula edodes,0
+loho_25pct,sw,Agaricus xanthodermus,Pleurotus ostreatus,0
+loho_25pct,sw,Agaricus xanthodermus,unknown,0
+loho_25pct,sw,Agaricus xanthodermus,ambiguous,1
+loho_25pct,sw,Amanita phalloides,Agaricus bisporus,0
+loho_25pct,sw,Amanita phalloides,Agaricus xanthodermus,0
+loho_25pct,sw,Amanita phalloides,Amanita phalloides,24
+loho_25pct,sw,Amanita phalloides,Lentinula edodes,0
+loho_25pct,sw,Amanita phalloides,Pleurotus ostreatus,0
+loho_25pct,sw,Amanita phalloides,unknown,0
+loho_25pct,sw,Amanita phalloides,ambiguous,0
+loho_25pct,sw,Lentinula edodes,Agaricus bisporus,0
+loho_25pct,sw,Lentinula edodes,Agaricus xanthodermus,0
+loho_25pct,sw,Lentinula edodes,Amanita phalloides,0
+loho_25pct,sw,Lentinula edodes,Lentinula edodes,9
+loho_25pct,sw,Lentinula edodes,Pleurotus ostreatus,0
+loho_25pct,sw,Lentinula edodes,unknown,0
+loho_25pct,sw,Lentinula edodes,ambiguous,0
+loho_25pct,sw,Pleurotus ostreatus,Agaricus bisporus,0
+loho_25pct,sw,Pleurotus ostreatus,Agaricus xanthodermus,0
+loho_25pct,sw,Pleurotus ostreatus,Amanita phalloides,0
+loho_25pct,sw,Pleurotus ostreatus,Lentinula edodes,0
+loho_25pct,sw,Pleurotus ostreatus,Pleurotus ostreatus,13
+loho_25pct,sw,Pleurotus ostreatus,unknown,0
+loho_25pct,sw,Pleurotus ostreatus,ambiguous,0
+loho_25pct,blastn,Agaricus bisporus,Agaricus bisporus,12
+loho_25pct,blastn,Agaricus bisporus,Agaricus xanthodermus,0
+loho_25pct,blastn,Agaricus bisporus,Amanita phalloides,0
+loho_25pct,blastn,Agaricus bisporus,Lentinula edodes,0
+loho_25pct,blastn,Agaricus bisporus,Pleurotus ostreatus,0
+loho_25pct,blastn,Agaricus bisporus,unknown,0
+loho_25pct,blastn,Agaricus bisporus,ambiguous,0
+loho_25pct,blastn,Agaricus xanthodermus,Agaricus bisporus,0
+loho_25pct,blastn,Agaricus xanthodermus,Agaricus xanthodermus,11
+loho_25pct,blastn,Agaricus xanthodermus,Amanita phalloides,0
+loho_25pct,blastn,Agaricus xanthodermus,Lentinula edodes,0
+loho_25pct,blastn,Agaricus xanthodermus,Pleurotus ostreatus,0
+loho_25pct,blastn,Agaricus xanthodermus,unknown,0
+loho_25pct,blastn,Agaricus xanthodermus,ambiguous,1
+loho_25pct,blastn,Amanita phalloides,Agaricus bisporus,0
+loho_25pct,blastn,Amanita phalloides,Agaricus xanthodermus,0
+loho_25pct,blastn,Amanita phalloides,Amanita phalloides,24
+loho_25pct,blastn,Amanita phalloides,Lentinula edodes,0
+loho_25pct,blastn,Amanita phalloides,Pleurotus ostreatus,0
+loho_25pct,blastn,Amanita phalloides,unknown,0
+loho_25pct,blastn,Amanita phalloides,ambiguous,0
+loho_25pct,blastn,Lentinula edodes,Agaricus bisporus,0
+loho_25pct,blastn,Lentinula edodes,Agaricus xanthodermus,0
+loho_25pct,blastn,Lentinula edodes,Amanita phalloides,0
+loho_25pct,blastn,Lentinula edodes,Lentinula edodes,8
+loho_25pct,blastn,Lentinula edodes,Pleurotus ostreatus,0
+loho_25pct,blastn,Lentinula edodes,unknown,1
+loho_25pct,blastn,Lentinula edodes,ambiguous,0
+loho_25pct,blastn,Pleurotus ostreatus,Agaricus bisporus,0
+loho_25pct,blastn,Pleurotus ostreatus,Agaricus xanthodermus,0
+loho_25pct,blastn,Pleurotus ostreatus,Amanita phalloides,0
+loho_25pct,blastn,Pleurotus ostreatus,Lentinula edodes,0
+loho_25pct,blastn,Pleurotus ostreatus,Pleurotus ostreatus,13
+loho_25pct,blastn,Pleurotus ostreatus,unknown,0
+loho_25pct,blastn,Pleurotus ostreatus,ambiguous,0

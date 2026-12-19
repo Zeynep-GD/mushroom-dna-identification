@@ -109,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
         from src.data.dataset_split import PROVISIONAL_SPECIMEN_TARGET_MIN, split_dataset, write_final_dataset
         from src.data.itsx import export_fasta
         from src.data.preprocessing import (
-            active_species_catalog, audit_archive, read_archive, read_supplement,
+            active_species_catalog, apply_reference_exclusions, audit_archive, read_archive, read_supplement,
         )
         from src.data.preprocessing_report import (
             plot_final_dataset, write_p04r3_reports, write_recovery_reports, write_reports,
@@ -149,6 +149,8 @@ def main(argv: list[str] | None = None) -> int:
             for selected_marker in (("full", "its2") if args.compare_markers else (marker,)):
                 candidates = audit_archive(DATA_DIR, plans, prefix, selected_marker, records,
                                            active_species=set(active_catalog))
+                if args.publish_final:
+                    apply_reference_exclusions(candidates, DATA_DIR / "reference_exclusions.csv")
                 audits[selected_marker] = candidates
                 summary = write_reports(candidates, PROCESSED_DATA_DIR, TABLES_DIR, FIGURES_DIR,
                                         marker=selected_marker, supplementary=include_supplement,

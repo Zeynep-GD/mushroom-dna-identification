@@ -90,7 +90,7 @@ class Thresholds:
     min_identity_pct: float
     min_query_coverage_pct: float
     min_margin: float
-    validation_score: float
+    validation_score: float | None
 
 
 def load_folds(scheme: str, excluded_ids: frozenset[str] = frozenset()) -> list[Fold]:
@@ -288,6 +288,12 @@ def evaluate_fold(
     }
 
 
+def application_prediction(fold: Fold, algorithm: str, evidence: Evidence, runtime_ms: float) -> dict:
+    """Apply the frozen app policy to the same held-out match evidence."""
+    fixed = Thresholds(config.MIN_IDENTITY_PCT, config.MIN_QUERY_COVERAGE_PCT, config.MIN_MARGIN, None)
+    return evaluate_fold(fold, algorithm, evidence, fixed, runtime_ms)
+
+
 def run_alignment_method(
     algorithm: str,
     folds: list[Fold],
@@ -295,6 +301,7 @@ def run_alignment_method(
     matches: dict[str, list[SpeciesMatch]],
     times: dict[tuple[str, str], float],
     species_of: dict[str, str],
+    application_rows: list[dict] | None = None,
 ) -> list[dict]:
     """Evaluate all folds with NW or SW from the precomputed alignments."""
     rows = []
@@ -304,11 +311,12 @@ def run_alignment_method(
         )
         own = [m for m in matches[fold.query_id] if m.sequence_id in fold.reference_ids]
         runtime = sum(times[fold.query_id, name] for name in fold.reference_ids)
+        evidence = alignment_evidence(own)
         rows.append(
-            evaluate_fold(
-                fold, algorithm, alignment_evidence(own), choose_thresholds(*inner), runtime
-            )
+            evaluate_fold(fold, algorithm, evidence, choose_thresholds(*inner), runtime)
         )
+        if application_rows is not None:
+            application_rows.append(application_prediction(fold, algorithm, evidence, runtime))
     return rows
 
 
@@ -317,31 +325,36 @@ def run_blast_method(
     allowed_ids: dict[str, set[str]],
     queries: dict[str, str],
     records: list[ReferenceRecord],
+    application_rows: list[dict] | None = None,
+    validation_cache: dict[frozenset[str], Thresholds] | None = None,
 ) -> list[dict]:
     """Evaluate all folds with BLAST+. Every fold gets a database of its own."""
     species_of = {record.sequence_id: record.species for record in records}
+    cache = {} if validation_cache is None else validation_cache
     rows = []
     for fold in folds:
+        key = frozenset(fold.reference_ids)
         references = [r for r in records if r.sequence_id in fold.reference_ids]
         with tempfile.TemporaryDirectory() as folder:
             database = build_database(references, Path(folder))
-            inner_hits = search_database(
-                {name: queries[name] for name in sorted(fold.reference_ids)}, database
-            )
+            if key not in cache:
+                inner_hits = search_database(
+                    {name: queries[name] for name in sorted(fold.reference_ids)}, database
+                )
+                inner = validation_evidence(
+                    inner_hits, blast_evidence, fold.reference_ids, allowed_ids, species_of
+                )
+                cache[key] = choose_thresholds(*inner)
             started = time.perf_counter()
             hits = search_database({fold.query_id: queries[fold.query_id]}, database)
             runtime = 1000 * (time.perf_counter() - started)
-        inner = validation_evidence(
-            inner_hits, blast_evidence, fold.reference_ids, allowed_ids, species_of
-        )
-        row = evaluate_fold(
-            fold,
-            BLAST_METHOD,
-            blast_evidence(hits[fold.query_id]),
-            choose_thresholds(*inner),
-            runtime,
-        )
-        rows.append({**row, "database_build_ms": round(database.build_ms, 3)})
+        evidence = blast_evidence(hits[fold.query_id])
+        row = evaluate_fold(fold, BLAST_METHOD, evidence, cache[key], runtime)
+        build_ms = round(database.build_ms, 3)
+        rows.append({**row, "database_build_ms": build_ms})
+        if application_rows is not None:
+            fixed = application_prediction(fold, BLAST_METHOD, evidence, runtime)
+            application_rows.append({**fixed, "database_build_ms": build_ms})
     return rows
 
 
@@ -378,6 +391,14 @@ def summarise_scenario(scenario: str, algorithm: str, rows: list[dict]) -> tuple
             for row in rows
         ),
     }
+    named = sum(row["status"] == IDENTIFIED for row in rows)
+    correct_named = named - details["wrong_species_count"]
+    details.update(
+        named_count=named,
+        correct_named_count=correct_named,
+        identification_rate=round(named / len(rows), 4),
+        accuracy_among_named=round(correct_named / named, 4) if named else None,
+    )
     for status in ("known_barcode", "unseen_barcode"):
         results = correct_by_barcode[status]
         details[f"{status}_n"] = len(results)

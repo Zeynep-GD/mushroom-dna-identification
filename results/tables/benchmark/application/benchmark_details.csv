@@ -1,0 +1,7 @@
+algorithm,scenario,top1_accuracy_without_thresholds,unknown_count,ambiguous_count,wrong_species_count,named_count,correct_named_count,identification_rate,accuracy_among_named,known_barcode_n,known_barcode_accuracy,unseen_barcode_n,unseen_barcode_accuracy,median_min_identity_pct,median_min_query_coverage_pct,median_min_margin
+nw,loso_100pct,1.0,0,0,0,70,70,1.0,1.0,48,1.0,22,1.0,95.0,80.0,1.0
+sw,loso_100pct,1.0,0,0,0,70,70,1.0,1.0,48,1.0,22,1.0,95.0,80.0,1.0
+blastn,loso_100pct,1.0,0,0,0,70,70,1.0,1.0,48,1.0,22,1.0,95.0,80.0,1.0
+nw,loho_100pct,1.0,0,0,0,70,70,1.0,1.0,0,,70,1.0,95.0,80.0,1.0
+sw,loho_100pct,1.0,0,0,0,70,70,1.0,1.0,0,,70,1.0,95.0,80.0,1.0
+blastn,loho_100pct,1.0,0,0,0,70,70,1.0,1.0,0,,70,1.0,95.0,80.0,1.0

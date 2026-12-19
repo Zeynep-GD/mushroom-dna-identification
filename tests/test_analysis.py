@@ -6,7 +6,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from config import DEFAULT_SCORING
+from config import DEFAULT_SCORING, PRE_P14_ARCHIVE
+from scripts.run_analysis import archived_similarity
 from src.alignment.needleman_wunsch import needleman_wunsch
 from src.analysis import similarity_matrix
 from src.analysis.genetic_distance import build_distance_matrix
@@ -109,7 +110,8 @@ def test_accession_resolution_requires_exactly_one_match():
 
 
 def test_reference_pair_counts_and_sensitivity(monkeypatch):
-    records = load_reference_records()
+    archived = PRE_P14_ARCHIVE / "data" / "processed"
+    records = load_reference_records(archived / "reference.fasta", archived / "metadata.csv")
     species = sorted({reference.species for reference in records})
     calls = 0
     alignment = needleman_wunsch("A", "A", DEFAULT_SCORING)
@@ -121,7 +123,7 @@ def test_reference_pair_counts_and_sensitivity(monkeypatch):
 
     monkeypatch.setattr(similarity_matrix, "needleman_wunsch", count)
     full = build_similarity_matrix(records, DEFAULT_SCORING)
-    suspect = resolve_accession_id(load_reference_metadata(), "QB044644.1")
+    suspect = resolve_accession_id(load_reference_metadata(archived / "metadata.csv"), "QB044644.1")
     reduced = full.drop(index=suspect, columns=suspect)
     assert full.shape == (71, 71)
     assert reduced.shape == (70, 70)
@@ -140,3 +142,12 @@ def test_reference_pair_counts_and_sensitivity(monkeypatch):
             & (summary["species_2"] == "Pleurotus ostreatus"), "pair_count"
         ].item() == pleurotus
     assert calls == comb(len(full), 2)
+
+
+def test_p09_archived_pair_identities_match_active_library():
+    records = sorted(load_reference_records(), key=lambda item: (item.species, item.sequence_id))
+    matrix = archived_similarity(records)
+    assert matrix.shape == (70, 70)
+    assert "ncbi_QB044644.1" not in matrix.index
+    assert len(specimen_pairs(matrix, records)) == 2415
+    assert (build_distance_matrix(matrix).to_numpy().diagonal() == 0).all()

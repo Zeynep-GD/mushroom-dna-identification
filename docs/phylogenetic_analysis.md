@@ -1,6 +1,22 @@
 # P10 — Full ITS alignment and Neighbor-Joining
 
-## Setup and reproduction
+## Active release after P14-FINAL
+
+The active library uses 70 specimens, 802 alignment columns, a 70 × 70 p-distance matrix,
+and a signed, unrooted 70-tip NJ tree. Run `python -m scripts.run_phylogeny` with MAFFT configured.
+Add `--reuse-historical` to validate and reuse the archived 70-specimen sensitivity alignment.
+The runner recomputes comparable-site counts, distances and the signed tree from that alignment.
+
+[Active FASTA](../results/trees/p10_active_aligned.fasta) · [p-distance CSV](../results/tables/p10_active_p_distance.csv) ·
+[Site counts](../results/tables/p10_active_comparable_positions.csv) · [Newick](../results/trees/p10_active_nj.nwk) ·
+[PNG](../results/figures/p10_active_nj.png) · [SVG](../results/figures/p10_active_nj.svg) ·
+[Active alignment quality](../results/tables/p10_alignment_quality.csv) · [Release and QC rationale](final_dataset_and_blast_validation.md)
+
+## Historical P10 setup and reproduction
+
+The scenario results below describe the previous release at `88f643d`. On the current branch
+the same entry point produces the active analysis above.
+
 
 P10 ran on Windows with Python 3.12.10 and the official MAFFT all-in-one package,
 which reported `v7.526 (2024/Apr/26)`. Install the project's Python requirements
@@ -121,18 +137,18 @@ specimens were preserved. [Preprocessing decisions](data_preprocessing.md) · [S
 
 | Output | A — full library | B — without QB044644.1 |
 | --- | --- | --- |
-| Aligned FASTA | [FASTA](../results/trees/p10_A_full_aligned.fasta) | [FASTA](../results/trees/p10_B_without_QB044644_1_aligned.fasta) |
-| p-distance | [CSV](../results/tables/p10_A_full_p_distance.csv) | [CSV](../results/tables/p10_B_without_QB044644_1_p_distance.csv) |
-| Comparable sites | [CSV](../results/tables/p10_A_full_comparable_positions.csv) | [CSV](../results/tables/p10_B_without_QB044644_1_comparable_positions.csv) |
-| Unrooted tree | [Newick](../results/trees/p10_A_full_nj.nwk) | [Newick](../results/trees/p10_B_without_QB044644_1_nj.nwk) |
-| Tree figures | [PNG](../results/figures/p10_A_full_nj.png) · [SVG](../results/figures/p10_A_full_nj.svg) | [PNG](../results/figures/p10_B_without_QB044644_1_nj.png) · [SVG](../results/figures/p10_B_without_QB044644_1_nj.svg) |
-| MAFFT diagnostics | [Text](../results/trees/p10_A_full_mafft_diagnostics.txt) | [Text](../results/trees/p10_B_without_QB044644_1_mafft_diagnostics.txt) |
+| Aligned FASTA | [FASTA](../results/historical/pre_p14_final/results/trees/p10_A_full_aligned.fasta) | [FASTA](../results/historical/pre_p14_final/results/trees/p10_B_without_QB044644_1_aligned.fasta) |
+| p-distance | [CSV](../results/historical/pre_p14_final/results/tables/p10_A_full_p_distance.csv) | [CSV](../results/historical/pre_p14_final/results/tables/p10_B_without_QB044644_1_p_distance.csv) |
+| Comparable sites | [CSV](../results/historical/pre_p14_final/results/tables/p10_A_full_comparable_positions.csv) | [CSV](../results/historical/pre_p14_final/results/tables/p10_B_without_QB044644_1_comparable_positions.csv) |
+| Unrooted tree | [Newick](../results/historical/pre_p14_final/results/trees/p10_A_full_nj.nwk) | [Newick](../results/historical/pre_p14_final/results/trees/p10_B_without_QB044644_1_nj.nwk) |
+| Tree figures | [PNG](../results/historical/pre_p14_final/results/figures/p10_A_full_nj.png) · [SVG](../results/historical/pre_p14_final/results/figures/p10_A_full_nj.svg) | [PNG](../results/historical/pre_p14_final/results/figures/p10_B_without_QB044644_1_nj.png) · [SVG](../results/historical/pre_p14_final/results/figures/p10_B_without_QB044644_1_nj.svg) |
+| MAFFT diagnostics | [Text](../results/historical/pre_p14_final/results/trees/p10_A_full_mafft_diagnostics.txt) | [Text](../results/historical/pre_p14_final/results/trees/p10_B_without_QB044644_1_mafft_diagnostics.txt) |
 
-Summary evidence includes [alignment quality](../results/tables/p10_alignment_quality.csv),
-[species distances](../results/tables/p10_species_summary.csv),
-[species sensitivity](../results/tables/p10_sensitivity_species_comparison.csv),
-[retained-pair sensitivity](../results/tables/p10_sensitivity_retained_pairs.csv)
-and [flagged specimen distances](../results/tables/p10_QB044644_1_relationships.csv).
+Summary evidence includes [alignment quality](../results/historical/pre_p14_final/results/tables/p10_alignment_quality.csv),
+[species distances](../results/historical/pre_p14_final/results/tables/p10_species_summary.csv),
+[species sensitivity](../results/historical/pre_p14_final/results/tables/p10_sensitivity_species_comparison.csv),
+[retained-pair sensitivity](../results/historical/pre_p14_final/results/tables/p10_sensitivity_retained_pairs.csv)
+and [flagged specimen distances](../results/historical/pre_p14_final/results/tables/p10_QB044644_1_relationships.csv).
 
 The complete pytest suite passed 142 tests before P10 and 157 after P10,
 including a local MAFFT smoke test with spaces in the FASTA path. Three pre-existing

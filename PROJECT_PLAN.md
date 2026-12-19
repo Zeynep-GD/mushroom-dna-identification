@@ -2,15 +2,15 @@
 
 **Ders:** CENG461 Bioinformatics | **Grup:** 23 | **Ekip:** Zeynep Gerçekdoğan, Duhan Demir  
 **Teslim hedefi:** 25 Aralık 2026 (ekip tarafından belirtilen tarih) | **İç bitirme hedefi:** 23 Aralık 2026  
-**Durum:** v1.19 — 19 Aralık 2026. **P14-R bilimsel ve teknik incelemesi tamamlandı, ortak kararlar bekleniyor.** P09 ve P10 sonuçları doğrulandı. P14'ün yerel BLAST+ bileşeni mevcut. Zeynep'in yerel yürütücü doğrulaması ve kayıtlı uzak NCBI BLAST karşılaştırması açık. P15 ve P16 başlatılmadı.
+**Durum:** v1.20 — 19 Aralık 2026. **P14-FINAL tamamlandı ve doğrulandı.** 70 örnekli yayın, iki P13 değerlendirme izi, yerel BLAST+ ve altı sorguluk uzak NCBI BLAST kanıtı hazır. P15 ve P16 başlatılmadı.
 **Repository:** `mushroom-dna-identification` | **Git aracı:** GitHub Desktop. “Mushroom DNA Identification” açıklayıcı kısa başlıktır; yeni bir ürün adı kullanılmaz.
 
 > Bu dosya projenin tek ortak teknik referansıdır. Her ajan, herhangi bir görevde kod yazmadan önce bu dosyayı ve ilgili mevcut kodu okumalıdır. Ortak sözleşmeler ancak iki ekip üyesinin onayıyla değiştirilir.
 
 ## 0. Güncel durum ve hızlı başlangıç (19 Aralık 2026)
 
-- **Zeynep:** P04-FINAL (`49dc6ac`, 59 test) ve P05 (76 test) tamamlandı. P09 ve P10, ortak yükleyiciyle 5 türden 71 örneği (35 yenilebilir, 36 zehirli) analiz etti. Sonuçlar Bölüm 20 ve 21'de bulunur.
-- **Duhan:** P06–P08, P11–P13 ve yerel BLAST+ adaptörü `zeynep` dalının `262f8b6` tabanında doğrulandı. Onaylanan görev takası geçerli (P05 Zeynep, P12 Duhan). Benchmark sonuçları ve ortak karar bekleyen öneriler [entegrasyon rehberinde](docs/integration_guide.md).
+- **Aktif yayın:** 5 türden 70 örnek (34 yenilebilir, 36 zehirli), 32 farklı ITS dizesi ve 31 atanmış haplotip grubu. QB044644.1 yalnızca ham arşivde, kalite kontrol kaydında, tanısal uzak sorguda ve tarihsel deneylerde korunur. Güncel matrisler, ağaç ve iki benchmark izi Bölüm 23'te açıklanır.
+- **Görev paylaşımı:** P05 Zeynep, P12 Duhan. P06–P08, P11–P13 ve yerel BLAST+ adaptörünün mevcut sözleşmeleri korundu. [Entegrasyon rehberi](docs/integration_guide.md)
 - P02, P02-R ve P02-R2 ön elemelerinde sırasıyla 42 kayıttan 23, 90 kayıttan 24 ve 78 yeni kayıttan 21 geçiş kaydedildi. Nihai kalite kontrolü ve bağımsız örnek sayıları Bölüm 18.2'de bulunur.
 - Önceki kanıtlar Bölüm 12, 14 ve 15'te, Duhan'ın başlangıç rehberi Bölüm 13'te, doğrulanmış P03 ve P04 sonuçları Bölüm 16 ve 17'de bulunur.
 
@@ -53,7 +53,7 @@ Mantarların ITS DNA dizilerini toplamak, Needleman–Wunsch (NW) ve Smith–Wat
 - **P04-R3 / P04-FINAL onaylı metodoloji:** Birincil marker **tam ITS1–5.8S–ITS2**, pratik hedef tür başına **8–12 doğrulanmış bağımsız biyolojik örnek** (fazla geçerli örnekler yapay denge için atılmaz; eski 15 haplotip/tür engeli emekliye ayrıldı), özdeş ITS paylaşan farklı doğrulanmış örneklerin korunması, birincil **LOSO** (Leave-One-Specimen-Out) ve ikincil **LOHO** (Leave-One-Haplotype-Out) değerlendirmesi. Ayrıntılar Bölüm 18.2'de.
 - Aynı bölge: tam ITS1–5.8S–ITS2; ITSx 1.1.3 + GenBank koordinat doğrulaması, yön (reverse complement), uzunluk ve belirsiz baz oranı kontrol edilir. Temiz diziler yalnızca uppercase A/C/G/T karakterlerinden oluşur (`MAX_AMBIGUOUS_BASE_FRACTION = 0.0`). Yapay diziler gerçek veri olarak kullanılmaz.
 - Ham dosyalar değişmez. Kaynak, erişim tarihi, accession sürümü, voucher/örnek bilgisi, eleme gerekçesi saklanır. NCBI/UNITE verisinin kullanım ve atıf koşulları kontrol edilir. API e-posta/anahtarları ortam değişkeni ile alınır, repoya yazılmaz.
-- **Nihai değerlendirme tasarımı (LOSO + LOHO):** Uygulama, P09 benzerlik/uzaklık matrisleri ve P10 filogenetik ağacı için sabit 71 örneklik `data/processed/reference.fasta` + `data/processed/metadata.csv` (`split="reference"`) kullanılır. P13 değerlendirmesi (NW, SW `+2/-1/-2` ve yerel BLAST+) hiçbir sorguyu filtrelenmemiş tüm referans setine karşı test etmez; `data/processed/loso_folds.csv` (birincil, 71 fold) ve `data/processed/loho_folds.csv` (ikincil, 71 fold) manifestlerindeki `reference_sequence_ids` sütununu dinamik olarak uygular. Yanıltıcı statik `validation.fasta` / `test.fasta` dosyaları özellikle oluşturulmaz.
+- **Nihai değerlendirme tasarımı (LOSO + LOHO):** Uygulama, P09 ve P10 için 70 örneklik `data/processed/reference.fasta` + `data/processed/metadata.csv` kullanılır. P13 her sorgu için `loso_folds.csv` (birincil) veya `loho_folds.csv` (ikincil) içindeki `reference_sequence_ids` listesini uygular. Her manifestte 70 uygun fold var. Sabit `validation.fasta` ve `test.fasta` oluşturulmaz.
 - **Her değerlendirmede geçerli.** Aynı örneğin tekrar kayıtlarını ve çözülemeyen türler arası etiket çatışmalarını dışarıda tut. Özdeş bir dizi farklı tür etiketleriyle kaydedilmişse kaynak etiketlerini ve inceleme kanıtını sakla.
 - Çevrimdışı tekrar üretim için **330 özgün GenBank dosyası** (300 P03 + 30 tamamlayıcı *C. molybdites*), manifestler, arşivlenen 330 kayıtlık ITSx 1.1.3 çıktıları (`results/itsx/p04r4.*`) ve nihai `data/processed/` dosyaları Git ile paylaşılır. Git, manifest SHA-256 kontrolleri için GenBank dosyalarının baytlarını korur. NCBI GenBank dağıtımına kendi kısıtlamasını koymaz. Kaynak ve accession atıfları ile varsa gönderici hakları korunur. [GenBank veri kullanımı](https://www.ncbi.nlm.nih.gov/genbank/about/)
 
@@ -70,7 +70,7 @@ sequence_id,accession,source,species,category,length_bp,voucher_id,region,source
 - `length_bp`: temiz dizinin uzunluğu; `region`: `ITS_full`; `retrieved_at`: ISO tarih; voucher bilinmiyorsa boş bırakılır. `split`: `reference`, `validation`, `test`.
 - FASTA başlığı yalnızca `>sequence_id`; dizi uppercase A/C/G/T, boşluk ve gap içermez. Tür etiketi yalnızca metadata'da bulunur.
 - `data/raw/manifest.csv`: ham kaynak kayıtları ve ön inceleme alanları (Bölüm 16). `data/processed/qc_log.csv`: sequence_id, status, reason ve gerektiğinde dönüşüm bilgisi. `data/species.csv`: species, category, taxonomy_source_url, category_source_url.
-- `reference.fasta` ve `metadata.csv` (11 sütunlu şema korunur, `split="reference"`, `region="ITS_full"`) sabit 71 örneklik referans kütüphanesini oluşturur. Değerlendirme fold'ları ayrı `data/processed/loso_folds.csv` ve `data/processed/loho_folds.csv` dosyalarında tutulur; statik `validation.fasta` / `test.fasta` üretilmez.
+- `reference.fasta` ve `metadata.csv` (11 sütunlu şema, `split="reference"`, `region="ITS_full"`) 70 örnekli aktif kütüphaneyi oluşturur. QB044644.1 hariç tutma kararı `data/reference_exclusions.csv` üzerinden P04 yayın adımında uygulanır.
 
 ## 4. Klasör ve dosya yapısı
 
@@ -263,7 +263,7 @@ Durumlar: `[ ]` başlamadı, `[~]` uygulama/araştırma yapıldı; inceleme veya
 | [~] | P11 | Duhan | **Uygulandı, ekip incelemesi bekliyor (15 Aralık);** uygulama eşikleri ortak karar bekliyor. Reference ranking, top türler, unknown/ambiguous, tanımlama testleri | P05 (hazır), P08; gerçek veri entegrasyonu P04 onaylı veri seti (hazır) | 4–5 s |
 | [~] | P12 | Duhan | **Uygulandı, ekip incelemesi bekliyor (15 Aralık).** **Zeynep'ten Duhan'a devredildi:** Accuracy/macro precision/recall/F1 ve confusion matrix; benchmark sonuçlarını doğrula | P04 onaylı veri seti ve değerlendirme tasarımı (hazır), P11 | 3–4 s |
 | [~] | P13 | Duhan | **Uygulandı, ekip incelemesi bekliyor (15 Aralık);** sonuçlar ve sınırlılıklar: `docs/integration_guide.md`. Öneri: NW/SW/yerel BLAST+ için ortak benchmark, bağımsız parametre seçimi, tam/kısmi test tahminleri ve süre CSV | P04 onaylı veri seti ve değerlendirme tasarımı (hazır), P11, P12, P14 yerel adaptör | 4–6 s |
-| [~] | P14 | Ortak | **P14-R incelemesi ve referans kimliği/manifest denetimi tamamlandı (19 Aralık).** Duhan'ın yerel adaptörü ve deneyleri mevcut. Zeynep ortamında üç yerel BLAST+ testi atlandı. Uzak NCBI BLAST kanıt seti ve ortak kararlar açık | Yerel teslim P04,P05,P11; uzak karşılaştırma P13 sonuçları ve ekip onayı sonrası | 2–3 s/kişi |
+| [x] | P14 | Ortak | **P14-FINAL tamamlandı:** 70 örnekli yayın, iki P13 değerlendirme izi, yerel BLAST+ ve uzak NCBI kanıtı doğrulandı. Ekip incelemesine hazır | P04, P05, P11, P13 | 2–3 s/kişi |
 | [ ] | P15 | Ortak | Streamlit: Zeynep analysis_views; Duhan identification_views; app.py tek giriş | P09–P13 | 3–4 s/kişi |
 | [ ] | P16 | Ortak | Entegrasyon, temiz kurulum, gerçek örnek + hatalı input + belirsiz tür testleri | P14,P15 | 2–3 s/kişi |
 | [ ] | P17 | Ortak | ≥12 sayfa rapor, README, atıflar ve bireysel katkı; Zeynep veri/ağaç/metrik, Duhan algoritmalar/tanımlama/deney yöntemleri | P01–P16 (paralel taslak) | 4–5 s/kişi |
@@ -679,3 +679,11 @@ Tam ITS ve onaylı altı tür korunarak ilk tamamlayıcı taramada tür başına
 - Veri, 71 LOSO ve 71 LOHO fold'u, P09/P10 çıktıları ve mevcut benchmark kanıtları incelendi. **157 test geçti, 0 başarısız, 3 yerel BLAST+ testi atlandı.** Veri, eşikler, uygulama ve deney dosyaları değişmedi. [İnceleme ve karar tablosu](docs/pre_integration_review.md)
 - **Ortak onay bekleyen öneriler.** Ana 71 örneği ve 70 örneklik ayrı QB044644.1 duyarlılık analizini koru. 592/594 bp sınır eşdeğerliğini mevcut haplotip grubunda tut. Tam ITS demosunda %95 kimlik, %80 sorgu kapsaması ve yönteme özgü 1 fark eşiğini geçici olarak değerlendir. BLAST için önce sıralama, sonra kazananı eşiklerle denetleme kuralını koru. Uzak NCBI karşılaştırması ve yerel BLAST+ doğrulaması açık.
 - **Sonraki ortak adımlar.** P15/P16 açılmadan önce adlandırma eşikleri, kısmi girdi politikası ve isteğe bağlı BLAST erişimi karara bağlanmalı. İmzalı köksüz ağaçlar ve önceden üretilen sonuçlar görüntüleme için hazır. P17/P18 görevleri ve mevcut görev sahipliği korunur.
+
+## 23. P14-FINAL — Veri yayını, tanımlama ve BLAST doğrulaması (19 Aralık 2026)
+
+- **Ortak onay:** QB044644.1 etiket ve köken belirsizliği nedeniyle aktif yayından çıkarıldı. GenBank ve ITSx kanıtı, 71 örnekli tarihsel deneyler ve ayrı 70 örneklik duyarlılık kayıtları korundu. KT003193.1'in 592/594 bp sınır eşdeğerliği ve haplotip grubu korunur.
+- **Aktif deneyler:** 70 örnek, 31 haplotip, 32 farklı dizi, 70 LOSO (48 bilinen, 22 görülmemiş barkod) ve 70 LOHO. P09 70 × 70 matrislerinde 2.415 çift (tür içi ortalama kimlik %99,56, türler arası %69,60). P10, 802 sütunlu doğrulanmış MAFFT hizalaması ve 70 yapraklı köksüz NJ ağacı. 24 küçük negatif dal uzunluğu korunur.
+- **Tanımlama:** Tam ITS için geçici uygulama eşikleri kimlik %95, sorgu kapsaması %80, fark 1. NW/SW farkı normalize sıra puanı biriminde, BLAST farkı kazanan bit skorunun yüzdesindedir. BLAST önce sıralar, sonra kazananı eşiklerle denetler. P13 fold içi kalibrasyon ve sabit uygulama eşikleri iki ayrı iz olarak raporlanır. Bölüm 7'deki eski statik split ve filtre-önce önerileri bu yayın için geçerli değildir.
+- **BLAST:** Yerel BLAST+ 2.17.0+ doğrulandı. Uzak NCBI `core_nt` araması (RID `JD8T0GUF014`) beş temsilci ve QB044644.1 için kayıt altına alındı. Karışık uzak veri tabanı etiketleri QB044644.1'in taksonomisini kesinleştirmez. [Sonuçlar, komutlar ve P15 bağlantıları](docs/final_dataset_and_blast_validation.md)
+- **Kabul kontrolü:** Başlangıçta 156 test geçti, MAFFT sürüm çağrısı zaman aşımına uğradı ve 3 BLAST+ testi atlandı. Son çalıştırmada **164 test geçti**, başarısız veya atlanan test yok. Tekrar yayında 11 dosya aynı özetleri verdi ve 330 ham dosya manifestle eşleşti. İki P13 izinde tam uzunlukta her yöntem LOSO ve LOHO'da 70/70 doğru. Tam ve kısmi benchmark sırasıyla 358,09 sn ve 420,96 sn sürdü. Uygulama eşikleri tam ITS demosu içindir. P15 ekip incelemesi sonrası başlatılabilir.

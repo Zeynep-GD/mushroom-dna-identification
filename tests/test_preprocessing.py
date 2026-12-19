@@ -25,6 +25,26 @@ def synthetic_record(reverse=False):
     return record
 
 
+def test_publication_exclusion_matches_version_and_preserves_group(tmp_path):
+    ledger = tmp_path / "reference_exclusions.csv"
+    ledger.write_text(
+        "accession,species,reason\nTEST000001.1,Agaricus bisporus,publication_review\n",
+        encoding="utf-8",
+    )
+    excluded = qc.Candidate({"accession": "TEST000001.1", "requested_species": "Agaricus bisporus"})
+    different_version = qc.Candidate(
+        {"accession": "TEST000001.2", "requested_species": "Agaricus bisporus"}
+    )
+    excluded.sequence = "ACTGGTT"
+    excluded.haplotype_group = "hap_fixture"
+    qc.apply_reference_exclusions([excluded, different_version], ledger)
+    assert (excluded.status, excluded.reasons) == ("rejected", ["publication_review"])
+    assert (excluded.sequence, excluded.haplotype_group) == ("ACTGGTT", "hap_fixture")
+    assert different_version.status == "accepted"
+    with pytest.raises(qc.CollectionError, match="Invalid or repeated"):
+        qc.apply_reference_exclusions([different_version], ledger)
+
+
 @pytest.mark.parametrize("reverse, expected_bounds", [(False, (2, 9, 1)), (True, (3, 10, -1))])
 def test_component_extraction_and_orientation(reverse, expected_bounds):
     record = synthetic_record(reverse)
