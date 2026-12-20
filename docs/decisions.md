@@ -5,11 +5,11 @@
 - **Repository layout.** Import shared code through `src` and run commands from the repository root. Keep the initial Streamlit page in `app.py`, future view code in `src/ui`, and future algorithms in their own packages. Package initializers and `.gitkeep` files let both students start from the same layout after checkout.
 - **Configuration.** Resolve paths from the location of `config.py` so moving a checkout requires no path edits. `DEFAULT_SCORING` uses the defaults declared in `ScoringConfig`. To try different scores, pass a new `ScoringConfig` to the algorithm. Quality limits are pending P04 and identification thresholds are pending P13. When P11 is implemented, its identification function will take explicit thresholds as specified in the plan.
 - **Model and file contracts.** Standard-library dataclasses give both developers shared typed records. Alignment results use zero-based, half-open spans and percentage values from 0 to 100. The data formats remain as defined in Section 3, and Section 5 specifies how an unknown or ambiguous outcome is represented in a predictions CSV.
-- **Dependencies and attribution.** Use a Python 3.12 virtual environment with the eight approved direct dependencies. Both students will confirm the resolved versions before pinning. Streamlit provides page rendering and pytest runs the smoke tests. The team owns the project code and will document its alignment implementations separately from future Biopython comparisons.
+- **Dependencies and attribution.** Use a Python 3.12 virtual environment with the eight approved direct dependencies. P01 deferred version pins. Streamlit provides page rendering and pytest runs the smoke tests. The team owns the project code and will document its alignment implementations separately from future Biopython comparisons.
 
 ## Local P01 verification
 
-On 10 December 2026, all eight direct dependencies installed and imported on Windows x64 using a Python 3.12.10 virtual environment. This is a record of one environment. The shared requirements remain unpinned until both students confirm their setups.
+On 10 December 2026, all eight direct dependencies installed and imported on Windows x64 using a Python 3.12.10 virtual environment. The shared requirements were unpinned at the time.
 
 | Dependency | Verified version |
 | --- | --- |
@@ -155,3 +155,13 @@ Implemented on the local `duhan` branch. **Every point marked "Proposal" needs a
 - The partial NW audit verified expected global alignment behavior. The application
   keeps the approved defaults and explains the gap-inclusive denominator. Demo
   queries default to source specimen exclusion. [NW verification](nw_partial_query_verification.md)
+
+## P16 — Release integration (20 December 2026)
+
+- Pin the eight direct Python dependencies to the versions verified in an isolated
+  Windows x64 Python 3.12.10 installation. Keep BLAST+ 2.17.0+ and MAFFT 7.526 as
+  separate tools. Duhan's verification of this release on his computer remains pending.
+- The technical audit passed using the active files and both benchmark tracks. The
+  95% identity, 80% query coverage and margin 1 settings remain provisional for full
+  ITS, with BLAST ranking first. A separate NW partial-query policy remains under team
+  discussion. [P16 verification report](integration_and_final_testing.md)

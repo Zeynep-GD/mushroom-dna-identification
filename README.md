@@ -29,15 +29,16 @@ Install [Python 3.12](https://docs.python.org/3.12/using/windows.html) and run t
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python --version
-python -m pip install -r requirements.txt
-python -m pip check
-python -m pytest -q
-python -m streamlit run app.py
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-In VS Code, use **Python: Select Interpreter** and choose `.venv\Scripts\python.exe`. If PowerShell blocks activation, invoke the interpreter directly by replacing `python` in the commands above with `.\.venv\Scripts\python.exe`. Use Ctrl+C in the terminal to stop Streamlit.
+The direct dependency pins were verified on Windows x64 with Python 3.12.10. In VS Code,
+use **Python: Select Interpreter** and choose `.venv\Scripts\python.exe`. Use Ctrl+C to
+stop Streamlit. For the full suite, configure BLAST+ 2.17.0+ and MAFFT 7.526 first.
+[Tool setup and full test command](docs/integration_and_final_testing.md#duhans-verification-checklist)
 
 ## Status and next stages
 
@@ -45,8 +46,10 @@ P14-FINAL publishes **70 specimens across five species**, with 34 edible and 36 
 catalog labels, 32 literal strings, 31 assigned haplotype groups, and 70 eligible folds in
 each evaluation scheme. QB044644.1 is excluded from the active reference set and preserved
 in the original archive. The approved provisional full-ITS policy is 95% identity, 80% query
-coverage, and a method-specific margin of 1. The P15 Streamlit interface is ready for team review.
-[Finalization and reproduction](docs/final_dataset_and_blast_validation.md)
+coverage, and a method-specific margin of 1. P16 verified a clean Windows installation,
+offline reproduction, and all three Streamlit views. Duhan's check on his own Windows
+machine and the discussion of a separate policy for partial NW queries are pending.
+[Finalization and reproduction](docs/final_dataset_and_blast_validation.md) · [P16 verification](docs/integration_and_final_testing.md)
 
 ## Run the Streamlit demo
 
@@ -83,11 +86,12 @@ The shared archive contains **330 unmodified GenBank files**: 300 original P03 f
 
 NCBI places no restrictions of its own on GenBank redistribution and says it declines submissions that request reuse restrictions. Submitters may still hold intellectual property rights. Keep the accession versions and original source citations with the archive. [GenBank data usage](https://www.ncbi.nlm.nih.gov/genbank/about/) · [NCBI data policies](https://www.ncbi.nlm.nih.gov/home/about/policies/)
 
-Once the data revision is shared, Duhan can use **Fetch origin** and **Pull origin** in GitHub Desktop on the agreed branch, follow the Windows setup above, and verify both raw integrity and offline dataset reproduction:
+After team review, Duhan can use **Fetch origin** and **Pull origin** in GitHub Desktop
+on the agreed branch and follow the [P16 setup checklist](docs/integration_and_final_testing.md#duhans-verification-checklist).
+Run offline publication in a disposable copy when verifying byte-for-byte reproduction.
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.prepare_data --publish-final
-.\.venv\Scripts\python.exe -m pytest -q
 ```
 
 **Downstream integration contract for Duhan (P06–P08, P11–P14):**

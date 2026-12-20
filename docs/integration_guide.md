@@ -48,8 +48,11 @@ so demo predictions are separate from generalization evidence. BLAST+ details di
 HSP coordinates and metrics from the adapter. NW and SW also display aligned strings.
 The historical library stays outside the normal interface. [NW verification](nw_partial_query_verification.md)
 
-P16 remains a separate task. Verify the release from a clean checkout, optional-tool
-availability on both students' machines, English rendering, and consistency across the final demo.
+P16 verified the release in a fresh Windows x64 Python 3.12.10 environment. The full
+suite ran with BLAST+ 2.17.0+ and MAFFT 7.526 configured in a checkout path containing spaces.
+Dataset publication and the application use the local archive and saved evidence.
+Duhan's machine check and the NW partial-query policy discussion are pending.
+[P16 results and teammate checklist](integration_and_final_testing.md)
 
 ## 1. What is available
 

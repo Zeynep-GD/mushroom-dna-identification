@@ -2,14 +2,15 @@
 
 **Ders:** CENG461 Bioinformatics | **Grup:** 23 | **Ekip:** Zeynep Gerçekdoğan, Duhan Demir  
 **Teslim hedefi:** 25 Aralık 2026 (ekip tarafından belirtilen tarih) | **İç bitirme hedefi:** 23 Aralık 2026  
-**Durum:** v1.21 — 20 Aralık 2026. **P15 tamamlandı ve ekip incelemesine hazır.** Üç sayfalı Streamlit arayüzü ve NW kısmi sorgu doğrulaması hazır. P16–P18 başlatılmadı.
+**Durum:** v1.22 — 20 Aralık 2026. **P16 teknik doğrulaması tamamlandı ve ekip incelemesine hazır.** Duhan'ın kendi bilgisayarında kurulum kontrolü ve NW kısmi sorgu politikası görüşmesi bekleniyor. P17 ve P18 başlatılmadı.
 **Repository:** `mushroom-dna-identification` | **Git aracı:** GitHub Desktop. “Mushroom DNA Identification” açıklayıcı kısa başlıktır; yeni bir ürün adı kullanılmaz.
 
 > Bu dosya projenin tek ortak teknik referansıdır. Her ajan, herhangi bir görevde kod yazmadan önce bu dosyayı ve ilgili mevcut kodu okumalıdır. Ortak sözleşmeler ancak iki ekip üyesinin onayıyla değiştirilir.
 
-## 0. Güncel durum ve hızlı başlangıç (19 Aralık 2026)
+## 0. Güncel durum ve hızlı başlangıç (20 Aralık 2026)
 
 - **Aktif yayın:** 5 türden 70 örnek (34 yenilebilir, 36 zehirli), 32 farklı ITS dizesi ve 31 atanmış haplotip grubu. QB044644.1 yalnızca ham arşivde, kalite kontrol kaydında, tanısal uzak sorguda ve tarihsel deneylerde korunur. Güncel matrisler, ağaç ve iki benchmark izi Bölüm 23'te açıklanır.
+- **Yayın doğrulaması:** Temiz Windows kurulumunda iki dış araçla 168 test geçti. Çevrimdışı veri yayını 11 dosyada Git ile bayt düzeyinde eşleşti. Duhan kurulum ve demo adımlarını P16 rehberinden izleyebilir. [P16 doğrulama ve kurulum rehberi](docs/integration_and_final_testing.md)
 - **Görev paylaşımı:** P05 Zeynep, P12 Duhan. P06–P08, P11–P13 ve yerel BLAST+ adaptörünün mevcut sözleşmeleri korundu. [Entegrasyon rehberi](docs/integration_guide.md)
 - P02, P02-R ve P02-R2 ön elemelerinde sırasıyla 42 kayıttan 23, 90 kayıttan 24 ve 78 yeni kayıttan 21 geçiş kaydedildi. Nihai kalite kontrolü ve bağımsız örnek sayıları Bölüm 18.2'de bulunur.
 - Önceki kanıtlar Bölüm 12, 14 ve 15'te, Duhan'ın başlangıç rehberi Bölüm 13'te, doğrulanmış P03 ve P04 sonuçları Bölüm 16 ve 17'de bulunur.
@@ -33,7 +34,7 @@ Mantarların ITS DNA dizilerini toplamak, Needleman–Wunsch (NW) ve Smith–Wat
 | Dil ve ortam | Python 3.12, VS Code, Windows, `.venv` |
 | Biyoinformatik | Biopython (FASTA, Entrez, doğrulama, Bio.Phylo) |
 | Algoritmalar | Python + NumPy ile kendi dinamik programlama ve traceback kodumuz |
-| Önerilen dış araçlar (ekip onayı bekliyor) | NCBI BLAST+ ile yerel heuristik arama, MAFFT ile çoklu hizalama, Biopython ile MSA uzaklıklarından Neighbor Joining |
+| Doğrulanan dış araçlar | Yerel arama için NCBI BLAST+ 2.17.0+, çoklu hizalama için MAFFT 7.526 |
 | Veri | Pandas, FASTA, CSV |
 | Grafikler | Matplotlib, Seaborn |
 | Metrikler | scikit-learn |
@@ -42,9 +43,9 @@ Mantarların ITS DNA dizilerini toplamak, Needleman–Wunsch (NW) ve Smith–Wat
 | Sürüm kontrolü | GitHub Desktop; main, zeynep, duhan |
 | Dil standardı | İngilizce dosya/fonksiyon/değişken adları, UI ve README; İngilizce rapor önerisi, hoca dil şartı belirtmemiştir. Plan Türkçe. |
 
-`requirements.txt` ortak bağımlılık listesidir: biopython, numpy, pandas, matplotlib, seaborn, scikit-learn, streamlit, pytest. Sürümler henüz sabitlenmedi. P01’de Zeynep tarafında kurulum başarılı; Duhan aynı ortamı doğruladıktan sonra ortak onayla sabitlenir (Bölüm 12–13). Yeni bağımlılık ortak onay gerektirir. Biopython hızlandırılmış hizalaması kullanılacaksa deneylerde uygulama türü açıkça belirtilir; kendi algoritmalarımızın testleri ve demosu korunur.
+`requirements.txt` temiz Windows x64 ve Python 3.12.10 ortamında doğrulanan sekiz doğrudan bağımlılığın sürümlerini sabitler. Duhan bu sürümün kurulumunu kendi bilgisayarında doğrulayacak. Yeni bağımlılık ortak onay gerektirir. Biopython hızlandırılmış hizalaması kullanılacaksa deneylerde uygulama türü açıkça belirtilir. Kendi algoritmalarımızın testleri ve demosu korunur.
 
-**Önerilen Windows araç kurulumu.** BLAST+ için NCBI'nin Windows x64 kurucusu `blastn.exe` ve `makeblastdb.exe` sağlar. MAFFT'in resmî Windows arşivi kendi klasöründe açılır ve belgelenen `mafft.bat` başlatıcısı ile çalışır. Başlatıcı ve dosya yollarının boşluk içeren bir Windows çalışma alanında da çalışması entegrasyon sırasında doğrulanır. Bunlar ayrı yürütülebilir araçlardır. `requirements.txt` Python paketleri içindir. Kurulum belgeleri incelendi. Yerel kurulum ve sürüm/çalıştırma kontrolleri P10, P14 ve P16'ya bırakıldı. [NCBI Windows BLAST+](https://www.ncbi.nlm.nih.gov/books/NBK52637/) · [MAFFT Windows kılavuzu](https://mafft.ddbj.nig.ac.jp/alignment/software/windows_without_cygwin.html)
+**Windows araç kurulumu.** NCBI'nin Windows x64 arşivi `blastn.exe`, `makeblastdb.exe` ve `blastdbcmd.exe` sağlar. Resmî MAFFT arşivindeki `mafft.bat` başlatıcısı hizalamayı çalıştırır. P16 her iki aracın boşluk içeren kurulum ve çalışma yollarında çalıştığını doğruladı. [Tam kurulum ve test komutları](docs/integration_and_final_testing.md#duhans-verification-checklist)
 
 ## 3. Veri planı
 
@@ -265,7 +266,7 @@ Durumlar: `[ ]` başlamadı, `[~]` uygulama/araştırma yapıldı; inceleme veya
 | [~] | P13 | Duhan | **Uygulandı, ekip incelemesi bekliyor (15 Aralık);** sonuçlar ve sınırlılıklar: `docs/integration_guide.md`. Öneri: NW/SW/yerel BLAST+ için ortak benchmark, bağımsız parametre seçimi, tam/kısmi test tahminleri ve süre CSV | P04 onaylı veri seti ve değerlendirme tasarımı (hazır), P11, P12, P14 yerel adaptör | 4–6 s |
 | [x] | P14 | Ortak | **P14-FINAL tamamlandı:** 70 örnekli yayın, iki P13 değerlendirme izi, yerel BLAST+ ve uzak NCBI kanıtı doğrulandı. Ekip incelemesine hazır | P04, P05, P11, P13 | 2–3 s/kişi |
 | [x] | P15 | Ortak | Tamamlandı. Üç Streamlit sayfası, yerel tanımlama demosu, kayıtlı analiz/benchmark görünümleri ve NW kısmi sorgu denetimi | P09–P14 | 3–4 s/kişi |
-| [ ] | P16 | Ortak | Entegrasyon, temiz kurulum, gerçek örnek + hatalı input + belirsiz tür testleri | P14,P15 | 2–3 s/kişi |
+| [x] | P16 | Ortak | Temiz ortamda entegrasyon, çevrimdışı yeniden üretim ve üç sayfalı demo doğrulandı. Duhan'ın kendi cihazındaki kontrol bekleniyor. | P14,P15 | 2–3 s/kişi |
 | [ ] | P17 | Ortak | ≥12 sayfa rapor, README, atıflar ve bireysel katkı; Zeynep veri/ağaç/metrik, Duhan algoritmalar/tanımlama/deney yöntemleri | P01–P16 (paralel taslak) | 4–5 s/kişi |
 | [ ] | P18 | Ortak | ≥10 dk demo dahil sunum + 5 dk Q&A; teslim paketi kontrolü ve karşılıklı prova | P16,P17 | 2–3 s/kişi |
 
@@ -693,3 +694,10 @@ Tam ITS ve onaylı altı tür korunarak ilk tamamlayıcı taramada tür başına
 - **Kısmi sorgu denetimi.** Sabit ayarlı 420 kısmi NW sorgusunun tamamında kimlik %95'in altında, sorgu kapsaması %100. 254 sorguda yalnız kimlik, 166 sorguda hem kimlik hem fark eşiği başarısız. Örnek hizalamalar, 210 parça ve 140 fold referans listesi doğrulandı. Algoritma, eşikler, veri ve deney çıktıları değişmedi. [NW denetimi](docs/nw_partial_query_verification.md)
 - **Arayüz.** `app.py` üç sayfa sunar. DNA Identification ham dizi, FASTA ve örnek girdilerini mevcut NW/SW/BLAST+ işlevlerine bağlar. Genetic Analysis aktif referansları ve P09/P10 çıktılarını gösterir. Algorithm Comparison kayıtlı LOSO/LOHO, iç kalibrasyon ve sabit politika sonuçlarını gösterir.
 - **Doğrulama ve sonraki adım.** Başlangıçta 164, arayüz testleriyle 168 test geçti. Tarayıcıda üç sayfa, üç analiz sekmesi, gerçek Compare All çalıştırması ve benchmark senaryo değişimi denetlendi. BLAST+ isteğe bağlıdır. MAFFT yalnız yeniden hizalama veya araç testi için gerekir. P16 temiz ortam ve iki ekip üyesinin kurulum doğrulamasını kapsar. [Başlatma ve demo komutları](README.md#run-the-streamlit-demo)
+
+## 25. P16 — Entegrasyon ve yeniden üretilebilirlik (20 Aralık 2026)
+
+- **Temiz kurulum.** `904b148` sürümünün Git arşivinden ayrı bir Windows x64 çalışma kopyası ve yeni Python 3.12.10 sanal ortamı oluşturuldu. BLAST+ 2.17.0+ ve MAFFT 7.526 ile başlangıçta ve son kontrolde **168 test geçti**. Başarısız veya atlanan test yok. Son temiz ortam çalışması 13,53 sn sürdü.
+- **Veri ve deneyler.** 300 özgün ve 30 ek GenBank kaydının dosya ve dizi özetleri doğrulandı. Çevrimdışı yayın 11 dosyayı Git ile bayt düzeyinde eşleştirdi. 70 LOSO ve 70 LOHO katı sızıntı açısından doğrulandı. P09'da 2.415 çift, P10'da 802 sütun ve 70 ağaç yaprağı yeniden üretildi. İki benchmark izinde üç yöntemin de tam ITS sonucu her değerlendirme düzeninde 70/70 doğru.
+- **Arayüz ve açık kararlar.** Üç sayfa tarayıcıda çalıştı. Ağaç yöntemi göstergesindeki metin kesilmesi giderildi. Gerçek tam ITS örneğini üç yöntem de tanıdı. Aynı kaydın %75, %50 ve %25 parçalarında NW tür atamadı. Sabit izdeki 420 kısmi NW sorgusunun tamamı kimlik eşiğini geçemedi. Tam ITS için geçici eşikler %95 kimlik, %80 kapsam ve 1 marjdır. Ayrı NW kısmi sorgu politikası ekip görüşmesinde kalır.
+- **Sonraki adım.** Teknik doğrulama P17 ve P18 hazırlıklarına izin veriyor. Ekip incelemesi ve Duhan'ın kendi Windows ortamındaki kontrolü bekleniyor. P17 ve P18 çalışmaları bu görevde başlatılmadı. [P16 raporu ve Duhan'ın komutları](docs/integration_and_final_testing.md)

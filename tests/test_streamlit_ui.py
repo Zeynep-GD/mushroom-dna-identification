@@ -24,8 +24,9 @@ def test_navigation_and_saved_analysis_views():
         "Specimens": "70", "Species": "5", "Assigned haplotypes": "31", "Edible category": "34",
         "Poisonous category": "36", "Mean within-species identity": "99.56%",
         "Mean between-species identity": "69.60%", "Aligned specimens": "70",
-        "Alignment columns": "802", "Tree method": "Neighbor-Joining",
+        "Alignment columns": "802", "Tree method": "NJ",
     }
+    assert any("unrooted Neighbor-Joining tree" in caption.value for caption in at.caption)
     assert len(at.dataframe[0].value) == 70
     assert "QB044644.1" not in set(at.dataframe[0].value["accession"])
     at.multiselect[0].set_value(["Agaricus bisporus"]).run()

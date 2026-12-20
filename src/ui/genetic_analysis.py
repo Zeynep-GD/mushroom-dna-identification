@@ -103,10 +103,10 @@ def _phylogeny() -> None:
     columns = st.columns(3)
     columns[0].metric("Aligned specimens", int(quality["output_count"]))
     columns[1].metric("Alignment columns", int(quality["alignment_length"]))
-    columns[2].metric("Tree method", "Neighbor-Joining")
+    columns[2].metric("Tree method", "NJ", help="Neighbor-Joining")
     st.caption(
         f"MAFFT {quality['mafft_version']} · {quality['mafft_strategy']}. "
-        "This unrooted tree shows single-marker relationships using multiple-alignment p-distance "
+        "This unrooted Neighbor-Joining tree shows single-marker relationships using multiple-alignment p-distance "
         "with pairwise deletion of gaps and other non-comparable bases."
     )
     st.caption(f"Signed lengths are preserved. Dashed red segments mark {int(quality['negative_branches'])} small negative estimates.")
