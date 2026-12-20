@@ -2,7 +2,7 @@
 
 **Ders:** CENG461 Bioinformatics | **Grup:** 23 | **Ekip:** Zeynep Gerçekdoğan, Duhan Demir  
 **Teslim hedefi:** 25 Aralık 2026 (ekip tarafından belirtilen tarih) | **İç bitirme hedefi:** 23 Aralık 2026  
-**Durum:** v1.20 — 19 Aralık 2026. **P14-FINAL tamamlandı ve doğrulandı.** 70 örnekli yayın, iki P13 değerlendirme izi, yerel BLAST+ ve altı sorguluk uzak NCBI BLAST kanıtı hazır. P15 ve P16 başlatılmadı.
+**Durum:** v1.21 — 20 Aralık 2026. **P15 tamamlandı ve ekip incelemesine hazır.** Üç sayfalı Streamlit arayüzü ve NW kısmi sorgu doğrulaması hazır. P16–P18 başlatılmadı.
 **Repository:** `mushroom-dna-identification` | **Git aracı:** GitHub Desktop. “Mushroom DNA Identification” açıklayıcı kısa başlıktır; yeni bir ürün adı kullanılmaz.
 
 > Bu dosya projenin tek ortak teknik referansıdır. Her ajan, herhangi bir görevde kod yazmadan önce bu dosyayı ve ilgili mevcut kodu okumalıdır. Ortak sözleşmeler ancak iki ekip üyesinin onayıyla değiştirilir.
@@ -264,7 +264,7 @@ Durumlar: `[ ]` başlamadı, `[~]` uygulama/araştırma yapıldı; inceleme veya
 | [~] | P12 | Duhan | **Uygulandı, ekip incelemesi bekliyor (15 Aralık).** **Zeynep'ten Duhan'a devredildi:** Accuracy/macro precision/recall/F1 ve confusion matrix; benchmark sonuçlarını doğrula | P04 onaylı veri seti ve değerlendirme tasarımı (hazır), P11 | 3–4 s |
 | [~] | P13 | Duhan | **Uygulandı, ekip incelemesi bekliyor (15 Aralık);** sonuçlar ve sınırlılıklar: `docs/integration_guide.md`. Öneri: NW/SW/yerel BLAST+ için ortak benchmark, bağımsız parametre seçimi, tam/kısmi test tahminleri ve süre CSV | P04 onaylı veri seti ve değerlendirme tasarımı (hazır), P11, P12, P14 yerel adaptör | 4–6 s |
 | [x] | P14 | Ortak | **P14-FINAL tamamlandı:** 70 örnekli yayın, iki P13 değerlendirme izi, yerel BLAST+ ve uzak NCBI kanıtı doğrulandı. Ekip incelemesine hazır | P04, P05, P11, P13 | 2–3 s/kişi |
-| [ ] | P15 | Ortak | Streamlit: Zeynep analysis_views; Duhan identification_views; app.py tek giriş | P09–P13 | 3–4 s/kişi |
+| [x] | P15 | Ortak | Tamamlandı. Üç Streamlit sayfası, yerel tanımlama demosu, kayıtlı analiz/benchmark görünümleri ve NW kısmi sorgu denetimi | P09–P14 | 3–4 s/kişi |
 | [ ] | P16 | Ortak | Entegrasyon, temiz kurulum, gerçek örnek + hatalı input + belirsiz tür testleri | P14,P15 | 2–3 s/kişi |
 | [ ] | P17 | Ortak | ≥12 sayfa rapor, README, atıflar ve bireysel katkı; Zeynep veri/ağaç/metrik, Duhan algoritmalar/tanımlama/deney yöntemleri | P01–P16 (paralel taslak) | 4–5 s/kişi |
 | [ ] | P18 | Ortak | ≥10 dk demo dahil sunum + 5 dk Q&A; teslim paketi kontrolü ve karşılıklı prova | P16,P17 | 2–3 s/kişi |
@@ -687,3 +687,9 @@ Tam ITS ve onaylı altı tür korunarak ilk tamamlayıcı taramada tür başına
 - **Tanımlama:** Tam ITS için geçici uygulama eşikleri kimlik %95, sorgu kapsaması %80, fark 1. NW/SW farkı normalize sıra puanı biriminde, BLAST farkı kazanan bit skorunun yüzdesindedir. BLAST önce sıralar, sonra kazananı eşiklerle denetler. P13 fold içi kalibrasyon ve sabit uygulama eşikleri iki ayrı iz olarak raporlanır. Bölüm 7'deki eski statik split ve filtre-önce önerileri bu yayın için geçerli değildir.
 - **BLAST:** Yerel BLAST+ 2.17.0+ doğrulandı. Uzak NCBI `core_nt` araması (RID `JD8T0GUF014`) beş temsilci ve QB044644.1 için kayıt altına alındı. Karışık uzak veri tabanı etiketleri QB044644.1'in taksonomisini kesinleştirmez. [Sonuçlar, komutlar ve P15 bağlantıları](docs/final_dataset_and_blast_validation.md)
 - **Kabul kontrolü:** Başlangıçta 156 test geçti, MAFFT sürüm çağrısı zaman aşımına uğradı ve 3 BLAST+ testi atlandı. Son çalıştırmada **164 test geçti**, başarısız veya atlanan test yok. Tekrar yayında 11 dosya aynı özetleri verdi ve 330 ham dosya manifestle eşleşti. İki P13 izinde tam uzunlukta her yöntem LOSO ve LOHO'da 70/70 doğru. Tam ve kısmi benchmark sırasıyla 358,09 sn ve 420,96 sn sürdü. Uygulama eşikleri tam ITS demosu içindir. P15 ekip incelemesi sonrası başlatılabilir.
+
+## 24. P15 — Streamlit arayüzü ve NW doğrulaması (20 Aralık 2026)
+
+- **Kısmi sorgu denetimi.** Sabit ayarlı 420 kısmi NW sorgusunun tamamında kimlik %95'in altında, sorgu kapsaması %100. 254 sorguda yalnız kimlik, 166 sorguda hem kimlik hem fark eşiği başarısız. Örnek hizalamalar, 210 parça ve 140 fold referans listesi doğrulandı. Algoritma, eşikler, veri ve deney çıktıları değişmedi. [NW denetimi](docs/nw_partial_query_verification.md)
+- **Arayüz.** `app.py` üç sayfa sunar. DNA Identification ham dizi, FASTA ve örnek girdilerini mevcut NW/SW/BLAST+ işlevlerine bağlar. Genetic Analysis aktif referansları ve P09/P10 çıktılarını gösterir. Algorithm Comparison kayıtlı LOSO/LOHO, iç kalibrasyon ve sabit politika sonuçlarını gösterir.
+- **Doğrulama ve sonraki adım.** Başlangıçta 164, arayüz testleriyle 168 test geçti. Tarayıcıda üç sayfa, üç analiz sekmesi, gerçek Compare All çalıştırması ve benchmark senaryo değişimi denetlendi. BLAST+ isteğe bağlıdır. MAFFT yalnız yeniden hizalama veya araç testi için gerekir. P16 temiz ortam ve iki ekip üyesinin kurulum doğrulamasını kapsar. [Başlatma ve demo komutları](README.md#run-the-streamlit-demo)

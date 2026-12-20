@@ -45,8 +45,37 @@ P14-FINAL publishes **70 specimens across five species**, with 34 edible and 36 
 catalog labels, 32 literal strings, 31 assigned haplotype groups, and 70 eligible folds in
 each evaluation scheme. QB044644.1 is excluded from the active reference set and preserved
 in the original archive. The approved provisional full-ITS policy is 95% identity, 80% query
-coverage, and a method-specific margin of 1. P15 UI development remains unstarted.
+coverage, and a method-specific margin of 1. The P15 Streamlit interface is ready for team review.
 [Finalization and reproduction](docs/final_dataset_and_blast_validation.md)
+
+## Run the Streamlit demo
+
+From the repository root in PowerShell, set `BLAST_BIN` if you already installed BLAST+ in the
+project environment. The folder must contain `blastn`, `makeblastdb`, and `blastdbcmd`.
+Leave it unset if these tools are on PATH or if you only need NW and SW.
+[Workspace-local BLAST+ installation](docs/pre_integration_review.md#windows-blast-verification-commands)
+
+```powershell
+# Optional BLAST+ setup for this terminal
+$env:BLAST_BIN = (Resolve-Path '.venv/blast-tool/ncbi-blast-2.17.0+/bin').Path
+
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
+
+- **DNA Identification** opens first. Choose **Demo example** with source exclusion enabled,
+  select **Compare All**, and run the full-length example. Repeat with the partial example
+  to see how global identity can fall below 95% while query coverage remains 100%.
+  You can also paste DNA or upload a FASTA and select one record.
+- **Genetic Analysis** groups the active dataset, saved P09 similarity and distance, and
+  saved P10 tree in three tabs. The Newick, aligned FASTA, tree SVG, reference FASTA and
+  metadata are available as downloads.
+- **Algorithm Comparison** shows the saved LOSO/LOHO results by policy and query length,
+  including runtime, abstentions and the selected method's confusion counts.
+
+The interface runs offline and renders saved P09, P10 and benchmark results. MAFFT is
+only needed to regenerate the alignment or run its executable smoke test. Interactive
+threshold edits apply to the session. Benchmarks are internal, and the catalogue labels
+are for research use. [NW partial-query audit](docs/nw_partial_query_verification.md)
 
 ## Shared dataset and Duhan’s setup
 

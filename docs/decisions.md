@@ -147,3 +147,11 @@ Implemented on the local `duhan` branch. **Every point marked "Proposal" needs a
 - Local BLAST+ 2.17.0+ and the six-query external NCBI check were verified. The remote
   results are accession/provenance evidence separate from local performance.
   [Finalization report](final_dataset_and_blast_validation.md)
+
+## P15 — Streamlit interface (20 December 2026)
+
+- One local Streamlit app presents DNA Identification, Genetic Analysis and Algorithm
+  Comparison. It reads the active library and existing scientific results.
+- The partial NW audit verified expected global alignment behavior. The application
+  keeps the approved defaults and explains the gap-inclusive denominator. Demo
+  queries default to source specimen exclusion. [NW verification](nw_partial_query_verification.md)

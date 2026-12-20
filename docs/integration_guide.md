@@ -18,6 +18,39 @@ Both use the 70 active LOSO/LOHO folds. P09 and P10 active outputs use the revis
 The 71-specimen and 70 sensitivity comparisons below are historical.
 [Release, commands and active results](final_dataset_and_blast_validation.md)
 
+## P15 application
+
+`app.py` routes three views under `src/ui/`. **DNA Identification** is the landing page
+and runs the shared strict FASTA parser or DNA normalizer and the existing NW/SW or local
+BLAST+ adapter. **Genetic Analysis** reads active metadata, saved P09 matrices and plots,
+and P10 alignment and tree outputs. **Algorithm Comparison** reads the active nested and
+fixed-policy benchmark tables, including confusion counts.
+
+Run from the repository root. Configure `BLAST_BIN` if BLAST+ is installed locally.
+Set `MAFFT_EXE` for the MAFFT integration test only.
+
+```powershell
+$env:BLAST_BIN = (Resolve-Path '.venv/blast-tool/ncbi-blast-2.17.0+/bin').Path
+$env:MAFFT_EXE = (Resolve-Path '.venv/mafft-tool/mafft-win/mafft.bat').Path
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+.\.venv\Scripts\python.exe -m pytest -q -rs -p no:cacheprovider --basetemp=".venv/pytest-local-$([guid]::NewGuid())"
+```
+
+The application checks optional BLAST+ executables only when BLAST+ is requested. When
+available, the adapter builds a temporary database from the selected references. Live
+BLAST+ timing includes that setup. Saved benchmark BLAST+ timing lists database setup
+separately. The comparisons use the published full-ITS settings by default. The interface
+invalidates results when the input, selected method, reference list, or gates change.
+Selecting a method to inspect within **Compare All** reuses the completed run.
+
+The source-excluded demo removes one specimen. Other specimens may share its barcode,
+so demo predictions are separate from generalization evidence. BLAST+ details display
+HSP coordinates and metrics from the adapter. NW and SW also display aligned strings.
+The historical library stays outside the normal interface. [NW verification](nw_partial_query_verification.md)
+
+P16 remains a separate task. Verify the release from a clean checkout, optional-tool
+availability on both students' machines, English rendering, and consistency across the final demo.
+
 ## 1. What is available
 
 | Module | Use it for |
