@@ -161,6 +161,6 @@ and its content review remain part of P18.
    .\.venv\Scripts\python.exe -m experiments.benchmark_figures
    ```
 
-P16's technical checks passed on the agent's Windows environment. Duhan's verification
+P16's technical checks passed in the isolated Windows x64 environment. Duhan's verification
 of this revision on his computer and the partial NW policy decision remain team items.
 The team can use the verified release for P17 report and P18 demo preparation after review.

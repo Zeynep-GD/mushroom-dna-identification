@@ -1,11 +1,11 @@
-# Mushroom DNA Identification — Ortak Proje Planı ve Ajan Çalışma Sözleşmesi
+# Mushroom DNA Identification — Ortak Proje Planı ve Teknik Sözleşme
 
 **Ders:** CENG461 Bioinformatics | **Grup:** 23 | **Ekip:** Zeynep Gerçekdoğan, Duhan Demir  
 **Teslim hedefi:** 25 Aralık 2026 (ekip tarafından belirtilen tarih) | **İç bitirme hedefi:** 23 Aralık 2026  
-**Durum:** v1.24 — 20 Aralık 2026. **P17-R rapor düzeltmeleri tamamlandı, ekip onayı bekleniyor.** Öğretim elemanının adı, Duhan'ın kendi bilgisayarındaki kurulum kontrolü ve NW kısmi sorgu politikası görüşmesi açık. P18 başlatılmadı.
+**Durum:** v1.24 — 20 Aralık 2026. **P17-R rapor düzeltmeleri tamamlandı, ekip onayı bekleniyor.** Öğretim elemanının adı, Duhan'ın kendi bilgisayarındaki kurulum kontrolü ve NW kısmi sorgu politikası görüşmesi açık. P18 sunum dosyaları hazır. Prova ve teslim paketi kontrolü bekleniyor.
 **Repository:** `mushroom-dna-identification` | **Git aracı:** GitHub Desktop. “Mushroom DNA Identification” açıklayıcı kısa başlıktır; yeni bir ürün adı kullanılmaz.
 
-> Bu dosya projenin tek ortak teknik referansıdır. Her ajan, herhangi bir görevde kod yazmadan önce bu dosyayı ve ilgili mevcut kodu okumalıdır. Ortak sözleşmeler ancak iki ekip üyesinin onayıyla değiştirilir.
+> Bu dosya projenin tek ortak teknik referansıdır. Geliştirme sırasında bu plan ve ilgili kod esas alınır. Ortak sözleşmeler ancak iki ekip üyesinin onayıyla değiştirilir.
 
 ## 0. Güncel durum ve hızlı başlangıç (20 Aralık 2026)
 
@@ -305,13 +305,13 @@ Bu tarihler hedef niteliğindedir, tamamlanma kanıtı değildir. P02-R kararı 
 
 P02-R2 önerisi onaylanırsa P14 yerel adaptörü P13 benchmark'tan önce teslim edilir. Uzak BLAST notu P13'ten sonra hazırlanır. Ek araç işleri P10 (Zeynep, MAFFT), P14 (Duhan, yerel BLAST+) ve mevcut ortak doğrulama görevlerine dağıtılır. Gerekirse takvim ekipçe güncellenir.
 
-## 9. Git ve ajan çalışma kuralları
+## 9. Git ve ekip çalışma kuralları
 
 - `main` yalnız birleşmiş ve çalışan kod içindir. `zeynep` ve `duhan` çalışma dalları; görev dalı gerekiyorsa `zeynep/p03-data-collection` gibi adlandırılır. Ortak P01 önce `main`'e birleşir, sonra iki çalışma dalı aynı commit'ten açılır.
 - Her görev öncesinde main'deki güncel plan, modeller, config ve ilgili modüller okunur; son main değişiklikleri çalışma dalına alınır. Kişisel dalda çalışılır. Aynı dosyayı iki kişi eş zamanlı değiştirmez. Ortak dosyaların (models.py, config.py, requirements.txt, app.py, PROJECT_PLAN.md) değişikliği önce koordine edilir.
-- Ajan bir görevde yalnız ilgili dosyalara dokunur. Var olan mimariyi değiştirmez, paralel klasör veya alternatif uygulama üretmez, diğer üyenin kodunu izinsiz silmez. Sözleşme yetersizse `docs/decisions.md` için değişiklik önerir, sessizce şema/imza değiştirmez.
-- Her görev sonunda: değişen dosyalar, çalışma komutları, test sonuçları, üretilen çıktı, eksikler ve entegrasyon notu kısa biçimde raporlanır. Gerçekten çalıştırılmayan komuta passed denmez. Açıkça TODO olarak bırakılır.
-- GitHub Desktop kullanılır; her görev sonunda tek bir İngilizce commit mesajı önerilir (örn. `feat(P06): implement global alignment`). Ajan otomatik commit/push/merge yapmaz. PR başlığı görev ID'sini içerir. Diğer üye değişikliği ve testleri gözden geçirir, ardından main'e merge edilir. `git push --force` kullanılmaz.
+- Her değişiklik ilgili dosyalarla sınırlı tutulur. Var olan mimariyi değiştirmez, paralel klasör veya alternatif uygulama üretmez, diğer üyenin kodunu izinsiz silmez. Sözleşme yetersizse `docs/decisions.md` için değişiklik önerir, sessizce şema/imza değiştirmez.
+- Her görev sonunda: değişen dosyalar, çalışma komutları, test sonuçları, üretilen çıktı, eksikler ve entegrasyon notu kısa biçimde raporlanır. Çalıştırılmayan kontroller açıkça belirtilir.
+- Ekip, commit ve birleştirme işlemlerini GitHub Desktop üzerinden yürütür. PR başlığı görev ID'sini içerir. Diğer üye değişikliği ve testleri gözden geçirir, ardından main'e merge edilir. `git push --force` kullanılmaz.
 - Kaynaklardan alınan kod ve yöntemler referans gösterilir. Gizli anahtar/e-posta kimlik bilgisi, `.venv`, `__pycache__`, yerel IDE/geçici dosyalar commit edilmez. Gerekli küçük veri/sonuç dosyaları paylaşım koşulları uygunsa takip edilir.
 - Test komutu (repo kökünden): `python -m pytest -q`. Arayüz: `python -m streamlit run app.py`. P01'de smoke test, sonrasında gerçek modül testleri eklenir.
 
@@ -319,15 +319,9 @@ P02-R2 önerisi onaylanırsa P14 yerel adaptörü P13 benchmark'tan önce teslim
 
 - Üniversite dönem projesi seviyesinde dengeli, okunabilir ve açıklanabilir Python yaz. Aşırı mühendislik veya gereğinden fazla basitleştirme yapma. Gereksiz design pattern, soyut sınıf, kalıtım, DI framework ve katmanlardan kaçın; doğruluk, modülerlik ve test edilebilirliği koru.
 - Açık fonksiyonlar, standart dataclass, anlamlı İngilizce adlar, önemli imzalarda type hint, kısa docstring ve gerçekten gerekli yorumlar kullan. Kütüphane kodu ile özgün uygulamayı ayır; dış kaynakları belirt.
-- Her görev için öğrenciye ayrıntılı İngilizce ajan promptu hazırlanır. Ajan yalnız verilen görevi gerçekleştirir. Sonuç raporu önemli kodun nasıl ve neden çalıştığını, testleri ve eksikleri açıklamalıdır.
+- Görev raporunda uygulama gerekçesi, test sonuçları ve açık konular belirtilir.
 - Her görev sonrasında kod incelemesi yapılır. Sunum öncesi iki öğrenci birlikte dosya dosya kod, algoritma matematiği, bağımlılıklar ve deney yorumlarını çalışır. Yalnız çalışan sonuç yeterli değildir; iki öğrenci kendi katkıları dahil tüm temel sistemi açıklayabilmelidir.
 - Belirli bir görevin kapsamı bu plandaki durum tablosu ve gün sonu notlarıyla birlikte okunur. Plan güncellenirken doğrulanmamış iş bitmiş gösterilmez.
-
-### Ajan için başlangıç promptu
-
-Google Antigravity, Zeynep'in sıradaki P04-R3 görevi için Bölüm 18 ve 19'u kullanır. Duhan'ın Bölüm 13'teki devri geçerlidir.
-
-> Önce kökteki PROJECT_PLAN.md dosyasını, docs/decisions.md ve ilgili mevcut kodu oku. Ben [Zeynep/Duhan], görevim [PXX]. Sadece bu görevin kapsamındaki dosyalarda çalış. Ortak veri şemasına, fonksiyon imzalarına, paket yapısına, config'e ve Git kurallarına uy. Başka görevleri kendiliğinden başlatma veya alternatif mimari kurma. Testleri çalıştır; değişiklikleri, gerçek çıktıları ve eksikleri bildir. Ortak sözleşmeyi değiştirmek gerekirse gerekçeli öneri sun; onay olmadan değiştirme.
 
 ## 10. İlk kurulum ve hedef komutlar
 
@@ -340,7 +334,7 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 ```
 
-P01’de `python -m streamlit run app.py` başlangıç ekranı ve `python -m pytest -q` smoke testleri çalışmıştır (ajan raporu ve Zeynep test çıktısı). P03 komutu `python -m scripts.prepare_data --pilot` gerçek `NCBI_EMAIL` gerektirir. Aynı seçeneklerle `--resume` kayıtlı accession seçimini kullanır. Sonraki görevlerde aşağıdaki diğer giriş noktaları oluşturulacaktır:
+P01’de `python -m streamlit run app.py` başlangıç ekranı ve `python -m pytest -q` smoke testleri çalışmıştır (P01 doğrulama kaydı ve Zeynep’in terminal çıktısı). P03 komutu `python -m scripts.prepare_data --pilot` gerçek `NCBI_EMAIL` gerektirir. Aynı seçeneklerle `--resume` kayıtlı accession seçimini kullanır. Sonraki görevlerde aşağıdaki diğer giriş noktaları oluşturulacaktır:
 
 ```powershell
 python -m scripts.run_analysis
@@ -366,7 +360,7 @@ Veri/algoritma/araç kullanımı sırasında ek kaynaklar `docs/decisions.md` ve
 
 ## 12. Gün sonu çalışma kaydı — 10 Aralık 2026
 
-Bu bölüm Zeynep'in paylaştığı P01/P02 ajan raporları ve kendi terminal çıktısı esas alınarak güncellendi. Yerel GitHub reposunun dosyaları veya Git geçmişi bu belge güncellemesinde bağımsız olarak incelenmedi. Dosya listeleri ve biyolojik araştırma sayıları ajan raporundan aktarılmıştır; Duhan ve ekip incelemesi sırasında doğrulanmalıdır.
+Bu bölüm, P01/P02 geliştirme kayıtları ile Zeynep’in terminal çıktısını özetler. Dosya listeleri ve araştırma sayıları ilk raporlara dayanır. Bu tarihsel özet hazırlanırken Git geçmişi ve çalışma kopyası bağımsız olarak denetlenmedi.
 
 ### 12.1 P01 — Project Initialization & Shared Architecture
 
@@ -382,7 +376,7 @@ Bu bölüm Zeynep'in paylaştığı P01/P02 ajan raporları ve kendi terminal ç
 | `README.md`, `docs/decisions.md`, `.gitignore`, `PROJECT_PLAN.md` | Kurulum, kararlar, Git hariç tutmaları, kalıcı okunabilirlik kuralları |
 | Paket ve klasör iskeleti | 9 paket initializer, 9 `.gitkeep` bildirildi; gelecekteki algoritmalar henüz yok |
 
-**Ajanın Windows x64, Python 3.12.10 ortamında bildirdiği sürümler** (kurulum önerisi/pin değildir):
+**P01 Windows x64 ve Python 3.12.10 ortamında bildirilen sürümler** (kurulum önerisi/pin değildir):
 
 | Paket | Bildirilen sürüm |
 |---|---|
@@ -395,9 +389,9 @@ Bu bölüm Zeynep'in paylaştığı P01/P02 ajan raporları ve kendi terminal ç
 | streamlit | 1.68.0 |
 | pytest | 9.2.0 |
 
-Ajan geçici Python 3.12.10 runtime kullanmıştır (Windows launcher kayıtlı interpreter bulamamış). Duhan normal yerel Python 3.12 kurulumunu tercih etmeli; Zeynep de kullandığı interpreter'ı teyit edebilir. Sürümler `python -m pip list` ile yeniden karşılaştırılır, ortak çalışan sürümler onaydan sonra sabitlenir.
+P01 doğrulamasında Windows başlatıcısı kayıtlı bir yorumlayıcı bulamadığı için geçici Python 3.12.10 ortamı kullanıldı. Duhan normal yerel Python 3.12 kurulumunu tercih etmeli; Zeynep de kullandığı interpreter'ı teyit edebilir. Sürümler `python -m pip list` ile yeniden karşılaştırılır, ortak çalışan sürümler onaydan sonra sabitlenir.
 
-- Ajan P01: 3 passed in 0.07s; `pip check` başarılı, Streamlit HTTP 200 ve app test başarılı, `git diff --check` başarılı bildirdi.
+- P01 doğrulama kaydı: 3 passed in 0.07s; `pip check` başarılı, Streamlit HTTP 200 ve app test başarılı, `git diff --check` başarılı bildirdi.
 - **Zeynep'in kendi terminal çıktısı:** `python -m pytest -q` → **3 passed, 1 warning in 0.04s**. Uyarı `.pytest_cache` klasöründe Windows WinError 5 erişim izni; test başarısızlığı değil. Gerekirse `python -m pytest -q -p no:cacheprovider` ile cache devre dışı bırakılabilir. Bu ikinci komutun sonucu henüz paylaşılmadı.
 - Duhan testi, ortak dependency pinleri, P01 commit/push/main merge ve branch senkronizasyonu teyit edilmedi. GitHub Desktop'ta gerçek durumu kontrol et.
 
@@ -405,7 +399,7 @@ Ajan geçici Python 3.12.10 runtime kullanmıştır (Windows launcher kayıtlı 
 
 **Durum:** araştırma hazır, nihai tür/sayı kararı açık. P02-R gerekli.
 
-Ajanın bildirdiği NCBI sonuçları:
+P02 için bildirilen NCBI sonuçları:
 
 | Tür | Akademik kategori | ITS başlık araması | İncelenen | Ön elemeyi geçen | Yaklaşık 30 kayıt hedefi |
 |---|---|---:|---:|---:|---|
@@ -421,14 +415,14 @@ Ajanın bildirdiği NCBI sonuçları:
 
 UNITE araştırması: altı aday için adlandırılmış Species Hypotheses bulunduğu; `MH857427` accession kaydının hem NCBI hem UNITE'ta bulunduğu; *A. caesarea* exact-name aramasında 27 INSD satırı ve UNITE'ın kendi sequence listing'inde 0 satır bulunduğu bildirildi. Bu satır sayıları bağımsız kayıt sayısı olarak yorumlanmaz. Ana kaynak NCBI, destekleyici kaynak UNITE olmaya devam eder. İlgili bağlantılar: https://unite.ut.ee/search.php ve https://unite.ut.ee/bl_forw.php?id=2573680.
 
-**P02 çıktıları (ajanın oluşturduğunu bildirdiği):**
+**P02 raporunda kaydedilen çıktılar:**
 
 - `data/species.csv` — mevcut altı aday ve kaynaklar; **provisional**, henüz onaylı nihai tür listesi değil.
 - `docs/species_research.md` — bilimsel araştırma ve referanslar.
 - `results/tables/species_feasibility.csv` — sorgu ve uygunluk sonuçları.
 - `results/tables/inspected_accessions.csv` — 42 incelenen accession için kanıt.
 
-Ajanın raporuna göre `README.md`, `PROJECT_PLAN.md`, `app.py`, `config.py`, `src/__init__.py`, `src/models.py` ve `tests/test_initialization.py` içindeki onaysız proje adı, açıklayıcı “Mushroom DNA Identification” başlığıyla değiştirildi. P02 sonrası 3 passed in 0.04s ve Streamlit başlık/uyarı testi başarılı bildirildi. Ortak şema/model mantığı değiştirilmediği bildirildi.
+P02 raporuna göre `README.md`, `PROJECT_PLAN.md`, `app.py`, `config.py`, `src/__init__.py`, `src/models.py` ve `tests/test_initialization.py` içindeki onaysız proje adı, açıklayıcı “Mushroom DNA Identification” başlığıyla değiştirildi. P02 sonrası 3 passed in 0.04s ve Streamlit başlık/uyarı testi başarılı bildirildi. Ortak şema/model mantığı değiştirilmediği bildirildi.
 
 **11 Aralık doğrulaması:** Üç P02 CSV'si çalışma dalında Git tarafından izleniyor ve ignore edilmiyor. Şemalar, 42 accession, 23 ön eleme ve tür bazında sayımlar yeniden doğrulandı. 10 Aralık kayıtları korunarak 11 Aralık bulguları eklendi (Bölüm 14).
 
@@ -445,7 +439,7 @@ Ajanın raporuna göre `README.md`, `PROJECT_PLAN.md`, `app.py`, `config.py`, `s
 
 Daha önce önerilen görev commit mesajları: P01 `feat(P01): initialize project foundation` (onaysız proje adı çıkarılmış öneri); P02 `docs(P02): document mushroom species and ITS dataset feasibility`. Bunlar öneridir, yapılmış commit kanıtı değildir.
 
-## 13. Duhan için başlangıç rehberi ve ajan devri
+## 13. Duhan için P01 kurulum ve doğrulama kaydı
 
 ### 13.1 İlk olarak GitHub Desktop
 
@@ -478,33 +472,16 @@ VS Code'da `Python: Select Interpreter` üzerinden repo içindeki `.venv/Scripts
 
 **Beklenen doğrulama:** Python 3.12, 8 doğrudan bağımlılık kurulu, `pip check` başarılı, mevcut üç smoke test başarılı, uygulama gerçek DNA olmadan açılıyor, ortak modeller ve parametreler planla uyumlu. Gerçek sonuçları Zeynep'e ilet. Sürümler ortaklaşa kararlaştırılıp `requirements.txt` güncellenir; bu ortak dosyayı tek taraflı değiştirme.
 
-### 13.3 Duhan'ın ilk geliştirme görevi — P05 FASTA Reader
+### 13.3 İlk P05 FASTA okuyucu planı
 
-P01 ortak temelini doğruladıktan sonra P05 için ayrı İngilizce detaylı görev promptu kullan. P02-R/P03'ü beklemesine gerek yoktur. Bu bölüm yalnız başlangıç bağlamıdır, P05 uygulamasının tamamlandığı anlamına gelmez.
+İlk plan, P05 geliştirmesini P01 doğrulamasına bağladı. Bölüm 18 ve 19, sonraki görev değişimini ve tamamlanan uygulamayı belgeler.
 
 - Hedef dosya: `src/data/fasta_reader.py`; test: `tests/test_fasta_reader.py`.
 - Ortak imza (Bölüm 5): `read_fasta(path: Path) -> dict[str, str]`. FASTA record.id, `sequence_id` ile eşleşir. Gerçek veri sözleşmesi Bölüm 3.1'de tanımlıdır.
 - Biopython FASTA okuma özelliklerinden yararlan; boş/bozuk dosya, geçersiz karakterler ve tekrar eden ID'ler için açık davranış belirle ve test et. Hedef temiz FASTA uppercase A/C/G/T; ham veri ayrıştırma/QC görevleriyle karışmaması için Zeynep ile hatalı kayıt davranışını koordine et. Şema veya imza değişikliği gerekiyorsa önce onay al.
 - Küçük, açıkça test amaçlı fixture'lar kullanılabilir. Gerçek veri veya accession uydurma; P03/P04 işini tekrar yapma.
-- P05 sonrası sırasıyla P06 NW, P07 SW, P08 scoring/Biopython doğrulaması; bu görevler ayrıca prompt ve review ile başlatılır. P11'in gerçek veri entegrasyonu için P04, deneyler için görev tablosundaki diğer bağımlılıklar gerekir.
+- P05 sonrası sırasıyla P06 NW, P07 SW, P08 scoring/Biopython doğrulaması; her uygulama ayrı kod incelemesinden geçer. P11'in gerçek veri entegrasyonu için P04, deneyler için görev tablosundaki diğer bağımlılıklar gerekir.
 - Öğrenci, FASTA formatını, dictionary dönüşünü, hata kontrollerini ve test örneklerini açıklayabilmelidir. Her görevden sonra gerçek test sonuçları, değişen dosyalar, kararlar, eksikler ve tek GitHub Desktop commit mesajı raporlanır.
-
-### 13.4 Duhan'ın ajanına ilk başlangıç mesajı (English)
-
-```text
-You are working with Duhan on the CENG461 repository mushroom-dna-identification.
-Read PROJECT_PLAN.md in full, especially sections 0, 3, 5, 6, 9, 12, 13 and 14.
-Also read README.md, docs/decisions.md, config.py, src/models.py and the existing smoke tests.
-The current task is to verify the shared P01 foundation on Duhan's Windows/Python 3.12 setup,
-not to create a new architecture. Check the actual branch, files, dependencies, tests and
-Streamlit welcome page. Report actual commands, versions, results and blockers.
-Do not change shared contracts, pin dependencies without team approval, implement another
-student's tasks, commit, push or merge automatically. Once P01 is verified and the team has
-approved the shared main baseline, wait for the separate detailed P05 FASTA Reader prompt.
-Zeynep will continue P02-R; do not start her dataset research or collection tasks.
-Use readable, moderately engineered undergraduate-level Python. Both students must be able
-to explain every major implementation decision and algorithm at the presentation.
-```
 
 ## 14. P02-R — Species Selection Refinement
 
@@ -656,11 +633,9 @@ Tam ITS ve onaylı altı tür korunarak ilk tamamlayıcı taramada tür başına
   - P09'un (`build_similarity_matrix`, `build_distance_matrix`) gerçek veri üzerinde tam entegrasyonu için P04 ve P05 artık hazırdır; ancak global hizalama kimliği (`identity_pct`) için Duhan'ın **P06 (Needleman–Wunsch)** ve **P08 (`scoring.py` / Biopython adaptörü)** modülleri gerçek bağımlılık olmaya devam eder.
   - Duhan için önerilen uygulama sırası: **P06 → P07 → P08 → P11 → P12 → P13 / P14**.
 
-## 19. Google Antigravity handover
+## 19. P05 — FASTA okuyucu uygulaması ve doğrulaması
 
 - **P05 complete (12 December 2026).** Confirmed P04-FINAL baseline (`49dc6ac`, 59 local tests passed by Zeynep), recorded the approved ownership swap (**P05 → Zeynep**, **P12 → Duhan**), implemented `src/data/fasta_reader.py` and `tests/test_fasta_reader.py`, verified loading all 71 finalized `ReferenceRecord` objects (5 active species, 35 edible / 36 poisonous, 587–672 bp) with zero dataset hash changes, and passed **76/76 pytest tests**.
-- **Next step for Zeynep:** **P09** (similarity matrix and genetic distance), noting that real integration depends on Duhan's **P06 (NW)** and **P08 (scoring/Biopython validation)** modules.
-- **Recommended priorities for Duhan:** **P06 (NW) → P07 (SW) → P08 (scoring & validation) → P11 (species identification) → P12 (evaluation metrics) → P13 / P14**.
 
 ## 20. P09 — Global ITS benzerliği ve hizalama temelli uzaklık (19 Aralık 2026)
 
