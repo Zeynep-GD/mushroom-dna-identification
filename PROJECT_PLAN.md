@@ -2,7 +2,7 @@
 
 **Ders:** CENG461 Bioinformatics | **Grup:** 23 | **Ekip:** Zeynep Gerçekdoğan, Duhan Demir  
 **Teslim hedefi:** 25 Aralık 2026 (ekip tarafından belirtilen tarih) | **İç bitirme hedefi:** 23 Aralık 2026  
-**Durum:** v1.22 — 20 Aralık 2026. **P16 teknik doğrulaması tamamlandı ve ekip incelemesine hazır.** Duhan'ın kendi bilgisayarında kurulum kontrolü ve NW kısmi sorgu politikası görüşmesi bekleniyor. P17 ve P18 başlatılmadı.
+**Durum:** v1.24 — 20 Aralık 2026. **P17-R rapor düzeltmeleri tamamlandı, ekip onayı bekleniyor.** Öğretim elemanının adı, Duhan'ın kendi bilgisayarındaki kurulum kontrolü ve NW kısmi sorgu politikası görüşmesi açık. P18 başlatılmadı.
 **Repository:** `mushroom-dna-identification` | **Git aracı:** GitHub Desktop. “Mushroom DNA Identification” açıklayıcı kısa başlıktır; yeni bir ürün adı kullanılmaz.
 
 > Bu dosya projenin tek ortak teknik referansıdır. Her ajan, herhangi bir görevde kod yazmadan önce bu dosyayı ve ilgili mevcut kodu okumalıdır. Ortak sözleşmeler ancak iki ekip üyesinin onayıyla değiştirilir.
@@ -11,6 +11,7 @@
 
 - **Aktif yayın:** 5 türden 70 örnek (34 yenilebilir, 36 zehirli), 32 farklı ITS dizesi ve 31 atanmış haplotip grubu. QB044644.1 yalnızca ham arşivde, kalite kontrol kaydında, tanısal uzak sorguda ve tarihsel deneylerde korunur. Güncel matrisler, ağaç ve iki benchmark izi Bölüm 23'te açıklanır.
 - **Yayın doğrulaması:** Temiz Windows kurulumunda iki dış araçla 168 test geçti. Çevrimdışı veri yayını 11 dosyada Git ile bayt düzeyinde eşleşti. Duhan kurulum ve demo adımlarını P16 rehberinden izleyebilir. [P16 doğrulama ve kurulum rehberi](docs/integration_and_final_testing.md)
+- **Akademik rapor:** İngilizce Word ve PDF sürümleri ekip incelemesine hazır. README kurulum, demo, test ve yeniden üretim adımlarını bir araya getirir. [Rapor (PDF)](docs/report/CENG461_Term_Project_Report.pdf) · [Düzenlenebilir rapor (Word)](docs/report/CENG461_Term_Project_Report.docx)
 - **Görev paylaşımı:** P05 Zeynep, P12 Duhan. P06–P08, P11–P13 ve yerel BLAST+ adaptörünün mevcut sözleşmeleri korundu. [Entegrasyon rehberi](docs/integration_guide.md)
 - P02, P02-R ve P02-R2 ön elemelerinde sırasıyla 42 kayıttan 23, 90 kayıttan 24 ve 78 yeni kayıttan 21 geçiş kaydedildi. Nihai kalite kontrolü ve bağımsız örnek sayıları Bölüm 18.2'de bulunur.
 - Önceki kanıtlar Bölüm 12, 14 ve 15'te, Duhan'ın başlangıç rehberi Bölüm 13'te, doğrulanmış P03 ve P04 sonuçları Bölüm 16 ve 17'de bulunur.
@@ -267,7 +268,7 @@ Durumlar: `[ ]` başlamadı, `[~]` uygulama/araştırma yapıldı; inceleme veya
 | [x] | P14 | Ortak | **P14-FINAL tamamlandı:** 70 örnekli yayın, iki P13 değerlendirme izi, yerel BLAST+ ve uzak NCBI kanıtı doğrulandı. Ekip incelemesine hazır | P04, P05, P11, P13 | 2–3 s/kişi |
 | [x] | P15 | Ortak | Tamamlandı. Üç Streamlit sayfası, yerel tanımlama demosu, kayıtlı analiz/benchmark görünümleri ve NW kısmi sorgu denetimi | P09–P14 | 3–4 s/kişi |
 | [x] | P16 | Ortak | Temiz ortamda entegrasyon, çevrimdışı yeniden üretim ve üç sayfalı demo doğrulandı. Duhan'ın kendi cihazındaki kontrol bekleniyor. | P14,P15 | 2–3 s/kişi |
-| [ ] | P17 | Ortak | ≥12 sayfa rapor, README, atıflar ve bireysel katkı; Zeynep veri/ağaç/metrik, Duhan algoritmalar/tanımlama/deney yöntemleri | P01–P16 (paralel taslak) | 4–5 s/kişi |
+| [x] | P17 | Ortak | İngilizce rapor taslağı, bireysel katkı kaydı ve README tamamlandı. Ekip onayı bekleniyor. | P01–P16 | 4–5 s/kişi |
 | [ ] | P18 | Ortak | ≥10 dk demo dahil sunum + 5 dk Q&A; teslim paketi kontrolü ve karşılıklı prova | P16,P17 | 2–3 s/kişi |
 
 Bireysel efor tahmini: Zeynep 19–27 saat; Duhan 21–27 saat. Başlangıçta ikisi de 6 bireysel + 6 ortak görev alır. P02-R, Zeynep için ek bir araştırma alt görevidir; nihai kapsam kararı ortaktır. Ek efor yukarıdaki başlangıç tahminine dahil değildir. Veri toplama beklenenden zorlaşırsa Duhan P03/P04'e destek olur; algoritma veya deney gecikirse Zeynep test/benchmark'a destek olur. İki öğrenci de tüm algoritma ve sonuçların temel mantığını öğrenir.
@@ -701,3 +702,17 @@ Tam ITS ve onaylı altı tür korunarak ilk tamamlayıcı taramada tür başına
 - **Veri ve deneyler.** 300 özgün ve 30 ek GenBank kaydının dosya ve dizi özetleri doğrulandı. Çevrimdışı yayın 11 dosyayı Git ile bayt düzeyinde eşleştirdi. 70 LOSO ve 70 LOHO katı sızıntı açısından doğrulandı. P09'da 2.415 çift, P10'da 802 sütun ve 70 ağaç yaprağı yeniden üretildi. İki benchmark izinde üç yöntemin de tam ITS sonucu her değerlendirme düzeninde 70/70 doğru.
 - **Arayüz ve açık kararlar.** Üç sayfa tarayıcıda çalıştı. Ağaç yöntemi göstergesindeki metin kesilmesi giderildi. Gerçek tam ITS örneğini üç yöntem de tanıdı. Aynı kaydın %75, %50 ve %25 parçalarında NW tür atamadı. Sabit izdeki 420 kısmi NW sorgusunun tamamı kimlik eşiğini geçemedi. Tam ITS için geçici eşikler %95 kimlik, %80 kapsam ve 1 marjdır. Ayrı NW kısmi sorgu politikası ekip görüşmesinde kalır.
 - **Sonraki adım.** Teknik doğrulama P17 ve P18 hazırlıklarına izin veriyor. Ekip incelemesi ve Duhan'ın kendi Windows ortamındaki kontrolü bekleniyor. P17 ve P18 çalışmaları bu görevde başlatılmadı. [P16 raporu ve Duhan'ın komutları](docs/integration_and_final_testing.md)
+
+## 26. P17 — Akademik teknik rapor ve README (20 Aralık 2026)
+
+- Özgün CENG461 yönergesindeki en az 12 sayfa şartı karşılandı. İngilizce rapor toplam 28 sayfa içerir. Kapak, içindekiler, şekil ve tablo listeleri ve kaynakça dışındaki 23 sayfanın biri özet, 22'si on teknik bölümdür. Raporda 11 şekil, 11 tablo ve 22 doğrulanmış kaynak vardır. [PDF](docs/report/CENG461_Term_Project_Report.pdf) · [Word](docs/report/CENG461_Term_Project_Report.docx)
+- Güncel 70 örneklik FASTA ve manifestler, benzerlik matrisleri, ağaç, iki benchmark izi ve dış BLAST kanıtı raporla karşılaştırıldı. Dinamik programlama örnekleri kodla yeniden hesaplandı. Katkılar Git geçmişi ve P05/P12 görev değişimiyle doğrulandı. Son test çalışmasında 168 test geçti, başarısız veya atlanan test yok.
+- Word'den üretilen PDF'nin sayfaları, denklemleri, şekil ve tablo başlıkları ve sayfa numaraları denetlendi. README statik veri ayrımıyla ilgili eski ifadeyi kaldırıp güncel LOSO/LOHO akışını, kurulumu, demoyu, tam testleri ve yeniden üretim komutlarını belgeliyor. [README](README.md)
+- İki öğrencinin adı ve numarası ders proje listesinden doğrulandı. Öğretim elemanının adı teyit bekliyor. Raporun son ekip onayı, Duhan'ın kendi Windows cihazındaki kontrolü ve ayrı NW kısmi sorgu politikası görüşmesi açık. Rapor ve demo çıktıları P18 hazırlığına temel olabilir. Sunum ve teslim paketi bu görevde hazırlanmadı.
+
+## 27. P17-R — Akademik rapor düzeltmeleri
+
+- Şekil 9'un açıklaması düzeltildi. 70 yapraklı ağaç, mevcut yüksek çözünürlüklü çıktı kullanılarak daha geniş yerleştirildi. Gerçek Streamlit oturumunda alınan Genetic Analysis ekran görüntüsü eklendi. Son bölümlerin sayfa akışı düzenlendi.
+- İki birincil ITS çalışması kaynakçaya eklendi. Beş türün taksonomi ve katalog kaynakları somutlaştırıldı. Arşiv manifestleri ve veri kökeni belirtildi. Her kısmi sorgu senaryosunun makro kesinlik ve duyarlılık değerleri kayıtlı benchmark tablolarından alındı.
+- Word belgesinden yeni PDF üretildi. İçindekiler, şekil ve tablo listelerinin sayfa numaraları ve görsel düzen denetlendi. Bilimsel kod, veriler, eşikler ve sonuçlar değişmedi. [PDF](docs/report/CENG461_Term_Project_Report.pdf) · [Word](docs/report/CENG461_Term_Project_Report.docx)
+- Öğretim elemanının adı, ekip onayı, Duhan'ın bağımsız Windows doğrulaması ve kısmi NW politikası açık. Rapor ekip incelemesinden sonra P18 hazırlığına temel olabilir. P18 kapsamında çalışma yapılmadı.
