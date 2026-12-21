@@ -123,4 +123,4 @@ ranks all 70 library neighbors of QB044644.1 by global identity.
 P10 requires local MAFFT verification, a documented policy for gap columns in MSA p-distance,
 and the planned Biopython Neighbor Joining workflow. Application thresholds and whether BLAST
 filters before ranking or checks the winning hit remain pending joint review.
-[Integration guide](integration_guide.md) · [Decision log](decisions.md)
+[Dataset and validation](final_dataset_and_blast_validation.md)

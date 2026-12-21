@@ -14,7 +14,7 @@ from its reverse complement. The hash convention canonicalizes strands for group
 the extracted sequence preserves the validated forward orientation. No preprocessing defect
 was found. The accession has an unpublished isolate label and no deposited voucher was found
 in the archived record. The conservative exclusion concerns unresolved taxonomy or provenance.
-[Archived GenBank](../data/raw/ncbi/QB044644.1.gb) · [ITSx positions](../results/itsx/p04r4.positions.txt) · [Pre-integration evidence](pre_integration_review.md)
+[Archived GenBank](../data/raw/ncbi/QB044644.1.gb) · [ITSx positions](../results/itsx/p04r4.positions.txt) · [Specimen quality notes](data_quality_notes.md)
 
 Publication applies the versioned [exclusion ledger](../data/reference_exclusions.csv) after
 extraction and grouping. The QC log retains the accession, sequence evidence and submitted
@@ -112,7 +112,7 @@ The official Windows BLAST+ **2.17.0+** package was extracted into ignored `.ven
 and checked against NCBI's published archive checksum. Python successfully invoked
 `makeblastdb`, `blastdbcmd` and `blastn`. All three previously skipped executable tests
 passed. Use the executable directory in `BLAST_BIN` or PATH.
-[Official pinned download](https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/) · [Setup commands](pre_integration_review.md#windows-blast-verification-commands)
+[Official pinned download](https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/) · [Setup commands](tool_setup.md#blast-2170)
 
 ## External NCBI validation
 

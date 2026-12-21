@@ -255,7 +255,7 @@ NCBI PRJNA177353 links fungal ITS RefSeq records to type or independently verifi
 
 ### Dataset recovery options
 
-The shortfalls for the 15-per-species gate are **9** *A. bisporus*, **5** *P. ostreatus*, **9** *L. edodes*, **11** *A. xanthodermus*, **12** *A. phalloides* and **14** *A. muscaria* groups. The 90, 120 and 180 targets are currently short by 60, 90 and 150 groups, respectively. All six classes are still below 15 groups. The [project plan](../PROJECT_PLAN.md) sets 23 December for internal completion and 25 December for submission.
+The shortfalls for the 15-per-species gate are **9** *A. bisporus*, **5** *P. ostreatus*, **9** *L. edodes*, **11** *A. xanthodermus*, **12** *A. phalloides* and **14** *A. muscaria* groups. The 90, 120 and 180 targets are currently short by 60, 90 and 150 groups, respectively. All six classes are still below 15 groups.
 
 | Option | Evidence and implications | Effort and schedule |
 | --- | --- | --- |

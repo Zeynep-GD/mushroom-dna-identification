@@ -228,3 +228,12 @@ Thumbs.db
 /data/raw/**/*.zip
 /data/raw/**/*.tar.gz
 /results/**/*.zip
+
+# Repository-local delivery and editor artifacts
+/Teslim/
+/CENG461*.zip
+~$*.docx
+~$*.pptx
+.vs/
+*.code-workspace
+.DS_Store

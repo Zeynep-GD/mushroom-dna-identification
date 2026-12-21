@@ -107,7 +107,7 @@ rate measured here applies to the sampled species only.
 
 ## Amendments
 
-### A1 (2026-12-21, before any calibration run), after an independent review by Codex
+### A1 (2026-12-21, before any calibration run)
 
 These replace the corresponding text above.
 
@@ -163,3 +163,19 @@ names almost every sequence of the left-out species as its sister species (about
 90-100 percent false acceptance). The 96.5 percent threshold therefore rests on
 this one pair of close relatives. It cannot be expected to reject an outside
 species that is closer than that to a library species.
+
+## Saved results and interpretation
+
+[Held-out predictions and summaries](../results/tables/evaluation_v2/) · [Figures](../results/figures/evaluation_v2/) · [Report, sections 7.11–8.5](report/CENG461_Term_Project_Report.pdf)
+
+The sequencing-error runs used three seeds per error condition, as recorded in the
+saved results. The independent panel showed two different summaries. The Wilson
+intervals are for raw event counts. The bootstrap intervals resample records for
+the species-weighted estimates. Neither treats fragments of the same record as
+independent biological samples.
+
+For context on fungal ITS variation and interpretation, see
+[Vu et al. (2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6020082/),
+[Nilsson et al. (2008)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2614188/) and
+[Raja et al. (2017)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5368684/).
+These studies cover different fungal groups and do not validate the project thresholds.

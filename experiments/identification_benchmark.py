@@ -1,7 +1,7 @@
 """P13: compare NW, SW and local BLAST+ on the LOSO and LOHO folds.
 
 Run from the repository root. BLAST+ must be installed (see
-docs/integration_guide.md).
+README.md).
 
     python -m experiments.identification_benchmark            # full sequences
     python -m experiments.partial_sequence_test               # 75, 50 and 25 %
