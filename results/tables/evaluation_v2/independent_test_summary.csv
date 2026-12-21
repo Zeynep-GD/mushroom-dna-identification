@@ -1,0 +1,181 @@
+method,policy,subset,kind,queries,records,species,measure,rate,low95,high95,events,wrong_species,wrong_species_events,ambiguous,unknown,wilson_low,wilson_high
+nw,baseline,known,frag25,160,40,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,known,frag50,160,40,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,known,frag75,160,40,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,known,full,40,40,5,correct,0.975,0.925,1.0,39,0.0,0,0.0,0.025,0.8712,0.9956
+nw,baseline,known,all fragments,480,40,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"known, barcode in library",frag25,20,5,1,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"known, barcode in library",frag50,20,5,1,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"known, barcode in library",frag75,20,5,1,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"known, barcode in library",full,5,5,1,correct,1.0,1.0,1.0,5,0.0,0,0.0,0.0,0.5655,1.0
+nw,baseline,"known, barcode in library",all fragments,60,5,1,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"known, new barcode",frag25,140,35,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"known, new barcode",frag50,140,35,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"known, new barcode",frag75,140,35,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"known, new barcode",full,35,35,5,correct,0.975,0.925,1.0,34,0.0,0,0.0,0.025,0.8547,0.9949
+nw,baseline,"known, new barcode",all fragments,420,35,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,outside,frag25,220,55,12,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,outside,frag50,220,55,12,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,outside,frag75,220,55,12,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,outside,full,55,55,12,false_acceptance,0.25,0.25,0.25,11,0.0,0,0.0,0.75,0.1155,0.3237
+nw,baseline,outside,all fragments,660,55,12,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"outside, same genus",frag25,180,45,10,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"outside, same genus",frag50,180,45,10,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"outside, same genus",frag75,180,45,10,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"outside, same genus",full,45,45,10,false_acceptance,0.3,0.3,0.3,11,0.0,0,0.0,0.7,0.1424,0.3867
+nw,baseline,"outside, same genus",all fragments,540,45,10,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"outside, other genus",frag25,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"outside, other genus",frag50,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"outside, other genus",frag75,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,baseline,"outside, other genus",full,10,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,0.0,0.2775
+nw,baseline,"outside, other genus",all fragments,120,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,known,frag25,160,40,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,known,frag50,160,40,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,known,frag75,160,40,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,known,full,40,40,5,correct,0.975,0.925,1.0,39,0.0,0,0.0,0.025,0.8712,0.9956
+nw,frozen,known,all fragments,480,40,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"known, barcode in library",frag25,20,5,1,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"known, barcode in library",frag50,20,5,1,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"known, barcode in library",frag75,20,5,1,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"known, barcode in library",full,5,5,1,correct,1.0,1.0,1.0,5,0.0,0,0.0,0.0,0.5655,1.0
+nw,frozen,"known, barcode in library",all fragments,60,5,1,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"known, new barcode",frag25,140,35,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"known, new barcode",frag50,140,35,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"known, new barcode",frag75,140,35,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"known, new barcode",full,35,35,5,correct,0.975,0.925,1.0,34,0.0,0,0.0,0.025,0.8547,0.9949
+nw,frozen,"known, new barcode",all fragments,420,35,5,correct,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,outside,frag25,220,55,12,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,outside,frag50,220,55,12,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,outside,frag75,220,55,12,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,outside,full,55,55,12,false_acceptance,0.25,0.25,0.25,11,0.0,0,0.0,0.75,0.1155,0.3237
+nw,frozen,outside,all fragments,660,55,12,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"outside, same genus",frag25,180,45,10,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"outside, same genus",frag50,180,45,10,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"outside, same genus",frag75,180,45,10,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"outside, same genus",full,45,45,10,false_acceptance,0.3,0.3,0.3,11,0.0,0,0.0,0.7,0.1424,0.3867
+nw,frozen,"outside, same genus",all fragments,540,45,10,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"outside, other genus",frag25,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"outside, other genus",frag50,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"outside, other genus",frag75,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+nw,frozen,"outside, other genus",full,10,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,0.0,0.2775
+nw,frozen,"outside, other genus",all fragments,120,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+sw,baseline,known,frag25,160,40,5,correct,0.9812,0.9438,1.0,157,0.0,0,0.0,0.0188,,
+sw,baseline,known,frag50,160,40,5,correct,0.9938,0.9812,1.0,159,0.0,0,0.0,0.0062,,
+sw,baseline,known,frag75,160,40,5,correct,0.9812,0.9438,1.0,157,0.0,0,0.0,0.0188,,
+sw,baseline,known,full,40,40,5,correct,0.975,0.925,1.0,39,0.0,0,0.0,0.025,0.8712,0.9956
+sw,baseline,known,all fragments,480,40,5,correct,0.9854,0.9562,1.0,473,0.0,0,0.0,0.0146,,
+sw,baseline,"known, barcode in library",frag25,20,5,1,correct,1.0,1.0,1.0,20,0.0,0,0.0,0.0,,
+sw,baseline,"known, barcode in library",frag50,20,5,1,correct,1.0,1.0,1.0,20,0.0,0,0.0,0.0,,
+sw,baseline,"known, barcode in library",frag75,20,5,1,correct,1.0,1.0,1.0,20,0.0,0,0.0,0.0,,
+sw,baseline,"known, barcode in library",full,5,5,1,correct,1.0,1.0,1.0,5,0.0,0,0.0,0.0,0.5655,1.0
+sw,baseline,"known, barcode in library",all fragments,60,5,1,correct,1.0,1.0,1.0,60,0.0,0,0.0,0.0,,
+sw,baseline,"known, new barcode",frag25,140,35,5,correct,0.9812,0.9438,1.0,137,0.0,0,0.0,0.0188,,
+sw,baseline,"known, new barcode",frag50,140,35,5,correct,0.9938,0.9812,1.0,139,0.0,0,0.0,0.0062,,
+sw,baseline,"known, new barcode",frag75,140,35,5,correct,0.9812,0.9438,1.0,137,0.0,0,0.0,0.0188,,
+sw,baseline,"known, new barcode",full,35,35,5,correct,0.975,0.925,1.0,34,0.0,0,0.0,0.025,0.8547,0.9949
+sw,baseline,"known, new barcode",all fragments,420,35,5,correct,0.9854,0.9562,1.0,413,0.0,0,0.0,0.0146,,
+sw,baseline,outside,frag25,220,55,12,false_acceptance,0.3708,0.3458,0.3958,74,0.0,0,0.1083,0.5208,,
+sw,baseline,outside,frag50,220,55,12,false_acceptance,0.349,0.3312,0.3667,65,0.0,0,0.0042,0.6469,,
+sw,baseline,outside,frag75,220,55,12,false_acceptance,0.3188,0.3052,0.3292,58,0.0,0,0.0,0.6812,,
+sw,baseline,outside,full,55,55,12,false_acceptance,0.25,0.25,0.25,11,0.0,0,0.0,0.75,0.1155,0.3237
+sw,baseline,outside,all fragments,660,55,12,false_acceptance,0.3462,0.3347,0.3576,197,0.0,0,0.0375,0.6163,,
+sw,baseline,"outside, same genus",frag25,180,45,10,false_acceptance,0.445,0.415,0.475,74,0.0,0,0.095,0.46,,
+sw,baseline,"outside, same genus",frag50,180,45,10,false_acceptance,0.4188,0.3938,0.44,65,0.0,0,0.005,0.5762,,
+sw,baseline,"outside, same genus",frag75,180,45,10,false_acceptance,0.3825,0.3662,0.395,58,0.0,0,0.0,0.6175,,
+sw,baseline,"outside, same genus",full,45,45,10,false_acceptance,0.3,0.3,0.3,11,0.0,0,0.0,0.7,0.1424,0.3867
+sw,baseline,"outside, same genus",all fragments,540,45,10,false_acceptance,0.4154,0.4017,0.4304,197,0.0,0,0.0333,0.5512,,
+sw,baseline,"outside, other genus",frag25,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.175,0.825,,
+sw,baseline,"outside, other genus",frag50,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+sw,baseline,"outside, other genus",frag75,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+sw,baseline,"outside, other genus",full,10,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,0.0,0.2775
+sw,baseline,"outside, other genus",all fragments,120,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0583,0.9417,,
+sw,frozen,known,frag25,160,40,5,correct,0.9312,0.8938,0.95,149,0.0,0,0.05,0.0188,,
+sw,frozen,known,frag50,160,40,5,correct,0.9812,0.9438,1.0,157,0.0,0,0.0,0.0188,,
+sw,frozen,known,frag75,160,40,5,correct,0.975,0.925,1.0,156,0.0,0,0.0,0.025,,
+sw,frozen,known,full,40,40,5,correct,0.975,0.925,1.0,39,0.0,0,0.0,0.025,0.8712,0.9956
+sw,frozen,known,all fragments,480,40,5,correct,0.9625,0.9208,0.9833,462,0.0,0,0.0167,0.0208,,
+sw,frozen,"known, barcode in library",frag25,20,5,1,correct,0.75,0.75,0.75,15,0.0,0,0.25,0.0,,
+sw,frozen,"known, barcode in library",frag50,20,5,1,correct,1.0,1.0,1.0,20,0.0,0,0.0,0.0,,
+sw,frozen,"known, barcode in library",frag75,20,5,1,correct,1.0,1.0,1.0,20,0.0,0,0.0,0.0,,
+sw,frozen,"known, barcode in library",full,5,5,1,correct,1.0,1.0,1.0,5,0.0,0,0.0,0.0,0.5655,1.0
+sw,frozen,"known, barcode in library",all fragments,60,5,1,correct,0.9167,0.9167,0.9167,55,0.0,0,0.0833,0.0,,
+sw,frozen,"known, new barcode",frag25,140,35,5,correct,0.9312,0.8938,0.95,134,0.0,0,0.05,0.0188,,
+sw,frozen,"known, new barcode",frag50,140,35,5,correct,0.9812,0.9438,1.0,137,0.0,0,0.0,0.0188,,
+sw,frozen,"known, new barcode",frag75,140,35,5,correct,0.975,0.925,1.0,136,0.0,0,0.0,0.025,,
+sw,frozen,"known, new barcode",full,35,35,5,correct,0.975,0.925,1.0,34,0.0,0,0.0,0.025,0.8547,0.9949
+sw,frozen,"known, new barcode",all fragments,420,35,5,correct,0.9625,0.9208,0.9833,407,0.0,0,0.0167,0.0208,,
+sw,frozen,outside,frag25,220,55,12,false_acceptance,0.2896,0.2688,0.3115,60,0.0,0,0.1125,0.5979,,
+sw,frozen,outside,frag50,220,55,12,false_acceptance,0.2656,0.2438,0.2875,53,0.0,0,0.0,0.7344,,
+sw,frozen,outside,frag75,220,55,12,false_acceptance,0.175,0.1667,0.1875,37,0.0,0,0.0,0.825,,
+sw,frozen,outside,full,55,55,12,false_acceptance,0.1667,0.1667,0.1667,10,0.0,0,0.0,0.8333,0.1019,0.3033
+sw,frozen,outside,all fragments,660,55,12,false_acceptance,0.2434,0.2309,0.2552,150,0.0,0,0.0375,0.7191,,
+sw,frozen,"outside, same genus",frag25,180,45,10,false_acceptance,0.3475,0.3213,0.3737,60,0.0,0,0.105,0.5475,,
+sw,frozen,"outside, same genus",frag50,180,45,10,false_acceptance,0.3188,0.2912,0.345,53,0.0,0,0.0,0.6812,,
+sw,frozen,"outside, same genus",frag75,180,45,10,false_acceptance,0.21,0.2,0.225,37,0.0,0,0.0,0.79,,
+sw,frozen,"outside, same genus",full,45,45,10,false_acceptance,0.2,0.2,0.2,10,0.0,0,0.0,0.8,0.1254,0.3627
+sw,frozen,"outside, same genus",all fragments,540,45,10,false_acceptance,0.2921,0.2762,0.3067,150,0.0,0,0.035,0.6729,,
+sw,frozen,"outside, other genus",frag25,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.15,0.85,,
+sw,frozen,"outside, other genus",frag50,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+sw,frozen,"outside, other genus",frag75,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+sw,frozen,"outside, other genus",full,10,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,0.0,0.2775
+sw,frozen,"outside, other genus",all fragments,120,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.05,0.95,,
+blastn,baseline,known,frag25,160,40,5,correct,0.9812,0.9438,1.0,157,0.0,0,0.0,0.0188,,
+blastn,baseline,known,frag50,160,40,5,correct,0.9938,0.9812,1.0,159,0.0,0,0.0,0.0062,,
+blastn,baseline,known,frag75,160,40,5,correct,0.9875,0.9625,1.0,158,0.0,0,0.0,0.0125,,
+blastn,baseline,known,full,40,40,5,correct,0.975,0.925,1.0,39,0.0,0,0.0,0.025,0.8712,0.9956
+blastn,baseline,known,all fragments,480,40,5,correct,0.9875,0.9625,1.0,474,0.0,0,0.0,0.0125,,
+blastn,baseline,"known, barcode in library",frag25,20,5,1,correct,1.0,1.0,1.0,20,0.0,0,0.0,0.0,,
+blastn,baseline,"known, barcode in library",frag50,20,5,1,correct,1.0,1.0,1.0,20,0.0,0,0.0,0.0,,
+blastn,baseline,"known, barcode in library",frag75,20,5,1,correct,1.0,1.0,1.0,20,0.0,0,0.0,0.0,,
+blastn,baseline,"known, barcode in library",full,5,5,1,correct,1.0,1.0,1.0,5,0.0,0,0.0,0.0,0.5655,1.0
+blastn,baseline,"known, barcode in library",all fragments,60,5,1,correct,1.0,1.0,1.0,60,0.0,0,0.0,0.0,,
+blastn,baseline,"known, new barcode",frag25,140,35,5,correct,0.9812,0.9438,1.0,137,0.0,0,0.0,0.0188,,
+blastn,baseline,"known, new barcode",frag50,140,35,5,correct,0.9938,0.9812,1.0,139,0.0,0,0.0,0.0062,,
+blastn,baseline,"known, new barcode",frag75,140,35,5,correct,0.9875,0.9625,1.0,138,0.0,0,0.0,0.0125,,
+blastn,baseline,"known, new barcode",full,35,35,5,correct,0.975,0.925,1.0,34,0.0,0,0.0,0.025,0.8547,0.9949
+blastn,baseline,"known, new barcode",all fragments,420,35,5,correct,0.9875,0.9625,1.0,414,0.0,0,0.0,0.0125,,
+blastn,baseline,outside,frag25,220,55,12,false_acceptance,0.4375,0.4083,0.4667,90,0.0,0,0.0625,0.5,,
+blastn,baseline,outside,frag50,220,55,12,false_acceptance,0.3615,0.3427,0.3823,68,0.0,0,0.0,0.6385,,
+blastn,baseline,outside,frag75,220,55,12,false_acceptance,0.3281,0.3135,0.3417,60,0.0,0,0.0,0.6719,,
+blastn,baseline,outside,full,55,55,12,false_acceptance,0.25,0.25,0.25,11,0.0,0,0.0,0.75,0.1155,0.3237
+blastn,baseline,outside,all fragments,660,55,12,false_acceptance,0.3757,0.3615,0.3896,218,0.0,0,0.0208,0.6035,,
+blastn,baseline,"outside, same genus",frag25,180,45,10,false_acceptance,0.515,0.48,0.55,88,0.0,0,0.04,0.445,,
+blastn,baseline,"outside, same genus",frag50,180,45,10,false_acceptance,0.4338,0.4075,0.4588,68,0.0,0,0.0,0.5662,,
+blastn,baseline,"outside, same genus",frag75,180,45,10,false_acceptance,0.3938,0.3763,0.41,60,0.0,0,0.0,0.6062,,
+blastn,baseline,"outside, same genus",full,45,45,10,false_acceptance,0.3,0.3,0.3,11,0.0,0,0.0,0.7,0.1424,0.3867
+blastn,baseline,"outside, same genus",all fragments,540,45,10,false_acceptance,0.4475,0.4317,0.4646,216,0.0,0,0.0133,0.5392,,
+blastn,baseline,"outside, other genus",frag25,40,10,2,false_acceptance,0.05,0.0,0.125,2,0.0,0,0.175,0.775,,
+blastn,baseline,"outside, other genus",frag50,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+blastn,baseline,"outside, other genus",frag75,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+blastn,baseline,"outside, other genus",full,10,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,0.0,0.2775
+blastn,baseline,"outside, other genus",all fragments,120,10,2,false_acceptance,0.0167,0.0,0.0417,2,0.0,0,0.0583,0.925,,
+blastn,frozen,known,frag25,160,40,5,correct,0.9188,0.875,0.95,147,0.0,0,0.0625,0.0188,,
+blastn,frozen,known,frag50,160,40,5,correct,0.9812,0.9438,1.0,157,0.0,0,0.0,0.0188,,
+blastn,frozen,known,frag75,160,40,5,correct,0.975,0.925,1.0,156,0.0,0,0.0,0.025,,
+blastn,frozen,known,full,40,40,5,correct,0.975,0.925,1.0,39,0.0,0,0.0,0.025,0.8712,0.9956
+blastn,frozen,known,all fragments,480,40,5,correct,0.9583,0.9146,0.9833,460,0.0,0,0.0208,0.0208,,
+blastn,frozen,"known, barcode in library",frag25,20,5,1,correct,0.7,0.6,0.75,14,0.0,0,0.3,0.0,,
+blastn,frozen,"known, barcode in library",frag50,20,5,1,correct,1.0,1.0,1.0,20,0.0,0,0.0,0.0,,
+blastn,frozen,"known, barcode in library",frag75,20,5,1,correct,1.0,1.0,1.0,20,0.0,0,0.0,0.0,,
+blastn,frozen,"known, barcode in library",full,5,5,1,correct,1.0,1.0,1.0,5,0.0,0,0.0,0.0,0.5655,1.0
+blastn,frozen,"known, barcode in library",all fragments,60,5,1,correct,0.9,0.8667,0.9167,54,0.0,0,0.1,0.0,,
+blastn,frozen,"known, new barcode",frag25,140,35,5,correct,0.925,0.8873,0.95,133,0.0,0,0.0562,0.0188,,
+blastn,frozen,"known, new barcode",frag50,140,35,5,correct,0.9812,0.9438,1.0,137,0.0,0,0.0,0.0188,,
+blastn,frozen,"known, new barcode",frag75,140,35,5,correct,0.975,0.925,1.0,136,0.0,0,0.0,0.025,,
+blastn,frozen,"known, new barcode",full,35,35,5,correct,0.975,0.925,1.0,34,0.0,0,0.0,0.025,0.8547,0.9949
+blastn,frozen,"known, new barcode",all fragments,420,35,5,correct,0.9604,0.9187,0.9833,406,0.0,0,0.0188,0.0208,,
+blastn,frozen,outside,frag25,220,55,12,false_acceptance,0.249,0.2281,0.2708,50,0.0,0,0.1833,0.5677,,
+blastn,frozen,outside,frag50,220,55,12,false_acceptance,0.2448,0.2229,0.2667,48,0.0,0,0.0,0.7552,,
+blastn,frozen,outside,frag75,220,55,12,false_acceptance,0.1542,0.1458,0.1667,32,0.0,0,0.0,0.8458,,
+blastn,frozen,outside,full,55,55,12,false_acceptance,0.1667,0.1667,0.1667,10,0.0,0,0.0,0.8333,0.1019,0.3033
+blastn,frozen,outside,all fragments,660,55,12,false_acceptance,0.216,0.2035,0.2292,130,0.0,0,0.0611,0.7229,,
+blastn,frozen,"outside, same genus",frag25,180,45,10,false_acceptance,0.2938,0.2712,0.3188,49,0.0,0,0.19,0.5162,,
+blastn,frozen,"outside, same genus",frag50,180,45,10,false_acceptance,0.2938,0.2662,0.32,48,0.0,0,0.0,0.7062,,
+blastn,frozen,"outside, same genus",frag75,180,45,10,false_acceptance,0.185,0.175,0.2,32,0.0,0,0.0,0.815,,
+blastn,frozen,"outside, same genus",full,45,45,10,false_acceptance,0.2,0.2,0.2,10,0.0,0,0.0,0.8,0.1254,0.3627
+blastn,frozen,"outside, same genus",all fragments,540,45,10,false_acceptance,0.2575,0.2417,0.2725,129,0.0,0,0.0633,0.6792,,
+blastn,frozen,"outside, other genus",frag25,40,10,2,false_acceptance,0.025,0.0,0.075,1,0.0,0,0.15,0.825,,
+blastn,frozen,"outside, other genus",frag50,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+blastn,frozen,"outside, other genus",frag75,40,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,,
+blastn,frozen,"outside, other genus",full,10,10,2,false_acceptance,0.0,0.0,0.0,0,0.0,0,0.0,1.0,0.0,0.2775
+blastn,frozen,"outside, other genus",all fragments,120,10,2,false_acceptance,0.0083,0.0,0.025,1,0.0,0,0.05,0.9417,,

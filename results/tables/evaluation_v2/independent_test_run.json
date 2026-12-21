@@ -1,0 +1,26 @@
+{
+  "commit": "a0ad8bb99940bb655453a46199daa3f209f4ab72",
+  "policies": {
+    "nw": [
+      95.0,
+      80.0,
+      1.0,
+      50
+    ],
+    "sw": [
+      96.5,
+      80.0,
+      1.5,
+      50
+    ],
+    "blastn": [
+      96.5,
+      80.0,
+      7.5,
+      50
+    ]
+  },
+  "records": 95,
+  "queries": 1235,
+  "records_with_library_barcode": 5
+}
