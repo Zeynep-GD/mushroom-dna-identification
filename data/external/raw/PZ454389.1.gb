@@ -1,0 +1,64 @@
+LOCUS       PZ454389                 736 bp    DNA     linear   PLN 31-MAY-2026
+DEFINITION  Agaricus arvensis isolate F-1366 small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and
+            large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PZ454389
+VERSION     PZ454389.1
+KEYWORDS    .
+SOURCE      Agaricus arvensis
+  ORGANISM  Agaricus arvensis
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 736)
+  AUTHORS   Fritzson,P. and Bravander,B.
+  TITLE     Citizen science fungal diversity survey in Sweden
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 736)
+  AUTHORS   Fritzson,P. and Bravander,B.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (21-MAY-2026) Fritzson, P. and Bravander, B., Uppsala
+            Svampklubb/Department of Ecology and Genetics, Uppsala University,
+            Kaabovaegen 4, Uppsala SE-752 36, Sweden
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. APRIL-2024
+            Sequencing Technology :: Oxford Nanopore MinION Flowcell R10.4.1
+                                     Native Barcoding Kit 24 V14
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..736
+                     /organism="Agaricus arvensis"
+                     /mol_type="genomic DNA"
+                     /isolate="F-1366"
+                     /db_xref="taxon:34428"
+                     /geo_loc_name="Sweden: Uppland province, Uppsala parish,
+                     locality Ulleraaker"
+                     /lat_lon="59.8356783 N 17.6522906 E"
+                     /collection_date="20-Aug-2022"
+                     /collected_by="Patrick Fritzson"
+                     /PCR_primers="fwd_name: ITS1FToju, fwd_seq:
+                     tagaggaagtaaaagtcgtaa, rev_name: ITS4Mix1, rev_seq:
+                     tcctccgcttattgatatgc"
+                     /note="Detailed specimen information including pictures is
+                     available in the Swedish Species Observation System
+                     https://www.artportalen.se/Sighting/132834324"
+     misc_RNA        <1..>736
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 caaggtttcc gtaggtgaac ctgcggaagg atcattattg aattacgttt ctaaatgggt
+       61 tgtagctggc tctttagagc atgtgcacgc ctgtttggac ttcattttca tccacctgtg
+      121 cacctattgt agtctttggt tgggttagga ggaagtggtc atcctgtcag catttgctgg
+      181 atgtgaggac ttgcattgtg aaaactgtgc tgtcctttat gtgatcatga aatcactttc
+      241 tcaccagagt ctatgtcttt cattatactc tgtcgaatgt cattgaatgt ctttacatgg
+      301 gcttgaatgc ctatgaaaat tataatacaa ctttcagcaa cggatctctt ggctctcgca
+      361 tcgatgaaga acgcagcgaa atgcgataag taatgtgaat tgcagaattc agtgaatcat
+      421 cgaatctttg aacgcatctt gcgctccttg gtattccgag gagcatgcct gtttgagtgt
+      481 cattaaattc tcaactctct tatactgttt ggtaaaagag agcttggact gtggaggctt
+      541 gctggccact cgtttgaggt cagctcctct gaaatacatt agcggaaccg tttgcgatct
+      601 gccacaagtg tgataaatta tctgcactgg cgaggggatt gctctcagta atgttcagct
+      661 tctaattgtc tctactttgt gagactactt ttgaatgctt gacctcaaat caggtaggac
+      721 tacccgctga acttaa
+//

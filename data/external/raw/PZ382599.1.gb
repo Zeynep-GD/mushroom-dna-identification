@@ -1,0 +1,61 @@
+LOCUS       PZ382599                 674 bp    DNA     linear   PLN 14-MAY-2026
+DEFINITION  Amanita pantherina isolate CA FUNDIS iNaturalist # 5048394 small
+            subunit ribosomal RNA gene, partial sequence; internal transcribed
+            spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer
+            2, complete sequence; and large subunit ribosomal RNA gene, partial
+            sequence.
+ACCESSION   PZ382599
+VERSION     PZ382599.1
+KEYWORDS    .
+SOURCE      Amanita pantherina
+  ORGANISM  Amanita pantherina
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 674)
+  AUTHORS   Singer,H., Ospina,S., Lema,F., Cardimona,W., Perry,B.A.,
+            Squazzo,S., Williams,J., Rosenberger,V., D'Elia,G., Mueller,G.,
+            Ononiwu Kaishian,P., Jakob,S., Lee Foster,A., DeMartino,A. and
+            Gleusenkamp,D.
+  TITLE     California Fungal Diversity Survey (CA FUNDIS) Collections Rescue
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 674)
+  AUTHORS   Squazzo,S., Tighe,D. and Singer,H.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (05-MAY-2026) Sequencing, Fungal Diversity Survey
+            (FUNDIS), 10385 Green Meadow Rd, Sebastopol, CA 95472, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. 0.3.0
+            Sequencing Technology :: Oxford Nanopore Technologies MinION;
+                                     Flongle 10.4.1
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..674
+                     /organism="Amanita pantherina"
+                     /mol_type="genomic DNA"
+                     /isolate="CA FUNDIS iNaturalist # 5048394"
+                     /db_xref="taxon:67721"
+                     /geo_loc_name="USA: California"
+                     /lat_lon="37.81 N 122.26 W"
+                     /collection_date="03-Feb-2017"
+                     /collected_by="Damon Tighe"
+                     /note="California Fungal Diversity Survey www.fundis.org;
+                     PCR_primers=fwd_name: ITS1F, rev_name: ITS4"
+     misc_RNA        <1..>674
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gtcgtaacaa ggtttccgta ggtgaacctg cggaaggatc attattgaaa taaaactcag
+       61 gtaggggggg aggtggttgt agctggcccc tagtaagggc atgtgcacac tgtctctttc
+      121 tcttgcttgt ttttttcatt ctttccactt gtgcactgct tgtaggcagc ctggcattgt
+      181 tcaggttgtc tatgattttc tttacataca tgaataattg ttgtacagaa tgtaatgaaa
+      241 aaaaaagtaa tacaactttc aacaacggat ctcttggctc tcgcatcgat gaagaacgca
+      301 gcgaaatgcg ataagtaatg tgaattgcag aattcagtga atcatcgaat ctttgaacgc
+      361 atcttgcgct ccttggtatt ccgaggagca tgcctgtttg agtgtcatta aattctgtca
+      421 agacatgcac ttgagtgtgt tttggattgt gggagtgtct gctggattct ttatatatga
+      481 gccagctctc ctgaaagaca ttagctttgg agggatgtgc caagtcactt ctgcctttcc
+      541 attggtgtga tagatgaata aacttatcta cgccaggaaa gcaggttgca ggtgatgcac
+      601 tatgatctct ctgctctcta attgacattt gtctgataac ttgacctcaa atcaggtagg
+      661 actacccgct gaac
+//

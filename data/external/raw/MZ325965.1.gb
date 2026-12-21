@@ -1,0 +1,58 @@
+LOCUS       MZ325965                 800 bp    DNA     linear   PLN 08-JUN-2021
+DEFINITION  Lentinula novae-zelandiae strain ICMP 18003 small subunit ribosomal
+            RNA gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   MZ325965
+VERSION     MZ325965.1
+KEYWORDS    .
+SOURCE      Lentinula novae-zelandiae
+  ORGANISM  Lentinula novae-zelandiae
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 800)
+  AUTHORS   Weir,B.S. and Park,D.
+  TITLE     DNA sequence barcoding of the ICMP culture collection
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 800)
+  AUTHORS   Weir,B.S. and Park,D.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (30-MAY-2021) Mycology and Bacteriology, Landcare
+            Research, 231 Morrin Road, St. Johns, Auckland 1072, New Zealand
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..800
+                     /organism="Lentinula novae-zelandiae"
+                     /mol_type="genomic DNA"
+                     /strain="ICMP 18003"
+                     /isolation_source="Log"
+                     /culture_collection="ICMP:18003"
+                     /db_xref="taxon:42442"
+                     /geo_loc_name="New Zealand: Dunedin Botanic Garden"
+                     /lat_lon="45.858 S 170.521 E"
+                     /collection_date="26-Sep-1991"
+                     /collected_by="A. Suzuki"
+                     /identified_by="B.S. Weir, Alex Grey"
+     misc_RNA        <1..>800
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 cttggtcatt tagaggaagt aaaagtcgta acaaggtttc cgtaggtgaa cctgcggaag
+       61 gatcattatt gaattttttg gtggtggatt gttgctggcc tttgggtatg tgcacatcct
+      121 cctctgattc tattcatcca cctgtgcact ttttgtagga gttctttcat cgggtattta
+      181 acaggtgctc attacgagtt aacttgggaa agactagttg aaaagacttc tatgttctta
+      241 taaactattg aagtatgtta tagaatgatt ttgttattgg gactttattg accctttaaa
+      301 cttaatacaa ctttcagcaa cggatctctt ggctctccca tcgatgaaga acgcagcgaa
+      361 atgcgataag taatgtgaat tgcagaattc agtgaatcat cgaatctttg aacgcacctt
+      421 gcgccctctg gtattccgga gggcatgcct gtttgagtgt cattaaattc tcaactttat
+      481 aagtttttac ttcttaaagc ttggatattg gaggtttgca ggcgtttgtc agctcctctt
+      541 aaatttatta gtggaaccct gttttgttgg ttttcaacct tggtgtgata attatctaca
+      601 ttttggtttg taaccttaca ataataaagc tctattggtt tgggttgttg caatttagtt
+      661 tgctcaatct gttctactca ttggagaaaa agggaaggtc tgctttctaa ctgtctttat
+      721 tgactatata taacttattt gcttgacctc aaatcaggta ggattacccg ctgaacttaa
+      781 gcatatcaat aagcggagga
+//

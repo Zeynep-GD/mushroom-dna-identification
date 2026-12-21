@@ -1,0 +1,56 @@
+LOCUS       MH211801                 676 bp    DNA     linear   PLN 03-JUN-2026
+DEFINITION  Agaricus arvensis voucher FLAS-F-61192 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene, complete sequence;
+            and internal transcribed spacer 2, partial sequence.
+ACCESSION   MH211801
+VERSION     MH211801.1
+KEYWORDS    .
+SOURCE      Agaricus arvensis
+  ORGANISM  Agaricus arvensis
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 676)
+  AUTHORS   Kaminsky,B.S., Smith,M.E., Healy,R. and Spakes Richter,B.
+  TITLE     Fungi of the Ordway-Swisher Biological Station
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 676)
+  AUTHORS   Kaminsky,B.S., Smith,M.E., Healy,R. and Spakes Richter,B.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (16-APR-2018) Plant Pathology, University of Florida,
+            2550 Hull Road, Gainesville, FL 32611, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..676
+                     /organism="Agaricus arvensis"
+                     /mol_type="genomic DNA"
+                     /isolation_source="Sporocarp"
+                     /specimen_voucher="FLAS-F-61192"
+                     /db_xref="taxon:34428"
+                     /geo_loc_name="USA"
+                     /collection_date="01-Aug-2017"
+                     /collected_by="David Borland, Barry Kaminsky, Alan &
+                     Arleen Bessette"
+                     /note="Florida, Putnam County, Ordway-Swisher Biological
+                     Station, NE of point C21. 29.700191, -81.990562. Habitat
+                     is Quercus virginiana dominated hardwood forest, with some
+                     Carya, pine and saw palmetto. Substrate is soil."
+     misc_RNA        <1..>676
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 gatcattatt gaattatgtt tctagatagg ttgtagctgg ctctttagag catgtgcacg
+       61 cctgtttgga cttcattttc atccacctgt gcacctattg tagtctttgg ttgggttagg
+      121 aggaagtggt cattgtatca gcatctgctg gatgtgagga cttgcattgt gagagctttg
+      181 ctgtccttga tgtgatcatg gagtctcttt ctcactggag tctatgtcac tcattatact
+      241 ctgtcgaatg tcattgaatg tctttacatg ggcttgtatg cctatgaaaa ttgtaataca
+      301 actttcagca acggatctct tggctctcgc atcgatgaag aacgcagcga aatgcgataa
+      361 gtaatgtgaa ttgcagaatt cagtgaatca tcgaatcttt gaacgcatct tgcgctcctt
+      421 ggtattccga ggagcatgcc tgtttgagtg tcattaaatt ctcaactctc ttatactttt
+      481 ttgtaaaaga gagcttggaa tgtggaggct tgctggccac tttgtggggt cagctcctct
+      541 gaaatgcatt agcggaaccg tttgcgatct gccacaagtg tgataagtta tctacactgg
+      601 cgaggggatt gctctctgta atgttcagct tctaattgtc tctactttgt gagactactt
+      661 ttgaatgctt gacctc
+//

@@ -1,0 +1,52 @@
+LOCUS       KJ638289                 685 bp    DNA     linear   PLN 17-AUG-2018
+DEFINITION  Amanita virosa isolate 2813 18S ribosomal RNA gene, partial
+            sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene,
+            and internal transcribed spacer 2, complete sequence; and 28S
+            ribosomal RNA gene, partial sequence.
+ACCESSION   KJ638289
+VERSION     KJ638289.1
+KEYWORDS    .
+SOURCE      Amanita virosa (European destroying angel)
+  ORGANISM  Amanita virosa
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 685)
+  AUTHORS   Berube,J.A., Gadomski,J., Labbe,R., Leboeuf,R., Gagne,P., Dube,J.,
+            Maaref,C., Labrecque,J. and Lambert,H.
+  TITLE     The Quebec Mushroom Project
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 685)
+  AUTHORS   Berube,J.A., Gadomski,J., Labbe,R., Leboeuf,R., Gagne,P., Dube,J.,
+            Maaref,C., Labrecque,J. and Lambert,H.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (28-MAR-2014) Canadian Forest Service, Laurentian
+            Forestry Centre, 1055 rue du PEPS, Quebec City, GC G1V4C7, Canada
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..685
+                     /organism="Amanita virosa"
+                     /mol_type="genomic DNA"
+                     /isolate="2813"
+                     /db_xref="taxon:78357"
+                     /geo_loc_name="Canada: SJCR"
+     misc_RNA        <1..>685
+                     /note="contains 18S ribosomal RNA, internal transcribed
+                     spacer 1, 5.8S ribosomal RNA, internal transcribed spacer
+                     2, and 28S ribosomal RNA"
+ORIGIN      
+        1 atttagagga agtaaaagtc gtaacaaggt ttccgtaggt gaacctgcgg aaggatcatt
+       61 actgaaatga accttgaggc tgtcgctggc ccatctgggc atgtgcacgt ctctggtcat
+      121 taccaattcc acctgtgcac acttgtagac acttgggaat gagagacttt gaccagtctc
+      181 ttgagagaat tgaaatcctg ggtgtctatg ccattttatt acacactagt tgcatgttta
+      241 tagaatgatg atttgattaa atataaaata caactttcaa caacggatct cttggctctc
+      301 gcatcgatga gaacgcagcg aaatgcgata agtaatgtga attgcagaat tcagtgaatc
+      361 atcgaatctt tgaacgcacc ttgcactcct tggcattccg aggagcatgc ctgtttgagt
+      421 gtcattaaca tctcaagacc tgtctgtttt tgataggtat tggatttttg ggggttgcag
+      481 gctgtttcag atagcttgct ctccttgaat gtattagtgg agaaagagcc attgaactcc
+      541 attggtgtga taaaatctat caatgccagg agccatgtta gttctctctg ctgtctaacc
+      601 cctaacagtt gtctgtaaaa aatggacaac ttgaccaact tgacctcaaa tcaggtagga
+      661 ctacccgctg aacttaagca tatca
+//

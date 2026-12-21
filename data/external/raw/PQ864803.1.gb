@@ -1,0 +1,57 @@
+LOCUS       PQ864803                 725 bp    DNA     linear   PLN 10-OCT-2025
+DEFINITION  Agaricus bisporus strain A7.31 small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and
+            large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PQ864803
+VERSION     PQ864803.1
+KEYWORDS    .
+SOURCE      Agaricus bisporus (cultivated mushroom)
+  ORGANISM  Agaricus bisporus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 725)
+  AUTHORS   Cheng,G.
+  TITLE     Comparative Genome Analysis of Button Mushroom (Agaricus bisporus)
+            Strains with High Resistance and Susceptibility to Cladobotryum
+            mycophilum W1-1 Causing Cobweb Disease
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 725)
+  AUTHORS   Cheng,G.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (11-JAN-2025) Jilin Agricultural University, Engineering
+            Research Center of Chinese Ministry of Education for Edible and
+            Medicinal Fungi, Xincheng street 2888, Changchun, Jilin 130118,
+            China
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Illumina Novaseq Platform v. JAN-2025
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..725
+                     /organism="Agaricus bisporus"
+                     /mol_type="genomic DNA"
+                     /strain="A7.31"
+                     /db_xref="taxon:5341"
+                     /geo_loc_name="China"
+                     /collection_date="2024"
+     misc_RNA        <1..>725
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 cctgcggaag gatcattatt gaattatgtt ttctagatgg gttgtagctg gctcttcgga
+       61 gtatgtgcac gcctgtctgg acttcatttt catccacctg tgcacctttt gtagtctttt
+      121 tcaggtattg gaggaagtgg tcagcctatc agctctttgc tggatgtaag gacttgcagt
+      181 gtgaaaacag tgctgtcctt taccttggcc atggaatctt tttcctgtta gagtctatgt
+      241 tattcattat actcttagaa tgtcattgaa tgtctttaca tgggctatgc ctatgaaaat
+      301 tattatacaa ctttcagcaa cggatctctt ggctctcgca tcgatgaaga acgcagcgaa
+      361 atgcgataag taatgtgaat tgcagaattc agtgaatcat cgaatctttg aacgcatctt
+      421 gcgctccttg gtattccgag gagcatgcct gtttgagtgt cattatattc tcaactctcc
+      481 aatactttgt tgtaaaggag agcttggatt gtggaggttt gctggcccct tacttggggt
+      541 cagctcctct gaaatgcatt agcggaaccg tctgcgatct gccacaagtg tgataactta
+      601 tctacactgg cgaggggatt gctttctgat gttcagcttc taatcgtcta aggacaattt
+      661 cttgaatgct tgacctcaaa tcaggtagga ctacccgctg aacttaagca tatcaataag
+      721 gcgga
+//

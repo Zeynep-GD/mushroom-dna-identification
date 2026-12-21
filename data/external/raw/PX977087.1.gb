@@ -1,0 +1,56 @@
+LOCUS       PX977087                 892 bp    DNA     linear   PLN 14-FEB-2026
+DEFINITION  Agaricus arvensis voucher GS07M small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and
+            large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PX977087
+VERSION     PX977087.1
+KEYWORDS    .
+SOURCE      Agaricus arvensis
+  ORGANISM  Agaricus arvensis
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 892)
+  AUTHORS   Mua,A., Casula,M., Melis,M. and Sanna,M.
+  JOURNAL   (in) FLORA MICOLOGICA DELLA SARDEGNA.(2025)
+REFERENCE   2  (bases 1 to 892)
+  AUTHORS   Mua,A., Casula,M., Melis,M. and Sanna,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (07-FEB-2026) Cagliari, Associazione Micologica
+            Bresadola, Via Famagosta 13, Cagliari, CA 09134, Italy
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..892
+                     /organism="Agaricus arvensis"
+                     /mol_type="genomic DNA"
+                     /host="lawn"
+                     /specimen_voucher="GS07M"
+                     /db_xref="taxon:34428"
+                     /geo_loc_name="Italy: Sardinia, Anela, loc. Foresta Anela"
+                     /collection_date="31-Oct-2024"
+                     /collected_by="A. Mua. M. Sanna, M. Melis, A. Rinaldi e M.
+                     Casula"
+     misc_RNA        <1..>892
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 ggaagtaaaa gtcgtaacaa ggtttccgta ggtgaacctg cggaaggatc attattgaat
+       61 tacgtttcta aatgggttgt agctggctct ttagagcatg tgcacgcctg tttggacttc
+      121 attttcatcc acctgtgcac ctattgtagt ctttggttgg gttaggagga agtggtcatc
+      181 ctgtcagcat ttgctggatg tgaggacttg cattgtgaaa actgtgctgt cctttatgtg
+      241 atcatgaaat cactttctca ccagagtcta tgtctttcat tatactctgt cgaatgtcat
+      301 tgaatgtctt tacatgggct tgaatgccta tgaaaattat aatacaactt tcagcaacgg
+      361 atctcttggc tctcgcatcg atgaagaacg cagcgaaatg cgataagtaa tgtgaattgc
+      421 agaattcagt gaatcatcga atctttgaac gcatcttgcg ctccttggta ttccgaggag
+      481 catgcctgtt tgagtgtcat taaattctca actctcttat actgtttggt aaaagagagc
+      541 ttggactgtg gaggcttgct ggccactcgt ttgaggtcag ctcctctgaa atacattagc
+      601 ggaaccgttt gcgatctgcc acaagtgtga taaattatct gcactggcga ggggattgct
+      661 ctcagtaatg ttcagcttct aattgtctct actttgtgag actacttttg aatgcttgac
+      721 ctcaaatcag gtaggactac ccgctgaact taagcatatc aataagcgga ggaaaagaaa
+      781 ctaacaagga ttcccctagt aactgcgagt gaagcgggaa aagctcaaat ttaaaatctg
+      841 gcggtctctg gccgtccgag ttgtaatcta gagaagtaat gcccgtgctg ga
+//

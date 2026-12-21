@@ -1,0 +1,63 @@
+LOCUS       OR824687                 745 bp    DNA     linear   PLN 25-APR-2025
+DEFINITION  Agaricus campestris isolate OMDL iNat # 130407346 small subunit
+            ribosomal RNA gene, partial sequence; internal transcribed spacer
+            1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2,
+            complete sequence; and large subunit ribosomal RNA gene, partial
+            sequence.
+ACCESSION   OR824687
+VERSION     OR824687.1
+KEYWORDS    .
+SOURCE      Agaricus campestris
+  ORGANISM  Agaricus campestris
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 745)
+  AUTHORS   Canan,K., Quark,M., Russell,S., Ostuni,S., Rockefeller,A.,
+            Williams,J., Culliton,S., Geurin,Z. and Birkebak,J.
+  TITLE     Introducing the Ohio Mushroom DNA Lab: Early Lessons and
+            Contributions from a New Community-Driven Nanopore Sequencing
+            Laboratory
+  JOURNAL   McIlvainea 33 (2024) In press
+REFERENCE   2  (bases 1 to 745)
+  AUTHORS   Ostuni,S., Canan,K., Rockefeller,A., Williams,J. and Birkebak,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (16-NOV-2023) Mycology, Ohio Mushroom DNA Lab, 2855
+            Alternate State Route 49, Arcanum, OH 45304, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. 0.3.0
+            Sequencing Technology :: Oxford Nanopore Technologies MinION;
+                                     Flongle 10.4.1
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..745
+                     /organism="Agaricus campestris"
+                     /mol_type="genomic DNA"
+                     /isolate="OMDL iNat # 130407346"
+                     /db_xref="taxon:56157"
+                     /geo_loc_name="USA: Colorado"
+                     /collection_date="17-Jul-2022"
+                     /collected_by="James Chelin"
+                     /note="Ohio Mushroom DNA Lab: OMDL3; iNaturalist.org
+                     #130407346;
+                     Ohio Mushroom DNA Lab; iNaturalist.org #130407346;
+                     PCR_primers=fwd_name: ITS1F, rev_name: ITS4"
+     misc_RNA        <1..>745
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 aagtcgtaac aaggtttccg taggtgaacc tgcggaagga tcattattga attatgtttc
+       61 tagatgggtt gtagctggct ctttggagca tgtgcacacc tgtttggatt tcattttcat
+      121 ccacctgtgc acctattgta gtctttggtt tgggtattga ggaagtggtc agcctatcag
+      181 catttgctgg atgtgaggag tttgcagtgt gaaagcattg ctgtccttta cttggccatg
+      241 gagtcttttg cctaccagag tctatgtcat tcattatacc ctgtcgaatg ttatcgaatg
+      301 tctttacatg ggctttcatg cctatgaaaa ttataataca actttcagca acggatctct
+      361 tggctctcgc atcgatgaag aacgcagcga aatgcgataa gtaatgtgaa ttgcagaatt
+      421 cagtgaatca tcgaatcttt gaacgcatct tgcgctcctt ggtactccga ggagcatgcc
+      481 tgtttgagtg tcattaaatt ctcaactctc ttatactttg ttgtatagga gggcttggat
+      541 tgtggaggtt tgctggcaac ttgtttgtgg tcagctcctc tgaaatgcat tagcggaacc
+      601 gtttgcgatc tgccacaagt gtgataaact atctacactg gcgaggggat tgctctctgt
+      661 gttgttcagc ttctaatcgt ctcagtttga gacaactttt gaatacttga cctcaaatca
+      721 ggtaggacta cccgctgaac ttaag
+//

@@ -1,0 +1,55 @@
+LOCUS       PX334233                 733 bp    DNA     linear   PLN 16-SEP-2025
+DEFINITION  Agaricus xanthodermus isolate S. D. Russell iNat # 192975937 small
+            subunit ribosomal RNA gene, partial sequence; internal transcribed
+            spacer 1, 5.8S ribosomal RNA gene, and internal transcribed spacer
+            2, complete sequence; and large subunit ribosomal RNA gene, partial
+            sequence.
+ACCESSION   PX334233
+VERSION     PX334233.1
+KEYWORDS    .
+SOURCE      Agaricus xanthodermus
+  ORGANISM  Agaricus xanthodermus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 733)
+  AUTHORS   Ostuni,S. and Russell,S.D.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (10-SEP-2025) Sequencing, Mycota Labs, 46701 Commerce
+            Center Dr, Plymouth, MI 48170, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. 0.3.0
+            Sequencing Technology :: Oxford Nanopore Technologies MinION;
+                                     Flongle 10.4.1
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..733
+                     /organism="Agaricus xanthodermus"
+                     /mol_type="genomic DNA"
+                     /isolate="S. D. Russell iNat # 192975937"
+                     /db_xref="taxon:83518"
+                     /geo_loc_name="USA: California, San Mateo County, San
+                     Bruno"
+                     /collection_date="29-Nov-2023"
+                     /collected_by="Olivia Scherber"
+                     /note="Mycota Labs; Run075; iNaturalist.org #192975937;
+                     PCR_primers=fwd_name: ITS1F, rev_name: ITS4"
+     misc_RNA        <1..>733
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gtcgtaacaa ggtttccgta ggtgaacctg cggaaggatc attattgaat tatgttttct
+       61 agatgggttg tagctggctc ctaggagcat gtgcacgcct gtctggactt cattttcatc
+      121 cacctgtgca ccttttgtag tctttgttgg gtatggagga agtggtcagc cttatcagct
+      181 cttgctggat atgaggactt gcagtgtgaa agcagtgctg tccgctactt ggccatggaa
+      241 tctgtttccc gtcagagtct atgttattca ctatacccta taaactgtta ttgaatgttt
+      301 ttacatgggc ttctatgcct atgaaaattg taatacaact ttcagcaacg gatctcttgg
+      361 ctctcgcatc gatgaagaac gcagcgaaat gcgataagta atgtgaattg cagaattcag
+      421 tgaatcatcg aatctttgaa cgcatcttgc gctccttggt attccgagga gcatgcctgt
+      481 ttgagtgtca ttaaattctc aactctccta tactttgttg taaaggaggg cttggactgt
+      541 ggaggcttgc tggccgcttg atgtggtcag ctcctctgaa atgcattagc agaactgttt
+      601 gcgatctgcc acaagtgtga taaattatct acactagcga ggggattgct ctctgtgttc
+      661 agcttctaat cgtcttcagt gacaattttt tgaatgcttg acctcaaatc aggtaggact
+      721 acccgctgaa ctt
+//

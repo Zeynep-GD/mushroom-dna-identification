@@ -1,0 +1,58 @@
+LOCUS       PV544751                 678 bp    DNA     linear   PLN 02-JUL-2025
+DEFINITION  Amanita verna voucher Ave1/PAM14112205b small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PV544751
+VERSION     PV544751.1
+KEYWORDS    .
+SOURCE      Amanita verna (spring destroying angel)
+  ORGANISM  Amanita verna
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 678)
+  AUTHORS   Jagora,A., Chaibou,M., Bellanger,J.-M., Moreau,P.-A.,
+            Gallard,J.-F., Charpentier,T., Courio,P.-Y., Heriveau,P.,
+            Moussa,I., Ikhiri,K., van der Rest,G., Beniddir,M.A. and Le
+            Pogam,P.
+  TITLE     Computational Mass Spectrometry-Based Metabolomics of Amanita
+            Species from Section Phalloideae Cyclopeptidome Reveals an Awaited
+            Phallotoxin Precursor to Viroidin-Type Virotoxins and Seco
+            Proline-Containing Virotoxins
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 678)
+  AUTHORS   Bellanger,J.-M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (19-APR-2025) CEFE, CNRS, 1919 route de Mende,
+            Montpellier 34293, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..678
+                     /organism="Amanita verna"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="Ave1/PAM14112205b"
+                     /db_xref="taxon:112270"
+                     /geo_loc_name="France: Corse-du-Sud, Porticcio"
+                     /collection_date="22-Dec-2014"
+                     /collected_by="Pierre-Arthur Moreau"
+     misc_RNA        <1..>678
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 ttagaggaag taaaagtcgt aacaaggttt ccgtaggtga acctgcggaa ggatcattaa
+       61 tgaaatgaac cttgagactg ttgctggccc ctctggggca tgtgcacgtc tctggtcatt
+      121 accaattcca cctgtgcaca cttgtagaca cttgggaatg agagactttg accggtctct
+      181 tgagatgttg aaatctgggt gtctatgcca ttttatcaaa cactagttgc atgtttatag
+      241 aatgataatt tgattaaata taaagtacaa ctttcaacaa cggatctctt ggctctcgca
+      301 tcgatgaaga acgcagcgaa atgcgataag taatgtgaat tgcagaattc agtgaatcat
+      361 cgaatctttg aacgcacctt gcgctccttg gcattccgag gagcatgcct gtttgagtgt
+      421 cattaaattc tcaagacctg tctgcttttt gataggtatt ggattttggg agttgcaggc
+      481 tgtttcagat agccttgctc tccttgaatg tattagtgga gatataaagc cattgaactc
+      541 cattggtgtg ataaacctat caatgccagg agtaatgtca cttctctctg ctgtctaacc
+      601 aactgtctgt aaataaaata aaatggacag cttgaccaac ttgacctcaa atcaggtagg
+      661 actacccgct gaacttaa
+//

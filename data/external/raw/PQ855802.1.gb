@@ -1,0 +1,48 @@
+LOCUS       PQ855802                 666 bp    DNA     linear   PLN 13-JAN-2025
+DEFINITION  Amanita pantherina strain SAAS08039 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PQ855802
+VERSION     PQ855802.1
+KEYWORDS    .
+SOURCE      Amanita pantherina
+  ORGANISM  Amanita pantherina
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 666)
+  AUTHORS   Zhao,Z.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-JAN-2025) Institute for Agro-food Standards and
+            Testing Technology, Shanghai Academy of Agricultural Sciences, No.
+            1000, Jinqi Road, Shanghai 201403, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..666
+                     /organism="Amanita pantherina"
+                     /mol_type="genomic DNA"
+                     /strain="SAAS08039"
+                     /db_xref="taxon:67721"
+                     /geo_loc_name="China: Yunnan Province, Pu'er city"
+                     /collection_date="2020"
+     misc_RNA        <1..>666
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 tggaaggtaa aaaacgtaac aaggtttccg taggtgaacc tgcggaagga tcattattga
+       61 aataaaactc aggcaggggg gagtgtggtt gtagctggcc ccctaataag ggcatgtgca
+      121 cactgtctct ttctcttgtt tgttttttca ttctttccac ttgtgcactg cttgtaggca
+      181 gcctggcatt gttcgggttg tctatgattt tattttacat acatgaatca ttgttgtaca
+      241 gaatgtgata aaaaaataat aatacaactt tcaacaacgg atctcttggc tctcgcatcg
+      301 atgaagaacg cagcgaaatg cgataagtaa tgtgaattgc agaattcagt gaatcatcga
+      361 atctttgaac gcatcttgcg ctccttggta ttccgaggag catgcctgtt tgagtgtcat
+      421 taaattctgt caaaacatgc acttgagtgt gttttggatt gtgggagtgt ctgctggctt
+      481 tatatgagtc agctctcctg aaagacatta gctttggagg gatgtgccaa gtcacttctg
+      541 cctttccatt ggtgtgatag atgaataaac ttatctacgc caggaaagca ggttgcaggt
+      601 gatgcactgt gatctctctg ctctctaatt gacatttgtc tgataacttg acctcaaatc
+      661 aggtag
+//

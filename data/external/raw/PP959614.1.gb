@@ -1,0 +1,62 @@
+LOCUS       PP959614                 693 bp    DNA     linear   PLN 03-NOV-2026
+DEFINITION  Galerina marginata isolate OMDL iNat # 187291444 small subunit
+            ribosomal RNA gene, partial sequence; internal transcribed spacer
+            1, 5.8S ribosomal RNA gene, and internal transcribed spacer 2,
+            complete sequence; and large subunit ribosomal RNA gene, partial
+            sequence.
+ACCESSION   PP959614
+VERSION     PP959614.1
+KEYWORDS    .
+SOURCE      Galerina marginata
+  ORGANISM  Galerina marginata
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Galerinaceae; Galerina.
+REFERENCE   1  (bases 1 to 693)
+  AUTHORS   Canan,K., Quark,M., Coulon,A., Geurin,Z., Ostuni,S., Williams,J.,
+            Rockefeller,A., Jakob,S., Borosch,L., Rozanoff,M., Culliton,S. and
+            Birkebak,J.
+  TITLE     Ohio Mushroom DNA Lab: Nanopore Strikes Back, One Year of
+            Achievements and Challenges
+  JOURNAL   McIlvainea 34 (2025) In press
+REFERENCE   2  (bases 1 to 693)
+  AUTHORS   Ostuni,S., Canan,K., Rockefeller,A., Williams,J., Birkebak,J.,
+            Borosch,L., Jakob,S. and Guerin,Z.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (23-JUN-2024) Mycology, Ohio Mushroom DNA Lab, 2855
+            Alternate State Route 49, Arcanum, OH 45304, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: NGSpeciesID v. 0.3.0
+            Sequencing Technology :: Oxford Nanopore Technologies MinION;
+                                     Flongle 10.4.1
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..693
+                     /organism="Galerina marginata"
+                     /mol_type="genomic DNA"
+                     /isolate="OMDL iNat # 187291444"
+                     /db_xref="taxon:109633"
+                     /geo_loc_name="USA: Ohio, Medina County, Hinckley"
+                     /collection_date="12-Oct-2023"
+                     /collected_by="MycoGeeky"
+                     /note="Ohio Mushroom DNA Lab: OMDL12; iNaturalist.org
+                     #187291444;
+                     PCR_primers=fwd_name: ITS1F, rev_name: ITS4"
+     misc_RNA        <1..>693
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 aagtcgtaac aaggtttccg taggtgaacc tgcggaagga tcattattga atgaacttgg
+       61 cgtggttgtc gctggccctc tcgggggtat gtgcacgccc gtcatcttta tctttccacc
+      121 tgtgcacact ttgtagactt gaatagtatt ttctgaggca actcagtcgg gaggattgct
+      181 ggtatttatc agctctcctt ggattattca agcctatgtt tttcatatac cccaaaaatg
+      241 taacagaatg tatcattggg ccttgtgcct ataaactata tacaactttc agcaacggat
+      301 ctcttggctc tcgcatcgat gaagaacgca gcgaaatgcg ataagtaatg tgaattgcag
+      361 aattcagtga atcatcgaat ctttgaacgc accttgcgct ccttggtatt ccgaggagca
+      421 tgcctgtttg agtgtcatta aattctcaac cttatcaatt ttcacaagtt ggtaatggct
+      481 tggacttggg ggctttttgc tggcttcgtc aagaggtctg ctccccttaa atgtattagc
+      541 cggtcccctt gtggagtcgt ctattggtgt gataattatc tacgccgtgg gccttcactt
+      601 taaatgggtt gtactgcttc taaccgtctg ttaagtcgga caaataatga caatttgacc
+      661 tcaaatcagg taggactacc cgctgaactt aag
+//

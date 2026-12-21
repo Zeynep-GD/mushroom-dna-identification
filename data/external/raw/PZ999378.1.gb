@@ -1,0 +1,59 @@
+LOCUS       PZ999378                 659 bp    DNA     linear   PLN 16-SEP-2026
+DEFINITION  Galerina marginata isolate MJ25-797 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene and internal transcribed
+            spacer 2, complete sequence; and large subunit ribosomal RNA gene,
+            partial sequence.
+ACCESSION   PZ999378
+VERSION     PZ999378.1
+KEYWORDS    .
+SOURCE      Galerina marginata
+  ORGANISM  Galerina marginata
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Galerinaceae; Galerina.
+REFERENCE   1  (bases 1 to 659)
+  AUTHORS   Jerusalem,M., Mietton,L., Carteret,X., Maurice,S., Buyck,B.,
+            Invernon,V. and Selosse,M.-A.
+  TITLE     Funif-Col project
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 659)
+  AUTHORS   Jerusalem,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-SEP-2026) DGDC, Museum national histoire naturelle,
+            Rue cuvier 57, Paris 75005, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..659
+                     /organism="Galerina marginata"
+                     /mol_type="genomic DNA"
+                     /isolate="MJ25-797"
+                     /specimen_voucher="MNHN-PC-PC0855860"
+                     /db_xref="taxon:109633"
+                     /geo_loc_name="France: Drome, Ourches, Les Michauds"
+                     /lat_lon="44.806 N 5.065 E"
+                     /altitude="460 m"
+                     /collection_date="30-Oct-2025"
+                     /collected_by="Helene Dumesny"
+                     /PCR_primers="fwd_name: ITS1, fwd_seq:
+                     tccgtaggtgaacctgcgg, rev_name: ITS4, rev_seq:
+                     tcctccgcttattgatatgc"
+                     /note="collector number: HD 1040"
+     misc_RNA        <1..>659
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 atcattattg aatgaacttg gcgtggttgt cgctggccct ctcgagggta tgtgcacgcc
+       61 cgtcatcttt atctttccac ctgtgcacac tttgtagact tgaatagtat tttctgaggc
+      121 aactcagtcg ggaggattgc tggtattatc agctctcctt gcattattca agcctatgtt
+      181 ttcatatacc ccaaaaatgt aacagaatgt atcattgggc cttgtgccta taaactatat
+      241 acaactttca gcaacggatc tcttggctct cgcatcgatg aagaacgcag cgaaatgcga
+      301 taagtaatgt gaattgcaga attcagtgaa tcatcgaatc tttgaacgca ccttgcgctc
+      361 cttggtattc cgaggagcat gcctgtttga gtgtcattaa attctcaacc ttaccagttt
+      421 tcacgaattg gtaatggctt ggacttgggg gttttttgct ggcttcgtca agaggtctgc
+      481 tccccttaaa tgtattagcc ggtacccttg tggagtcgtc tattggtgtg ataattatct
+      541 acgccgtggg ccttcacttt aaatggattg tactgcttct aaccgtccgt taagtcggac
+      601 aaataatgac aatttgacct caaatcaggt aggactaccc gctgaactta agcatatca
+//

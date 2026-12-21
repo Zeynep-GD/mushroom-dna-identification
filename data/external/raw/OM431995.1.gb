@@ -1,0 +1,53 @@
+LOCUS       OM431995                 646 bp    DNA     linear   PLN 02-FEB-2022
+DEFINITION  Amanita phalloides strain E70A.681a3 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene and internal transcribed
+            spacer 2, complete sequence; and large subunit ribosomal RNA gene,
+            partial sequence.
+ACCESSION   OM431995
+VERSION     OM431995.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 646)
+  AUTHORS   Kjoeller,R. and Kotsia,R.M.
+  TITLE     How does the ectomycorrhizal community change along a
+            chronosequence of spruce and oak on an afforested area
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 646)
+  AUTHORS   Kjoeller,R. and Kotsia,R.M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (28-JAN-2022) Dept. Biology, University of Copenhagen,
+            Universitetsparken 15, Copenhagen 2100, Denmark
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..646
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /strain="E70A.681a3"
+                     /isolation_source="ectomycorrhizae"
+                     /host="Quercus robur"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="Denmark: Zealand, Vestskoven"
+                     /collection_date="Apr-2021"
+     misc_RNA        <1..>646
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 gagatcatta atgaatgaac cttgaggctg tcgctggccc ctctggggca tgtgcacgtc
+       61 tctggtcatt accaattcca cctgtgcaca cttgtagaca cttgggaatg agagaccttg
+      121 accagtctct tgagaagttg aaaatctggg tgtctatgcc attttattaa acactagttg
+      181 catgtttata gaatgatgat ttgattaaat ataaagtaca actttcaaca acggatctct
+      241 tggctctcgc atcgatgaag aacgcagcga aatgcgataa gtaatgtgaa ttgcagaatt
+      301 cagtgaatca tcgaatcttt gaacgcacct tgcgctcctt ggcattccga ggagcatgcc
+      361 tgtttgagtg tcattaaatt ctcaagacct gtctgctttt ttgataggta ttggattttt
+      421 gggggttgca ggctgtttca aataaaaata gccttgctct ctttgaatgt attagtggag
+      481 aaaagccatt gaactccatt ggtgtgataa aacctatcaa tgccaggagc aatatcactt
+      541 ctctctgctg tctaactgtg actgtctgta taaatttata tggatgggga caacttgacc
+      601 aacttgacct caaatcaggt aggactaccc gctgaactta agcata
+//

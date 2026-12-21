@@ -1,0 +1,59 @@
+LOCUS       JF908619                 653 bp    DNA     linear   PLN 29-JUL-2026
+DEFINITION  Pleurotus ostreatus voucher 9328 18S ribosomal RNA gene, internal
+            transcribed spacer 1, 5.8S ribosomal RNA gene, internal transcribed
+            spacer 2, and 28S ribosomal RNA gene, region.
+ACCESSION   JF908619
+VERSION     JF908619.1
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 653)
+  AUTHORS   Osmundson,T.W., Robert,V.A., Schoch,C.L., Baker,L.J., Smith,A.,
+            Robich,G., Mizzan,L. and Garbelotto,M.M.
+  TITLE     Filling gaps in biodiversity knowledge for macrofungi:
+            contributions and assessment of an herbarium collection DNA barcode
+            sequencing project
+  JOURNAL   PLoS ONE 8 (4), E62419 (2013)
+   PUBMED   23638077
+REFERENCE   2  (bases 1 to 653)
+  AUTHORS   Garbelotto,M.M., Baker,L.J., Smith,A., Robich,G., Osmundson,T. and
+            Mizzan,L.
+  TITLE     Barcoding the Venice Museum Fungal Collection
+  JOURNAL   Unpublished
+REFERENCE   3  (bases 1 to 653)
+  AUTHORS   Garbelotto,M.M., Baker,L.J., Smith,A., Robich,G., Osmundson,T. and
+            Mizzan,L.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (02-MAY-2011) Environmental Science, Policy and
+            Management, University of California, Berkeley, 130 Mulford Hall,
+            Berkeley, CA 94720, USA
+FEATURES             Location/Qualifiers
+     source          1..653
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="9328"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="Italy"
+                     /collection_date="11-Oct-1999"
+                     /collected_by="G.Robich"
+                     /note="PCR_primers=fwd_name: ITS1, rev_name: ITS4"
+     misc_RNA        <1..>653
+                     /note="may contain 18S ribosomal RNA, internal transcribed
+                     spacer 1, 5.8S ribosomal RNA, internal transcribed spacer
+                     2, and 28S ribosomal RNA"
+ORIGIN      
+        1 gagaagtaaa agtcgtaaca aggtttccgt aggtgaacct gcggaaggat cattaatgaa
+       61 ttcactatgg agttgttgct ggcctctagg ggcatgtgca cgcttcacta gtctttcaac
+      121 cacctgtgaa cttttgatag atctgtgaag tcgtctttca agtcgtcaga cttggtttgc
+      181 tgggatttaa acgtctcggt gtgacaacac agtctattta cttaacacac cccaaatgta
+      241 tgtctacgaa tgtcatttaa tgggccttgt gcctataaac cataatacaa ctttcaacaa
+      301 cggatctctt ggctctcgca tcgatgaaga acgcagcgaa atgcgataag taatgtgaat
+      361 tgcagaattc agtgaatcat cgaatctttg aacgcacctt gcgccccttg gtattccgag
+      421 gggcatgcct gtttgagtgt cattaaattc tcaaactcac tttggttttt ttccaattgt
+      481 gatgtttgga ttgttggggg ctgctggcct tgacaggtcg gctcctctta aatgcattag
+      541 caggacttct cattgcctct gcgcatgatg tgataattat cactcatcaa tagcacgcat
+      601 gaatagagtc cagctctcca atcgtccgca aggacaattg acaattgacc tca
+//

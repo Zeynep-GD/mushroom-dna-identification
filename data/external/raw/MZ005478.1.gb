@@ -1,0 +1,53 @@
+LOCUS       MZ005478                 666 bp    DNA     linear   PLN 15-JUN-2021
+DEFINITION  Amanita pantherina voucher IZS37 small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1 and 5.8S ribosomal
+            RNA gene, complete sequence; and internal transcribed spacer 2,
+            partial sequence.
+ACCESSION   MZ005478
+VERSION     MZ005478.1
+KEYWORDS    .
+SOURCE      Amanita pantherina
+  ORGANISM  Amanita pantherina
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 666)
+  AUTHORS   Giusti,A., Ricci,E., Gasperetti,L., Galgani,M., Polidori,L.,
+            Verdigi,F., Narducci,R. and Armani,A.
+  TITLE     Building of an Internal Transcribed Spacer (ITS) Gene Dataset to
+            Support the Italian Health Service in Mushroom Identification
+  JOURNAL   Foods 10 (6), 1193 (2021)
+   PUBMED   34070525
+REFERENCE   2  (bases 1 to 666)
+  AUTHORS   Giusti,A., Ricci,E., Gasperetti,L., Galgani,M., Polidori,L.,
+            Verdigi,F., Narducci,R. and Armani,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (21-APR-2021) Department of Veterinary Sciences,
+            University of Pisa, Viale delle Piagge, Pisa 56124, Italy
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..666
+                     /organism="Amanita pantherina"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="IZS37"
+                     /db_xref="taxon:67721"
+     misc_RNA        <1..>666
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, and internal
+                     transcribed spacer 2"
+ORIGIN      
+        1 gtcgtaacaa ggtttccgta ggtgaacctg cggaaggatc attattgaaa taaaactcag
+       61 gtaggggggg aggtggttgt agctggcccc tagtaagggc atgtgcacac tgtctctttc
+      121 tcttgtttgt ttttttcatt ctttccactt gtgcactgct tgtaggcagc ctggcattgt
+      181 tcgggttgtc tatgattttc ttttacatac atgaatcatt gttgaacaga atgtgataaa
+      241 aaataataat acaactttca acaacggatc tcttggctct cgcatcgatg aagaacgcag
+      301 cgaaatgcga taagtaatgt gaattgcaga attcagtgaa tcatcgaatc tttgaacgca
+      361 tcttgcgctc cttggtattc cgaggagcat gcctgtttga gtgtcattaa attctgtcaa
+      421 aacatgcact tgagtgtgtg ttttggattg tgggagtgtc tgctggcttt aaatgagtca
+      481 gctctcctga aagacattag ctttggaggg atgtgccaag tcgcttctgc ctttccattg
+      541 gtgtgataga cgaataaact tatttacgcc aggaaagcag gtttcaggtg atgcactgtg
+      601 atctctctgc tctctaattg acatttgtct gataacttga cctcaacacc cggtttacta
+      661 cccgct
+//
