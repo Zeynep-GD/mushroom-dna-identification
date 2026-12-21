@@ -1,0 +1,54 @@
+LOCUS       PX411572                 719 bp    DNA     linear   PLN 29-SEP-2025
+DEFINITION  Agaricus xanthodermus voucher HMJAU59555 internal transcribed
+            spacer 1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   PX411572
+VERSION     PX411572.1
+KEYWORDS    .
+SOURCE      Agaricus xanthodermus
+  ORGANISM  Agaricus xanthodermus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 719)
+  AUTHORS   Rao,G.
+  TITLE     Species diversity and successional patterns of macrofungi in the
+            Red Leaf Valley of Hancongling, Jilin Province
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 719)
+  AUTHORS   Rao,G.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (23-SEP-2025) College of Traditional Chinese Medicine,
+            Jiangxi University of Chinese Medicine, Meiling Avenue, Xinjian
+            District, Nanchang, +86 330004, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..719
+                     /organism="Agaricus xanthodermus"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="HMJAU59555"
+                     /db_xref="taxon:83518"
+                     /geo_loc_name="China: Red Leaf Valley of Hancongling,
+                     Jilin Province"
+                     /collection_date="2019-07-29"
+     misc_RNA        <1..>719
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 cctgcggaag gatcattatt gaattatgtt ttctagatgg gttgtagctg gctcttagga
+       61 gcatgtgcac gcctgtctgg acttcatttt catccacctg tgcacctttt gtagtctttg
+      121 ttgggtatgg aggaagtggt cagccttatc agctctcgct ggatatgagg acttgcagtg
+      181 tgaaagcagt gctgtccgct acttggccat ggaatctgtt tcctgtcaga gtctatgttg
+      241 ttcattatac cctataaact gttattgaat gtttttacat gggcttctat gcctatgaaa
+      301 attgtaatac aactttcagc aacggatctc ttggctctcg catcgatgaa gaacgcagcg
+      361 aaatgcgata agtaatgtga attgcagaat tcagtgaatc atcgaatctt tgaacgcatc
+      421 ttgcgctcct tggtattccg aggagcatgc ctgtttgagt gtcattaaat tctcaactct
+      481 cctatacttt gttgtaaagg agggcttgga ttgtggaggc ttgctggccg cctgatgtgg
+      541 tcagctcctc tgaaatgcat tagcagaact gtttgcgatc tgccacaagt gtgataaatt
+      601 atctacactg gcgaggggat tgctctctgt gttcagcttc taatcgtctt cagtgacaat
+      661 ttcttgaatg cttgacctca aatcaggtag gactacccgc tgaacttaag catatcaaa
+//

@@ -1,0 +1,56 @@
+LOCUS       OP470034                 702 bp    DNA     linear   PLN 24-SEP-2022
+DEFINITION  Agaricus xanthodermus isolate MO484609 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   OP470034
+VERSION     OP470034.1
+KEYWORDS    .
+SOURCE      Agaricus xanthodermus
+  ORGANISM  Agaricus xanthodermus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 702)
+  AUTHORS   Schwartz,J., Safonov,I., Singer,H., Jakob,S. and Rockefeller,A.
+  TITLE     Mycoflora of Orange County (CA) Fungal Diversity Survey (FunDiS)
+            1188
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 702)
+  AUTHORS   Schwartz,J., Safonov,I., Singer,H., Jakob,S., Rockefeller,A. and
+            Kuzmina,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (16-SEP-2022) Sequencing, FunDiS, 12612 Elizabeth Way,
+            Tustin, CA 92780, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..702
+                     /organism="Agaricus xanthodermus"
+                     /mol_type="genomic DNA"
+                     /isolate="MO484609"
+                     /db_xref="taxon:83518"
+                     /geo_loc_name="USA: California"
+                     /lat_lon="33.734 N 117.802 W"
+                     /collection_date="09-Dec-2019"
+                     /collected_by="Joanne Schwartz"
+                     /note="PCR_primers=fwd_name: ITS1F, rev_name: ITS4"
+     misc_RNA        <1..>702
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 aaggatcatt attgaattat gttttctaga tgggttgtag ctggctccta ggagcatgtg
+       61 cacgcctgtc tggacttcat tttcatccac ctgtgcacct tttgtagtct ttgttgggta
+      121 tggaggaagt ggtcagcctt atcagctctt gctggatatg aggacttgca gtgtgaaagc
+      181 agtgctgtcc gctacttggc catggaatct gtttcccgtc agagtctatg ttattcacta
+      241 taccctataa actgttattg aatgttttta catgggcttc tatgcctatg aaaattgtaa
+      301 tacaactttc agcaacggat ctcttggctc tcgcatcgat gaagaacgca gcgaaatgcg
+      361 ataagtaatg tgaattgcag aattcagtga atcatcgaat ctttgaacgc atcttgcgct
+      421 ccttggtatt ccgaggagca tgcctgtttg agtgtcatta aattctcaac tctcctatac
+      481 tttgttgtaa aggagggctt ggactgtgga ggcttgctgg ccgcttgatg tggtcagctc
+      541 ctctgaaatg cattagcaga actgtttgcg atctgccaca agtgtgataa attatctaca
+      601 ctagcgaggg gattgctctc tgtgttcagc ttctaatcgt cttcagtgac aattttttga
+      661 atgcttgacc tcaaatcagg taggactacc cgctgaactt aa
+//

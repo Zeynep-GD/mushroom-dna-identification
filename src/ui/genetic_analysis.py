@@ -119,7 +119,8 @@ def _phylogeny() -> None:
         _download("Download tree SVG", config.FIGURES_DIR / "p10_active_nj.svg", "image/svg+xml")
     figure = _asset(config.FIGURES_DIR / "p10_active_nj.png")
     if figure:
-        st.image(figure, caption="Species colors are shown in the tree legend.", width=700)
+        st.image(figure, caption="Each tip shows the species and accession. Use the full-screen button "
+                 "on the image, or download the SVG, to zoom in.", width="stretch")
 
 
 def render() -> None:

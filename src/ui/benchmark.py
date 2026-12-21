@@ -6,7 +6,7 @@ import streamlit as st
 import config
 from src.ui.common import METHOD_COLORS, METHOD_LABELS, NW_PARTIAL_NOTE, saved_table
 
-POLICIES = ("Nested calibration", "Fixed application policy")
+POLICIES = ("Nested calibration", "Fixed baseline policy (95/80/1)")
 METRICS = {
     "accuracy": "Accuracy (%)", "macro_precision": "Precision (%)", "macro_recall": "Recall (%)",
     "macro_f1": "F1 (%)", "mean_runtime_ms": "Mean ms",
@@ -16,8 +16,44 @@ METRICS = {
 RATES = ["Accuracy (%)", "Precision (%)", "Recall (%)", "F1 (%)", "Named (%)"]
 
 
+def _independent_test() -> None:
+    st.subheader("Independent test of the calibrated policy")
+    path = config.TABLES_DIR / "evaluation_v2" / "independent_test_summary.csv"
+    if not path.is_file():
+        st.info("No independent test results are saved.")
+        return
+    table = saved_table(path)
+    table = table[table["subset"].isin(["known", "outside"]) & table["kind"].isin(["full", "all fragments"])]
+    view = pd.DataFrame({
+        "Algorithm": table["method"].map(METHOD_LABELS),
+        "Policy": table["policy"].map({"baseline": "Baseline", "frozen": "Calibrated"}),
+        "Queries": table["kind"].map({"full": "Full ITS", "all fragments": "Fragments"}),
+        "Measure": table["subset"].map({"known": "Named correctly", "outside": "Falsely named"}),
+        "Rate (%)": (100 * table["rate"]).round(1),
+        "Count": table["events"].astype(str) + " / " + table["queries"].astype(str),
+    })
+    measure = st.radio("Measure", ["Falsely named", "Named correctly"], horizontal=True, key="test_measure")
+    st.dataframe(view[view["Measure"] == measure].drop(columns="Measure"), hide_index=True, width="stretch")
+    st.caption(
+        "95 GenBank records that were not used to choose the thresholds. Falsely named means a species "
+        "outside the library received a library name; the 5% target was not reached. Rates give every "
+        "species the same weight."
+    )
+    figure = config.FIGURES_DIR / "evaluation_v2" / "false_acceptance_by_species.png"
+    if figure.is_file():
+        st.image(str(figure), width="stretch")
+
+
 def render() -> None:
     st.title("Algorithm Comparison")
+    internal, independent = st.tabs(["Internal benchmark", "Independent test"])
+    with internal:
+        _internal_benchmark()
+    with independent:
+        _independent_test()
+
+
+def _internal_benchmark() -> None:
     st.write("Saved held-out results from the finalized five-species ITS reference library.")
     st.caption("LOSO excludes the query specimen. LOHO also excludes its assigned haplotype group.")
     controls = st.columns(3)
@@ -44,7 +80,7 @@ def render() -> None:
     total = int(selected["n_samples"].iloc[0])
     decision = (
         "Thresholds were calibrated within each fold." if policy == POLICIES[0]
-        else "This benchmark applies the provisional full-ITS settings at each selected length."
+        else "The baseline thresholds 95% identity, 80% coverage and margin 1 are applied at every length."
     )
     st.caption(f"{total} queries per method · Internal evaluation. {decision}")
     display = selected[["Algorithm", *METRICS]].rename(columns=METRICS)
@@ -58,7 +94,7 @@ def render() -> None:
         "Ambiguous": st.column_config.NumberColumn(width=85),
         "Wrong name": st.column_config.NumberColumn(width=84),
     })
-    st.caption("Rates are percentages. Precision, recall and F1 are macro-averaged. Wrong and withheld names both lower accuracy.")
+    st.caption("Table rates are percentages; the chart below uses a 0 to 1 scale. Precision, recall and F1 are macro-averaged. Wrong and withheld names both lower accuracy.")
 
     classification, timing = st.columns(2, gap="large")
     chart = selected.assign(Method=selected["algorithm"].map({"nw": "NW", "sw": "SW", "blastn": "BLAST+"}))

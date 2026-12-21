@@ -1,0 +1,63 @@
+LOCUS       MW508930                 810 bp    DNA     linear   PLN 01-FEB-2022
+DEFINITION  Lentinula boryana isolate TFB10827ss12 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   MW508930
+VERSION     MW508930.1
+KEYWORDS    .
+SOURCE      Lentinula boryana
+  ORGANISM  Lentinula boryana
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 810)
+  AUTHORS   Menolli,N., Lenz,A.R., Wang,C., Mata,J.L., Hughes,K.W.,
+            Liderman,L., Sanchez-Garcia,M., Lamb,M., Nuhn,M., Ishikawa,N.K.,
+            Vargas-Isla,R., Sanchez-Ramirez,S., Patev,S., Xiao,Y. and
+            Hibbett,D.S.
+  TITLE     Global phylogeny of the Shiitake mushroom and related Lentinula
+            species reveals new species, thirteen lineages, and a Neotropical
+            origin
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 810)
+  AUTHORS   Menolli,N., Lenz,A.R., Wang,C., Mata,J.L., Hughes,K.W.,
+            Liderman,L., Sanchez-Garcia,M., Lamb,M., Nuhn,M., Ishikawa,N.K.,
+            Vargas-Isla,R., Sanchez-Ramirez,S., Patev,S., Xiao,Y. and
+            Hibbett,D.S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (20-JAN-2021) Departamento de Ciencias da Natureza e
+            Matematica (DCM), Instituto Federal de Educacao, Ciencia e
+            Tecnologia de Sao Paulo (IFSP), Rua Pedro Vicente, 625, Sao Paulo,
+            Sao Paulo 01109010, Brazil
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..810
+                     /organism="Lentinula boryana"
+                     /mol_type="genomic DNA"
+                     /isolate="TFB10827ss12"
+                     /specimen_voucher="TENN58368"
+                     /db_xref="taxon:40481"
+                     /geo_loc_name="Brazil: Parana"
+     misc_RNA        <1..>810
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gtaaaagtcg taacaaggtt tccgtaggtg aacctgcgga aggatcatta ttgaattttt
+       61 tggtggtaga ctgttgctgg cccttttaca agggtattgt gcacgtcttt cactgatctc
+      121 attcatccac ctgtgcactt tctgtaggag aacttttttt cgtgggtttt tgacatttca
+      181 tatattatat atgagtgttt cgactatgag aggaaaggct tctatgtctc acaaatcatt
+      241 gaagtatgtt atagaatgaa ttattttttg ggggctttat tgacccatta aacttaatac
+      301 aactttcagc aacggatctc ttggctctcc catcgatgaa gaacgcagcg aaatgcgata
+      361 agtaatgtga attgcagaat tcagtgaatc atcgaatctt tgaacgcacc ttgcgccctc
+      421 tggtattccg gagggcatgc ctgtttgagt gtcattaaat tctcaacttc aaaaggttct
+      481 ttatgacttg atgaagcttg gatgttgggg gcttgctggc gcattgttca gctcctctta
+      541 aatatattag tggaagaaaa ccctgtttgc tgatccaacc taaaggtgtg ataattatct
+      601 acatttttgg ttagctcgca agttttattg ctctgattat cttaggctgt tgcattaagt
+      661 tgctcggttt gctgggttgc tgcattagtt tgctcaatct gtttgattca catcagagta
+      721 gaagggaagt ctgctttcta actgtcttct aattagacaa cttatatttt ggttgacctc
+      781 aaatcaggta ggattacccg ctgaacttaa
+//

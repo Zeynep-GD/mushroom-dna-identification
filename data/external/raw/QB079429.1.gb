@@ -1,0 +1,46 @@
+LOCUS       QB079429                 646 bp    DNA     linear   PLN 04-OCT-2026
+DEFINITION  Pleurotus pulmonarius isolate PP177_ITS1_4 small subunit ribosomal
+            RNA gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   QB079429
+VERSION     QB079429.1
+KEYWORDS    .
+SOURCE      Pleurotus pulmonarius
+  ORGANISM  Pleurotus pulmonarius
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 646)
+  AUTHORS   Yamac,M. and Soylu,M.K.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (29-SEP-2026) Biology Department, Eskisehir Osmangazi
+            University, Meselik, Eskisehir 26480, Turkey
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..646
+                     /organism="Pleurotus pulmonarius"
+                     /mol_type="genomic DNA"
+                     /isolate="PP177_ITS1_4"
+                     /db_xref="taxon:28995"
+                     /geo_loc_name="Turkey: Sinop"
+                     /collection_date="30-Oct-2020"
+     misc_RNA        <1..>646
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 cttccgtagg tgaacctgcg gaaggatcat taatgaattc actatggagt tgttgctggc
+       61 ctctaggggc atgtgcacgc ttcactagtc tttcaaccac ctgtgaactt atgatagatc
+      121 tgtgaagtcg tccttcaagt cgtcagactt ggtttgctgg gatttaaacg tctcggtgtg
+      181 acaacgcagt ctatttactt aacacacccc aaatgtatgt ctacgaatgt catttaatgg
+      241 gccttgtgcc tataaaccat aatacaactt tcaacaacgg atctcttggc tctcgcatcg
+      301 atgaagaacg cagcgaaatg cgataagtaa tgtgaattgc agaattcagt gaatcatcga
+      361 atctttgaac gcaccttgcg ccccttggta ttccgagggg catgcctgtt tgagtgtcat
+      421 taaattctca aactcacatt tatttgtgat gtttggattg ttgggggttg ctggctgtaa
+      481 caagtcggct cctcttaaat gcattagcag gacttctcat tgcctctgcg catgatgtga
+      541 taattatcac tcatcaatag cacgcatgaa tagagtccag ctctctaatc gtccgcaagg
+      601 acaatttgac aatttgacct caaatcaggt aggactaccc gctgaa
+//

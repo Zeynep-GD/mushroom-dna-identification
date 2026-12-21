@@ -53,3 +53,13 @@ The 75% example matches all 487 submitted bases yet has 487/649 identity. Even w
 exact fragment, identity cannot exceed query length divided by reference length when
 the reference is longer. The observed result is mathematically expected. The UI keeps
 the approved full-ITS defaults and explains why a local method can be more informative for fragments.
+
+## Addendum (21 December 2026): the leading species can also be wrong
+
+The explanation above covers why every partial NW query fails the identity gate. It
+does not mean that NW still ranks the right species first. End gaps cost points for
+every uncovered reference base, so shorter references are favoured. In the saved
+partial benchmark the top-ranked species was correct for 70 of 70 queries at 75%,
+57 of 70 at 50% and only 15 of 70 at 25%, where most queries went to *Pleurotus
+ostreatus*, the species with the shortest ITS. Lowering the NW identity threshold
+therefore does not make NW usable for fragments. NW was left unchanged.

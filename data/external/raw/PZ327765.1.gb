@@ -1,0 +1,47 @@
+LOCUS       PZ327765                 638 bp    DNA     linear   PLN 02-MAY-2026
+DEFINITION  Pleurotus eryngii isolate MF-16 small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1 and 5.8S ribosomal
+            RNA gene, complete sequence; and internal transcribed spacer 2,
+            partial sequence.
+ACCESSION   PZ327765
+VERSION     PZ327765.1
+KEYWORDS    .
+SOURCE      Pleurotus eryngii
+  ORGANISM  Pleurotus eryngii
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 638)
+  AUTHORS   Gao,Y. and Zhang,Y.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (27-APR-2026) College of Life Sciences, Northeast
+            Forestry University, 26 Hexing Road, Xiangfang District, Harbin,
+            Heilongjiang 150040, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..638
+                     /organism="Pleurotus eryngii"
+                     /mol_type="genomic DNA"
+                     /isolate="MF-16"
+                     /db_xref="taxon:5323"
+                     /geo_loc_name="China: Heilongjiang, Harbin"
+                     /collection_date="01-Apr-2026"
+     misc_RNA        <1..>638
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, and internal
+                     transcribed spacer 2"
+ORIGIN      
+        1 ccttccgtag ggtaacctgc ggaaggatca ttaatgaatt cactatggag ttgttgctgg
+       61 cctctagggg catgtgcacg cttcactagt ctttcaacca cttgtgaact tttgatagat
+      121 ctgtgaagtc gtctctcaag tcgttagact tggtttgctg ggatgtaaac gtctcggtgt
+      181 gactacgcag tctatttact tataacaccc caaatgtatg tctacgaatg tcatttaaag
+      241 ggccttgtgc ctataaacca taatacaact ttcaacaacg gatctcttgg ctctcgcatc
+      301 gatgaagaac gcagcgaaat gcgataagta atgtgaattg cagaattcag tgaatcatcg
+      361 aatctttgaa cgcaccttgc gccccttggt attccgaggg gcatgcctgt ttgagtgtca
+      421 ttaaattctc aaactcactc tggtttttcc aattgtgatg tttggattgt tgggggctgc
+      481 tggccttgac aggtcggctc ctcttaaatg cattagcagg acttctcatt gcctctgcgc
+      541 atgatgtgat aattatcact catcaatagc acgcatgaat agagtctggc tctctaaccg
+      601 tccgcaagga caattgacaa ttgacctcaa tagagacc
+//

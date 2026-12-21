@@ -1,0 +1,70 @@
+LOCUS       MK512066                1303 bp    DNA     linear   PLN 10-SEP-2019
+DEFINITION  Amanita verna strain A44 small subunit ribosomal RNA gene, partial
+            sequence; internal transcribed spacer 1, 5.8S ribosomal RNA gene,
+            and internal transcribed spacer 2, complete sequence; and large
+            subunit ribosomal RNA gene, partial sequence.
+ACCESSION   MK512066
+VERSION     MK512066.1
+KEYWORDS    .
+SOURCE      Amanita verna (spring destroying angel)
+  ORGANISM  Amanita verna
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 1303)
+  AUTHORS   Borovicka,J., Konvalinkova,T., Zigova,A., Durisova,J., Gryndler,M.,
+            Hrselova,H., Kamenik,J., Leonhardt,T. and Sacky,J.
+  TITLE     Disentangling the factors of contrasting silver and copper
+            accumulation in sporocarps of the ectomycorrhizal fungus Amanita
+            strobiliformis from two sites
+  JOURNAL   Sci. Total Environ. 694, 133679 (2019)
+   PUBMED   31400682
+  REMARK    Publication Status: Available-Online prior to print
+REFERENCE   2  (bases 1 to 1303)
+  AUTHORS   Borovicka,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (12-FEB-2019) Dept. of Environmental Geology and
+            Geochemistry, Institute of Geology, CAS, Rozvojova 269, Prague
+            16500, Czech Republic
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1303
+                     /organism="Amanita verna"
+                     /mol_type="genomic DNA"
+                     /strain="A44"
+                     /isolation_source="sporocarp"
+                     /specimen_voucher="PRM 899861"
+                     /db_xref="taxon:112270"
+                     /geo_loc_name="Czech Republic: South Moravia"
+                     /collection_date="11-Jun-2011"
+                     /collected_by="Jan Borovicka, Vaclav Koplik"
+     misc_RNA        <1..>1303
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 aagtcgtaac aaggtttccg taggtgaacc tgcggaagga tcattaatga aatgaacctt
+       61 gagactgttg ctggcccctc tggggcatgt gcacgtctct ggtcattacc aattccacct
+      121 gtgcacactt gtagacactt gggaatgaga gactttgacc ggtctcttga gatgttgaaa
+      181 tctgggtgtc tatgccattt tatcaaacac tagttgcatg tttatagaat gataatttga
+      241 ttaaatataa agtacaactt tcaacaacgg atctcttggc tctcgcatcg atgaagaacg
+      301 cagcgaaatg cgataagtaa tgtgaattgc agaattcagt gaatcatcga atctttgaac
+      361 gcaccttgcg ctccttggca ttccgaggag catgcctgtt tgagtgtcat taaattctca
+      421 agacctgtct gctttttgat aggtattgga ttttgggagt tgcaggctgt ttcagatagc
+      481 cttgctctcc ttgaatgtat tagtggagat ataaagccat tgaactccat tggtgtgata
+      541 aacctatcaa tgccaggagt aatgtcactt ctctctgctg tctaaccaac tgtctgtaaa
+      601 taaaataaaa tggacagctt gaccaacttg acctcaaatc aggtaggact acccgctgaa
+      661 cttaagcata tcaataagcg gaggaaaaga aactaacaag gattccccta gtaactgcga
+      721 gtgaagcggg aaaagctcaa atttaaaatc tggcagatgt ttgtctgtcc gagttgtaac
+      781 ctagagaagt gtaacctgtg ctggaccgtg tacaagtctc ttggacatag agcatcatag
+      841 agggtgggaa tcccgtcttt gacatggact accagtgcat tgtggttgcg cactcaacga
+      901 gtcgagttgt ttgggaatgc agctctaaat gggtggtaaa ttccatctaa agctaaatat
+      961 tggcgagaga ccgatagtga acaagtaccg tgagggaaag atgaaaagaa ctttggaaag
+     1021 agagttaaac agtatgtgaa attgttgaaa gggaaacgct tgaagtcagc tgcattggct
+     1081 gggaatcaag ccagcttatt tgctgggtgt acttcctggt tgatgggcca acatcagttt
+     1141 tgaccatcag agaaaggcta agggaatgtg gcacctttta ggtgtgttat agcccttggt
+     1201 tgtatgtggt ggttgggact gaggatagca gcgtgccgca aggccgggtt tcgaccacgt
+     1261 tcacgctttg gatgttggca taatggcttt aagcgacccg tct
+//

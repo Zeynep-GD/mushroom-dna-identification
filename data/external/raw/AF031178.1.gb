@@ -1,0 +1,50 @@
+LOCUS       AF031178                 770 bp    DNA     linear   PLN 08-APR-2003
+DEFINITION  Lentinula boryana specimen-voucher DUKE HN2002 18S ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene and internal transcribed spacer 2, complete
+            sequence, and 25S ribosomal RNA gene, partial sequence.
+ACCESSION   AF031178
+VERSION     AF031178.1
+KEYWORDS    .
+SOURCE      Lentinula boryana
+  ORGANISM  Lentinula boryana
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Omphalotaceae; Lentinula.
+REFERENCE   1  (bases 1 to 770)
+  AUTHORS   Hibbett,D.S., Hansen,K. and Donoghue,M.J.
+  TITLE     Phylogeny and biogeography of Lentinula inferred from an expanded
+            rDNA dataset
+  JOURNAL   Mycol. Res. 102 (9), 1041-1049 (1998)
+REFERENCE   2  (bases 1 to 770)
+  AUTHORS   Hibbett,D.S., Hansen,K. and Donoghue,M.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (24-OCT-1997) Organismic and Evolutionary Biology,
+            Harvard University Herbaria, 22 Divinity Avenue, Cambridge, MA
+            02138, USA
+FEATURES             Location/Qualifiers
+     source          1..770
+                     /organism="Lentinula boryana"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="DUKE HN2002"
+                     /db_xref="taxon:40481"
+     misc_feature    <1..>770
+                     /note="includes partial 18S ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and partial 25S ribosomal RNA
+                     sequences"
+ORIGIN      
+        1 ccgtaggtga acctgcggaa ggatcattat tgaactcttt ggtgggtgga ctgttgctgg
+       61 cttgtctttc taaaaaaggt ttgcatgtgc acgttctcca ctaatttcat ttatccacct
+      121 gtgcaccttt tgtaggaggg acctttactc attctattgt gataacatta tgttgttttc
+      181 aatattgtga ggcaaatggg aggtcccttc tatgtcttca caaatgattc aaagtatgtt
+      241 aaagaatgaa cacaattatt gggacttcat tgacccattg aacttaatac aactttcagc
+      301 aacggatctc ttggctctcc catcgatgaa gaacgcagcg aaatgcgata agtaatgtga
+      361 attgcagaat tcagtgaatc atcgaatctt tgaacgcacc ttgcgccctc tggtattccg
+      421 gagggcatgc ctgtttgagt gtcattaaat tctcaatcct aaccagttgt taattgactg
+      481 cgttagaatt ggaactggag gtttgttggc ttctgttcaa ctcctctaaa atatatcagt
+      541 ggattttaac accctgcttt gttgatccca acctgtttaa ggtgtgataa ttatctacgc
+      601 tttttaacag ttggtttcac gagttactct tttgatttgg gttgtgttgc tgtgctcaat
+      661 ctgtttctat tcattagagt ttgatacaaa ggggagtcat ctgctttcta acagtcctgt
+      721 tcattggaca actctatatt tttgcttgac ctcaaatcag gtagattacc
+//

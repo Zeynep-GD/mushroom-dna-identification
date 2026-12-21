@@ -1,0 +1,52 @@
+LOCUS       MT345282                 767 bp    DNA     linear   PLN 21-APR-2020
+DEFINITION  Amanita virosa voucher CNV106 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene and internal transcribed
+            spacer 2, complete sequence; and large subunit ribosomal RNA gene,
+            partial sequence.
+ACCESSION   MT345282
+VERSION     MT345282.1
+KEYWORDS    .
+SOURCE      Amanita virosa (European destroying angel)
+  ORGANISM  Amanita virosa
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 767)
+  AUTHORS   Victoroff,C.N., Lamit,L.J. and Horton,T.R.
+  TITLE     Response of ectomycorrhizal fungal fruiting to nitrogen and
+            phosphorus additions in bartlett experimental forest, new hampshire
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 767)
+  AUTHORS   Victoroff,C.N., Lamit,L.J. and Horton,T.R.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (14-APR-2020) Environmental and Forest Biology, SUNY-ESF,
+            1 Forestry Dr., Syracuse, NY 13210, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: QIIME v. 2
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..767
+                     /organism="Amanita virosa"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="CNV106"
+                     /db_xref="taxon:78357"
+     misc_RNA        <1..>767
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 gcggaaggat cattactgaa atgaaccttg aggctgtcgc tggcccatct gggcatgtgc
+       61 acgtctctgg tcattaccaa ttccacctgt gcacacttgt agacacttgg gaatgagaga
+      121 ctttgaccag tctcttgaga gaattgaaat cctgggtgtc tatgccattt tattacacac
+      181 tagttgcatg tttatagaat gatgatttga ttaaatataa aatacaactt tcaacaacgg
+      241 atctcttggc tctcgcatcg atgaagaacg cagcgaaatg cgataagtaa tgtgaattgc
+      301 agaattcagt gaatcatcga atctttgaac gcaccttgca ctccttggca ttccgaggag
+      361 catgcctgtt tgagtgtcat taacatctca agacctgtct gtttttgata ggtattggat
+      421 ttttgggggt tgcaggctgt ttcagatagc ttgctctcct tgaatgtatt agtggagaaa
+      481 gagccattga actccattgg tgtgataaaa tctatcaatg ccaggagcca tgttagttct
+      541 ctctgctgtc taacccctaa cagttgtctg taaaaaatgg acaacttgac caacttgacc
+      601 tcaaatcagg taggactacc cgctgaactt aagcatatca ataagcggag gaaaagaaac
+      661 taacaaggat tcccctagta actgcgagtg aagcgggaaa agctcaaatt taaaatctgg
+      721 cagatgcttg tctgtccgag ttgtaaccta gagaagtgta acctgtg
+//

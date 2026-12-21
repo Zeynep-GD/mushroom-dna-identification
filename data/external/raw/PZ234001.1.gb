@@ -1,0 +1,54 @@
+LOCUS       PZ234001                 715 bp    DNA     linear   PLN 01-DEC-2026
+DEFINITION  Pleurotus eryngii isolate SWU-A063 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PZ234001
+VERSION     PZ234001.1
+KEYWORDS    .
+SOURCE      Pleurotus eryngii
+  ORGANISM  Pleurotus eryngii
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 715)
+  AUTHORS   Kumrisu,M., Parnmen,S., Binchai,S., Pringsulaka,O. and
+            Rangsiruji,A.
+  TITLE     Rapid detection of lethal hepatotoxic Amanita species using
+            recombinase polymerase amplification-lateral flow biosensor
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 715)
+  AUTHORS   Kumrisu,M., Parnmen,S., Binchai,S., Pringsulaka,O. and
+            Rangsiruji,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-APR-2026) Department of Biology, Faculty of science,
+            Srinakharinwirot University, Sukhumvit 23, Bangkok 10110, Thailand
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..715
+                     /organism="Pleurotus eryngii"
+                     /mol_type="genomic DNA"
+                     /isolate="SWU-A063"
+                     /db_xref="taxon:5323"
+                     /geo_loc_name="Thailand: Bangkok"
+                     /collection_date="Feb-2026"
+     misc_RNA        <1..>715
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 cttggtcatt tagaggaagt aaaagtcgta acaaggtttc cgtaggtgaa cctgcggaag
+       61 gatcattaat gaattcacta tggagttgtt gctggcctct aggggcatgt gcacgcttca
+      121 ctagtctttc aaccacctgt gaacttttga tagatctgtg aagtcgtctc tcaagtcgtt
+      181 agacttggtt tgctgggatg taaacgtctc ggtgtgacta cgcagtctat ttacttataa
+      241 caccccaaat gtatgtctac gaatgtcatt taaagggcct tgtgcctata aaccataata
+      301 caactttcaa caacggatct cttggctctc gcaccgatga agaacgcagc gaaatgcgat
+      361 aagtaatgtg aattgcagaa ttcagtgaat catcgaatct ttgaacgcac cttgcgcccc
+      421 ttggtattcc gaggggcatg cctgtttgag tgtcattaaa ttctcaaact cactctggtt
+      481 tttccaattg tgatgtttgg attgttgggg gctgctggcc ttgacaggtc ggctcctctt
+      541 aaatgcatta gcaggacttc tcattgcctc tgcgcatgat gtgataatta tcactcatca
+      601 atagcacgca tgaatagagt ttggctctct aaccgtccgc aaggacaatt tgacaatttg
+      661 acctcaaatc aggtaggact acccgctgaa cttaagcata tcaataagcg gagga
+//

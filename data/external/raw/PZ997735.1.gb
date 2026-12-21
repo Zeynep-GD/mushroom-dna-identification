@@ -1,0 +1,58 @@
+LOCUS       PZ997735                 708 bp    DNA     linear   PLN 16-SEP-2026
+DEFINITION  Agaricus subrufescens isolate MJ24-911 internal transcribed spacer
+            1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   PZ997735
+VERSION     PZ997735.1
+KEYWORDS    .
+SOURCE      Agaricus subrufescens
+  ORGANISM  Agaricus subrufescens
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 708)
+  AUTHORS   Jerusalem,M., Mietton,L., Carteret,X., Maurice,S., Buyck,B.,
+            Invernon,V. and Selosse,M.-A.
+  TITLE     Funif-Col project
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 708)
+  AUTHORS   Jerusalem,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-SEP-2026) DGDC, Museum national histoire naturelle,
+            Rue cuvier 57, Paris 75005, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..708
+                     /organism="Agaricus subrufescens"
+                     /mol_type="genomic DNA"
+                     /isolate="MJ24-911"
+                     /specimen_voucher="MNHN-PC-PC0855211"
+                     /db_xref="taxon:87252"
+                     /geo_loc_name="France"
+                     /collection_date="11-Nov-2024"
+                     /collected_by="Jacques Guimberteau"
+                     /PCR_primers="fwd_name: ITS1, fwd_seq:
+                     tccgtaggtgaacctgcgg, rev_name: ITS4, rev_seq:
+                     tcctccgcttattgatatgc"
+                     /note="collector number: JG24111106"
+     misc_RNA        <1..>708
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 atcattattg aattatgttt ctagataggt tgtagctggc tctttagagc atgtgcacgc
+       61 ctgtttggac ttcattttca tccacctgtg cacctattgt agtctttggt tgggttagga
+      121 ggaagtggtc attgtgtcag catctgctgg atgtgaggac ttgcattgtg aaagctttgc
+      181 tgtccttgat gtgatcatgg aatctctttc tcactagagt ctatgtcact cattatactc
+      241 tgtcgaatgt cattgaatgt ctttacatgg gcttgtatgc ctatgaaaat tgtaatacaa
+      301 ctttcagcaa cggatctctt ggctctcgca tcgatgaaga acgcagcgaa atgcgataag
+      361 taatgtgaat tgcagaattc agtgaatcat cgaatctttg aacgcatctt gcgctccttg
+      421 gtattccgag gagcatgcct gtttgagtgt cattaaattc tcaactctct tatacttttt
+      481 tgtaaaagag agcttggact gtggaggctt gctggccact ttttggggtc agctcctctg
+      541 aaatgcatta gcggaaccgt ttgcgatctg ccacaagtgt gataagttat ctacgctggc
+      601 gaggggattg ctctctgtaa tgttcagctt ctaattgtct ctactttgtg agactacttt
+      661 tgaatgcttg acctcaaatc aggtaggact acccgctgaa cttaagca
+//

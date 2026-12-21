@@ -1,0 +1,66 @@
+LOCUS       MH861005                 737 bp    DNA     linear   PLN 12-SEP-2018
+DEFINITION  Agaricus arvensis strain CBS 583.76 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   MH861005
+VERSION     MH861005.1
+DBLINK      BioProject: PRJNA422523
+KEYWORDS    .
+SOURCE      Agaricus arvensis
+  ORGANISM  Agaricus arvensis
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 737)
+  AUTHORS   Vu,D., Groenewald,M., de Vries,M., Gehrmann,T., Stielow,B.,
+            Eberhardt,U., Al-Hatmi,A., Groenewald,J.Z., Cardinali,G.,
+            Houbraken,J., Boekhout,T., Crous,P.W., Robert,V. and Verkley,G.J.M.
+  TITLE     Large-scale generation and analysis of filamentous fungal DNA
+            barcodes boosts coverage for kingdom fungi and reveals thresholds
+            for fungal species and higher taxon delimitation
+  JOURNAL   Stud. Mycol. 92, 135-154 (2019)
+   PUBMED   29955203
+REFERENCE   2  (bases 1 to 737)
+  AUTHORS   Vu,D., Groenewald,M., De Vries,M., Gehrmann,T., Stielow,B.,
+            Eberhard,U., Al-Hatmi,A.M., Groenewald,J.Z., Cardinali,G.,
+            Boekhout,T., Crous,P., Robert,V. and Verkleij,G.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-DEC-2017) Bioinformatics group, Westerdijk Fungal
+            Biodiversity Institute, Upsalalaan, Utrecht 3584CT, Netherlands
+COMMENT     This submission replaces the Targeted Locus Study (TLS) project
+            KBUW00000000, which included the individual sequences
+            KBUW01000001-KBUW01024118.
+            
+            ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..737
+                     /organism="Agaricus arvensis"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 583.76"
+                     /culture_collection="CBS:583.76"
+                     /db_xref="taxon:34428"
+                     /geo_loc_name="Netherlands"
+                     /identified_by="W. Gams"
+                     /note="CBS sequencing project"
+     misc_RNA        <1..>737
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 acaaggtttc cgtaggtgaa cctgcggaag gatcattatt gaattatgtt tctaaatggg
+       61 ttgtagctgg ctctttagag catgtgcacg cctgtttgga tttcattttc atccacctgt
+      121 gcacctattg tagtctttgg ttgggttagg aggaagtgat cattctatca gcatttgctg
+      181 gatgtgagga cttgcattgt gaaaacggtg ctgttcttta tgtgatcatg aaatcacttt
+      241 ctcaccagag tctatgtcac tcattatact ctgtcgaatg tcattgaatg tctttacatg
+      301 ggcttatgcc tatgaaaatt gtaatacaac tttcagcaac ggatctcttg gctctcgcat
+      361 cgatgaagaa cgcagcgaaa tgcgataagt aatgtgaatt gcagaattca gtgaatcatc
+      421 gaatctttga acgcatcttg cgctccttgg tattccgagg agcatgcctg tttgagtgtc
+      481 attaaattct caactctctg atactgtttg gtaaaagaga gcttggacta tggaggcttg
+      541 ctggccactc gtttgaggtc agctcctctg aaatgcatta gcggaaccgt ttgcgatctg
+      601 ccacaagtgt gataaattat ctgcactggc gaggggattg ctctcagtaa tgttcagctt
+      661 ctaattgtct ctgtgagact acttttgaac gcttgacctc aaatcaggta ggactacccg
+      721 ctgaacttaa gcatatc
+//

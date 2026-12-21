@@ -1,0 +1,53 @@
+LOCUS       MW589083                 665 bp    DNA     linear   PLN 15-FEB-2021
+DEFINITION  Amanita pantherina voucher M166SMP small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   MW589083
+VERSION     MW589083.1
+KEYWORDS    .
+SOURCE      Amanita pantherina
+  ORGANISM  Amanita pantherina
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 665)
+  AUTHORS   Piarroux,R.P., Gabriel,F., Grenouillet,F., Collombon,P.,
+            Louasse,P., Piarroux,M. and Normand,A.-C.
+  TITLE     Using MALDI-ToF mass spectrometry to identify mushroom species -
+            Proof of concept analysis of Amanita genus specimens
+  JOURNAL   Med Mycol (2021) In press
+REFERENCE   2  (bases 1 to 665)
+  AUTHORS   Normand,A.-C., Piarroux,R.P. and Gabriel,F.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (09-FEB-2021) Mycology, Assistance Publique des Hopitaux
+            de Paris, 47-83 boulevard de l'Hopital, Paris 75013, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..665
+                     /organism="Amanita pantherina"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="M166SMP"
+                     /db_xref="taxon:67721"
+                     /geo_loc_name="France: Provence"
+                     /collection_date="Oct-2013"
+     misc_RNA        <1..>665
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gaacctgcgg aaggatcatt attgaaataa aaaactcagg caagggggaa gtgtggtggt
+       61 acctggccct tattagggcc atgtccccac tatctctttc cctggttggt tttttcattc
+      121 tttccacttg tgcactgctt gtaggcagcc tggcattgtt cgggttgtct atgattttct
+      181 tttacataca tgaatcattg ttgaacagaa tgtgataaaa aataataata caactttcaa
+      241 caacggatct cttggctctc gcatcgatga agaacgcagc gaaatgcgat aagtaatgtg
+      301 aattgcagaa ttcagtgaat catcgaatct ttgaacgcat cttgcgctcc ttggtattcc
+      361 gaggagcatg cctgtttgag tgtcattaaa ttctgtcaaa acatgcactt gagtgtgtgt
+      421 tttggattgt gggagtgtct gctggcttta tatgagtcag ctctcctgaa agacattagc
+      481 tttggaggga tgtgccaagt cacttctgcc tttccattgg tgtgatagat gaataaactt
+      541 atctacgcca ggaaagcagg tttcaggtga tgcactgtga tctctctgct ctctaattga
+      601 catttgtctg ataacttgac ctcaaatcaa gcaagattac ccgctgaact taagcatatc
+      661 aataa
+//

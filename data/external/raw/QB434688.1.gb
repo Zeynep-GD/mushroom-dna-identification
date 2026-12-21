@@ -1,0 +1,49 @@
+LOCUS       QB434688                 761 bp    DNA     linear   PLN 08-DEC-2026
+DEFINITION  Boletus edulis isolate tubo64-E small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and
+            large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   QB434688
+VERSION     QB434688.1
+KEYWORDS    .
+SOURCE      Boletus edulis
+  ORGANISM  Boletus edulis
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Boletales; Boletineae;
+            Boletaceae; Boletoideae; Boletus.
+REFERENCE   1  (bases 1 to 761)
+  AUTHORS   Bott Vazquez,S. and Rivas-Ferreiro,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-DEC-2026) Biochemistry, Genetics and Immunology,
+            Universidade de Vigo, Campus As Lagoas-Marcosende, n/n, Vigo,
+            Pontevedra 36310, Spain
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..761
+                     /organism="Boletus edulis"
+                     /mol_type="genomic DNA"
+                     /isolate="tubo64-E"
+                     /db_xref="taxon:36056"
+                     /geo_loc_name="Spain: Galicia"
+                     /collection_date="16-Apr-2026"
+     misc_RNA        <1..>761
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gaagtaaaag tcgtaacaag gtttccgtag gtgaacctgc ggaaggatca ttatcgaatc
+       61 ctaccaggga ggggagggaa gacggatgga ggagtcaagg ctgtcgccgg caacgtgcac
+      121 gcccctttct ctttcgtgga acctcccctt tctagtttcc ttatccacct gtgcaccctt
+      181 tgtaggccct cgaaagagga tctacgtttt ctctatatac gctttttgct acgcatgtcc
+      241 agaatgtata caaactttac aactttcagc aacggatctc ttggctctcg catcgatgaa
+      301 gaacgcagcg aattgcgata agtaatgtga attgcagatt ttcagtgaat catcgaatct
+      361 ttgaacgcac cttgcgctcc ttggtattcc gaggagcatg cctgtttgag tgtcatcgaa
+      421 ttctcaacca tgtcttgaat taggcatggc ttggacttgg gggttgctgg cacacgttgt
+      481 caagctctcc tgaaatgcat tagcgatgtt cagcaagcct gaacgtgcac ggccttttcg
+      541 acgtgataac gatcgtcgtg ggctggagcg tagggtgagc agtgaatcgc ttctaatcta
+      601 tacctcagtt actagtcggt cgtgagactg acgaacgcgc gaggcttgat cttggacccc
+      661 aagccttagt tactagtcgg tcgtgaggcc gacgaacgcg cagggttagg accatttgaa
+      721 ctcttgacct caaatcaggt aggactaccc gctgacttaa g
+//

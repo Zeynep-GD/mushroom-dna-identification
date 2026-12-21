@@ -1,0 +1,17 @@
+method,query_species,length,median_ms,min_ms,max_ms
+nw,Agaricus bisporus,649,1442.85,861.47,1559.9
+sw,Agaricus bisporus,649,1310.33,1079.3,1387.83
+blastn,Agaricus bisporus,649,241.63,92.49,327.15
+nw,Agaricus xanthodermus,651,982.4,911.95,1185.46
+sw,Agaricus xanthodermus,651,859.25,811.2,914.92
+blastn,Agaricus xanthodermus,651,57.81,49.46,60.67
+nw,Amanita phalloides,594,703.31,688.87,822.23
+sw,Amanita phalloides,594,968.8,881.08,1262.62
+blastn,Amanita phalloides,594,84.83,60.2,91.11
+nw,Lentinula edodes,668,1330.74,1150.74,1557.34
+sw,Lentinula edodes,668,1024.37,915.79,1203.62
+blastn,Lentinula edodes,668,81.32,73.37,81.86
+nw,Pleurotus ostreatus,587,755.48,724.12,784.91
+sw,Pleurotus ostreatus,587,789.81,744.72,881.41
+blastn,Pleurotus ostreatus,587,58.07,56.4,62.58
+blastn database build,all,0,48.02,42.8,55.34

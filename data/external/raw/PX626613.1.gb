@@ -1,0 +1,58 @@
+LOCUS       PX626613                 659 bp    DNA     linear   PLN 04-DEC-2026
+DEFINITION  Pleurotus eryngii isolate MP6 haplotype 2 small subunit ribosomal
+            RNA gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PX626613
+VERSION     PX626613.1
+KEYWORDS    .
+SOURCE      Pleurotus eryngii
+  ORGANISM  Pleurotus eryngii
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 659)
+  AUTHORS   Li,Y., Lu,S.-H., Xu,A., Gao,L., Si,J.-W., Zhang,T. and Wang,S.
+  TITLE     Assessment of vitamins (C and E) and minerals (Fe and Ca) for
+            commercially cultivated edible mushrooms in China with multivariate
+            data analysis
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 659)
+  AUTHORS   Li,Y., Lu,S.-H., Xu,A., Gao,L., Si,J.-W., Zhang,T. and Wang,S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (03-NOV-2025) School of Food Science and Engineering,
+            Yangzhou University, 196 Huayang West Road, Yangzhou, Jiangsu
+            225127, China
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: dnastar v. 6.1; IGV v. 2.19.6
+            Sequencing Technology :: Sanger dideoxy sequencing; nanopore
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..659
+                     /organism="Pleurotus eryngii"
+                     /mol_type="genomic DNA"
+                     /cultivar="N.A."
+                     /isolate="MP6"
+                     /db_xref="taxon:5323"
+                     /haplotype="2"
+                     /geo_loc_name="China: Fuzhou, Jiangxi"
+                     /collection_date="2021"
+                     /note="Sequencing technology: Nanopore;
+                     PCR_primers=fwd_name: ITS5, rev_name: ITS4"
+     misc_RNA        <1..>659
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 tttccgtagg tgaacctgcg gaaggatcat taatgaattc actatggagt tgttgctggc
+       61 ctctaggggc atgtgcacgc ttcactagtc tttcaaccac ctgtgaactt ttgatagatc
+      121 tgtgaagtcg tctctcaagt cgttagactt ggtttgctgg gatgtaaacg tctcggtgtg
+      181 actacgcagt ctatttactt ataacacccc aaatgtatgt ctacgaatgt catttaaagg
+      241 gccttgtgcc tataaaccat aatacaactt tcaacaacgg atctcttggc tctcgcatcg
+      301 atgaagaacg cagcgaaatg cgataagtaa tgtgaattgc agaattcagt gaatcatcga
+      361 atctttgaac gcaccttgcg ccccttggta ttccgagggg catgcctgtt tgagtgtcat
+      421 taaattctca aactcactct ggtttttcca attgtgatgt ttggattgtt gggggctgct
+      481 ggccttgaca ggtcggctcc tcttaaatgc attagcagga cttctcattg cctctgcgca
+      541 tgatgtgata attatcactc atcaatagca cgcatgaata gagtttggct ctctaaccgt
+      601 ccgcaaggac aatttgacaa tttgacctca aatcaggtag gactacccgc tgaacttaa
+//

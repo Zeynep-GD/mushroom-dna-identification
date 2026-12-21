@@ -1,0 +1,25 @@
+library,method,policy,stratum,n,ambiguous,unknown,named,ambiguous_n,correct,wrong_species,correct_n,wrong_species_n
+70 records,nw,baseline,frag25,280,0.0,1.0,0,0,0.0,0.0,0,0
+70 records,nw,baseline,full,70,0.0,0.0,70,0,1.0,0.0,70,0
+70 records,nw,frozen,frag25,280,0.0,1.0,0,0,0.0,0.0,0,0
+70 records,nw,frozen,full,70,0.0,0.0,70,0,1.0,0.0,70,0
+70 records,sw,baseline,frag25,280,0.0012,0.0083,278,1,0.9904,0.0,278,0
+70 records,sw,baseline,full,70,0.0,0.0,70,0,1.0,0.0,70,0
+70 records,sw,frozen,frag25,280,0.0512,0.0083,254,25,0.9404,0.0,254,0
+70 records,sw,frozen,full,70,0.0,0.0,70,0,1.0,0.0,70,0
+70 records,blastn,baseline,frag25,280,0.0,0.0083,279,0,0.9917,0.0,279,0
+70 records,blastn,baseline,full,70,0.0,0.0,70,0,1.0,0.0,70,0
+70 records,blastn,frozen,frag25,280,0.0702,0.0083,250,29,0.9214,0.0,250,0
+70 records,blastn,frozen,full,70,0.0,0.0,70,0,1.0,0.0,70,0
+71 records,nw,baseline,frag25,280,0.0,1.0,0,0,0.0,0.0,0,0
+71 records,nw,baseline,full,71,0.0,0.02,70,0,0.98,0.0,70,0
+71 records,nw,frozen,frag25,280,0.0,1.0,0,0,0.0,0.0,0,0
+71 records,nw,frozen,full,71,0.0,0.02,70,0,0.98,0.0,70,0
+71 records,sw,baseline,frag25,280,0.0012,0.0083,278,1,0.9904,0.0,278,0
+71 records,sw,baseline,full,71,0.0,0.02,70,0,0.98,0.0,70,0
+71 records,sw,frozen,frag25,280,0.0512,0.0083,254,25,0.9404,0.0,254,0
+71 records,sw,frozen,full,71,0.0,0.02,70,0,0.98,0.0,70,0
+71 records,blastn,baseline,frag25,280,0.0,0.0083,279,0,0.9917,0.0,279,0
+71 records,blastn,baseline,full,71,0.0,0.02,70,0,0.98,0.0,70,0
+71 records,blastn,frozen,frag25,280,0.0702,0.0083,250,29,0.9214,0.0,250,0
+71 records,blastn,frozen,full,71,0.0,0.02,70,0,0.98,0.0,70,0

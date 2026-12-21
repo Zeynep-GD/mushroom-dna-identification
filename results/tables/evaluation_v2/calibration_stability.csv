@@ -1,0 +1,16 @@
+method,left_out,min_identity_pct,min_query_coverage_pct,min_margin,min_query_length,constraint_met,bp correct,frag25 correct,frag50 correct,frag75 correct,full correct,real correct,removed:bp false_acceptance,removed:frag25 false_acceptance,removed:frag50 false_acceptance,removed:frag75 false_acceptance,removed:full false_acceptance,removed:real false_acceptance
+nw,Agaricus bisporus,80.5,50.0,10.0,0,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.9
+nw,Agaricus xanthodermus,80.5,50.0,0.0,0,True,0.0,0.0,0.0,0.0,1.0,0.9394,0.0,0.0,0.0,0.0,1.0,0.9394
+nw,Amanita phalloides,93.5,50.0,0.0,0,True,0.0,0.0,0.0,0.0,1.0,0.5,0.0,0.0,0.0,0.0,0.0,0.0
+nw,Lentinula edodes,93.5,50.0,0.0,0,True,0.0,0.0,0.0,0.0,1.0,0.1905,0.0,0.0,0.0,0.0,0.0,0.0
+nw,Pleurotus ostreatus,93.5,50.0,0.0,0,True,0.0,0.0,0.0,0.0,1.0,0.4643,0.0,0.0,0.0,0.0,0.0,0.0
+sw,Agaricus bisporus,86.0,50.0,3.0,0,True,0.8333,0.9792,1.0,1.0,1.0,1.0,0.9141,0.9583,1.0,1.0,1.0,1.0
+sw,Agaricus xanthodermus,86.0,50.0,3.0,0,True,0.8667,0.9438,1.0,1.0,1.0,0.8788,0.9091,0.9938,1.0,1.0,1.0,0.9394
+sw,Amanita phalloides,96.5,50.0,2.0,0,True,0.8489,0.75,0.9375,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+sw,Lentinula edodes,96.5,50.0,1.0,100,True,0.8182,1.0,1.0,1.0,1.0,0.6667,0.0,0.0,0.0,0.0,0.0,0.0
+sw,Pleurotus ostreatus,96.5,50.0,2.0,0,True,0.8788,1.0,1.0,1.0,1.0,0.8571,0.0,0.0,0.0,0.0,0.0,0.0
+blastn,Agaricus bisporus,87.5,50.0,7.5,0,True,0.803,0.9375,1.0,1.0,1.0,1.0,0.899,0.9444,1.0,1.0,1.0,1.0
+blastn,Agaricus xanthodermus,86.5,70.0,7.5,0,True,0.8727,0.9438,1.0,1.0,1.0,0.8788,0.9152,0.9938,1.0,1.0,1.0,0.9394
+blastn,Amanita phalloides,96.5,50.0,5.0,100,True,0.7348,0.7292,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+blastn,Lentinula edodes,96.5,65.0,3.0,100,True,0.8182,1.0,1.0,1.0,1.0,0.6667,0.0823,0.3571,0.0,0.0,0.0,0.0
+blastn,Pleurotus ostreatus,96.5,75.0,2.0,100,True,0.7811,1.0,1.0,1.0,1.0,0.8571,0.0572,0.0,0.0,0.0,0.0,0.0

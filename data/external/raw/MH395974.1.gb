@@ -1,0 +1,57 @@
+LOCUS       MH395974                 697 bp    DNA     linear   PLN 23-NOV-2026
+DEFINITION  Pleurotus pulmonarius culture ICMP:18166 strain ICMP 18166 voucher
+            PDD:66288 small subunit ribosomal RNA gene, partial sequence;
+            internal transcribed spacer 1, 5.8S ribosomal RNA gene, and
+            internal transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   MH395974
+VERSION     MH395974.1
+KEYWORDS    .
+SOURCE      Pleurotus pulmonarius
+  ORGANISM  Pleurotus pulmonarius
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 697)
+  AUTHORS   Weir,B.S., Park,D., Cooper,J.A. and Buchanan,P.K.
+  TITLE     Pleurotus in New Zealand
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 697)
+  AUTHORS   Weir,B.S., Park,D., Cooper,J.A. and Buchanan,P.K.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (28-MAY-2018) Mycology and Bacteriology, Bevan Weir's
+            shared submissions, 231 Morrin Road, St. Johns, Auckland 1072, New
+            Zealand
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..697
+                     /organism="Pleurotus pulmonarius"
+                     /mol_type="genomic DNA"
+                     /strain="ICMP 18166"
+                     /isolation_source="wood"
+                     /specimen_voucher="PDD:66288"
+                     /culture_collection="ICMP:18166"
+                     /db_xref="taxon:28995"
+                     /geo_loc_name="New Zealand: Auckland"
+                     /collection_date="19-Apr-1996"
+                     /collected_by="P.K. Buchanan"
+     misc_RNA        <1..>697
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 tagaggaagt aaaagtcgta acaaggtttc cgtaggtgaa cctgcggaag gatcattaat
+       61 gaattcacta tggagttgtt gctggcctct aggggcatgt gcacgcttca ctagtctttc
+      121 aaccacctgt gaacttttga tagatctgtg aagtcgtcct tcaagtcgtc agacttggtt
+      181 tgctgggatt taaacgtctc ggtgtgacaa cgcagtctat ttacttaaca caccccaaat
+      241 gtatgtctac gaatgtcatt taatgggcct tgtgcctata aaccataata caactttcaa
+      301 caacggatct cttggctctc gcatcgatga agaacgcagc gaaatgcgat aagtaatgtg
+      361 aattgcagaa ttcagtgaat catcgaatct ttgaacgcac cttgcgcccc ttggtattcc
+      421 gaggggcatg cctgtttgag tgtcattaaa ttctcaaact cacatttatt tgtgatgttt
+      481 ggattgttgg gggttgctgg ctgtaacaag tcggctcctc ttaaatgcat tagcaggact
+      541 tctcattgcc tctgcgcatg atgtgataat tatcactcat caatagcacg catgaataga
+      601 gtccagctct ctaatcgtcc gcaaggacaa tttgacaatt tgacctcaaa tcaggtagga
+      661 ctacccgctg aacttaagca tatcaataag cggagga
+//

@@ -1,0 +1,48 @@
+LOCUS       PP734678                 693 bp    DNA     linear   PLN 04-MAY-2024
+DEFINITION  Agaricus campestris voucher EF458 internal transcribed spacer 1,
+            partial sequence; 5.8S ribosomal RNA gene, complete sequence; and
+            internal transcribed spacer 2, partial sequence.
+ACCESSION   PP734678
+VERSION     PP734678.1
+KEYWORDS    .
+SOURCE      Agaricus campestris
+  ORGANISM  Agaricus campestris
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 693)
+  AUTHORS   Wu,Y. and Yu,Z.
+  TITLE     Investigation of dynamic changes in macrofungal diversity in Xixian
+            prefecture
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 693)
+  AUTHORS   Wu,Y. and Yu,Z.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (29-APR-2024) College of Forestry, Northwest A&F
+            University, No. 3, Taicheng Road, Xianyang, Shaanxi 712100, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..693
+                     /organism="Agaricus campestris"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="EF458"
+                     /db_xref="taxon:56157"
+     misc_RNA        <1..>693
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, and internal transcribed spacer 2"
+ORIGIN      
+        1 tgaggatcat tattgaatta tgtttctaga tgggttgtag ctggctctaa cgagtatgtg
+       61 cacgcctgtt tggacttcat tttcatccac ctgtgcacct attgtagtct ttggttgggt
+      121 atcgagaaag tggtcagcct atcagcactt gctggatgtg aagacttgca gggcgaaagc
+      181 tttgctgttt tttacatggc cacagagtcg tttactcacc agagtctatg ttattcatta
+      241 taccctattg aatgtcaccg aatgtcttta catgggctta tatgcctatg aaaaatgtaa
+      301 tacaactttc agcaacggat ctcttggctc tcgcatcgat gaagaacgca gcgaaatgcg
+      361 ataagtaatg tgaattgcag aattcagtga atcatcgaat ctttgaacgc atcttgcgct
+      421 ccttggtatt ccgaggagca tgcctgtttg agtgtcatta aattctcaac tctctgaaac
+      481 tattttgtaa aggagagctt ggattgtgga ggcttgctgg ccacttattg ggggtcagct
+      541 cctctgaaat gcattagcgg aaccgtttgc gatctgccac aagtgtgata aattatctac
+      601 actgacgagg gggattgctc tctgggttgt tcagcttcta attgtccctg tttcagagac
+      661 aacttcttga atgcttgacc tcaaatcagg tag
+//

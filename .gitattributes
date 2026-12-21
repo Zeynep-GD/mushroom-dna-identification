@@ -3,3 +3,6 @@
 /data/raw/supplementary/*.gb -text
 # Preserve the downloaded NCBI JSON bytes recorded in the P14 evidence manifest.
 /results/tables/p14_external/JD8T0GUF014-Alignment.json -text
+
+# Keep the original bytes of the independent evaluation records.
+/data/external/raw/*.gb -text

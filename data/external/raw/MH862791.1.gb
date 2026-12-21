@@ -1,0 +1,66 @@
+LOCUS       MH862791                 679 bp    DNA     linear   PLN 12-SEP-2018
+DEFINITION  Pleurotus ostreatus strain CBS 102510 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   MH862791
+VERSION     MH862791.1
+DBLINK      BioProject: PRJNA422523
+KEYWORDS    .
+SOURCE      Pleurotus ostreatus (oyster mushroom)
+  ORGANISM  Pleurotus ostreatus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 679)
+  AUTHORS   Vu,D., Groenewald,M., de Vries,M., Gehrmann,T., Stielow,B.,
+            Eberhardt,U., Al-Hatmi,A., Groenewald,J.Z., Cardinali,G.,
+            Houbraken,J., Boekhout,T., Crous,P.W., Robert,V. and Verkley,G.J.M.
+  TITLE     Large-scale generation and analysis of filamentous fungal DNA
+            barcodes boosts coverage for kingdom fungi and reveals thresholds
+            for fungal species and higher taxon delimitation
+  JOURNAL   Stud. Mycol. 92, 135-154 (2019)
+   PUBMED   29955203
+REFERENCE   2  (bases 1 to 679)
+  AUTHORS   Vu,D., Groenewald,M., De Vries,M., Gehrmann,T., Stielow,B.,
+            Eberhard,U., Al-Hatmi,A.M., Groenewald,J.Z., Cardinali,G.,
+            Boekhout,T., Crous,P., Robert,V. and Verkleij,G.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-DEC-2017) Bioinformatics group, Westerdijk Fungal
+            Biodiversity Institute, Upsalalaan, Utrecht 3584CT, Netherlands
+COMMENT     This submission replaces the Targeted Locus Study (TLS) project
+            KBUW00000000, which included the individual sequences
+            KBUW01000001-KBUW01024118.
+            
+            ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..679
+                     /organism="Pleurotus ostreatus"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 102510"
+                     /culture_collection="CBS:102510"
+                     /db_xref="taxon:5322"
+                     /geo_loc_name="Austria"
+                     /identified_by="No. 6689-8"
+                     /note="CBS sequencing project; Type status: Epitype of
+                     Agaricus ostreatus Jacq."
+     misc_RNA        <1..>679
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 cgtaacaagg tttccgtagg tgaacctgcg gaaggatcat taatgaattc actatggagt
+       61 tgttgctggc ctctaggggc atgtgcacgc ttcactagtc tttcaaccac ctgtgaactt
+      121 ttgatagatc tgtgaagtcg tctttcaagt cgtcagactt ggtgtgctgg gatttaaacg
+      181 tctcggtgtg acaacgcagt ctatttactt aacacacccc aaatgtatgt ctacgaatgt
+      241 catttaatgg gccttgtgcc tataaaccat aatacaactt tcaacaacgg atctcttggc
+      301 tctcgcatcg atgaagaacg cagcgaaatg cgataagtaa tgtgaattgc agaattcagt
+      361 gaatcatcga atctttgaac gcaccttgcg ccccttggta ttccgagggg catgcctgtt
+      421 tgagtgtcat taaattctca aactcacttt ggttttttcc aattgtgatg tttggattgt
+      481 tgggggctgc tggccttgac aggtcggctc ctcttaaatg cattagcagg acttctcatt
+      541 gcctctgcgc atgatgtgat aattatcact catcaatagc acgcatgaat agagtccagc
+      601 tctctaatcg tccgcaagga caatttgaca atttgacctc aaatcaggta ggactacccg
+      661 ctgaacttaa gcatatcaa
+//

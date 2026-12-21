@@ -36,10 +36,12 @@ def test_navigation_and_saved_analysis_views():
     at.radio(key="page").set_value("Algorithm Comparison").run()
     assert list(at.dataframe[0].value["Accuracy (%)"]) == [100, 100, 100]
     at.selectbox(key="bench_scheme").set_value("LOHO")
-    at.selectbox(key="bench_policy").set_value("Fixed application policy")
+    at.selectbox(key="bench_policy").set_value("Fixed baseline policy (95/80/1)")
     at.selectbox(key="bench_length").set_value(25).run()
     assert at.dataframe[0].value["Accuracy (%)"].round(2).tolist() == [0, 98.57, 100]
     assert at.dataframe[1].value["unknown"].sum() == 70
+    assert at.tabs[1].label == "Independent test"
+    assert set(at.tabs[1].dataframe[0].value["Policy"]) == {"Baseline", "Calibrated"}
     assert not at.exception and not at.error
 
 
@@ -89,6 +91,8 @@ def test_full_and_partial_demo_compare_all_and_preserve_runs():
     assert partial["Status"].iloc[:2].tolist() == ["UNKNOWN", "IDENTIFIED"]
     assert pd.isna(partial["Predicted species"].iloc[0])
     assert "49.92% < 95%" in at.info[0].value
+    at.radio(key="decision_policy").set_value("Custom").run()
+    assert not at.dataframe and not at.exception
     at.number_input[0].set_value(96.0).run()
     assert not at.dataframe and not at.exception
 
@@ -107,6 +111,7 @@ def test_ambiguous_and_unavailable_blast_are_distinct(monkeypatch):
     monkeypatch.setattr(identification, "find_program", missing)
     at = app()
     at.text_area[0].set_value("acgttgca")
+    at.radio(key="decision_policy").set_value("Baseline")  # no minimum length
     at.selectbox(key="dna_algorithm").set_value("Compare All").run()
     at.button(key="run_identification").click().run()
     assert at.dataframe[0].value["Status"].tolist() == ["AMBIGUOUS", "AMBIGUOUS", "UNAVAILABLE"]

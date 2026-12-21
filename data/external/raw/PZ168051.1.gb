@@ -1,0 +1,51 @@
+LOCUS       PZ168051                 889 bp    DNA     linear   PLN 24-MAR-2026
+DEFINITION  Agaricus campestris voucher NSK 1017016 small subunit ribosomal RNA
+            gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PZ168051
+VERSION     PZ168051.1
+KEYWORDS    .
+SOURCE      Agaricus campestris
+  ORGANISM  Agaricus campestris
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 889)
+  AUTHORS   Vlasenko,V.A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (19-MAR-2026) Laboratory of Mycology, Algology and
+            Lichenology, CSBG SB RAS, Zolotodolinskaya 101, Novosibirsk,
+            Novosibirsk Region 630090, Russia
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..889
+                     /organism="Agaricus campestris"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="NSK 1017016"
+                     /db_xref="taxon:56157"
+                     /geo_loc_name="Russia: Republic of Altai"
+                     /collection_date="20-Aug-2019"
+     misc_RNA        <1..>889
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 aaagtcgtaa caaggtttcc gtaggtgaac ctgcggaagg atcattattg aattatgttt
+       61 ctagatgggt tgtagctggc tctttggagc atgtgcacgc ctgtttggat ttcattttca
+      121 tccacctgtg cacctattgt agtctttggt ttgggtattg aggaagtggt cagtctatca
+      181 gcatttgctg gatatgagga gtttgcagtg tgaaagcatt gctgtccttt acttggccat
+      241 ggagtctttt gcctgcccag agtctatgtc attcattata ccctgtcgaa tgttatcgaa
+      301 tgtctttaca tgggctttca tgcctatgaa aattataata caactttcag caacggatct
+      361 cttggctctc gcatcgatga agaacgcagc gaaatgcgat aagtaatgtg aattgcagaa
+      421 ttcagtgaat catcgaatct ttgaacgcat cttgcgctcc ttggtactcc gaggagcatg
+      481 cctgtttgag tgtcattaaa ttctcaactc tcttatactt tgttgtgtag gagggcttgg
+      541 attgtggagg tttgctggca acttgtttgc ggtcagctcc tctgaaatgc attagcggaa
+      601 ccgtttgcga tctgccacaa gtgtgataaa ctatctacac tggcgagggg attgctctct
+      661 gtgttgttca gcttctaatc gtctcagttt gagacaattt tttgaatact tgacctcaaa
+      721 tcaggtagga ctacccgctg aacttaagca tatcaataag cggaggaaaa gaaactaaca
+      781 aggattcccc tagtaactgc gagtgaagcg ggaaaagctc aaatttaaaa tctggcggtc
+      841 tctggccgtc cgagttgtaa tctagagaag taatgcccgt gctggaccg
+//

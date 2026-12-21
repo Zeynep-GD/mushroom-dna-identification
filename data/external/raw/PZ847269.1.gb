@@ -1,0 +1,50 @@
+LOCUS       PZ847269                 690 bp    DNA     linear   PLN 24-AUG-2026
+DEFINITION  Galerina marginata voucher MQ24a-HRL4646 internal transcribed
+            spacer region, partial sequence.
+ACCESSION   PZ847269
+VERSION     PZ847269.1
+KEYWORDS    .
+SOURCE      Galerina marginata
+  ORGANISM  Galerina marginata
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Galerinaceae; Galerina.
+REFERENCE   1  (bases 1 to 690)
+  AUTHORS   Landry,J., Lebeuf,R. and Lambert,H.
+  TITLE     Mycoquebec study on macrofungal diversity
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 690)
+  AUTHORS   Landry,J., Lebeuf,R. and Lambert,H.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (17-AUG-2026) Research, Mycoquebec, 1313 rue
+            Louis-Francoeur, Quebec, QC G1Y1N7, Canada
+FEATURES             Location/Qualifiers
+     source          1..690
+                     /organism="Galerina marginata"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="MQ24a-HRL4646"
+                     /db_xref="BOLD:MQDIV575-24.ITS"
+                     /db_xref="taxon:109633"
+                     /geo_loc_name="Canada: Quebec, Kegaska, Route de
+                     l'aeroport"
+                     /lat_lon="50.19506 N 61.26455 W"
+                     /collection_date="06-Sep-2024"
+                     /collected_by="R. Lebeuf, A. Paul & J.P. Turgon"
+                     /PCR_primers="fwd_seq: cttggtcatttagaggaagtaa, rev_seq:
+                     tcctccgcttattgatatgc"
+     misc_RNA        <1..>690
+                     /note="internal transcribed spacer region"
+ORIGIN      
+        1 aagtcgtaac aaggtttccg taggtgaacc tgcggaagga tcattattga atgaacttga
+       61 cgtggttgtc gctggccctc tcgagggtat gtgcacgccc gtcatcttta tctttccacc
+      121 tgtgcacact ttgtagactt gaatagtatt ttctgaggca actcagtcgg gaggattgct
+      181 ggtattatca gctctccttg cattattcaa gcctatgttt tcatataccc caaaaatgta
+      241 acagaatgta tcattgggcc ttgtgcctat aaactatata caactttcag caacggatct
+      301 cttggctctc gcatcgatga agaacgcagc gaaatgcgat aagtaatgtg aattgcagaa
+      361 ttcagtgaat catcgaatct ttgaacgcac cttgcgctcc ttggtattcc gaggagcatg
+      421 cctgtttgag tgtcattaaa ttctcaacct tatcagtttt cacaaattgt taatggtttg
+      481 gacttggggg ttttttgctg gcttcgtcaa gaggtctgct ccccttaaat gtattagccg
+      541 gtacccgtgt ggagtcgtct attggtgtga taattatcta cgccgtgggc cttcacttta
+      601 aatggattgt actgcttcta accgtctgtt aagtcggaca aataatgaca atttgacctc
+      661 aaatcaggta ggactacccg ctgaacttaa
+//

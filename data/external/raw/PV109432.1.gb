@@ -1,0 +1,55 @@
+LOCUS       PV109432                 717 bp    DNA     linear   PLN 19-MAR-2026
+DEFINITION  Agaricus subrufescens strain CIRM-BRFM 3146 internal transcribed
+            spacer 1, partial sequence; 5.8S ribosomal RNA gene and internal
+            transcribed spacer 2, complete sequence; and large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   PV109432
+VERSION     PV109432.1
+KEYWORDS    .
+SOURCE      Agaricus subrufescens
+  ORGANISM  Agaricus subrufescens
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Agaricus.
+REFERENCE   1  (bases 1 to 717)
+  AUTHORS   Navarro,D., Chaduli,D., Heilmann,C., Taussac,S., Albert,Q. and
+            Favel,A.
+  TITLE     ITS sequences from the Biological Resource Centre CIRM-CF
+            (www.cirm-fungi.fr) - From start to 2024
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 717)
+  AUTHORS   Navarro,D., Chaduli,D., Heilmann,C., Taussac,S., Albert,Q. and
+            Favel,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-FEB-2025) CIRM-CF, UMR 1163 BBF, INRAE, 163 av de
+            Luminy, Polytech Genie biologique, CP925, Marseille 13009, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..717
+                     /organism="Agaricus subrufescens"
+                     /mol_type="genomic DNA"
+                     /strain="CIRM-BRFM 3146"
+                     /culture_collection="CIRM-CF:3146"
+                     /db_xref="taxon:87252"
+                     /geo_loc_name="Thailand"
+                     /collection_date="2020"
+     misc_RNA        <1..>717
+                     /product="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 ggaaggatca ttattgaatt atgtttctag ataggttgta gctggctctt tagagcatgt
+       61 gcacgcctgt ttggacttca ttttcatcca cctgtgcacc tattgtagtc tttggttggg
+      121 ttaggaggaa gtggccactg tgtcagcatc tgctggatgt gaggacttgc attgtgaaag
+      181 ctttgctgtc cttgatgtga tcatggaatc tctttctcac tagagtctat gtcactcatt
+      241 ataccctgtc gaatgtcatt gaatgtcttt acatgggctt atatgcctat gaaaattgta
+      301 atacaacttt cagcaacgga tctcttggct ctcgcatcga tgaagaacgc agcgaaatgc
+      361 gataagtaat gtgaattgca gaattcagtg aatcatcgaa tctttgaacg catcttgcgc
+      421 tccttggtat tccgaggagc atgcctgttt gagtgtcatt aaattctcaa ctctcttcta
+      481 ctttttgtga aagagagctt ggactgtgga ggcttgctgg ccactttttg gggtcagctc
+      541 ctctgaaatg cattagcgga accgtttgcg atctgccaca agtgtgataa gttatctaca
+      601 ctggcgaggg gattgctctc tgtaatgttc agcttctaat tgtctctact ttgtgagact
+      661 acttttgaat gcttgacctc aaatcaggta ggactacccg ctgaacttaa gcatatc
+//

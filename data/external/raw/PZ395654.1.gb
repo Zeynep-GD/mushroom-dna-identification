@@ -1,0 +1,57 @@
+LOCUS       PZ395654                1050 bp    DNA     linear   PLN 18-MAY-2026
+DEFINITION  Amanita verna voucher M24#11 small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and
+            large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   PZ395654
+VERSION     PZ395654.1
+KEYWORDS    .
+SOURCE      Amanita verna (spring destroying angel)
+  ORGANISM  Amanita verna
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 1050)
+  AUTHORS   Oliveira,P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (12-MAY-2026) Biology, University of Evora, Colegio da
+            Mitra, Apartado 94, Evora 7002-554, Portugal
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1050
+                     /organism="Amanita verna"
+                     /mol_type="genomic DNA"
+                     /host="mixed Quercus suber and Quercus rotundifolia"
+                     /specimen_voucher="M24#11"
+                     /db_xref="taxon:112270"
+                     /geo_loc_name="Portugal: Alentejo Central, Evora, Nossa
+                     Senhora da Tourega"
+                     /lat_lon="38.5268 N 8.0188 W"
+                     /collection_date="04-Apr-2024"
+                     /collected_by="Paulo Oliveira"
+     misc_RNA        <1..>1050
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 cgttttaagt tccccncctt tgtacacacc gcccgtcgct actaccgatt gaatggctta
+       61 gtgaggtctc cagattggct tcggggagcc ggcaacggca ctttgttgct gagaagctga
+      121 tcaaacttgg tcatttagag gaagtaaaag tcgtaacaag gtttccgtag gtgaacctgc
+      181 ggaaggatca ttaatgaaat gaaccttgag actgttgctg gcccctctgg ggcatgtgca
+      241 cgtctctggt cattaccaat tccacctgtg cacacttgta gacacttggg aatgagagac
+      301 tttgaccggt ctcttgagat gttgaaatct gggtgtctat gccattttat caaacactag
+      361 ttgcatgttt atagaatgat aatttgatta aatataaagt acaactttca acaacggatc
+      421 tcttggctct cgcatcgatg aagaacgcag cgaaatgcga taagtaatgt gaattgcaga
+      481 attcagtgaa tcatcgaatc tttgaacgca ccttgcgctc cttggcattc cgaggagcat
+      541 gcctgtttga gtgtcattaa attctcaaga cctgtctgct ttttgatagg tattggattt
+      601 tgggagttgc aggctgtttc agatagcctt gctctccttg aatgtattag tggagatata
+      661 aagccattga actccattgg tgtgataaac ctatcaatgc caggagtaat gtcacttctc
+      721 tctgctgtct aaccaactgt ctgtaaataa aataaaatgg acagcttgac caacttgacc
+      781 tcaaatcagg taggactacc cgctgaactt aagcatatca ataagcggag gaaaagaaac
+      841 taacaaggat tcccctagta actgcgagtg aagcgggaaa agctcaaatt taaaatctgg
+      901 cagatgtttg tctgtccgag ttgtaaccta gagaagtgta acctgtgctg gaccgtgtac
+      961 aagtctcttg gacatagagc atcatagagg gtgggaatcc cgtctttgac atggactacc
+     1021 agtgcattgn ggttgcgcac tcaacgagtc
+//

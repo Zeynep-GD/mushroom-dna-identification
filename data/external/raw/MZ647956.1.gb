@@ -1,0 +1,56 @@
+LOCUS       MZ647956                 730 bp    DNA     linear   PLN 01-APR-2022
+DEFINITION  Amanita phalloides voucher Khovpachev-A3b small subunit ribosomal
+            RNA gene, partial sequence; internal transcribed spacer 1, 5.8S
+            ribosomal RNA gene, and internal transcribed spacer 2, complete
+            sequence; and large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   MZ647956
+VERSION     MZ647956.1
+KEYWORDS    .
+SOURCE      Amanita phalloides
+  ORGANISM  Amanita phalloides
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 730)
+  AUTHORS   Kalinina,L.B., Volobuev,S.V., Khovpachev,A.A., Tomchin,D.A.,
+            Palomozhnykh,E.A., Bolshakov,S.Y. and Shakhova,N.V.
+  TITLE     Amanita phalloides in the North-West of European Russia
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 730)
+  AUTHORS   Volobuev,S.V.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (28-JUL-2021) Lab. of Systematics and Geography of Fungi,
+            Komarov Botanical Institute of the Russian Academy of Sciences,
+            Professor Popov str., 2, Saint Petersburg 197376, Russia
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..730
+                     /organism="Amanita phalloides"
+                     /mol_type="genomic DNA"
+                     /isolation_source="basidiocarp"
+                     /specimen_voucher="Khovpachev-A3b"
+                     /db_xref="taxon:67723"
+                     /geo_loc_name="Russia: Saint-Petersburg"
+                     /collection_date="20-Sep-2020"
+                     /collected_by="Alexey Khovpachev"
+     misc_RNA        <1..>730
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gtaggtgaac ctgcggaagg atcattaatg aaatgaaccc ttgagggctg tcgctggccc
+       61 ctctggggca tgtgcacgtc tctggtcatt accaattcca cctgtgcaca cttgtagaca
+      121 cttgggaatg agagaccttg accagtctct tgagaagttg aaaatctggg tgtctatgcc
+      181 attttattaa acactagttg catgtttata gaatgatgat ttgattaaat ataaagtaca
+      241 actttcaaca acggatctct tggctctcgc atcgatgaag aacgcagcga aatgcgataa
+      301 gtaatgtgaa ttgcagaatt cagtgaatca tcgaatcttt gaacgcacct tgcgctcctt
+      361 ggcattccga ggagcatgcc tgtttgagtg tcattaaatt ctcaagacct gtctgctttt
+      421 ttgataggta ttggattttt gggggttgca ggctgtttca aataaaaata gccttgctct
+      481 ctttgaatgt attagtggag aaaagccatt gaactccatt ggtgtgataa aacctatcaa
+      541 tgccaggagc aatatcactt ctctctgctg tctaactgtg actgtctgta taaatttata
+      601 tggatgggga caacttgacc aacttgacct caaatcaggt aggactaccc gctgaactta
+      661 agcatatcaa taagcggagg aaaagaaact aacaaggatt cccctagtaa ctgcgagtga
+      721 agcgggaaaa
+//

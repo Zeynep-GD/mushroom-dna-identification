@@ -39,3 +39,20 @@ MIN_IDENTITY_PCT = 95.0
 MIN_QUERY_COVERAGE_PCT = 80.0
 # NW/SW use normalized rank-score points. BLAST uses a relative bit-score lead (%).
 MIN_MARGIN = 1.0
+
+# Decision policy of the application per method, as (minimum identity %, minimum
+# query coverage %, minimum margin, minimum query length bp). The values above are
+# the baseline; see docs/evaluation_v2.md for how these were chosen.
+APPLICATION_POLICIES = {
+    "nw": (95.0, 80.0, 1.0, 50),
+    "sw": (96.5, 80.0, 1.5, 50),
+    "blastn": (96.5, 80.0, 7.5, 50),
+}
+# Below this length the application warns that a match may only cover conserved DNA.
+SHORT_QUERY_WARNING_BP = 400
+
+# Size limits for interactive queries, checked before any alignment. One NW or SW
+# matrix needs 8 bytes per cell, so an unlimited query could exhaust memory.
+MAX_QUERY_LENGTH_BP = 5000
+MAX_UPLOAD_BYTES = 1_048_576
+MAX_UPLOAD_RECORDS = 100

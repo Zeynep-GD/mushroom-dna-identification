@@ -1,0 +1,56 @@
+LOCUS       PP152353                 659 bp    DNA     linear   PLN 23-JAN-2024
+DEFINITION  Amanita virosa isolate 171 internal transcribed spacer 1, partial
+            sequence; 5.8S ribosomal RNA gene and internal transcribed spacer
+            2, complete sequence; and large subunit ribosomal RNA gene, partial
+            sequence.
+ACCESSION   PP152353
+VERSION     PP152353.1
+KEYWORDS    .
+SOURCE      Amanita virosa (European destroying angel)
+  ORGANISM  Amanita virosa
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 659)
+  AUTHORS   Hintikka,T., Andersson,M.A., Lundell,T., Marik,T., Kredics,L.,
+            Mikkola,R., Andersson,M.C., Kurnitski,J. and Salonen,H.
+  TITLE     Screening of toxicity of fungal extracts and metabolites,
+            xenobiotic chemicals and indoor dusts with in vitro and ex vivo
+            bioassay methods
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 659)
+  AUTHORS   Hintikka,T., Andersson,M.A., Lundell,T., Marik,T., Kredics,L.,
+            Mikkola,R., Andersson,M.C., Kurnitski,J. and Salonen,H.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (18-JAN-2024) Department of Microbiology, University of
+            Szeged, Kozep fasor 52, Szeged 6726, Hungary
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..659
+                     /organism="Amanita virosa"
+                     /mol_type="genomic DNA"
+                     /isolate="171"
+                     /db_xref="taxon:78357"
+                     /geo_loc_name="Finland: Mantsala"
+                     /lat_lon="60.46120 N 25.29100 E"
+                     /collection_date="09-Sep-2017"
+                     /collected_by="Tuomas Hintikka"
+     misc_RNA        <1..>659
+                     /note="contains internal transcribed spacer 1, 5.8S
+                     ribosomal RNA, internal transcribed spacer 2, and large
+                     subunit ribosomal RNA"
+ORIGIN      
+        1 tgcggaagga tcattactga aatgaacctt gaggctgttg ctggcccatc tgggcatgtg
+       61 cacgtctctg gtcattacca attccacctg tgcacacact tgtagacact tgggaatgag
+      121 agactttgac cagtctcttg agagatttca tatctgggtg tctatgcctt tttattacac
+      181 actagttgca tgtttataga atgatgattt gattaaatat aaaatacaac tttcaacaac
+      241 ggatctcttg gctctcgcat cgatgaagaa cgcagcgaaa tgcgataagt aatgtgaatt
+      301 gcagaattca gtgaatcatc gaatctttga acgcaccttg cactccttgg cattccgagg
+      361 agcatgcctg tttgagtgtc attaacatct caagacctgt ctgtttttga taggtattgg
+      421 atttttgggg gtttgcaggc tgtttcagat agcttgctct ccttgaatgt attagtggag
+      481 aaagagccat tgaactccat tggtgtgata aaatctatca atgccaggag ccatgttagt
+      541 tctctctgct gtctaaccgc taacagttgt ctgtaaaaaa aatggacaac ttgaccaact
+      601 tgacctcaaa tcaggtagga ctacccgctg aacttaagca tatcaataag cggaggaag
+//

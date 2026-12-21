@@ -1,0 +1,63 @@
+LOCUS       OM967459                 764 bp    DNA     linear   PLN 23-JUN-2022
+DEFINITION  Amanita verna strain Salviati small subunit ribosomal RNA gene,
+            partial sequence; internal transcribed spacer 1, 5.8S ribosomal RNA
+            gene, and internal transcribed spacer 2, complete sequence; and
+            large subunit ribosomal RNA gene, partial sequence.
+ACCESSION   OM967459
+VERSION     OM967459.1
+KEYWORDS    .
+SOURCE      Amanita verna (spring destroying angel)
+  ORGANISM  Amanita verna
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 764)
+  AUTHORS   Alvarado,P., Gasch-Illescas,A., Morel,S., Dagher-Kharrat,M.B.,
+            Moreno,G., Manjon,J.L., Carteret,X., Bellanger,J.M., Rapior,S.,
+            Gelardi,M. and Moreau,P.A.
+  TITLE     Amanita Section Phalloideae Species in the Mediterranean Basin:
+            Destroying Angels Reviewed
+  JOURNAL   Biology (Basel) 11 (5), 770 (2022)
+   PUBMED   35625498
+REFERENCE   2  (bases 1 to 764)
+  AUTHORS   Alvarado,P., Gasch,A., Morel,S., Dagher-Kharrat,M.B., Moreno,G.,
+            Manjon,J.L., Carteret,X., Bellanger,J.-M., Rapior,S., Gelardi,M.
+            and Moreau,P.-A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (11-MAR-2022) submissions, ALVALAB, Dr. Fernando Bongera,
+            Severo Ochoa S1.04, Oviedo 33006, Spain
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..764
+                     /organism="Amanita verna"
+                     /mol_type="genomic DNA"
+                     /strain="Salviati"
+                     /isolation_source="in a forest of Pinus pinea and Quercus
+                     ilex"
+                     /specimen_voucher="ALV21204"
+                     /db_xref="taxon:112270"
+                     /geo_loc_name="Italy: Tuscany, Pisa, Vecchiano, San Piero
+                     a Grado, Tenuta di Salviati"
+                     /collection_date="17-May-2019"
+                     /collected_by="Marco Raumi"
+     misc_RNA        <1..>764
+                     /note="contains small subunit ribosomal RNA, internal
+                     transcribed spacer 1, 5.8S ribosomal RNA, internal
+                     transcribed spacer 2, and large subunit ribosomal RNA"
+ORIGIN      
+        1 gtaaaagtcg taacaaggtt tccgtaggtg aacctgcgga aggatcatta atgaaatgaa
+       61 ccttgagact gttgctggcc cctctggggc atgtgcacgt ctctggtcat taccaattcc
+      121 acctgtgcac acttgtagac acttgggaat gagagacttt gaccggtctc ttgagatgtt
+      181 gaaatctggg tgtctatgcc attttatcaa acactagttg catgtttata gaatgataat
+      241 ttgattaaat ataaagtaca actttcaaca acggatctct tggctctcgc atcgatgaag
+      301 aacgcagcga aatgcgataa gtaatgtgaa ttgcagaatt cagtgaatca tcgaatcttt
+      361 gaacgcacct tgcgctcctt ggcattccga ggagcatgcc tgtttgagtg tcattaaatt
+      421 ctcaagacct gtctgctttt tgataggtat tggattttgg gagttgcagg ctgtttcaga
+      481 tagccttgct ctccttgaat gtattagtgg agatataaag ccattgaact ccattggtgt
+      541 gataaaccta tcaatgccag gagtaatgtc acttctctct gctgtctaac caactgtctg
+      601 taaataaaat aaaatggaca gcttgaccaa cttgacctca aatcaggtag gactacccgc
+      661 tgaacttaag catatcaata agcggaggaa aagaaactaa caaggattcc cctagtaact
+      721 gcgagtgaag cgggaaaagc tcaaatttaa aatctggcag atgt
+//

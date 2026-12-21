@@ -20,6 +20,8 @@ DATABASE_NAME = "references"
 # regions stay unmasked, so all methods compare the same bases.
 BLASTN_OPTIONS = ["-task", "blastn", "-strand", "plus", "-dust", "no", "-evalue", "10",
                   "-max_target_seqs", "5000", "-num_threads", "1"]  # fmt: skip
+# A search of this small library takes well under a second.
+BLAST_TIMEOUT_SECONDS = 120
 OUTPUT_FIELDS = "qseqid sseqid nident length qstart qend slen sstart send evalue bitscore"
 
 
@@ -86,15 +88,19 @@ def run_program(name: str, arguments: list[str], directory: Path, text: str) -> 
     """
     environment = {**os.environ, "BLAST_USAGE_REPORT": "false"}
     environment.pop("BLASTDB", None)  # never fall back to a database elsewhere
-    completed = subprocess.run(
-        [find_program(name), *arguments],
-        cwd=directory,
-        input=text,
-        capture_output=True,
-        encoding="utf-8",
-        errors="replace",
-        env=environment,
-    )
+    try:
+        completed = subprocess.run(
+            [find_program(name), *arguments],
+            cwd=directory,
+            input=text,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            env=environment,
+            timeout=BLAST_TIMEOUT_SECONDS,
+        )
+    except subprocess.TimeoutExpired as error:
+        raise BlastError(f"{name} did not finish within {BLAST_TIMEOUT_SECONDS} seconds.") from error
     if completed.returncode != 0:
         raise BlastError(f"{name} failed: {completed.stderr.strip()}")
     return completed.stdout
