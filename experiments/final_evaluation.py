@@ -97,8 +97,9 @@ def summarise(rows: pd.DataFrame, subsets: dict[str, pd.Series]) -> list[dict]:
 
 
 def main() -> None:
-    if RESULT.exists():
-        raise SystemExit(f"{RESULT.name} already exists. The independent test is run once.")
+    existing = sorted(OUTPUT.glob("independent_test_*"))
+    if existing:  # also catches a run that stopped half way
+        raise SystemExit(f"{existing[0].name} already exists. The independent test is run once.")
     records = load_reference_records()
     queries, seen_barcode, same_genus = evaluation_queries(records)
     matcher = Matcher(records, [q.sequence for q in queries])

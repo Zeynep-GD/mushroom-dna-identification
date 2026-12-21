@@ -52,6 +52,11 @@ Tam ITS / parça ayrımı (her tür eşit ağırlıklı):
 
 NW tam ITS: bilinen %97.5, dış yanlış kabul %25.0 (eski ve yeni aynı).
 
+Dikkat: yüzdeler her türe eşit ağırlık verir, sayılar ise ham sayımdır. CSV'deki
+`wilson_low/high` aralığı ham sayıma aittir (ör. SW yeni, dış tam ITS: ağırlıklı
+%16.7; ham 10/55 = %18.2, Wilson %10.2–30.3). `low95/high95` ağırlıklı orana ait
+bootstrap aralığıdır.
+
 Ready text:
 
 > On 95 GenBank records that played no part in threshold selection, the calibrated
@@ -66,7 +71,7 @@ Ready text:
 | --- | --- |
 | *Pleurotus eryngii* → *P. ostreatus* | Neredeyse her sorguda (SW %98, BLAST %97). Tam ITS identity %97.8–98.1 |
 | *Pleurotus pulmonarius* → *P. ostreatus* | SW %71, BLAST %55. Tam ITS identity %96.9–97.3 |
-| *Amanita verna*, *A. virosa* → *A. phalloides* | Yalnız parçalarda (%19–42). Tam ITS %91–93 ile reddediliyor |
+| *Amanita verna*, *A. virosa* → *A. phalloides* | Yalnız parçalarda (%20–46). Tam ITS %91–93 ile reddediliyor |
 | *Lentinula novae-zelandiae* → *L. edodes* | %38 (tek kayıt) |
 | Farklı cinsler (*Boletus*, *Galerina*) | Neredeyse hiç; tek istisna: bir *Galerina marginata* parçası BLAST'ta *P. ostreatus* |
 
@@ -76,10 +81,15 @@ da oluyor). Uygulama tüketim güvenliği belirlemez uyarısı korunmalı.
 Ready text:
 
 > Almost all false acceptances involve a congener of a library species. Full-length
-> ITS of *Pleurotus eryngii* is 97.8–98.1% identical to the *P. ostreatus*
-> references, so no threshold that still accepts genuine *P. ostreatus* sequences
-> can be relied on to reject it. A name therefore means "closest match in this
-> five-species library", not confirmed species.
+> ITS of *Pleurotus eryngii* was 97.8–98.1% identical to the *P. ostreatus*
+> references, above the 96.5% identity threshold. A name therefore means "closest
+> match in this five-species library", not confirmed species.
+
+Not: Bu test örnekleminde genuine *P. ostreatus* tam ITS'leri en az %98.6 idi; yani
+%98.5 gibi bir eşik bu iki grubu ayırırdı. Bunu **kullanmadık**, çünkü test sonucuna
+bakarak eşik seçmek testi geçersiz kılar; ayrıca tüm türlere uygulanırsa kütüphanedeki
+bazı gerçek *A. bisporus* sorgularını (en düşük %96.6) reddeder. Gelecek çalışma olarak
+yazılabilir.
 
 ## 5. Kalibrasyon neden bunu öngöremedi
 
@@ -88,7 +98,7 @@ dışında bırakılınca eşik 86–87.5'e iniyor ve dışarıda kalan tür ner
 kardeş türe atanıyor. Yani %96.5 eşiği tek bir çifte dayanıyor. Kalibrasyondaki
 "%5 sağlandı" sonucu (SW %4.3, BLAST %4.0) bağımsız testte tekrarlanmadı. Ayrıca
 kalibrasyonda havuzlanmış değer %5'in altında olsa da bazı tek uzunluklarda üstünde
-(ör. tür çıkarılınca 100 bp'de %22).
+(ör. SW'de tür çıkarılınca 100 bp'de 46/210 sorgu; ağırlıklı %24).
 
 ## 6. Raporda düzeltilmesi gereken eski ifadeler
 

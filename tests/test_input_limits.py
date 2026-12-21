@@ -22,3 +22,9 @@ def test_upload_with_too_many_records_is_rejected():
     text = "".join(f">r{i}\nACGT\n" for i in range(config.MAX_UPLOAD_RECORDS + 1))
     with pytest.raises(ValueError, match="records"):
         parse_upload(text.encode(), "many.fasta")
+
+
+def test_a_byte_order_mark_does_not_hide_a_record_from_the_limit():
+    text = "".join(f">r{i}\nACGT\n" for i in range(config.MAX_UPLOAD_RECORDS + 1))
+    with pytest.raises(ValueError, match="records"):
+        parse_upload(text.encode("utf-8-sig"), "bom.fasta")

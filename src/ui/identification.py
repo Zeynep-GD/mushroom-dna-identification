@@ -59,14 +59,12 @@ def check_query_length(sequence: str) -> str:
 def parse_upload(content: bytes, filename: str) -> dict[str, str]:
     if len(content) > config.MAX_UPLOAD_BYTES:
         raise ValueError(f"The file is too large. The limit is {config.MAX_UPLOAD_BYTES // 1024:,} KiB.")
-    if content.count(b">") > config.MAX_UPLOAD_RECORDS and (
-        sum(line.startswith(b">") for line in content.splitlines()) > config.MAX_UPLOAD_RECORDS
-    ):
-        raise ValueError(f"The file has more than {config.MAX_UPLOAD_RECORDS} records.")
     try:
-        text = content.decode("utf-8-sig")
+        text = content.decode("utf-8-sig")  # drops a byte-order mark before counting
     except UnicodeError as error:
         raise ValueError("Upload a FASTA file encoded as UTF-8.") from error
+    if sum(line.startswith(">") for line in text.splitlines()) > config.MAX_UPLOAD_RECORDS:
+        raise ValueError(f"The file has more than {config.MAX_UPLOAD_RECORDS} records.")
     return parse_fasta_text(text, source_name=filename)
 
 
