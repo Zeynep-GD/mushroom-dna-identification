@@ -23,10 +23,39 @@ Hazır cümleler rapor İngilizce olduğu için İngilizce yazıldı.
 50 bp altında kalibrasyon verisi olmadığı için ad verilmiyor. Deneyler %5 hedefi için
 daha uzun bir alt sınır gerektirmedi.
 
+### Margin birimi yönteme göre farklıdır
+
+Margin sütunundaki sayılar birbiriyle **karşılaştırılamaz**:
+
+- **NW ve SW:** en iyi iki *türün* rank score farkı, puan olarak.
+  `rank score = identity × query coverage / 100`; margin = `s1 − s2`.
+- **BLAST+:** en iyi iki türün bit-score farkının birinci türün skoruna oranı;
+  margin = `100 × (b1 − b2) / b1`. Ham bit score sorgu uzadıkça büyüdüğü için oran
+  kullanılır.
+
+Üç yöntemde de margin eşikten *kesin büyük* olmalıdır. İkinci tür hiç yoksa (BLAST+
+tek türe hit verirse) her margin geçilir. Eski politikadaki "1" de NW/SW için 1 puan,
+BLAST+ için %1'dir. Arayüzde Custom seçilirse girilen tek sayı her yöntemde kendi
+birimiyle uygulanır.
+
+Ready text:
+
+> The margin is measured differently by method. For NW and SW it is the difference
+> in rank score (identity × query coverage / 100) between the two best species, in
+> points. For BLAST+ it is the bit-score lead of the best species as a percentage of
+> its own bit score. The BLAST+ value of 7.5 therefore must not be compared with the
+> SW value of 1.5.
+
 ## 3. Bağımsız test (eşik seçiminde kullanılmayan 95 GenBank kaydı)
 
 40 kayıt kütüphanedeki beş türden, 55 kayıt kütüphanede olmayan 12 türden. Her kayıt
 tam ITS ve 12 parça (%25, %50, %75; baş, orta, son, sabit tohum) olarak sorgulandı.
+
+**1.235 sorgu, 1.235 bağımsız biyolojik kayıt değildir.** Sorgular 95 kayıttan
+türetildi (95 × 13 = 1.235; 40 kayıt → 520, 55 kayıt → 715). Aynı kaydın parçaları
+birbiriyle ilişkilidir. Raporda örneklem büyüklüğü olarak **95 kayıt** verilmeli;
+520 ve 715 "sorgu" olarak adlandırılmalı. Sorgu sayısına dayanarak istatistiksel
+anlamlılık iddia edilmemeli.
 
 Tüm sorgular üzerinden ham sayılar:
 
@@ -61,8 +90,10 @@ Ready text:
 
 > On 95 GenBank records that played no part in threshold selection, the calibrated
 > policy lowered the false acceptance of outside species from 29.1% to 22.4% (SW)
-> and from 32.0% to 19.6% (BLAST+) of 715 queries, while correct identification of
-> library species fell from 512 to 501 and from 513 to 499 of 520 queries. No
+> and from 32.0% to 19.6% (BLAST+) of 715 queries derived from 55 records (full ITS
+> and fragments; not independent observations), while correct identification of
+> library species fell from 512 to 501 and from 513 to 499 of 520 queries derived
+> from 40 records. No
 > library-species query was given a wrong name. The 5% target was not reached.
 
 ## 4. Yanlış kabul nereden geliyor
