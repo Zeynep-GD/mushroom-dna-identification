@@ -6,7 +6,7 @@ import streamlit as st
 import config
 from src.ui.common import METHOD_COLORS, METHOD_LABELS, NW_PARTIAL_NOTE, saved_table
 
-POLICIES = ("Nested calibration", "Fixed application policy")
+POLICIES = ("Nested calibration", "Fixed baseline policy (95/80/1)")
 METRICS = {
     "accuracy": "Accuracy (%)", "macro_precision": "Precision (%)", "macro_recall": "Recall (%)",
     "macro_f1": "F1 (%)", "mean_runtime_ms": "Mean ms",
@@ -44,7 +44,7 @@ def render() -> None:
     total = int(selected["n_samples"].iloc[0])
     decision = (
         "Thresholds were calibrated within each fold." if policy == POLICIES[0]
-        else "This benchmark applies the provisional full-ITS settings at each selected length."
+        else "The baseline thresholds 95% identity, 80% coverage and margin 1 are applied at every length."
     )
     st.caption(f"{total} queries per method · Internal evaluation. {decision}")
     display = selected[["Algorithm", *METRICS]].rename(columns=METRICS)
@@ -58,7 +58,7 @@ def render() -> None:
         "Ambiguous": st.column_config.NumberColumn(width=85),
         "Wrong name": st.column_config.NumberColumn(width=84),
     })
-    st.caption("Rates are percentages. Precision, recall and F1 are macro-averaged. Wrong and withheld names both lower accuracy.")
+    st.caption("Table rates are percentages; the chart below uses a 0 to 1 scale. Precision, recall and F1 are macro-averaged. Wrong and withheld names both lower accuracy.")
 
     classification, timing = st.columns(2, gap="large")
     chart = selected.assign(Method=selected["algorithm"].map({"nw": "NW", "sw": "SW", "blastn": "BLAST+"}))

@@ -14,9 +14,10 @@ REFERENCE_METADATA = config.PROCESSED_DATA_DIR / "metadata.csv"
 METHOD_LABELS = {"nw": "Needleman–Wunsch", "sw": "Smith–Waterman", "blastn": "BLAST+"}
 METHOD_COLORS = ["#236345", "#608E76", "#A16A3C"]
 NW_PARTIAL_NOTE = (
-    "Needleman–Wunsch aligns both sequences end to end. Every global alignment in the saved "
-    "partial-query benchmark fell below 95% identity because the denominator includes "
-    "gap columns. Query coverage was still 100%. Local methods can be more informative for fragments."
+    "Needleman–Wunsch aligns both sequences end to end, so a partial query is penalised for every "
+    "reference base it does not cover. Identity then stays near query length / reference length, "
+    "which also favours short references: the leading species itself can be wrong. "
+    "Use NW for full-length ITS."
 )
 
 
