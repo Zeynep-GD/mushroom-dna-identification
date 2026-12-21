@@ -100,7 +100,28 @@ kardeş türe atanıyor. Yani %96.5 eşiği tek bir çifte dayanıyor. Kalibrasy
 kalibrasyonda havuzlanmış değer %5'in altında olsa da bazı tek uzunluklarda üstünde
 (ör. SW'de tür çıkarılınca 100 bp'de 46/210 sorgu; ağırlıklı %24).
 
-## 6. Raporda düzeltilmesi gereken eski ifadeler
+## 6. Yeni politikanın bedeli ve diğer dayanıklılık deneyleri
+
+Kütüphane tam ITS dizilerine kontrollü hata eklendi (substitution, insertion, deletion;
+3 tohum). Bilinen türün doğru adlandırılma oranı (üç hata türünün ortalaması):
+
+| Hata oranı | %0.5 | %1 | %2 | %3 | %5 |
+| --- | --- | --- | --- | --- | --- |
+| SW eski | 100 | 100 | 97.0 | 94.4 | 29.6 |
+| SW yeni | 96.7 | 96.7 | 91.7 | 80.1 | 0 |
+| BLAST eski | 100 | 100 | 97.0 | 94.4 | 12.4 |
+| BLAST yeni | 96.7 | 96.1 | 91.7 | 75.1 | 0 |
+| NW (değişmedi) | 100 | 100 | 97.0 | 93.3 | 26.6 |
+
+Yani %96.5 eşiği düşük kaliteli okumaları (yaklaşık %3 ve üstü hata) belirgin biçimde
+daha sık reddeder. Bunlar yanlış ada dönüşmez: hiçbir koşulda yanlış tür adı çıkmadı.
+
+- Şüpheli kayıt QB044644.1 geri eklenince (71 kayıt) diğer sorguların sonucu değişmedi;
+  yalnız kaydın kendisi adlandırılmadı.
+- Süre (tek tam ITS, 70 referans, bu bilgisayar, iki koşu): NW ve SW yaklaşık 0.7–1.0 s,
+  BLAST+ yaklaşık 50–80 ms; BLAST veritabanı kurulumu ayrıca yaklaşık 40–50 ms.
+
+## 7. Raporda düzeltilmesi gereken eski ifadeler
 
 | Konu | Yeni ifade |
 | --- | --- |
@@ -110,7 +131,7 @@ kalibrasyonda havuzlanmış değer %5'in altında olsa da bazı tek uzunluklarda
 | Biopython kontrolü | Aktif kütüphanede yöntem başına 528 çift, hepsi eşit skor |
 | Yöntem sıralaması | "En iyi algoritma" iddiası kurulmamalı |
 
-## 7. Yöntem bölümüne eklenecekler
+## 8. Yöntem bölümüne eklenecekler
 
 - Eşik seçimi ve test ayrımı: protokol testten önce yazıldı; sapmalar A1 ve A2 olarak
   kayıtlı; test bir kez çalıştırıldı ve sonrasında eşik değişmedi.
@@ -124,7 +145,7 @@ kalibrasyonda havuzlanmış değer %5'in altında olsa da bazı tek uzunluklarda
   doğrulamasında Codex; literatür taramasında AGY kullanıldı. Dersin istediği biçimde
   yazılmalı.
 
-## 8. Literatür (sayfalardan doğrulandı)
+## 9. Literatür (sayfalardan doğrulandı)
 
 - Vu ve ark. 2019, *Studies in Mycology* 92:135–154. İpliksi mantarlarda ITS için
   öngörülen tür eşiği %99.6; türlerin %17'si ITS ile ayrılamıyor.
