@@ -1,0 +1,7 @@
+method,policy,min_identity_pct,min_query_coverage_pct,min_margin,min_query_length,objective_mean_correct,mean_wrong_species,worst_false_acceptance,worst_stratum
+nw,baseline,95.0,80.0,1.0,0,0.2088,0.0,0.0,outsider:bp
+nw,selected,93.5,50.0,0.0,0,0.2127,0.0,0.0,outsider:bp
+sw,baseline,95.0,80.0,1.0,0,0.9657,0.0,0.1099,removed:frag25
+sw,selected,96.5,50.0,1.5,0,0.9451,0.0,0.0434,removed:bp
+blastn,baseline,95.0,80.0,1.0,0,0.9666,0.0,0.2383,removed:frag25
+blastn,selected,96.5,50.0,7.5,0,0.9347,0.0,0.0404,removed:bp

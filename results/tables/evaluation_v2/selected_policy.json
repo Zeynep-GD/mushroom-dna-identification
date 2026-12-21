@@ -1,0 +1,23 @@
+{
+  "nw": {
+    "min_identity_pct": 93.5,
+    "min_query_coverage_pct": 50.0,
+    "min_margin": 0.0,
+    "min_query_length": 0,
+    "constraint_met": true
+  },
+  "sw": {
+    "min_identity_pct": 96.5,
+    "min_query_coverage_pct": 50.0,
+    "min_margin": 1.5,
+    "min_query_length": 0,
+    "constraint_met": true
+  },
+  "blastn": {
+    "min_identity_pct": 96.5,
+    "min_query_coverage_pct": 50.0,
+    "min_margin": 7.5,
+    "min_query_length": 0,
+    "constraint_met": true
+  }
+}
