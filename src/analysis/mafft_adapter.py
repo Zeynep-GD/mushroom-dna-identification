@@ -41,7 +41,9 @@ def _run_mafft(
         ):
             raise ValueError("MAFFT batch launcher or input path contains cmd metacharacters.")
         command = [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/v:off", "/c",
-                   executable.name, *arguments]
+                   # The explicit ".\\" keeps this working when Windows is told not to
+                   # search the current folder (NoDefaultCurrentDirectoryInExePath).
+                   f".\\{executable.name}", *arguments]
         cwd = executable.parent
     try:
         result = subprocess.run(
