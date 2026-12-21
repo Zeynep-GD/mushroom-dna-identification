@@ -1,6 +1,6 @@
 """The one-time independent test of the frozen policy (docs/evaluation_v2.md).
 
-    python -m experiments.independent_test
+    python -m experiments.final_evaluation
 
 Uses the records in data/external/manifest.csv and the policies in config.py.
 It refuses to overwrite earlier results: thresholds must not follow this test.
@@ -23,7 +23,7 @@ RESULT = OUTPUT / "independent_test_summary.csv"
 BOOTSTRAPS = 2000
 
 
-def test_queries(records) -> tuple[list[Query], dict[str, bool], dict[str, bool]]:
+def evaluation_queries(records) -> tuple[list[Query], dict[str, bool], dict[str, bool]]:
     """Full ITS and 25/50/75 percent fragments of every external record."""
     everything = frozenset(r.sequence_id for r in records)
     library = {r.sequence for r in records}
@@ -100,7 +100,7 @@ def main() -> None:
     if RESULT.exists():
         raise SystemExit(f"{RESULT.name} already exists. The independent test is run once.")
     records = load_reference_records()
-    queries, seen_barcode, same_genus = test_queries(records)
+    queries, seen_barcode, same_genus = evaluation_queries(records)
     matcher = Matcher(records, [q.sequence for q in queries])
     summaries, species_rows, predictions = [], [], []
     for method in METHODS:

@@ -16,7 +16,7 @@ The application compares a fungal full ITS sequence or fragment with a five-spec
 | *Agaricus xanthodermus* | Poisonous | 12 |
 | *Amanita phalloides* | Poisonous | 24 |
 
-The active release has **70 specimens, 32 literal sequences, and 31 assigned haplotypes**. The 330 retained GenBank files comprise 300 original and 30 supplementary records, including species outside the active library. The active FASTA and metadata are under `data/processed/`. LOSO excludes the query specimen, and LOHO also excludes its haplotype. Both have 70 eligible queries. The provisional full-ITS defaults are 95% identity, 80% query coverage, and a method-specific margin of 1. A separate NW fragment policy remains under team discussion. [Dataset provenance and finalization](docs/final_dataset_and_blast_validation.md) · [NW fragment audit](docs/nw_partial_query_verification.md)
+The active release has **70 specimens, 32 literal sequences, and 31 assigned haplotypes**. The 330 retained GenBank files comprise 300 original and 30 supplementary records, including species outside the active library. The active FASTA and metadata are under `data/processed/`. LOSO excludes the query specimen, and LOHO also excludes its haplotype. Both have 70 eligible queries. The application uses a calibrated decision policy per method (identity / query coverage / margin / minimum length): NW 95 / 80 / 1 / 50 bp, SW 96.5 / 80 / 1.5 / 50 bp and BLAST+ 96.5 / 80 / 7.5 / 50 bp; the earlier 95 / 80 / 1 baseline can still be selected. **An identification is only the closest match among five species.** In an independent test, species outside the library were still given a library name in about 20% of SW and BLAST+ queries, mostly close relatives such as *Pleurotus eryngii*. [Evaluation v2](docs/evaluation_v2.md) · [Results and report notes (Turkish)](docs/report_changes.md) [Dataset provenance and finalization](docs/final_dataset_and_blast_validation.md) · [NW fragment audit](docs/nw_partial_query_verification.md)
 
 ## Windows setup
 
@@ -74,6 +74,12 @@ Use a disposable copy of the repository with its own configured environment beca
 .\.venv\Scripts\python.exe -m experiments.identification_benchmark
 .\.venv\Scripts\python.exe -m experiments.partial_sequence_test
 .\.venv\Scripts\python.exe -m experiments.benchmark_figures
+
+# Evaluation v2: calibration, robustness runs and figures. The independent test
+# (experiments.final_evaluation) is run once and refuses to overwrite its results.
+.\.venv\Scripts\python.exe -m experiments.calibration
+.\.venv\Scripts\python.exe -m experiments.robustness
+.\.venv\Scripts\python.exe -m experiments.policy_figures
 ```
 
 The benchmark runners require BLAST+ and take several minutes. Use `--reuse-historical` on the P09/P10 runners to reuse their verified historical inputs. The original downloader is documented separately. For reproduction, retain accession versions and source citations. GenBank provided the sequences and UNITE supported taxonomy review. [Collection and recovery](docs/data_collection.md) · [GenBank data usage](https://www.ncbi.nlm.nih.gov/genbank/about/) · [UNITE](https://unite.ut.ee/)

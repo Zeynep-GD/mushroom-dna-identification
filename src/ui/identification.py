@@ -211,6 +211,10 @@ def _details(run: MethodRun, accessions: dict[str, str], policy: Policy, query_l
         st.success(f"IDENTIFIED · {result.predicted_species}")
         st.write(f"Catalogue category **{best.category.capitalize()}** · Reference **{accessions[best.sequence_id]}**")
         st.caption(explanation)
+        st.caption(
+            "A name means the closest match in a five-species library. In the independent test, several "
+            "related species that are not in the library were also given one of these names."
+        )
     elif result.status == "unknown":
         st.info(f"UNKNOWN · {explanation}")
     else:
@@ -273,7 +277,9 @@ def render() -> None:
     with method_area:
         algorithm = st.selectbox("Algorithm", METHODS, key="dna_algorithm")
         st.caption(DESCRIPTIONS[algorithm])
-        st.caption(NW_PARTIAL_NOTE)
+        if algorithm in {METHOD_LABELS["nw"], "Compare All"}:
+            with st.expander("Needleman–Wunsch and partial sequences"):
+                st.caption(NW_PARTIAL_NOTE)
         choice = st.radio("Decision policy", POLICY_CHOICES, horizontal=True, key="decision_policy")
         custom = None
         if choice == "Custom":

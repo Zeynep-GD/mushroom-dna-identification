@@ -40,6 +40,8 @@ def test_navigation_and_saved_analysis_views():
     at.selectbox(key="bench_length").set_value(25).run()
     assert at.dataframe[0].value["Accuracy (%)"].round(2).tolist() == [0, 98.57, 100]
     assert at.dataframe[1].value["unknown"].sum() == 70
+    assert at.tabs[1].label == "Independent test"
+    assert set(at.tabs[1].dataframe[0].value["Policy"]) == {"Baseline", "Calibrated"}
     assert not at.exception and not at.error
 
 

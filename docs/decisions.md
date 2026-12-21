@@ -165,3 +165,12 @@ Implemented on the local `duhan` branch. **Every point marked "Proposal" needs a
   95% identity, 80% query coverage and margin 1 settings remain provisional for full
   ITS, with BLAST ranking first. A separate NW partial-query policy remains under team
   discussion. [P16 verification report](integration_and_final_testing.md)
+
+## Evaluation v2 (21 December 2026)
+
+- No new alignment method or model. NW, SW, BLAST+, their scoring and the reference
+  library are unchanged.
+- The decision policy was recalibrated with a 5% false-acceptance target and frozen
+  before a one-time independent test. The target was **not** met on that test; the
+  thresholds were not changed afterwards. [Protocol](evaluation_v2.md) ·
+  [Results](report_changes.md)
